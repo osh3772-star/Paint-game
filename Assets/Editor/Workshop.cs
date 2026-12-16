@@ -54,9 +54,10 @@ public static class Workshop {
     [MenuItem("Drift/Build Windows")]
     public static void Build() {
         var r=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
-            scenes=new[]{Main},locationPathName="Builds/Windows/JellyDrift.exe",
+            scenes=new[]{Main},locationPathName=(System.Environment.GetEnvironmentVariable("JD_OUT")??"Builds/Windows")+"/JellyDrift.exe",
             target=BuildTarget.StandaloneWindows64,options=BuildOptions.CompressWithLz4});
         if(r.summary.result!=BuildResult.Succeeded) throw new Exception(r.summary.result.ToString());
         Debug.Log("DRIFT OK "+r.summary.totalSize);
     }
 }
+

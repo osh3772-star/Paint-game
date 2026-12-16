@@ -7,6 +7,7 @@ $cli=@("-batchmode","-projectPath", ('"{0}"' -f $pwd.Path),"-buildTarget","Win64
 if ($Task -in "EditMode","PlayMode") {$cli+=@("-runTests","-testPlatform",$Task,"-testResults","QA/$Label.xml")}
 else {$cli+=@("-executeMethod","Workshop.$Task"); if ($Task -notin "Install","Probe") {$cli+="-quit"}}
 $p=Start-Process -FilePath $editor -ArgumentList ($cli+$Extra) -WindowStyle Hidden -PassThru -Wait
-Get-Content "QA/$Label.log" | Select-String 'error CS|Exception:|Shader error|warning CS|RESULT|^DRIFT|Build completed' | Select-Object -Last 25 | ForEach-Object Line
+Get-Content "QA/$Label.log" | Select-String 'error CS|Exception:|Shader error|warning CS|^RESULT|^DRIFT|Build completed' | Select-Object -Last 25 | ForEach-Object Line
 if ($p.ExitCode -ne 0) {throw "Unity exit $($p.ExitCode). See QA/$Label.log"}
+
 

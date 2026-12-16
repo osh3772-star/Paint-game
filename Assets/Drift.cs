@@ -44,7 +44,7 @@ public partial class Drift : MonoBehaviour {
         }
         curtain.Tick();
         float dt=Time.deltaTime;
-        TickRound(dt);
+        if(PeerCheck.Active) {if(link!=null) Preview(dt);return;} TickRound(dt);
         shoulder.Follow(cam,me,dt);
         field.Flush();
         ui.Begin();
@@ -65,3 +65,4 @@ public partial class Drift : MonoBehaviour {
         GUILayout.EndArea();
     }
 }
+
