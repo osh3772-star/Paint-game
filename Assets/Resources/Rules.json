@@ -1,1 +1,4 @@
-{"duration":180,"countdown":3,"respawn":4}
+{
+  "duration":180,"countdown":3,"respawn":4,"capacity":100,
+  "kits":[{"title":"코랄 팝","period":0.115,"cost":1.55,"radius":1.03,"range":20,"spread":1.8,"power":29}]
+}
