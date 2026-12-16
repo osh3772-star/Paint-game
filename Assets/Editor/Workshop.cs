@@ -1,0 +1,62 @@
+using System;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEditor.Build.Reporting;
+
+public static class Workshop {
+    const string Main = "Assets/Scenes/Harbor.unity";
+    public static void Install() {
+        var r = UnityEditor.PackageManager.Client.AddAndRemove(new [] {
+            "com.unity.netcode.gameobjects@2.14.0","com.unity.services.multiplayer@2.5.1"
+        },new[]{"com.unity.visualscripting","com.unity.collab-proxy"});
+        EditorApplication.update += () => {
+            if (!r.IsCompleted) return;
+            if (r.Error != null) Debug.LogError(r.Error.message);
+            EditorApplication.Exit(r.Error == null ? 0 : 1);
+        };
+    }
+    [MenuItem("Drift/Prepare scenes")]
+    public static void Setup() {
+        PlayerSettings.companyName="JellyDrift";
+        PlayerSettings.productName="JellyDrift";
+        PlayerSettings.bundleVersion="1.0.0";
+        PlayerSettings.runInBackground=true;
+        PlayerSettings.fullScreenMode=FullScreenMode.Windowed;
+        PlayerSettings.defaultScreenWidth=1600;
+        PlayerSettings.defaultScreenHeight=900;
+        PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone,"dev.jellydrift.harbor");
+        var scene=EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects);
+        var cam=Camera.main;
+        cam.GetUniversalAdditionalCameraData().renderPostProcessing=true;
+        cam.transform.SetPositionAndRotation(new Vector3(0,3,-6),Quaternion.Euler(18,0,0));
+        var volume=new GameObject("Daylight").AddComponent<Volume>();
+        volume.isGlobal=true;
+        volume.sharedProfile=AssetDatabase.LoadAssetAtPath<VolumeProfile>("Assets/Settings/SampleSceneProfile.asset");
+        var stage=GameObject.CreatePrimitive(PrimitiveType.Cube);
+        stage.name="Platform";stage.transform.localScale=new Vector3(14,1,14);
+        stage.transform.position=Vector3.down*.5f;
+        new GameObject("Harbor").AddComponent<Drift>();
+        QualitySettings.SetQualityLevel(QualitySettings.names.Length-1);
+        if (!GraphicsSettings.currentRenderPipeline || !volume.sharedProfile || !cam.GetUniversalAdditionalCameraData().renderPostProcessing)
+            throw new Exception("Missing URP defaults");
+        EditorSceneManager.SaveScene(scene,Main);
+        EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Main,true)};
+        AssetDatabase.SaveAssets();
+        Debug.Log($"DRIFT {GraphicsSettings.currentRenderPipeline.name} tier {QualitySettings.GetQualityLevel()} post FX {volume.sharedProfile.name}");
+    }
+    public static void Probe() {
+        EditorSceneManager.OpenScene(Main);
+        EditorApplication.EnterPlaymode();
+    }
+    [MenuItem("Drift/Build Windows")]
+    public static void Build() {
+        var r=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
+            scenes=new[]{Main},locationPathName="Builds/Windows/JellyDrift.exe",
+            target=BuildTarget.StandaloneWindows64,options=BuildOptions.CompressWithLz4});
+        if(r.summary.result!=BuildResult.Succeeded) throw new Exception(r.summary.result.ToString());
+        Debug.Log("DRIFT OK "+r.summary.totalSize);
+    }
+}
