@@ -21,7 +21,11 @@ public class Pilot {
     public bool Hidden=>form==Form.Flow && velocity.sqrMagnitude<.5f;
     public bool grounded;
     public int ground;
-    public int points;
+    public int points,outs,assists,uses,downs;
+    public int killer=-1;
+    public float dead,shield,hurt,hit,flash;
+    public float[] recent=new float[8];
+    public bool Alive=>dead<=0;
     public bool firing;
     public Pilot(int seat,int t,Transform parent,Color color,Rules rules) {
         id=seat;team=t;name="P"+(id+1);
@@ -47,7 +51,7 @@ public class Pilot {
     }
     public void Warp(Vector3 p) {
         body.enabled=false;root.position=p;body.enabled=true;
-        vertical=0;velocity=Vector3.zero;form=Form.Walk;
+        vertical=0;velocity=Vector3.zero;form=Form.Walk;body.height=1.62f;body.center=Vector3.up*.81f;
     }
     public void Show(float dt) {
         root.rotation=Facing;

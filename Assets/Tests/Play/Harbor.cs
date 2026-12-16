@@ -8,10 +8,46 @@ using System;
 public class Harbor {
     static object Get(object target,string key)=>target.GetType().GetField(key).GetValue(target);
     static void Set(object target,string key,object val)=>target.GetType().GetField(key).SetValue(target,val);
+    [UnityTest] public IEnumerator RoundTrip() {
+        yield return SceneManager.LoadSceneAsync("Harbor");
+        yield return null;
+        var g=GameObject.Find("Harbor").GetComponent("Drift");
+        var p=Get(g,"me");
+        var root=(Transform)Get(p,"root");
+        var start=root.position;
+        var ctrl=Activator.CreateInstance(g.GetType().Assembly.GetType("Orders"));
+        Set(ctrl,"move",Vector2.up);Set(ctrl,"shoot",true);Set(g,"forced",ctrl);
+        yield return new WaitForSeconds(.2f);
+        Assert.AreEqual(start,root.position);
+        Set(g,"remaining",.02f);
+        yield return new WaitForSeconds(.3f);
+        Assert.AreNotEqual(start,root.position);
+        p.GetType().GetMethod("Warp").Invoke(p,new object[]{Vector3.down*5});
+        yield return null;
+        Assert.Greater((float)Get(p,"dead"),0f);
+        Set(p,"dead",.015f);
+        yield return new WaitForSeconds(.12f);
+        Assert.AreEqual(100f,Get(p,"hp"));
+        Assert.IsTrue(root.gameObject.activeSelf);
+        Set(g,"remaining",.025f);
+        yield return new WaitForSeconds(.2f);
+        var finish=root.position;
+        var counts=(int[])Get(Get(g,"field"),"count");
+        int painted=counts[1];
+        Assert.Greater(painted,0);
+        yield return new WaitForSeconds(1.7f);
+        Assert.AreEqual("Score",Get(g,"phase").ToString());
+        Assert.AreEqual(painted,counts[1]);
+        Assert.AreEqual(finish,root.position);
+    }
     [UnityTest] public IEnumerator PaintAndClimb() {
         yield return SceneManager.LoadSceneAsync("Harbor");
         yield return null;
         var game=GameObject.Find("Harbor").GetComponent("Drift");
+        Set(game,"soloTest",true);
+        game.GetType().GetMethod("StartRound").Invoke(game,null);
+        Set(game,"remaining",.01f);
+        yield return new WaitForSeconds(.1f);
         var p=Get(game,"me");
         var field=Get(game,"field");
         var ctrl=Activator.CreateInstance(game.GetType().Assembly.GetType("Orders"));
