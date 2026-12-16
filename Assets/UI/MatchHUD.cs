@@ -28,9 +28,34 @@ public partial class Drift {
     }
     void Results() {
         int lead=field.count[me.team]-field.count[3-me.team];
-        ui.Box(240,140,800,440,Navy);
-        ui.Label(240,180,800,84,lead==0?"무승부":lead>0?"승리":"패배",62,Lime);
-        ui.Label(240,296,800,80,$"{field.Percent(1):0.00}%   /   {field.Percent(2):0.00}%",56,Color.white);
-        ui.Label(240,477,800,56,"ENTER   /   한 판 더",24,Color.white);
+        ui.Box(76,54,1128,526,Glass);
+        string win=lead==0?L("무승부","Draw"):lead>0?L("승리","Victory"):L("패배","Defeat");
+        ui.Label(112,74,530,72,win,49,Lime,TextAnchor.MiddleLeft);
+        ui.Label(642,80,515,60,$"{field.Percent(1):0.00}%    /    {field.Percent(2):0.00}%",38,Paper,TextAnchor.MiddleRight);
+        ui.Box(112,155,1056,15,Slate);
+        float a=field.Percent(1)*10.56f,b=field.Percent(2)*10.56f;
+        ui.Box(112,155,a,15,field.a);ui.Box(1168-b,155,b,15,field.b);
+        Pilot best=null;int merit=-1;
+        foreach(var p in crew) {
+            int score=p.points/144+30*p.outs+15*p.assists;
+            if(!p.left && score>merit) {best=p;merit=score;}
+        }
+        int[] rows=new int[3];
+        for(int i=0;i<2;i++) {
+            float x=112+i*540;
+            ui.Label(x,195,516,41,i==0?"TEAM A":"TEAM B",20,Paper,TextAnchor.MiddleLeft);
+            ui.Label(x,195,502,41,L("칠 면적       처치     도움     특수","Area       KO      AST      SP"),16,Soft,TextAnchor.MiddleRight);
+        }
+        foreach(var p in crew) {
+            float x=112+(p.team-1)*540,y=243+rows[p.team]++*72;
+            ui.Box(x,y,516,64,Slate);
+            ui.Box(x,y,7,64,ColorOf(p.team));
+            ui.Label(x+20,y,232,64,p.name,20,p==me?Lime:Paper,TextAnchor.MiddleLeft);
+            if(p==best || p.left) ui.Label(x+155,y,84,64,p.left?L("이탈","LEFT"):"MVP",15,Lime);
+            ui.Label(x+235,y,77,64,(p.points/144f).ToString("0.0"),19,Paper);
+            ui.Label(x+318,y,58,64,p.outs.ToString(),20,Paper);
+            ui.Label(x+383,y,58,64,p.assists.ToString(),20,Paper);
+            ui.Label(x+446,y,58,64,p.uses.ToString(),20,Paper);
+        }
     }
 }

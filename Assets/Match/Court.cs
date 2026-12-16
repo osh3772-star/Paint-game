@@ -39,7 +39,7 @@ public sealed class Court {
             var steel=GameObject.CreatePrimitive(PrimitiveType.Cube);
             steel.GetComponent<Collider>().enabled=false;
             steel.transform.SetParent(t,false);steel.transform.localScale=box.size;
-            steel.GetComponent<Renderer>().material.color=new Color(.13f,.17f,.23f);
+            steel.GetComponent<Renderer>().sharedMaterial=Coat.Get(new Color(.13f,.17f,.23f));
         }
     }
     public void Dispose() {field.Dispose();Object.Destroy(root);}

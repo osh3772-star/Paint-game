@@ -4,16 +4,18 @@ using UnityEngine.InputSystem;
 public class Controls {
     public float mouse=.093f,stick=166;
     public bool invert;
+    public string[] bindings;
+    UnityEngine.InputSystem.Controls.ButtonControl Button(int i)=>Keyboard.current[bindings[i]] as UnityEngine.InputSystem.Controls.ButtonControl;
     public Orders Sample() {
         var k=Keyboard.current;var g=Gamepad.current;var m=Mouse.current;
         Orders o=default;
         if(k!=null) {
             o.move=new Vector2((k.dKey.isPressed?1:0)-(k.aKey.isPressed?1:0),(k.wKey.isPressed?1:0)-(k.sKey.isPressed?1:0));
-            o.jump=k.spaceKey.wasPressedThisFrame;
-            o.dive=k.leftShiftKey.isPressed;
-            o.sub=k.eKey.wasPressedThisFrame;o.special=k.qKey.wasPressedThisFrame;
-            o.chart=k.tabKey.isPressed;o.center=k.rKey.wasPressedThisFrame;
-            o.ping=k.digit1Key.wasPressedThisFrame?1:k.digit2Key.wasPressedThisFrame?2:0;
+            o.jump=Button(0)?.wasPressedThisFrame==true;
+            o.dive=Button(1)?.isPressed==true;
+            o.sub=Button(2)?.wasPressedThisFrame==true;o.special=Button(3)?.wasPressedThisFrame==true;
+            o.chart=Button(4)?.isPressed==true;o.center=Button(5)?.wasPressedThisFrame==true;
+            o.ping=Button(6)?.wasPressedThisFrame==true?1:Button(7)?.wasPressedThisFrame==true?2:0;
         }
         if(m!=null) {
             o.look=m.delta.ReadValue()*mouse;

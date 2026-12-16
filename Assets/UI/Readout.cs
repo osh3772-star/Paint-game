@@ -42,7 +42,7 @@ public class Readout {
     }
     public Text Label(float x,float y,float w,float h,string msg,int size,Color c,TextAnchor align=TextAnchor.MiddleCenter) {
         var txt=Item<Text>(x,y,w,h,c);
-        txt.font=font;txt.fontStyle=FontStyle.Bold;txt.fontSize=size;
+        txt.lineSpacing=1;txt.font=font;txt.fontStyle=FontStyle.Bold;txt.fontSize=size;
         txt.alignment=align;txt.horizontalOverflow=HorizontalWrapMode.Overflow;
         txt.verticalOverflow=VerticalWrapMode.Overflow;txt.supportRichText=false;
         txt.text=msg;

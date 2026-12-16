@@ -1,84 +1,205 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Services.Multiplayer;
+using static UnityEngine.TextAnchor;
 
-public enum Page {Title,Main,Connect,Room,Sync,Play,Name,Kit}
+public enum Page {None,Title,Main,Connect,Room,Sync,Play,Name,Kit,Style,Setup,Join,Browse,Settings,Pause,Input,Message,Members}
 public partial class Drift {
-    Page page;
-    string nick="Pilot",join="",problem;
-    int focus;
-    public void LocalGame() {page=Page.Play;StartRound();}
-    async void OpenRoom(bool host) {
-        page=Page.Connect;
-        var l=new Link{nick=nick};
-        await l.Open(host,join);
-        if(l.error!=null) {problem=l.error;page=Page.Main;return;}
-        Probe(l);
+    Page page,overlay,previous,settingsFrom,writingPage;
+    Page Shown=>overlay==Page.None?page:overlay;
+    bool InMatch=>page==Page.Play;
+    bool Playing=>InMatch && phase!=Phase.Score && overlay==Page.None;
+    Preferences prefs;
+    string nick="Pilot",join="",roomName="Drift Club",pwd="",problem="";
+    int focus,optionsLast,dir,tab,filter,member,entryFrame;
+    bool accept,clicked,hidden=true,upper=true;
+    int mapIndex,minutes=3,accent;
+    bool localRoom;
+    float angle;
+    Vector2 pointer,lastPointer;
+    string typed="",editing="",prompt="";
+    string targetId;
+    int maxLength;
+    Action<string> commit;
+    Action action;
+    IList<ISessionInfo> rooms;
+    static readonly Color Paper=new Color32(244,248,255,255),Soft=new Color32(167,193,217,255),
+        Slate=new Color32(44,62,85,255),Glass=new Color32(14,24,43,243);
+    static readonly int[,] Pairs={{0xff6129,0x245aff},{0xf61d82,0x00c886},{0xffd91a,0x8835ee},{0xe69f00,0x0072b2},{0x06ddd9,0xe63353}};
+    Color Tint(int side) {
+        int c=Pairs[accent,side-1];
+        return new Color32((byte)(c>>16),(byte)(c>>8),(byte)c,255);
     }
-    async void Leave() {
-        page=Page.Connect;
+    string L(string ko,string en)=>prefs!=null && prefs.english?en:ko;
+    string MapName(int idx)=>idx==0?L("해빛 부두","Sun Pier"):L("자정 온실","Midnight Atrium");
+    string ModeName=>L("컬러 러시","Color Rush");
+    static int Wrap(int i,int n)=>(i%n+n)%n;
+    static int Change(int i,int d,int max)=>Mathf.Clamp(i+d,1,max);
+    bool testing=>PeerCheck.Active || RunCheck.Arg("-jdRound")!=null || Application.isBatchMode;
+    Task signIn;
+    void Boot() {
+        prefs=testing?new Preferences():Preferences.Load();
+        prefs.kit=Mathf.Clamp(prefs.kit,0,cfg.kits.Length-1);
+        if(!string.IsNullOrWhiteSpace(prefs.nick)) nick=prefs.nick;
+        accent=prefs.palette;
+        field.Colors(Tint(1),Tint(2));
+        prefs.Apply(controls,audioBank,!testing);
+        if(!testing) signIn=Link.Login();
+    }
+    void Save(bool screen=false) {
+        prefs.Apply(controls,audioBank,screen && !testing);
+        if(!testing) prefs.Store();
+    }
+    void Go(Page to) {
+        capture=-1;
+        if(fitting!=null) fitting.root.gameObject.SetActive(false);
+        if(InMatch && to!=Page.Main && to!=Page.Room && to!=Page.Play) overlay=to;
+        else {page=to;overlay=Page.None;}
+        focus=0;optionsLast=0;entryFrame=Time.frameCount;
+        typed="";action=null;
+        audioBank.Play(Cue.Button);
+    }
+    public void LocalGame() {page=Page.Play;overlay=Page.None;StartRound();}
+    async void OpenRoom(bool host,string id=null) {
+        if(pwd.Length>0 && (pwd.Length<8 || pwd.Length>64)) {Alert(L("비밀번호는 8~64자입니다.","Password must be 8–64 characters."));return;}
+        Go(Page.Connect);
+        var l=new Link{nick=nick,kit=prefs.kit,look=prefs.look,room=roomName,map=mapIndex,minutes=minutes,accent=accent};
+        await l.Open(host,join,localRoom,pwd,hidden,id);
+        pwd="";
+        if(!this) {await l.Close();return;}
+        if(l.error!=null) {Alert(l.error);return;}
+        Probe(l);Go(Page.Room);
+    }
+    async void Leave(string reason=null) {
+        practice=soloTest=false;overlay=Page.None;page=Page.Connect;debugPanel=false;Time.timeScale=1;
+        foreach(var p in crew) p.root.gameObject.SetActive(false);
+        field.onDab=null;
         if(link!=null) {var l=link;link=null;await l.Close();}
-        page=Page.Main;
+        if(!this) return;
+        accent=prefs.palette;field.Colors(Tint(1),Tint(2));
+        Go(Page.Main);
+        if(reason!=null) Alert(reason);
+    }
+    void Alert(string msg) {problem=msg;Go(Page.Message);}
+    async void Browse() {
+        Go(Page.Connect);
+        try {
+            await Link.Login();
+            rooms=(await MultiplayerService.Instance.QuerySessionsAsync(new QuerySessionsOptions{Count=20})).Sessions;
+            Go(Page.Browse);
+        } catch(Exception) {Alert(L("목록을 불러오지 못했습니다.","Room list unavailable."));}
+    }
+    void OnEnable() {if(Keyboard.current!=null) Keyboard.current.onTextInput+=TextKey;}
+    void OnDisable() {if(Keyboard.current!=null) Keyboard.current.onTextInput-=TextKey;}
+    void TextKey(char c) {if(Shown==Page.Input && !char.IsControl(c) && typed.Length<64) typed+=c;}
+    void Edit(string title,string value,int limit,Action<string> apply) {
+        writingPage=Shown;prompt=title;editing=value;commit=apply;maxLength=limit;Go(Page.Input);
+    }
+    void KeyboardPanel() {
+        const string letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-_ ";
+        var k=Keyboard.current;var pad=Gamepad.current;
+        bool back=k?.backspaceKey.wasPressedThisFrame==true || pad?.buttonWest.wasPressedThisFrame==true;
+        if(back && editing.Length>0) editing=editing[..^1];
+        if(pad?.leftShoulder.wasPressedThisFrame==true) upper=!upper;
+        if(k?.ctrlKey.isPressed==true && k.vKey.wasPressedThisFrame) {
+            string paste=GUIUtility.systemCopyBuffer;
+            if(paste!=null) foreach(char c in paste) if(!char.IsControl(c) && typed.Length<maxLength) typed+=c;
+        }
+        editing+=typed;typed="";
+        if(editing.Length>maxLength) editing=editing[..maxLength];
+        ui.Box(240,72,800,576,Glass);
+        ui.Label(260,98,760,51,prompt,30,Lime);
+        ui.Box(310,162,660,61,Slate);
+        ui.Label(320,162,640,61,(prompt==L("비밀번호","Password")?new string('•',editing.Length):editing)+"_",26,Paper);
+        focus=Wrap(focus+dir,41);
+        for(int i=0;i<40;i++) {
+            int j=i;
+            string token=(upper?letters:letters.ToLowerInvariant())[i].ToString();
+            if(Tile(i,310+(i%10)*66,246+(i/10)*58,60,49,token==" "? "␣":token,20) && k?.enterKey.wasPressedThisFrame!=true)
+                action=()=>{if(editing.Length<maxLength) editing+=token;};
+        }
+        if(Tile(40,310,498,660,54,L("완료","Done"),23) || pad?.startButton.wasPressedThisFrame==true || k?.enterKey.wasPressedThisFrame==true)
+            action=()=>{Go(writingPage);commit(editing.Trim());};
+        ui.Label(270,564,740,36,L("X 지우기    LB 대소문자    START 완료","X Delete     LB Case     START Done"),17,Soft);
+    }
+    bool Tile(int id,float x,float y,float w,float h,string text,int size,bool left=false) {
+        bool over=pointer.x>=x && pointer.x<x+w && pointer.y>=y && pointer.y<y+h;
+        if(over && (clicked || (pointer-lastPointer).sqrMagnitude>1)) focus=id;
+        bool hot=focus==id;
+        ui.Box(x,y,w,h,hot?Lime:Slate);
+        ui.Label(x+14,y,w-28,h,text,size,hot?Navy:Paper,left?MiddleLeft:MiddleCenter);
+        return over&&clicked || hot && accept;
+    }
+    float rowX,rowY,rowW,rowStep;
+    int rowIndex,scroll;
+    void Panel(string heading,float x=66,float y=54,float width=520,float step=52,int visible=9) {
+        ui.Box(x,y,width,610,Glass);
+        ui.Box(x+28,y+26,58,6,Lime);
+        ui.Label(x+28,y+38,width-56,58,heading,33,Paper,MiddleLeft);
+        rowIndex=0;rowX=x+25;rowY=y+111;rowW=width-50;rowStep=step;
+        scroll=Mathf.Max(0,focus-visible+1);
+        if(scroll>0) ui.Label(x+width-85,y+38,55,58,"↑",23,Lime);
+    }
+    void Row(string caption,Action run,string value=null,Action<int> cycle=null) {
+        int id=rowIndex++;
+        optionsLast=rowIndex;
+        float y=rowY+(id-scroll)*rowStep;
+        if(id<scroll || y+rowStep>rowY+472) return;
+        bool fire=Tile(id,rowX,y,rowW,rowStep-6,caption,20,true);
+        if(value!=null) ui.Label(rowX+16,y,rowW-36,rowStep-6,value,18,focus==id?Navy:Soft,MiddleRight);
+        if(focus==id && cycle!=null && dir!=0) action=()=>cycle(dir);
+        if(fire) action=run;
+    }
+    void Choice(string caption,string value,Action<int> change)=>Row(caption,()=>change(1),"‹  "+value+"  ›",change);
+    void Check(string caption,bool value,Action change)=>Row(caption,change,value?"ON":"OFF",_=>change());
+    void Back() {
+        switch(Shown) {
+            case Page.Title:return;
+            case Page.Connect:case Page.Sync:return;
+            case Page.Main:Go(Page.Title);return;
+            case Page.Input:Go(writingPage);return;
+            case Page.Room:Leave();return;
+            case Page.Play:if(phase!=Phase.Score) Go(Page.Pause);else Leave();return;
+            case Page.Pause:Go(Page.None);return;
+            case Page.Settings:Save(true);Go(settingsFrom);return;
+            case Page.Kit:case Page.Style:UpdateSeat();Go(previous);return;
+            case Page.Name:Go(Page.Title);return;
+            default:Go(Online?Page.Room:Page.Main);return;
+        }
+    }
+    float heldAt;
+    int heldDir;
+    int Repeat(int value) {
+        if(value==0) {heldDir=0;return 0;}
+        if(heldDir==value && Time.unscaledTime<heldAt) return 0;
+        heldAt=Time.unscaledTime+(heldDir==value?.105f:.33f);heldDir=value;return value;
     }
     void Menus() {
-        if(link?.error!=null) {problem=link.error;Leave();return;}
-        var k=Keyboard.current;var pad=Gamepad.current;
-        bool ok=k?.enterKey.wasPressedThisFrame==true || pad?.buttonSouth.wasPressedThisFrame==true;
-        if(page==Page.Play) {
-            if(Online) {
-                ui.Label(980,20,260,36,$"{link.Rtt} ms   {link.kbps/1024f:F1} KB/s",18,Navy);
-                if(Host && phase==Phase.Score && ok) LobbyAgain();
-            }
-            if(Curtain.Back) Leave();
-            return;
-        }
-        if(Curtain.Back && page!=Page.Connect) {Leave();return;}
-        ui.Box(90,64,1100,592,Navy);
-        ui.Label(100,90,1080,80,"JELLY DRIFT",52,Lime);
-        ui.Label(140,590,1000,44,problem??"ENTER  /  선택",19,Color.white);
-        switch(page) {
-            case Page.Title:
-                ui.Label(100,240,1080,70,"시작하려면 키를 누르세요",28,Color.white);
-                if(ok || k?.anyKey.wasPressedThisFrame==true) page=Page.Name;
-                break;
-            case Page.Name:
-                ui.Label(100,240,1080,70,"이름    "+nick,28,Color.white);
-                nick=Type(nick,12);
-                if(ok && nick.Length>0) page=Page.Main;
-                break;
-            case Page.Main:
-                if(k?.downArrowKey.wasPressedThisFrame==true) focus=(focus+1)%4;
-                if(k?.upArrowKey.wasPressedThisFrame==true) focus=(focus+3)%4;
-                join=Type(join,8);
-                string[] list={"방 만들기","코드 참가    "+join,"장비 선택","끝내기"};
-                for(int i=0;i<4;i++) ui.Label(100,220+i*70,1080,60,list[i],30,i==focus?Lime:Color.white);
-                if(ok) {
-                    if(focus<2) OpenRoom(focus==0);
-                    if(focus==2) page=Page.Kit;
-                    if(focus==3) Application.Quit();
-                }
-                break;
-            case Page.Kit:
-                ui.Label(100,240,1080,70,cfg.kits[0].title,28,Color.white);
-                if(ok) page=Page.Main;
-                break;
-            case Page.Room:
-                ui.Label(100,166,1080,46,"CODE   "+link.code,24,Lime);
-                foreach(var s in link.seats) if(s!=null)
-                    ui.Label(150+s.id%2*480,235+s.id/2*48,480,44,s.name+(s.id==0?" HOST":s.ready?" READY":""),23,Color.white);
-                ui.Label(150,510,980,50,Host?"모두 준비 후 시작":"준비",24,Lime);
-                if(ok && Host && Startable()) BeginMatch();
-                else if(ok && !Host && link.local>=0) link.Write(Op.Ready,w=>w.Write(!link.seats[link.local].ready));
-                break;
-            default:ui.Label(100,240,1080,70,"연결 중",28,Color.white);break;
-        }
-    }
-    string typed="";
-    void OnEnable() {if(Keyboard.current!=null) Keyboard.current.onTextInput+=Key;}
-    void OnDisable() {if(Keyboard.current!=null) Keyboard.current.onTextInput-=Key;}
-    void Key(char c) {if(!char.IsControl(c)) typed+=c;}
-    string Type(string input,int max) {
-        if(Keyboard.current?.backspaceKey.wasPressedThisFrame==true && input.Length>0) input=input[..^1];
-        input+=typed;typed="";
-        return input.Length>max?input[..max]:input;
+        if(link?.error!=null) {Leave(link.error);return;}
+        var k=Keyboard.current;var pad=Gamepad.current;var m=Mouse.current;
+        if(curtain.Busy) return;
+        if(Curtain.Back && capture>=0) {capture=-1;return;}
+        if(Curtain.Back || pad?.startButton.wasPressedThisFrame==true && Shown is Page.Play or Page.Pause) {Back();return;}
+        float scale=Mathf.Sqrt(Screen.width*Screen.height/(1280f*720));
+        lastPointer=pointer;
+        var raw=m?.position.ReadValue()??Vector2.zero;
+        pointer=new Vector2((raw.x-Screen.width*.5f)/scale+640,360-(raw.y-Screen.height*.5f)/scale);
+        clicked=m?.leftButton.wasPressedThisFrame==true;
+        accept=k?.enterKey.wasPressedThisFrame==true || pad?.buttonSouth.wasPressedThisFrame==true;
+        var stick=pad?.leftStick.ReadValue()??Vector2.zero;
+        var axis=pad?.dpad.ReadValue()??Vector2.zero;
+        int step=k?.upArrowKey.isPressed==true || axis.y>.5f || stick.y>.65f?-1:k?.downArrowKey.isPressed==true || axis.y<-.5f || stick.y<-.65f?1:0;
+        int horizontal=k?.leftArrowKey.isPressed==true || axis.x<-.5f || stick.x<-.65f?-1:k?.rightArrowKey.isPressed==true || axis.x>.5f || stick.x>.65f?1:0;
+        int change=Repeat(step!=0?step:horizontal*2);
+        dir=change/2;
+        if(Math.Abs(change)==1 && optionsLast>0) focus=Wrap(focus+change*(Shown==Page.Input?10:1),optionsLast);
+        if(Shown==Page.Input) optionsLast=41;
+        if(change!=0) audioBank.Play(Cue.Button,null,.38f);
+        action=null;
+        DrawPage();
+        if(action!=null) {var call=action;action=null;audioBank.Play(Cue.Button,null,.55f);call();}
     }
 }

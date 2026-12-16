@@ -27,7 +27,7 @@ public partial class Drift : MonoBehaviour {
         GameObject.Find("Platform")?.SetActive(false);
         court=new Court(new Color32(255,97,41,255),new Color32(36,90,255,255));
         field=court.field;
-        audioBank=new Chirps(transform);
+        audioBank=new Chirps(transform);Boot();
         if(RunCheck.Arg("-jdRound")!=null) {page=Page.Play;StartRound();}
         else page=Page.Title;
         QualitySettings.vSyncCount=0;Application.targetFrameRate=120;
@@ -44,13 +44,17 @@ public partial class Drift : MonoBehaviour {
         float dt=Time.deltaTime;
         if(PeerCheck.Active) {if(link!=null) DriveTest(dt);return;}
         if(Online) NetworkTick(dt);
-        else if(page==Page.Play) TickRound(dt);
+        else if(page==Page.Play && overlay==Page.None) TickRound(dt);
         if(page==Page.Play) shoulder.Follow(cam,me,dt);
+        else {
+            cam.transform.SetPositionAndRotation(new Vector3(0,12,-22),Quaternion.Euler(30,9,0));
+            cam.fieldOfView=58;
+        }
         field.Flush();
-        bool active=page==Page.Play && phase!=Phase.Score && !debugPanel;
+        bool active=Playing && !debugPanel;
         Cursor.lockState=active?CursorLockMode.Locked:CursorLockMode.None;
         ui.Begin();
-        if(page==Page.Play) DrawHUD();
+        if(page==Page.Play && overlay==Page.None) DrawHUD();
         Menus();
         ui.End();
     }

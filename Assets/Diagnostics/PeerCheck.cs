@@ -4,7 +4,7 @@ using System.Collections;
 using System.IO;
 using System.Threading.Tasks;
 public class PeerCheck : MonoBehaviour {
-    public static bool Active=>RunCheck.Arg("-jdPeer")!=null;
+    public static readonly bool Active=RunCheck.Arg("-jdPeer")!=null;
     public static int Index=>int.Parse(RunCheck.Arg("-jdPeer","0"));
     public static int Count=>int.Parse(RunCheck.Arg("-jdCount","2"));
     public static string FileName=>RunCheck.Arg("-jdMeet",Path.GetFullPath(Path.Combine(Application.dataPath,"../../../QA",RunCheck.Arg("-jdTag","test")+".join")));

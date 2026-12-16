@@ -32,6 +32,8 @@ public partial class Drift {
     }
     void BeginMatch() {
         link.playing=true;page=Page.Sync;
+        if(!PeerCheck.Active) cfg.duration=link.minutes*60;
+        mapIndex=link.map;accent=link.accent;field.Colors(Tint(1),Tint(2));
         foreach(var s in link.seats) if(s!=null) s.loaded=s.id==0;
         link.Write(Op.Start,w=>{w.Write(cfg.duration);});
         StartRound();
@@ -71,7 +73,7 @@ public partial class Drift {
         }
         switch(op) {
             case Op.Start:
-                cfg.duration=r.ReadSingle();
+                cfg.duration=r.ReadSingle();mapIndex=link.map;accent=link.accent;field.Colors(Tint(1),Tint(2));
                 page=Page.Sync;link.playing=true;
                 StartRound();
                 link.Write(Op.Loaded);
@@ -104,7 +106,7 @@ public partial class Drift {
         p.body.height=h;p.body.center=Vector3.up*h*.5f;
     }
     void LobbyAgain() {
-        link.playing=false;page=Page.Room;
+        link.playing=false;page=Page.Room;overlay=Page.None;focus=0;forced=null;
         foreach(var p in crew) p.root.gameObject.SetActive(false);
         if(Host) {
             foreach(var s in link.seats) if(s!=null) {

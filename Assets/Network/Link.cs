@@ -33,7 +33,7 @@ public sealed class Link {
     public Action<Op,Seat,BinaryReader> receive;
     public Action<Seat> leaving;
     public string nick;
-    public int kit,look;
+    public int kit,look,map,minutes=3,accent;
     public bool playing;
     int bytes;
     float marker,lastHello;
@@ -169,18 +169,23 @@ public sealed class Link {
                     int seat=Array.FindIndex(seats,playing?8:1,s=>s==null);
                     if(seat<0) {Write(Op.Bye,w=>w.Write("빈자리가 없습니다."),true,sender);return;}
                     string name=r.ReadString();
-                    from=seats[seat]=new Seat{id=seat,peer=sender,team=seat<8?1+seat%2:0,
+                    from=seats[seat]=new Seat{id=seat,peer=sender,team=seat<8?(Array.FindAll(seats,q=>q!=null && q.team==1).Length<=Array.FindAll(seats,q=>q!=null && q.team==2).Length?1:2):0,
                         name=name.Substring(0,Math.Min(name.Length,12)),kit=Mathf.Clamp(r.ReadInt32(),0,7),look=r.ReadInt32()};
                     Roster();
                     receive?.Invoke(type,from,r);
                     return;
                 }
                 if(from==null) return;
+                if(type==Op.Change && !playing) {
+                    Change(from,r.ReadByte(),Mathf.Clamp(r.ReadByte(),0,7),r.ReadInt32());
+                    return;
+                }
                 if(type==Op.Ready && !playing) {from.ready=r.ReadBoolean();Roster();return;}
             } else {
                 if(type==Op.Bye) {error=r.ReadString();return;}
                 if(type==Op.Roster) {
                     Array.Clear(seats,0,10);
+                    map=r.ReadByte();minutes=r.ReadByte();accent=r.ReadByte();
                     int n=r.ReadByte();
                     for(int i=0;i<n;i++) {
                         var s=new Seat{id=r.ReadByte(),peer=r.ReadUInt64(),name=r.ReadString(),
@@ -196,9 +201,29 @@ public sealed class Link {
             error="방 데이터 형식이 다릅니다.";
         }
     }
+    public void Change(Seat s,int team,int choice,int style) {
+        if(!host || team>2 || playing) return;
+        s.kit=choice;s.look=style;s.ready=false;
+        if(s.team!=team && s.id!=0 || s.id==0 && team!=0) {
+            int occupied=Array.FindAll(seats,v=>v!=null && v.team==team).Length;
+            if(occupied<(team==0?2:4)) {
+                if(team==0 || s.team==0) {
+                    int next=Array.FindIndex(seats,team==0?8:0,team==0?2:8,v=>v==null);
+                    if(next>=0) {seats[s.id]=null;s.id=next;seats[next]=s;s.team=team;}
+                } else s.team=team;
+            }
+        }
+        Roster();
+    }
+    public void Kick(Seat s) {
+        if(!host || s.id==0) return;
+        Write(Op.Bye,w=>w.Write("방장이 대기실에서 내보냈습니다."),true,s.peer);
+        net.DisconnectClient(s.peer,"Room closed by host");
+    }
     public void Roster() {
         if(!host) return;
         Write(Op.Roster,w=>{
+            w.Write((byte)map);w.Write((byte)minutes);w.Write((byte)accent);
             w.Write((byte)Array.FindAll(seats,s=>s!=null).Length);
             foreach(var s in seats) {
                 if(s==null) continue;

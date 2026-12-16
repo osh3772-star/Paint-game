@@ -49,7 +49,7 @@ public class Pilot {
         g.transform.SetParent(root,false);
         g.transform.localScale=scale;
         g.transform.localPosition=Vector3.up*(type==PrimitiveType.Sphere?.2f:.81f);
-        g.GetComponent<Renderer>().material.color=tint;
+        g.GetComponent<Renderer>().sharedMaterial=Coat.Get(tint);
         return g.transform;
     }
     public void Warp(Vector3 p) {

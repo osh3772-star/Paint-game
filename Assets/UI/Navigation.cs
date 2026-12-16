@@ -1,0 +1,179 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using static UnityEngine.TextAnchor;
+public partial class Drift {
+    void DrawPage() {
+        switch(Shown) {
+            case Page.Title:
+                Title();
+                break;
+            case Page.Name:
+                Panel(L("선수 등록","Registration"));
+                Row(L("이름","Name"),()=>Edit(L("이름","Name"),nick,12,v=>nick=string.IsNullOrWhiteSpace(v)?"Pilot":v),nick);
+                Row(L("입장하기","Enter"),()=>{prefs.nick=nick;Save();Go(Page.Main);});
+                break;
+            case Page.Main:
+                Panel(L("플레이","Play"));
+                Row(L("방 만들기","Host a room"),()=>{localRoom=false;pwd="";Go(Page.Setup);});
+                Row(L("코드로 참가","Join by code"),()=>{localRoom=false;targetId=null;pwd="";Go(Page.Join);});
+                Row(L("공개 방 찾기","Browse rooms"),Browse);
+                Row(L("연습장","Practice"),()=>StartPractice());
+                Row(L("장비","Kits"),()=>Choose(Page.Kit),cfg.kits[prefs.kit].title);
+                Row(L("꾸미기","Style"),()=>Choose(Page.Style));
+                Row(L("설정","Options"),OpenSettings);
+                Row(L("닉네임","Name"),()=>Edit(L("닉네임","Name"),nick,12,v=>{if(v.Length>0) {prefs.nick=nick=v;Save();}}),nick);
+                Row(L("게임 종료","Exit"),()=>Application.Quit());
+                ui.Label(720,585,475,44,signIn?.IsFaulted==true?"OFFLINE":signIn?.IsCompletedSuccessfully==true?"ONLINE  /  "+nick:"JELLY DRIFT",23,Paper,MiddleRight);
+                break;
+            case Page.Setup:
+                Panel(L("방 만들기","New room"));
+                Row(L("방 이름","Room name"),()=>Edit(L("방 이름","Room name"),roomName,20,v=>roomName=v.Length>0?v:"Drift Club"),roomName);
+                Check(L("LAN 직접 연결","LAN only"),localRoom,()=>localRoom=!localRoom);
+                if(!localRoom) {
+                    Check(L("초대 전용","Unlisted"),hidden,()=>hidden=!hidden);
+                    Password();
+                }
+                RulesRows();
+                Row(L("방 열기","Create"),()=>OpenRoom(true));
+                break;
+            case Page.Join:
+                Panel(L("참가","Join"));
+                if(targetId==null) {
+                    Check(L("LAN 직접 연결","LAN only"),localRoom,()=>{localRoom=!localRoom;join="";});
+                    Row(localRoom?"IPv4":L("참가 코드","Join code"),()=>Edit(localRoom?"IPv4":L("참가 코드","Join code"),join,18,v=>join=v),join);
+                }
+                if(!localRoom) Password();
+                Row(L("참가하기","Join room"),()=>OpenRoom(false,targetId));
+                break;
+            case Page.Browse:
+                Panel(L("공개 대기실","Open rooms"),66,54,720);
+                Row(L("새로고침","Refresh"),Browse);
+                if(rooms!=null) foreach(var info in rooms) {
+                    if(info.IsLocked || info.AvailableSlots<=0) continue;
+                    Row(info.Name,()=>{targetId=info.Id;localRoom=false;pwd="";if(info.HasPassword) Go(Page.Join);else OpenRoom(false,info.Id);},
+                        ModeName+"    "+(info.MaxPlayers-info.AvailableSlots)+"/"+info.MaxPlayers);
+                }
+                if(rowIndex==1) ui.Label(108,243,560,48,L("열린 방이 없습니다.","No rooms available."),22,Soft,MiddleLeft);
+                break;
+            case Page.Room:WaitingRoom();break;
+            case Page.Members:
+                Panel(L("참가자 관리","Manage players"));
+                foreach(var s in link.seats) if(s!=null && s.id!=0) {
+                    Row(s.name,()=>link.Kick(s),L("내보내기","Remove"));
+                }
+                Row(L("돌아가기","Back"),Back);
+                break;
+            case Page.Play:
+                if(Online) ui.Label(950,24,296,38,$"{link.Rtt} ms    {link.kbps/1024f:0.0} KB/s",17,Paper);
+                if(phase==Phase.Score) {
+                    if(Host || !Online) {
+                        if(Tile(0,410,593,460,58,Online?L("대기실로","Return to room"):L("다시 플레이","Rematch"),21))
+                            action=()=>{if(Host) LobbyAgain();else LocalGame();};
+                    } else ui.Label(350,593,580,58,L("방장이 다음 경기를 준비 중입니다.","Waiting for the host"),21,Paper);
+                }
+                return;
+            case Page.Pause:
+                Panel(L("경기 메뉴","Match menu"));
+                Row(L("계속하기","Resume"),Back);
+                if(practice) Row(L("장비 바꾸기","Switch kit"),()=>Choose(Page.Kit));
+                Row(L("설정","Options"),OpenSettings);
+                Row(L("나가기","Leave"),()=>Leave());
+                if(Online) ui.Label(100,440,460,50,L("온라인 경기는 계속 진행됩니다.","Online play continues."),18,Lime);
+                break;
+            case Page.Style:Style();break;
+            case Page.Kit:Kits();break;
+            case Page.Settings:Settings();break;
+            case Page.Input:KeyboardPanel();break;
+            case Page.Message:
+                ui.Box(223,207,834,306,Glass);ui.Label(241,242,798,106,problem,23,Paper);
+                if(Tile(0,384,382,512,65,L("확인","OK"),23)) action=Back;
+                break;
+            default:
+                ui.Box(390,305,500,110,Glass);ui.Label(390,305,500,110,Shown==Page.Sync?L("경기장 준비 중","Loading arena"):L("연결 중","Connecting"),28,Lime);
+                break;
+        }
+        if(Shown!=Page.Title) ui.Label(65,669,1150,40,L("방향키  이동      ENTER  선택      ESC  뒤로","ARROWS  Move      ENTER  Select      ESC  Back"),16,Paper,MiddleLeft);
+    }
+    void Title() {
+        float t=Time.unscaledTime;
+        int k=Mathf.FloorToInt(t*7);
+        if(k!=titleStroke) {
+            titleStroke=k;
+            var f=field.faces[0];
+            field.Splat(f,f.Point(f.w*(.5f+.32f*Mathf.Sin(t*.9f)),f.h*(.5f+.26f*Mathf.Cos(t*1.8f))),1+(k/22)%2,2.3f);
+        }
+        ui.Box(85,146,580,377,Glass);
+        ui.Label(115,173,500,55,"04   /   COLOR RUSH",23,Lime,MiddleLeft);
+        ui.Label(112,218,510,186,"JELLY\nDRIFT",90,Paper,MiddleLeft);
+        ui.Label(116,432,500,50,L("아무 키나 눌러 시작","PRESS ANY KEY"),25,Lime,MiddleLeft);
+        if(Keyboard.current?.anyKey.wasPressedThisFrame==true || accept || clicked ||
+            Gamepad.current?.startButton.wasPressedThisFrame==true) action=()=>Go(string.IsNullOrEmpty(prefs.nick)?Page.Name:Page.Main);
+    }
+    int titleStroke=-1;
+    void Password()=>Row(L("비밀번호","Password"),()=>Edit(L("비밀번호","Password"),pwd,64,v=>pwd=v),pwd.Length==0?L("없음","None"):"••••••••");
+    void RulesRows() {
+        Row(L("경기 방식","Rules"),()=>{},ModeName);
+        Choice(L("경기장","Map"),MapName(mapIndex),d=>{mapIndex=1-mapIndex;UpdateRules();});
+        Choice(L("제한 시간","Minutes"),minutes+L("분"," min"),d=>{minutes=1+Wrap(minutes-1+d,5);UpdateRules();});
+        Choice(L("색 조합","Colors"),PaletteName(accent),d=>{accent=Wrap(accent+d,5);UpdateRules();});
+    }
+    string PaletteName(int p)=>new[]{L("귤과 바다","Citrus"),L("딸기와 민트","Mint"),L("레몬과 포도","Lemon"),L("색각 보조","Accessible"),L("산호와 청록","Lagoon")}[p];
+    void UpdateRules() {
+        field.Colors(Tint(1),Tint(2));
+        if(!Host) return;
+        link.map=mapIndex;link.minutes=minutes;link.accent=accent;
+        foreach(var s in link.seats) if(s!=null) s.ready=false;
+        link.Roster();
+    }
+    void UpdateSeat(int team=-1) {
+        Save();
+        if(!Online || link.local<0 || link.playing) return;
+        var seat=link.seats[link.local];
+        if(team<0) team=seat.team;
+        if(Host) link.Change(seat,team,prefs.kit,prefs.look);
+        else link.Write(Op.Change,w=>{w.Write((byte)team);w.Write((byte)prefs.kit);w.Write(prefs.look);});
+    }
+    void WaitingRoom() {
+        if(link.local<0) {ui.Label(300,300,680,120,L("좌석 배정 중","Assigning seats"),28,Paper);return;}
+        var mine=link.seats[link.local];
+        accent=link.accent;mapIndex=link.map;minutes=link.minutes;
+        Panel(L("대기실","Lobby"),58,52,402,45,10);
+        if(Host) Row(Startable()?L("경기 시작","Start"):L("상대와 준비를 기다리는 중","Waiting for players"),()=>{if(Startable()) BeginMatch();});
+        else if(mine.team>0) Row(mine.ready?L("준비 취소","Unready"):L("준비 완료","Ready"),()=>link.Write(Op.Ready,w=>w.Write(!mine.ready)));
+        Choice(L("팀 선택","Team"),mine.team==0?L("관전","Watch"):mine.team==1?"A":"B",d=>UpdateSeat(Host?3-mine.team:Wrap(mine.team+d,3)));
+        Row(L("장비","Kit"),()=>Choose(Page.Kit),cfg.kits[prefs.kit].title);
+        Row(L("꾸미기","Style"),()=>Choose(Page.Style));
+        if(Host) {
+            Row(L("팀 섞기","Shuffle teams"),Shuffle);
+            Row(L("참가자 관리","Manage"),()=>Go(Page.Members));
+            RulesRows();
+        }
+        ui.Box(480,52,746,610,Glass);
+        ui.Label(508,75,680,50,link.room+"    /    "+link.code,28,Lime,MiddleLeft);
+        ui.Label(508,121,680,42,$"{ModeName}    /    {MapName(mapIndex)}    /    {minutes}:00",19,Paper,MiddleLeft);
+        int[] index={0,0,0};
+        for(int col=0;col<2;col++) {
+            float x=508+col*353;
+            ui.Box(x,188,333,44,Tint(col+1));
+            ui.Label(x,188,333,44,col==0?"TEAM A":"TEAM B",21,Paper);
+            for(int j=0;j<4;j++) ui.Box(x,245+j*62,333,53,Slate);
+        }
+        foreach(var s in link.seats) if(s!=null) {
+            float x=520+(s.team==0?index[0]:s.team-1)*353;
+            float y=s.team==0?549:245+62*index[s.team];index[s.team]++;
+            string state=s.id==0?"HOST":s.ready?"READY":"";
+            ui.Label(x,y,298,53,s.name,19,s==mine?Lime:Paper,MiddleLeft);
+            ui.Label(x,y,298,53,state,14,Soft,MiddleRight);
+        }
+        ui.Label(508,509,680,40,L("관전석","Spectators"),18,Soft,MiddleLeft);
+    }
+    void Shuffle() {
+        var seats=Array.FindAll(link.seats,s=>s!=null && s.team>0);
+        for(int i=0;i<seats.Length;i++) {
+            int j=UnityEngine.Random.Range(i,seats.Length);(seats[i],seats[j])=(seats[j],seats[i]);
+            seats[i].team=i%2+1;seats[i].ready=false;
+        }
+        link.Roster();
+    }
+}

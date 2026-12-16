@@ -30,7 +30,7 @@ public partial class Drift {
             if(Online && (s==null || s.team==0 || s.left)) continue;
             var p=AddPilot(i,s?.team??(1+i%2));
             if(s!=null) {p.name=s.name;p.kit=Mathf.Clamp(s.kit,0,cfg.kits.Length-1);}
-            if(i==(link?.local??0)) {me=p;p.name=nick;}
+            if(i==(link?.local??0)) {me=p;p.name=nick;if(!Online) p.kit=prefs.kit;}
             Respawn(p);
         }
         me??=crew[0];
@@ -41,12 +41,12 @@ public partial class Drift {
         audioBank.Play(Cue.Clock);
     }
     void ArrayClear()=>System.Array.Clear(remote,0,remote.Length);
-    Orders Local()=>forced??(debugPanel?default:controls.Sample());
+    Orders Local()=>forced??(debugPanel || overlay!=Page.None?default:controls.Sample());
     void Announce(string msg,float length=1.6f) {notice=msg;noticeTime=length;}
     void TickRound(float dt) {
         if(dt<=0) return;
         int prev=Mathf.CeilToInt(remaining);
-        remaining-=dt;
+        if(!practice) remaining-=dt;
         int next=Mathf.CeilToInt(remaining);
         noticeTime-=dt;
         if(phase==Phase.Countdown) {
@@ -61,8 +61,6 @@ public partial class Drift {
             return;
         }
         if(phase==Phase.Score) {
-            if(!Online && (Keyboard.current?.enterKey.wasPressedThisFrame==true || Gamepad.current?.buttonSouth.wasPressedThisFrame==true))
-                StartRound();
             return;
         }
         if(remaining<=0) {
