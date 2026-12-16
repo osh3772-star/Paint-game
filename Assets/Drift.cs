@@ -45,7 +45,7 @@ public partial class Drift : MonoBehaviour {
         if(PeerCheck.Active) {if(link!=null) DriveTest(dt);return;}
         if(Online) NetworkTick(dt);
         else if(page==Page.Play && overlay==Page.None) TickRound(dt);
-        if(page==Page.Play) shoulder.Follow(cam,me,dt);
+        if(page==Page.Play) FollowView(dt);
         else {
             cam.transform.SetPositionAndRotation(new Vector3(0,12,-22),Quaternion.Euler(30,9,0));
             cam.fieldOfView=58;
@@ -58,7 +58,7 @@ public partial class Drift : MonoBehaviour {
         Menus();
         ui.End();
     }
-    void OnDestroy() {audioBank?.Dispose();court?.Dispose();Cursor.lockState=CursorLockMode.None;}
+    void OnDestroy() {controls.gyro.Dispose();if(chart) Destroy(chart);audioBank?.Dispose();court?.Dispose();Cursor.lockState=CursorLockMode.None;}
     void OnGUI() {
         GUI.Label(new Rect(10,10,150,32),$"{fps:F0} fps   F3");
         if (!debugPanel || Online || page!=Page.Play) return;

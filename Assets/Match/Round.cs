@@ -11,10 +11,10 @@ public partial class Drift {
     Vector3 Pad(Pilot p)=>new Vector3(((p.id/2)-1.5f)*1.65f,.07f,(p.team==1?-1:1)*cfg.spawnZ);
     void Respawn(Pilot p) {
         p.root.gameObject.SetActive(true);
-        p.Warp(Pad(p));
+        p.Warp(practice && p.id>0?new Vector3((p.id-2)*3,.1f,-14):Pad(p));
         p.lastPoint=p.Pos;p.lastMove=Time.realtimeSinceStartup;
         p.dead=0;p.hp=100;p.tank=cfg.capacity;p.hurt=0;
-        p.shield=cfg.shieldTime;
+        p.shield=practice && p!=me?0:cfg.shieldTime;
         p.cooldown=0;p.lockout=0;p.correct=false;p.yaw=p.team==1?0:180;p.pitch=14;
         p.killer=-1;p.firing=false;
         System.Array.Clear(p.recent,0,p.recent.Length);
@@ -23,7 +23,7 @@ public partial class Drift {
     public void StartRound() {
         foreach(var p in crew) {p.root.gameObject.SetActive(false);Destroy(p.root.gameObject);}
         crew.Clear();field.Clear();me=null;finishing=false;dabs.Clear();sendIn=0;
-        ArrayClear();
+        ArrayClear();blooms.Clear();opened=false;
         field.onDab=Host?dabs.Add:null;
         for(int i=0;i<(soloTest?1:8);i++) {
             var s=link?.seats[i];
@@ -34,6 +34,11 @@ public partial class Drift {
             Respawn(p);
         }
         me??=crew[0];
+        if(practice) {
+            for(int i=1;i<=3;i++) {
+                var dummy=AddPilot(i,2);dummy.name="T"+i;Respawn(dummy);dummy.shield=0;
+            }
+        }
         Physics.SyncTransforms();
         shoulder.Follow(cam,me,1);
         phase=Phase.Countdown;remaining=cfg.countdown;
@@ -41,12 +46,11 @@ public partial class Drift {
         audioBank.Play(Cue.Clock);
     }
     void ArrayClear()=>System.Array.Clear(remote,0,remote.Length);
-    Orders Local()=>forced??(debugPanel || overlay!=Page.None?default:controls.Sample());
     void Announce(string msg,float length=1.6f) {notice=msg;noticeTime=length;}
     void TickRound(float dt) {
         if(dt<=0) return;
         int prev=Mathf.CeilToInt(remaining);
-        if(!practice) remaining-=dt;
+        if(!practice || phase==Phase.Countdown) remaining-=dt;
         int next=Mathf.CeilToInt(remaining);
         noticeTime-=dt;
         if(phase==Phase.Countdown) {
@@ -79,9 +83,12 @@ public partial class Drift {
                 if(p.dead<=0) Respawn(p);
                 continue;
             }
+            if(practice && p!=me) {p.hurt-=dt;p.hit-=dt;p.flash-=dt;continue;}
             Orders o=p==me?Local():Online?(Time.realtimeSinceStartup-p.lastMove>.4f?default:remote[p.id]):Dummy(p);
             TickPilot(p,o,dt);
+            remote[p.id]=new Orders{shoot=o.shoot};
         }
+        Resolve(dt);
     }
     Orders Dummy(Pilot p) {
         float t=cfg.duration-remaining;
@@ -105,20 +112,19 @@ public partial class Drift {
         return new Orders {move=new Vector2(walk.x,walk.z),jump=(t+p.id*.47f)%1.9f<.12f,shoot=!dive,dive=dive};
     }
     void TickPilot(Pilot p,Orders o,float dt) {
+        Travel(p,o.travel);
+        if(p.flight>0) {Fly(p,dt);return;}
         var previous=p.form;
         if(!Online || p==me) p.Move(o,field,cfg,dt);
         float side=p.team==1?1:-1;
         if(p.Pos.z*side>cfg.protectedZ) p.body.Move(Vector3.forward*(side*cfg.protectedZ-p.Pos.z));
         if(p.Pos.y<cfg.dropY) {Out(p,null);return;}
         if(previous!=p.form && p.form==Form.Flow) audioBank.Play(Cue.Dive,p.Pos);
-        p.cooldown-=dt;p.hurt-=dt;p.shield-=dt;p.hit-=dt;p.flash-=dt;
-        p.firing=o.shoot && !p.Diving && p.lockout<=0;
-        if(!p.firing) p.tank=Mathf.Min(cfg.capacity,p.tank+dt*
-            (p.form==Form.Flow || p.form==Form.Climb?cfg.refill:cfg.dryRefill));
+        p.hurt-=dt;p.shield-=dt;p.hit-=dt;p.flash-=dt;
         if(p.form==Form.Slowed) Hurt(p,null,dt*cfg.burn);
         else if(p.hurt<0) p.hp=Mathf.Min(100,p.hp+cfg.regeneration*dt);
         if(!p.Alive) return;
-        if(p.firing && p.cooldown<=0) Spray(p);
+        Tools(p,o,dt);
         p.Show(dt);
     }
     void Hurt(Pilot target,Pilot source,float amount) {
@@ -133,6 +139,7 @@ public partial class Drift {
         if(target.hp<=0) Out(target,source);
     }
     void Out(Pilot p,Pilot source) {
+        p.meter*=.58f;p.charge=0;p.rounds=0;p.held=false;
         p.dead=cfg.respawn;p.hp=0;p.downs++;p.killer=source?.id??-1;
         audioBank.Play(Cue.Out,p.Pos);
         if(source!=null) {

@@ -3,7 +3,9 @@ using UnityEngine.InputSystem;
 
 public class Controls {
     public float mouse=.093f,stick=166;
-    public bool invert;
+    public bool invert,tilt;
+    public float tiltScale;
+    public readonly Gyro gyro=new();
     public string[] bindings;
     UnityEngine.InputSystem.Controls.ButtonControl Button(int i)=>Keyboard.current[bindings[i]] as UnityEngine.InputSystem.Controls.ButtonControl;
     public Orders Sample() {
@@ -33,6 +35,7 @@ public class Controls {
             if(g.dpad.up.wasPressedThisFrame) o.ping=1;
             if(g.dpad.down.wasPressedThisFrame) o.ping=2;
         }
+        if(tilt) o.look+=gyro.Sample(tiltScale);
         if(invert) o.look.y*=-1;
         o.move=Vector2.ClampMagnitude(o.move,1);
         return o;

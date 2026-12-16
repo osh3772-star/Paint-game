@@ -2,14 +2,20 @@ using UnityEngine;
 public partial class Drift {
     void DrawHUD() {
         if(phase==Phase.Score) {Results();return;}
+        if(opened && me.Alive && phase==Phase.Live) {MapPanel();return;}
+        TeamOverlay();
+        ui.Box(978,623,250,57,Navy);
+        ui.Box(989,661,228*me.meter,9,Lime);
+        ui.Label(978,623,250,38,me.meter>=1?L("Q   소나기 준비","Q   READY"):$"SP    {me.meter*100:F0}%",19,Paper);
+        if(me.charge>0) ui.Box(596,395,88*me.charge,6,Lime);
         float t=phase==Phase.Live?remaining:phase==Phase.Countdown?cfg.duration:0;
         ui.Box(532,14,216,68,Navy);
-        ui.Label(532,13,216,49,$"{(int)t/60}:{(int)t%60:00}",36,t<=10?Lime:Color.white);
+        ui.Label(532,13,216,49,practice?L("연습","PRACTICE"):$"{(int)t/60}:{(int)t%60:00}",36,t<=10?Lime:Color.white);
         ui.Label(532,53,216,24,$"{field.Percent(1):0.00}%   /   {field.Percent(2):0.00}%",16,Color.white);
         foreach(var p in crew) {
             int x=p.team==1?360+(p.id/2)*41:884-(p.id/2)*41;
             ui.Box(x,21,33,33,Navy);
-            ui.Box(x+4,25,25,25,p.Alive?ColorOf(p.team):Color.grey);
+            ui.Box(x+4,25,25,25,p.Alive && !p.left?ColorOf(p.team):Color.grey);
             ui.Label(x,21,33,33,p.Alive?(p==me?"P":""):"×",18,Color.white);
         }
         ui.Label(600,320,80,80,me.hit>0?"×":"+",me.hit>0?57:36,me.hit>0?Lime:Navy);

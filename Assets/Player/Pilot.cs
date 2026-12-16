@@ -3,7 +3,7 @@ using UnityEngine;
 public struct Orders {
     public Vector2 move,look;
     public bool jump,shoot,dive,sub,special,chart,center;
-    public int ping;
+    public int ping,travel;
 }
 public enum Form : byte { Walk, Skim, Flow, Climb, Slowed }
 public class Pilot {
@@ -21,6 +21,10 @@ public class Pilot {
     public bool Hidden=>form==Form.Flow && velocity.sqrMagnitude<.5f;
     public bool grounded;
     public int ground;
+    public int shot,rounds,previousPoints,signal;
+    public float meter,charge,signalTime,subtime,flight;
+    public Vector3 tip,from,to;
+    public bool held;
     public int points,outs,assists,uses,downs;
     public bool left,correct;
     public Vector3 lastPoint;

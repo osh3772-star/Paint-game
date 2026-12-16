@@ -81,16 +81,16 @@ public partial class Drift {
     }
     void Kits() {
         Panel(L("장비 선택","Loadout"),66,54,515,48);
-        Choice(L("계열","Class"),filter==0?L("모두","All"):"0"+filter,d=>filter=Wrap(filter+d,Mathf.Min(6,cfg.kits.Length)+1));
+        Choice(L("계열","Class"),new[]{L("모두","All"),L("연사","Stream"),L("굴림","Wheel"),L("집중","Focus"),L("곡사","Arc"),L("회전","Spin"),L("폭발","Burst")}[filter],d=>filter=Wrap(filter+d,Mathf.Min(6,cfg.kits.Length)+1));
         for(int i=0;i<cfg.kits.Length;i++) {
-            if(filter!=0 && filter!=i%6+1) continue;
+            if(filter!=0 && filter!=cfg.kits[i].kind+1) continue;
             int index=i;
-            Row(cfg.kits[i].title,()=>{prefs.kit=index;if(practice) me.kit=index;Save();},prefs.kit==i?"●":null);
+            Row(L(cfg.kits[i].title,cfg.kits[i].en),()=>{prefs.kit=index;if(practice) {me.kit=index;me.charge=0;me.rounds=0;me.tank=cfg.capacity;me.cooldown=0;}Save();},prefs.kit==i?"●":null);
         }
         var kit=cfg.kits[prefs.kit];
         TryOn();
         ui.Box(644,465,569,198,Glass);
-        ui.Label(672,478,490,40,kit.title,26,Paper,MiddleLeft);
+        ui.Label(672,478,490,40,L(kit.title,kit.en),26,Paper,MiddleLeft);
         Meter(524,L("거리","Range"),kit.range/40);
         Meter(556,L("연사","Rate"),.09f/kit.period);
         Meter(588,L("면적","Paint"),kit.radius/2);

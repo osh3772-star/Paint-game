@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.IO;
 
-public enum Op : byte { Hello, Roster, Ready, Move, World, Start, Loaded, Go, Paint, Finish, Back, Change, Bye, State, Signal }
+public enum Op : byte { Hello, Roster, Ready, Move, World, Start, Loaded, Go, Paint, Finish, Back, Change, Bye, State, Signal, Bloom }
 public class Seat {
     public int id,team,kit,look;
     public ulong peer;

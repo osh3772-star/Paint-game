@@ -13,6 +13,7 @@ using UnityEngine;
     }
     public void Store() {PlayerPrefs.SetString(Key,JsonUtility.ToJson(this));PlayerPrefs.Save();}
     public void Apply(Controls controls,Chirps bank,bool screen=false) {
+        controls.tilt=gyro;controls.tiltScale=tilt*.1f;
         controls.bindings=bindings;controls.mouse=mouse*.0093f;controls.stick=stick*16.6f;controls.invert=invert;
         bank.sfx=fx/10f;bank.menu=menu/10f;
         if(!screen) return;

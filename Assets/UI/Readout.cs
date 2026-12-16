@@ -48,5 +48,8 @@ public class Readout {
         txt.text=msg;
         return txt;
     }
+    public RawImage Picture(float x,float y,float w,float h,Texture tex) {
+        var g=Item<RawImage>(x,y,w,h,Color.white);g.texture=tex;return g;
+    }
     public Image Box(float x,float y,float w,float h,Color c)=>Item<Image>(x,y,w,h,c);
 }

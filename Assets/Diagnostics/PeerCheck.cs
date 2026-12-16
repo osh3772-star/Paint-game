@@ -22,7 +22,7 @@ public class PeerCheck : MonoBehaviour {
     }
     async Task Begin(Drift g) {
         try {
-            var link=new Link{nick="QA"+Index,delay=int.Parse(RunCheck.Arg("-jdDelay","0")),loss=int.Parse(RunCheck.Arg("-jdLoss","0"))};
+            var link=new Link{kit=RunCheck.Arg("-jdMix")=="1"?Index%8:0,nick="QA"+Index,delay=int.Parse(RunCheck.Arg("-jdDelay","0")),loss=int.Parse(RunCheck.Arg("-jdLoss","0"))};
             if(Index==0) {
                 await link.Open(true,null,!Cloud);
                 if(link.error==null) File.WriteAllText(FileName,Cloud?link.code:"127.0.0.1");

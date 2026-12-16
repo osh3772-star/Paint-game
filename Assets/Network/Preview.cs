@@ -43,9 +43,13 @@ public partial class Drift {
         lastPacket=Time.realtimeSinceStartup;
         if(Host) {
             if(op==Op.Loaded) s.loaded=true;
+            if(op==Op.Signal && page==Page.Play && s.id<8 && phase==Phase.Live) {
+                remote[s.id].ping=r.ReadByte();remote[s.id].travel=r.ReadByte();
+                remote[s.id].sub=r.ReadBoolean();remote[s.id].special=r.ReadBoolean();
+            }
             if(op==Op.Move && page==Page.Play && phase==Phase.Live && s.team>0) {
                 var p=FindPilot(s.id);
-                if(p==null || !p.Alive || p.left || r.ReadInt32()!=p.downs) return;
+                if(p==null || !p.Alive || p.left || p.flight>0 || r.ReadInt32()!=p.downs) return;
                 var pos=Vec(r);float yaw=r.ReadSingle(),pitch=r.ReadSingle();
                 var form=(Form)r.ReadByte();
                 bool shoot=r.ReadBoolean();
@@ -66,7 +70,7 @@ public partial class Drift {
                 if(form==Form.Climb && (!Physics.Raycast(p.Pos+Vector3.up*.44f,p.Facing*Vector3.forward,out var wall,1,1)
                     || field.Read(wall)!=p.team)) form=Form.Skim;
                 p.form=form;
-                remote[p.id]=new Orders{shoot=shoot};
+                remote[p.id].shoot=shoot;
                 SetShape(p);
             }
             return;
@@ -80,6 +84,9 @@ public partial class Drift {
                 break;
             case Op.Go:
                 page=Page.Play;break;
+            case Op.Bloom:
+                var owner=FindPilot(r.ReadByte());if(owner!=null) BloomView(owner,Vec(r),r.ReadSingle(),r.ReadBoolean(),r.ReadSingle());
+                break;
             case Op.Paint:
                 int n=r.ReadByte();
                 for(int i=0;i<n;i++) {
@@ -127,6 +134,9 @@ public partial class Drift {
             w.Write(p.hp);w.Write(p.tank);w.Write(p.dead);w.Write(p.shield);
             w.Write(p.hit);w.Write(p.flash);w.Write(p.killer);
             w.Write(p.points);w.Write(p.outs);w.Write(p.assists);w.Write(p.downs);w.Write(p.uses);
+            w.Write(p.meter);w.Write(p.charge);w.Write(p.signal);w.Write(p.signalTime);
+            w.Write(p.flight);if(p.flight>0) Vec(w,p.to);
+            w.Write(p.shot);Vec(w,p.tip);
         }
     }
     void ReadWorld(BinaryReader r) {
@@ -146,6 +156,14 @@ public partial class Drift {
             if(p==me && (hit>p.hit+.025f || flash>p.flash+.04f)) audioBank.Play(Cue.Hit);
             p.hit=hit;p.flash=flash;p.killer=r.ReadInt32();
             p.points=r.ReadInt32();p.outs=r.ReadInt32();p.assists=r.ReadInt32();p.downs=r.ReadInt32();p.uses=r.ReadInt32();
+            p.meter=r.ReadSingle();p.charge=r.ReadSingle();p.signal=r.ReadInt32();p.signalTime=r.ReadSingle();
+            float oldFlight=p.flight;
+            p.flight=r.ReadSingle();if(p.flight>0) p.to=Vec(r);
+            int shot=r.ReadInt32();p.tip=Vec(r);
+            if(shot!=p.shot && p!=me) audioBank.Play(Cue.Spray,p.Pos,.45f);
+            p.shot=shot;
+            if(p.flight>0) {p.body.enabled=false;p.root.position=pos;p.lastPoint=pos;continue;}
+            if(oldFlight>0) p.Warp(pos);
             p.root.gameObject.SetActive(p.Alive && !p.left);
             if(alive && !p.Alive) audioBank.Play(Cue.Out,pos);
             if(!p.Alive || p.left) continue;
@@ -199,7 +217,10 @@ public partial class Drift {
                 p.Show(dt);
             }
             if(phase!=Phase.Live || !me.Alive || Spectating) return;
+            if(me.flight>0) return;
             var o=Local();
+            if(o.travel!=0 || o.sub || o.special || o.ping!=0)
+                link.Write(Op.Signal,w=>{w.Write((byte)o.ping);w.Write((byte)o.travel);w.Write(o.sub);w.Write(o.special);});
             me.Move(o,field,cfg,dt);
             float side=me.team==1?1:-1;
             if(me.Pos.z*side>cfg.protectedZ) me.body.Move(Vector3.forward*(side*cfg.protectedZ-me.Pos.z));

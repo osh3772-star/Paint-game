@@ -18,7 +18,12 @@ public partial class Drift {
         if(page!=Page.Play) return;
         if(samples==0 && phase==Phase.Live) Debug.Log("DRIFT playing seats "+crew.Count);
         if(phase==Phase.Live) {
-            forced=Dummy(me);
+            var o=Dummy(me);
+            if(RunCheck.Arg("-jdMix")=="1") {
+                if(cfg.kits[me.kit].wind>0) o.shoot=(remaining%1.8f)>.57f;
+                o.special=me.meter>=1;o.sub=(samples%785==0);o.ping=samples%623==0?2:0;
+            }
+            forced=o;
             peak=Mathf.Max(peak,link.kbps);
             samples++;
         }

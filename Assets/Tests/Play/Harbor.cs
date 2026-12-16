@@ -8,6 +8,35 @@ using System;
 public class Harbor {
     static object Get(object target,string key)=>target.GetType().GetField(key).GetValue(target);
     static void Set(object target,string key,object val)=>target.GetType().GetField(key).SetValue(target,val);
+    [UnityTest] public IEnumerator PracticeKits() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var g=GameObject.Find("Harbor").GetComponent("Drift");
+        g.GetType().GetMethod("StartPractice",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(g,null);
+        yield return new WaitForSecondsRealtime(.59f);
+        var p=Get(g,"me");
+        var cfg=Get(g,"cfg");
+        Assert.AreEqual(8,((Array)Get(cfg,"kits")).Length);
+        var cmd=Activator.CreateInstance(g.GetType().Assembly.GetType("Orders"));
+        for(int i=0;i<8;i++) {
+            Set(p,"kit",i);Set(p,"cooldown",0f);Set(p,"tank",100f);Set(p,"rounds",0);Set(p,"charge",0f);
+            Set(cmd,"shoot",true);Set(g,"forced",cmd);
+            yield return new WaitForSeconds(i==2||i==4?1:.23f);
+            Set(cmd,"shoot",false);Set(g,"forced",cmd);yield return new WaitForSeconds(.15f);
+            Assert.Less((float)Get(p,"tank"),100,"kit "+i);
+        }
+        Set(cmd,"sub",true);Set(g,"forced",cmd);
+        yield return null;
+        Set(cmd,"sub",false);Set(cmd,"special",true);Set(p,"meter",1f);Set(g,"forced",cmd);
+        yield return new WaitForSeconds(.1f);
+        Assert.AreEqual(1,Get(p,"uses"));
+        Set(cmd,"special",false);Set(cmd,"travel",1);Set(g,"forced",cmd);
+        yield return new WaitForSeconds(.2f);
+        Assert.Greater((float)Get(p,"flight"),0);
+        Set(cmd,"travel",0);Set(g,"forced",cmd);
+        yield return new WaitForSeconds(1.6f);
+        Assert.AreEqual(0f,Get(p,"flight"));
+        Debug.Log("DRIFT 8 kits, special and return flight");
+    }
     [UnityTest] public IEnumerator RoundTrip() {
         yield return SceneManager.LoadSceneAsync("Harbor");
         yield return null;

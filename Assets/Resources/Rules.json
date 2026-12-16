@@ -2,7 +2,19 @@
   "duration":180,"countdown":3,"respawn":4,"capacity":100,
   "walk":5.8,"swim":10.8,"crawl":2.8,"slow":2.1,"strafe":4.1,"climb":5.7,"crest":6.3,
   "jump":8.1,"gravity":23,"accel":51,"airAccel":17,"switchDelay":0.105,
-  "refill":44,"dryRefill":3,"burn":17,
-  "regeneration":37,"recovery":2.35,"shieldTime":2,"protectedZ":21,"spawnZ":23.4,"dropY":-1.3,
-  "kits":[{"title":"코랄 팝","period":0.115,"cost":1.55,"radius":1.03,"range":20,"spread":1.8,"power":29}]
+  "refill":44,"dryRefill":3,"burn":17,"regeneration":37,"recovery":2.35,
+  "shieldTime":2,"protectedZ":21,"spawnZ":23.4,"dropY":-1.3,
+  "seedCost":46,"seedRadius":3.25,"seedPower":85,"seedTravel":0.73,"seedReach":14,
+  "burstCells":17800,"burstRadius":3.2,"burstPower":64,"burstCount":7,
+  "burstSpan":4.6,"flyTime":1.54,"flyHeight":6.3,
+  "kits":[
+    {"kind":0,"title":"코랄 팝","en":"Coral Pop","period":0.115,"cost":1.55,"radius":1.03,"range":20,"spread":1.8,"power":29},
+    {"kind":1,"title":"피크닉 휠","en":"Picnic Wheel","period":0.09,"cost":1.2,"radius":1.36,"range":4.5,"spread":13,"power":52},
+    {"kind":2,"title":"프리즘 펜","en":"Prism Pen","period":0.53,"cost":11,"radius":0.82,"range":37,"spread":0.08,"power":107,"wind":0.86},
+    {"kind":3,"title":"버블 포트","en":"Bubble Pot","period":0.53,"cost":7.4,"radius":1.85,"range":16,"spread":1.6,"power":61},
+    {"kind":4,"title":"리듬 터빈","en":"Rhythm Turbine","period":0.066,"cost":1.24,"radius":0.79,"range":25,"spread":2.1,"power":21,"wind":0.77,"volley":21},
+    {"kind":5,"title":"팡파레","en":"Fanfare","period":0.66,"cost":8,"radius":2.1,"range":13,"spread":0.7,"power":78},
+    {"kind":0,"title":"시트러스 팝","en":"Citrus Pop","period":0.081,"cost":1.13,"radius":0.88,"range":14,"spread":3.7,"power":23},
+    {"kind":1,"title":"미니 휠","en":"Mini Wheel","period":0.077,"cost":0.75,"radius":1.02,"range":5.3,"spread":11,"power":38}
+  ]
 }

@@ -1,0 +1,110 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+public partial class Drift {
+    Texture2D chart;
+    int[] sources;
+    Color32[] mapPixels;
+    const int W=144,H=216;
+    float chartRefresh;
+    int destination;
+    bool opened;
+    void BuildMap() {
+        if(!chart) chart=new Texture2D(W,H,TextureFormat.RGBA32,false);
+        sources=new int[W*H];mapPixels=new Color32[W*H];
+        foreach(var f in field.faces) {
+            if(!f.scores) continue;
+            for(int y=1;y<f.h;y+=3) for(int x=1;x<f.w;x+=3) {
+                var v=f.Point(x,y);
+                int u=Mathf.Clamp((int)((v.x+18)*4),0,W-1),w=Mathf.Clamp((int)((v.z+27)*4),0,H-1);
+                sources[u+w*W]=f.x+x+(f.y+y)*InkField.Size;
+            }
+        }
+    }
+    void MapPanel() {
+        if(sources==null) BuildMap();
+        if(Time.unscaledTime>chartRefresh) {
+            chartRefresh=Time.unscaledTime+.17f;
+            Color32 a=field.a,b=field.b;
+            for(int i=0;i<sources.Length;i++) {
+                int value=field.cells[sources[i]];
+                mapPixels[i]=value==1?a:value==2?b:value==255?Navy:Soft;
+            }
+            chart.SetPixels32(mapPixels);chart.Apply(false,false);
+        }
+        ui.Box(333,28,614,658,Glass);
+        ui.Picture(454,75,372,558,chart);
+        ui.Label(343,30,594,45,L("경로 선택","Travel map"),23,Lime);
+        foreach(var q in crew) if(q.team==me.team && !q.left && q.Alive) {
+            float x=640+q.Pos.x*10.33f,y=354-q.Pos.z*10.33f;
+            ui.Box(x-9,y-9,18,18,q==me?Paper:Navy);
+            if(q.id+1==destination) ui.Label(x-60,y-37,120,27,q.name,17,Lime);
+        }
+        var point=destination==0?Pad(me):FindPilot(destination-1)?.Pos??Pad(me);
+        ui.Label(612+point.x*10.33f,324-point.z*10.33f,56,60,"◎",41,Lime);
+        ui.Label(337,634,606,43,L("← →  목적지     점프  출발     지도 닫기  취소","← → Destination    Jump to launch    Release to cancel"),17,Paper);
+    }
+    int[] choices=new int[6];
+    Orders Local() {
+        if(forced.HasValue) return forced.Value;
+        if(debugPanel || overlay!=Page.None) {opened=false;return default;}
+        var o=controls.Sample();
+        if(o.chart) {
+            if(!opened) destination=0;
+            opened=true;
+            var k=Keyboard.current;var g=Gamepad.current;
+            int delta=k?.rightArrowKey.wasPressedThisFrame==true || g?.dpad.right.wasPressedThisFrame==true?1:
+                k?.leftArrowKey.wasPressedThisFrame==true || g?.dpad.left.wasPressedThisFrame==true?-1:0;
+            int n=1,idx=0;
+            foreach(var q in crew) if(q!=me && q.team==me.team && q.Alive && !q.left) {
+                if(destination==q.id+1) idx=n;
+                choices[n++]=q.id+1;
+            }
+            destination=choices[Wrap(idx+delta,n)];
+            return new Orders{travel=o.jump?destination+1:0};
+        }
+        opened=false;
+        return o;
+    }
+    void Travel(Pilot p,int option) {
+        if(option<=0 || p.flight>0 || !p.Alive || !p.grounded) return;
+        var ally=option==1?null:FindPilot(option-2);
+        if(option!=1 && (ally==null || ally==p || !ally.Alive || ally.left || ally.team!=p.team || !ally.grounded)) return;
+        p.from=p.Pos;p.to=ally==null?Pad(p):ally.Pos+Vector3.up*.4f;
+        p.flight=cfg.flyTime;p.firing=false;p.charge=0;p.rounds=0;
+        p.body.enabled=false;
+    }
+    void Fly(Pilot p,float dt) {
+        p.flight=Mathf.Max(0,p.flight-dt);
+        float t=1-p.flight/cfg.flyTime;
+        p.root.position=Vector3.Lerp(p.from,p.to,t)+Vector3.up*(cfg.flyHeight*4*t*(1-t));
+        if(p.flight==0) {p.Warp(p.to);p.correct=true;p.lastPoint=p.Pos;p.lastMove=Time.realtimeSinceStartup;}
+    }
+    void TeamOverlay() {
+        foreach(var q in crew) {
+            if(q.left || !q.Alive) continue;
+            if(q.flight>0) Tag(q.to,"◎",ColorOf(q.team),42);
+            if(q.team!=me.team) continue;
+            if(q!=me && !q.Hidden) {
+                Tag(q.Pos+Vector3.up*2.06f,q.name,Paper,16);
+                if(Physics.Linecast(cam.transform.position,q.Eye,1)) Tag(q.Eye,"♟",ColorOf(q.team),34);
+            }
+            if(q.signalTime>0) Tag(q.Pos+Vector3.up*2.56f,q.signal==1?L("이쪽!","Here!"):L("좋아!","Nice!"),Lime,21);
+        }
+    }
+    void Tag(Vector3 point,string text,Color color,int size) {
+        var v=cam.WorldToViewportPoint(point);
+        if(v.z<=.2f || v.x<0 || v.x>1 || v.y<0 || v.y>1) return;
+        float x=640+(v.x-.5f)*Mathf.Sqrt(1280*720*cam.aspect);
+        float y=360-(v.y-.5f)*Mathf.Sqrt(1280*720/cam.aspect);
+        ui.Label(x-75,y-16,150,36,text,size,Navy);
+        ui.Label(x-75,y-18,150,36,text,size,color);
+    }
+    void FollowView(float dt) {
+        Pilot watch=me;
+        if(!me.Alive && me.killer>=0) {
+            var last=FindPilot(me.killer);
+            if(last!=null && last.Alive && !last.left) watch=last;
+        }
+        shoulder.Follow(cam,watch,dt);
+    }
+}
