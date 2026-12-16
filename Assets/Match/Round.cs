@@ -12,27 +12,36 @@ public partial class Drift {
     void Respawn(Pilot p) {
         p.root.gameObject.SetActive(true);
         p.Warp(Pad(p));
+        p.lastPoint=p.Pos;p.lastMove=Time.realtimeSinceStartup;
         p.dead=0;p.hp=100;p.tank=cfg.capacity;p.hurt=0;
         p.shield=cfg.shieldTime;
-        p.yaw=p.team==1?0:180;p.pitch=14;
+        p.cooldown=0;p.lockout=0;p.correct=false;p.yaw=p.team==1?0:180;p.pitch=14;
         p.killer=-1;p.firing=false;
         System.Array.Clear(p.recent,0,p.recent.Length);
         p.Show(1);
     }
     public void StartRound() {
         foreach(var p in crew) {p.root.gameObject.SetActive(false);Destroy(p.root.gameObject);}
-        crew.Clear();field.Clear();
+        crew.Clear();field.Clear();me=null;finishing=false;dabs.Clear();sendIn=0;
+        ArrayClear();
+        field.onDab=Host?dabs.Add:null;
         for(int i=0;i<(soloTest?1:8);i++) {
-            var p=AddPilot(i,1+i%2);
+            var s=link?.seats[i];
+            if(Online && (s==null || s.team==0 || s.left)) continue;
+            var p=AddPilot(i,s?.team??(1+i%2));
+            if(s!=null) {p.name=s.name;p.kit=Mathf.Clamp(s.kit,0,cfg.kits.Length-1);}
+            if(i==(link?.local??0)) {me=p;p.name=nick;}
             Respawn(p);
-            if(i==0) me=p;
         }
+        me??=crew[0];
         Physics.SyncTransforms();
         shoulder.Follow(cam,me,1);
         phase=Phase.Countdown;remaining=cfg.countdown;
         noticeTime=0;
         audioBank.Play(Cue.Clock);
     }
+    void ArrayClear()=>System.Array.Clear(remote,0,remote.Length);
+    Orders Local()=>forced??(debugPanel?default:controls.Sample());
     void Announce(string msg,float length=1.6f) {notice=msg;noticeTime=length;}
     void TickRound(float dt) {
         if(dt<=0) return;
@@ -52,7 +61,7 @@ public partial class Drift {
             return;
         }
         if(phase==Phase.Score) {
-            if(Keyboard.current?.enterKey.wasPressedThisFrame==true || Gamepad.current?.buttonSouth.wasPressedThisFrame==true)
+            if(!Online && (Keyboard.current?.enterKey.wasPressedThisFrame==true || Gamepad.current?.buttonSouth.wasPressedThisFrame==true))
                 StartRound();
             return;
         }
@@ -66,12 +75,13 @@ public partial class Drift {
             if(next<=10) audioBank.Play(Cue.Clock);
         }
         foreach(var p in crew) {
+            if(p.left) continue;
             if(!p.Alive) {
                 p.dead-=dt;
                 if(p.dead<=0) Respawn(p);
                 continue;
             }
-            Orders o=p==me?forced??(debugPanel?default:controls.Sample()):Dummy(p);
+            Orders o=p==me?Local():Online?(Time.realtimeSinceStartup-p.lastMove>.4f?default:remote[p.id]):Dummy(p);
             TickPilot(p,o,dt);
         }
     }
@@ -83,7 +93,7 @@ public partial class Drift {
         Vector3 dir=toward;
         float best=12;
         foreach(var target in crew) {
-            if(target.team==p.team || !target.Alive || target.Hidden) continue;
+            if(target.left || target.team==p.team || !target.Alive || target.Hidden) continue;
             Vector3 v=target.Eye-p.Eye;
             if(v.magnitude>=best || Physics.Linecast(p.Eye,target.Eye,1)) continue;
             best=v.magnitude;
@@ -98,7 +108,7 @@ public partial class Drift {
     }
     void TickPilot(Pilot p,Orders o,float dt) {
         var previous=p.form;
-        p.Move(o,field,cfg,dt);
+        if(!Online || p==me) p.Move(o,field,cfg,dt);
         float side=p.team==1?1:-1;
         if(p.Pos.z*side>cfg.protectedZ) p.body.Move(Vector3.forward*(side*cfg.protectedZ-p.Pos.z));
         if(p.Pos.y<cfg.dropY) {Out(p,null);return;}

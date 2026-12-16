@@ -22,6 +22,9 @@ public class Pilot {
     public bool grounded;
     public int ground;
     public int points,outs,assists,uses,downs;
+    public bool left,correct;
+    public Vector3 lastPoint;
+    public float lastMove;
     public int killer=-1;
     public float dead,shield,hurt,hit,flash;
     public float[] recent=new float[8];

@@ -28,9 +28,10 @@ public partial class Drift : MonoBehaviour {
         court=new Court(new Color32(255,97,41,255),new Color32(36,90,255,255));
         field=court.field;
         audioBank=new Chirps(transform);
-        StartRound();
+        if(RunCheck.Arg("-jdRound")!=null) {page=Page.Play;StartRound();}
+        else page=Page.Title;
         QualitySettings.vSyncCount=0;Application.targetFrameRate=120;
-        Cursor.lockState=CursorLockMode.Locked;
+        Cursor.lockState=CursorLockMode.None;
     }
     Pilot AddPilot(int id,int team) {
         var p=new Pilot(id,team,court.root.transform,ColorOf(team),cfg);
@@ -38,23 +39,25 @@ public partial class Drift : MonoBehaviour {
     }
     void Update() {
         fps=Mathf.Lerp(fps,1/Mathf.Max(.001f,Time.unscaledDeltaTime),.08f);
-        if(Keyboard.current?.f3Key.wasPressedThisFrame==true || Curtain.Back) {
-            debugPanel=!debugPanel;
-            Cursor.lockState=debugPanel?CursorLockMode.None:CursorLockMode.Locked;
-        }
+        if(!Online && page==Page.Play && Keyboard.current?.f3Key.wasPressedThisFrame==true) debugPanel=!debugPanel;
         curtain.Tick();
         float dt=Time.deltaTime;
-        if(PeerCheck.Active) {if(link!=null) Preview(dt);return;} TickRound(dt);
-        shoulder.Follow(cam,me,dt);
+        if(PeerCheck.Active) {if(link!=null) DriveTest(dt);return;}
+        if(Online) NetworkTick(dt);
+        else if(page==Page.Play) TickRound(dt);
+        if(page==Page.Play) shoulder.Follow(cam,me,dt);
         field.Flush();
+        bool active=page==Page.Play && phase!=Phase.Score && !debugPanel;
+        Cursor.lockState=active?CursorLockMode.Locked:CursorLockMode.None;
         ui.Begin();
-        DrawHUD();
+        if(page==Page.Play) DrawHUD();
+        Menus();
         ui.End();
     }
     void OnDestroy() {audioBank?.Dispose();court?.Dispose();Cursor.lockState=CursorLockMode.None;}
     void OnGUI() {
         GUI.Label(new Rect(10,10,150,32),$"{fps:F0} fps   F3");
-        if (!debugPanel) return;
+        if (!debugPanel || Online || page!=Page.Play) return;
         GUILayout.BeginArea(new Rect(10,50,200,260),"Workshop",GUI.skin.window);
         infinite=GUILayout.Toggle(infinite,"Infinite pigment");
         invulnerable=GUILayout.Toggle(invulnerable,"Invulnerable");

@@ -7,11 +7,18 @@ public class PeerCheck : MonoBehaviour {
     public static bool Active=>RunCheck.Arg("-jdPeer")!=null;
     public static int Index=>int.Parse(RunCheck.Arg("-jdPeer","0"));
     public static int Count=>int.Parse(RunCheck.Arg("-jdCount","2"));
-    public static string FileName=>Path.GetFullPath(Path.Combine(Application.dataPath,"../../../QA",RunCheck.Arg("-jdTag","test")+".join"));
+    public static string FileName=>RunCheck.Arg("-jdMeet",Path.GetFullPath(Path.Combine(Application.dataPath,"../../../QA",RunCheck.Arg("-jdTag","test")+".join")));
     public static bool Cloud=>RunCheck.Arg("-jdCloud")=="1";
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Launch() {
         if(Active) new GameObject("Peers").AddComponent<PeerCheck>();
+    }
+    public static void Exit(int status) {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.Exit(status);
+#else
+        Application.Quit(status);
+#endif
     }
     async Task Begin(Drift g) {
         try {
@@ -26,7 +33,7 @@ public class PeerCheck : MonoBehaviour {
             if(link.error!=null) throw new Exception(link.error);
             Debug.Log("DRIFT Link started: "+link.host);
             g.Probe(link);
-        } catch(Exception ex) {Debug.LogError(ex);Application.Quit(2);}
+        } catch(Exception ex) {Debug.LogError(ex);Exit(2);}
     }
     IEnumerator Start() {
         yield return null;

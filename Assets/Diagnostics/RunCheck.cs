@@ -14,6 +14,9 @@ public sealed class RunCheck : MonoBehaviour {
     IEnumerator Start() {
         yield return null;
         var g=FindFirstObjectByType<Drift>();
+        var grab=gameObject.AddComponent<FrameGrab>();
+        grab.Setup(Camera.main,1920,1080);
+        g.cfg.duration=float.Parse(Arg("-jdDuration","180"),System.Globalization.CultureInfo.InvariantCulture);
         float start=Time.realtimeSinceStartup,begin=start,worst=0;
         int frames=0;
         int index=0;
@@ -23,14 +26,14 @@ public sealed class RunCheck : MonoBehaviour {
                 frames++;
                 if(frames>90) worst=Mathf.Max(worst,Time.unscaledDeltaTime);
                 g.forced=new Orders{shoot=g.me.tank>9,dive=g.me.tank<=9,move=new Vector2(.43f,.63f),look=new Vector2(29*Time.deltaTime,0)};
-                if(index==0 && g.remaining<169 || index==1 && g.remaining<91 || index==2 && g.remaining<6)
-                    ScreenCapture.CaptureScreenshot(Arg("-jdRound")+"-"+index+++".png");
+                if(!grab.saving && index<3 && g.remaining<g.cfg.duration*(.89f-index*.34f))
+                    grab.Grab(Arg("-jdRound")+"-"+index+++".png");
             }
             yield return null;
         }
         Debug.Log($"RESULT phase={g.phase} cells={g.field.count[1]}/{g.field.count[2]} frames={frames} fps={frames/(Time.realtimeSinceStartup-begin):F1} max_ms={worst*1000:F2} screen={Screen.width}x{Screen.height}");
-        ScreenCapture.CaptureScreenshot(Arg("-jdRound")+"-end.png");
-        yield return new WaitForSeconds(.55f);
+        grab.Grab(Arg("-jdRound")+"-end.png");
+        yield return new WaitUntil(()=>!grab.saving);
         Application.Quit(g.phase==Phase.Score?0:1);
     }
 }

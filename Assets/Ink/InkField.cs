@@ -48,9 +48,12 @@ public sealed class InkField : IDisposable {
         material.SetColor("_A",a);material.SetColor("_B",b);
     }
     public void Dispose() {
-        foreach(var m in meshes) UnityEngine.Object.Destroy(m);
-        UnityEngine.Object.Destroy(material);
-        UnityEngine.Object.Destroy(atlas);
+        static void Release(UnityEngine.Object item) {
+            if(Application.isPlaying) UnityEngine.Object.Destroy(item);
+            else UnityEngine.Object.DestroyImmediate(item);
+        }
+        foreach(var m in meshes) Release(m);
+        Release(material);Release(atlas);
     }
     public void Clear() {
         for(int i=0;i<cells.Length;i++) if(cells[i]!=255) cells[i]=0;

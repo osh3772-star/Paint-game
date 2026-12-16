@@ -12,6 +12,7 @@ public class Harbor {
         yield return SceneManager.LoadSceneAsync("Harbor");
         yield return null;
         var g=GameObject.Find("Harbor").GetComponent("Drift");
+        g.GetType().GetMethod("LocalGame").Invoke(g,null);
         var p=Get(g,"me");
         var root=(Transform)Get(p,"root");
         var start=root.position;
@@ -45,7 +46,7 @@ public class Harbor {
         yield return null;
         var game=GameObject.Find("Harbor").GetComponent("Drift");
         Set(game,"soloTest",true);
-        game.GetType().GetMethod("StartRound").Invoke(game,null);
+        game.GetType().GetMethod("LocalGame").Invoke(game,null);
         Set(game,"remaining",.01f);
         yield return new WaitForSeconds(.1f);
         var p=Get(game,"me");
