@@ -1,4 +1,7 @@
 {
   "duration":180,"countdown":3,"respawn":4,"capacity":100,
+  "walk":5.8,"swim":10.8,"crawl":2.8,"slow":2.1,"strafe":4.1,"climb":5.7,"crest":6.3,
+  "jump":8.1,"gravity":23,"accel":51,"airAccel":17,"switchDelay":0.105,
+  "refill":44,"dryRefill":3,"burn":17,
   "kits":[{"title":"코랄 팝","period":0.115,"cost":1.55,"radius":1.03,"range":20,"spread":1.8,"power":29}]
 }
