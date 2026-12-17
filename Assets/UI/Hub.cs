@@ -49,7 +49,7 @@ public partial class Drift {
     void Hub() {
         optionsLast=8;
         Backdrop(Lime);
-        Headline(L("게임 선택","Choose a game"),"SPLATOON    /    4 + RAIDERS",Lime);
+        Headline(L("모드 선택","Choose a mode"),Application.productName,Lime);
         if(!ui.Art("squid",919,56,46,43,null,Tint(1))) {ui.Circle(942,77,19,Tint(1));ui.Circle(954,69,6,Paper);}
         ui.Label(977,49,220,51,nick,24,Paper,MiddleLeft);
         for(int i=0;i<2;i++) {
@@ -68,8 +68,8 @@ public partial class Drift {
             ui.Rect(x+9,y+242,536,5,pop);
             ui.Box(x+21,y+26,138,37,Glass);
             ui.Label(x+21,y+25,138,37,expedition?"01   /   SOLO":"4 vs 4   /   TEAM",15,pop);
-            ui.Label(x+26,y+258,463,57,expedition?L("스플래툰 레이더스","Splatoon Raiders"):L("스플래툰 4","Splatoon 4"),34,Paper,MiddleLeft);
-            ui.Label(x+28,y+312,450,32,expedition?L("탐사편    /    사라진 항로","Expedition    /    The Lost Passage"):L("대전편    /    항구 리그","Battle    /    Harbor League"),19,pop,MiddleLeft);
+            ui.Label(x+26,y+258,463,57,expedition?L("사라진 항로","The Lost Passage"):L("항구 리그","Harbor League"),34,Paper,MiddleLeft);
+            ui.Label(x+28,y+312,450,32,expedition?L("탐사 캠페인","Expedition campaign"):L("팀 대전","Team battles"),19,pop,MiddleLeft);
             string detail=expedition?
                 (logbook.cleared==0?L("피코와 함께 여섯 섬의 신호를 되찾으세요.","Restore signals across six islands with Pico."):
                 L("탐사 완료  ","Islands cleared  ")+logbook.cleared+" / 6     "+L("항로 조각  ","Stars  ")+logbook.Stars+" / 18"):
@@ -94,7 +94,7 @@ public partial class Drift {
     }
     void Credits() {
         Backdrop(Orchid);
-        Headline(L("제작 정보","Credits"),"SPLATOON    /    4 + RAIDERS    /    "+Application.version,Orchid);
+        Headline(L("제작 정보","Credits"),Application.productName+"    /    "+Application.version,Orchid);
         Sheet(68,143,1144,399,Navy);
         string[] headings={L("프로젝트","Project"),L("제작 도구","Production"),L("제공 자료","Supplied art"),L("동작 환경","Runtime")};
         string[] details={
