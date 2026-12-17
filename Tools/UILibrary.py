@@ -267,6 +267,74 @@ def lifebuoy():
     return center_on(empty, ex, ey, half), center_on(full, fx * k, fy * k, half)
 
 
+def _ink_shape(size, body, radius, outline, fill_level, highlight, shade, shadow, glare=True, dots=True, border=0):
+    """Draw a tintable panel in the sheets' style at 4x and scale down: hard black drop shadow, thick black
+    outline, a light fill that a multiply tint turns into any colour, a glossy band along the top, glare
+    strokes in the top-left corner and halftone dots in the bottom-right corner. Decorations stay inside
+    the nine-slice border so the stretched middle is plain."""
+    from PIL import ImageDraw
+    S = 4
+    W, H = size
+    x0, y0, x1, y1 = body
+    img = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    sx, sy = shadow
+    d.rounded_rectangle(((x0 + sx) * S, (y0 + sy) * S, (x1 + sx) * S, (y1 + sy) * S), radius * S, fill=(0, 0, 0, 255))
+    d.rounded_rectangle((x0 * S, y0 * S, x1 * S, y1 * S), radius * S, fill=(0, 0, 0, 255))
+    inner = (x0 + outline, y0 + outline, x1 - outline, y1 - outline)
+    mask = Image.new("L", img.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle(tuple(v * S for v in inner), max(1, radius - outline) * S, fill=255)
+    paint = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    p = ImageDraw.Draw(paint)
+    g = round(255 * fill_level)
+    p.rectangle((0, 0, W * S, H * S), fill=(g, g, g, 255))
+    ix0, iy0, ix1, iy1 = inner
+    hl = round(255 * highlight)
+    p.rectangle((0, iy0 * S, W * S, (iy0 + max(2, (iy1 - iy0) * .09)) * S), fill=(hl, hl, hl, 255))
+    sh = round(255 * shade)
+    p.rectangle((0, (iy1 - max(2, (iy1 - iy0) * .1)) * S, W * S, H * S), fill=(sh, sh, sh, 255))
+    if glare:
+        for off, width in ((14, 3.2), (24, 1.8)):
+            p.line(((ix0 + 4) * S, (iy0 + off) * S, (ix0 + off) * S, (iy0 + 4) * S), fill=(255, 255, 255, 255), width=round(width * S))
+    if dots and border:
+        step = 6
+        for cy in np.arange(iy1 - 3, H - border - 1, -step):
+            for cx in np.arange(ix1 - 3, W - border - 1, -step):
+                t = 1 - min(1, np.hypot(ix1 - cx, iy1 - cy) / (border * .95))
+                if t <= 0:
+                    continue
+                r = 1.6 * t * S
+                p.ellipse((cx * S - r, cy * S - r, cx * S + r, cy * S + r), fill=(sh, sh, sh, 255))
+    img.paste(paint, (0, 0), mask)
+    return img.resize((W, H), Image.LANCZOS)
+
+
+def ink_box():
+    """Tintable panel for every flat box the game draws. 168x168, body (4,4)-(152,152), nine-slice border 46."""
+    return _ink_shape((168, 168), (4, 4, 152, 152), 30, 7, .84, 1.0, .68, (5, 7), border=46)
+
+
+def ink_bar():
+    """Tintable thin bar for flat strips 10-33 units tall. 120x40, body (2,2)-(114,32), caps 20."""
+    return _ink_shape((120, 40), (2, 2, 114, 32), 15, 4, .9, 1.0, .74, (3, 5), glare=False, dots=False)
+
+
+def halftone():
+    """Halftone dot field fading from the top-right corner, white for tinting; a mood decal."""
+    from PIL import ImageDraw
+    S, W = 4, 320
+    img = Image.new("RGBA", (W * S, W * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    step = 12
+    for cy in range(step // 2, W, step):
+        for cx in range(step // 2 + (cy // step % 2) * step // 2, W, step):
+            t = 1 - min(1, np.hypot(W - cx, cy) / (W * .95))
+            r = 4.6 * t * t * S
+            if r > .4 * S:
+                d.ellipse((cx * S - r, cy * S - r, cx * S + r, cy * S + r), fill=(255, 255, 255, 255))
+    return img.resize((W, W), Image.LANCZOS)
+
+
 def build_derived():
     base, fill, ready = special_gauge()
     track, lime = progress_bar()
@@ -288,6 +356,10 @@ def build_derived():
         ("swatch_white.png", tint_base("13_Character_Customize_UI/13_Character_Customize_UI_03.png")),
         ("buoy_base.png", buoy_base),
         ("buoy_fill.png", buoy_fill),
+        ("box_ink.png", ink_box()),
+        ("bar_ink.png", ink_bar()),
+        ("halftone.png", halftone()),
+        ("splat_white.png", tint_base("05_Result_Victory_Banners/05_Result_Victory_Banners_23.png")),
     ]
 
 

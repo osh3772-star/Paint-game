@@ -155,7 +155,11 @@ public class Readout {
         if(circle) disc=sprite;else rounded=sprite;
         return sprite;
     }
+    // Flat boxes take the sheets' look when the art is mapped: an outlined, shadowed panel for blocks,
+    // an outlined strip for bars 10–33 tall. The box colour tints the white art.
     public Image Box(float x,float y,float w,float h,Color c) {
+        if(w>=56 && h>=34 && skin.ContainsKey("box")) return Art("box",x,y,w,h,c);
+        if(h>=10 && h<34 && w>=h*3 && skin.ContainsKey("bar_box")) return Art("bar_box",x,y,w,h,c);
         var g=Item(shapes,x,y,w,h,c);
         bool curved=w>=30 && h>=28;
         g.sprite=curved?Rounded(false):null;

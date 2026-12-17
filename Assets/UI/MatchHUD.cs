@@ -131,8 +131,8 @@ public partial class Drift {
             float x=i==0?79:650;
             int idx=0,count=0;
             foreach(var p in crew) if(p.team==i+1) count++;
-            ui.Box(x,552,551,95,Navy);ui.Box(x+14,564,523,6,ColorOf(i+1));
-            ui.Label(x+14,575,523,26,"TEAM  "+(i==0?"A":"B"),16,Soft);
+            ui.Box(x,552,551,95,Navy);
+            if(!TeamTape(x+275,566,i+1,19)) {ui.Box(x+14,564,523,6,ColorOf(i+1));ui.Label(x+14,575,523,26,"TEAM  "+(i==0?"A":"B"),16,Soft);}
             float width=523f/Mathf.Max(1,count);
             foreach(var p in crew) if(p.team==i+1) {
                 var name=ui.Label(x+14+width*idx++,599,width,36,p.name,19,p==me?Lime:Paper);
@@ -164,7 +164,7 @@ public partial class Drift {
         int rowsA=0,rowsB=0;
         for(int i=0;i<2;i++) {
             float x=423+i*396;
-            ui.Label(x,195,180,41,i==0?"TEAM A":"TEAM B",19,Paper,TextAnchor.MiddleLeft);
+            if(!TeamTape(x+70,195,i+1,19)) ui.Label(x,195,180,41,i==0?"TEAM A":"TEAM B",19,Paper,TextAnchor.MiddleLeft);
             ui.Label(x+182,195,66,41,L("칠 ㎡","Area"),14,Soft);
             ui.Label(x+248,195,44,41,L("처치","KO"),14,Soft);
             ui.Label(x+292,195,44,41,L("도움","AST"),14,Soft);
@@ -175,7 +175,8 @@ public partial class Drift {
             float enter=ui.Has("panel")?OutCubic((PhaseAge-.3f-.06f*(rowsA+rowsB))/.26f):1;
             ui.fade=enter;
             float x=423+(p.team-1)*396+28*(1-enter),y=242+(p.team==1?rowsA++:rowsB++)*72;
-            ui.Box(x,y,382,64,Slate);ui.Box(x,y,7,64,ColorOf(p.team));
+            ui.Box(x,y,382,64,Slate);
+            if(!ui.Art("splat_team",x-30,y+4,ui.Wide("splat_team",42),42,ColorOf(p.team))) ui.Box(x,y,7,64,ColorOf(p.team));
             bool badge=p==best || p.left;
             var name=ui.Label(x+15,y+(badge?4:12),160,41,p.name,18,p==me && !Spectating?Lime:Paper,TextAnchor.MiddleLeft);
             Fit(name,12);

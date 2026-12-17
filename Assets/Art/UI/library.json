@@ -3617,6 +3617,34 @@
     384,
     384
    ]
+  },
+  {
+   "file": "Derived/box_ink.png",
+   "size": [
+    168,
+    168
+   ]
+  },
+  {
+   "file": "Derived/bar_ink.png",
+   "size": [
+    120,
+    40
+   ]
+  },
+  {
+   "file": "Derived/halftone.png",
+   "size": [
+    320,
+    320
+   ]
+  },
+  {
+   "file": "Derived/splat_white.png",
+   "size": [
+    172,
+    172
+   ]
   }
  ]
 }

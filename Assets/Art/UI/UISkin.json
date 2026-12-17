@@ -582,6 +582,63 @@
    "key": "medal",
    "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_01.png",
    "note": "기록 화면 대전 제목 옆 메달"
+  },
+  {
+   "key": "box",
+   "file": "Derived/box_ink.png",
+   "note": "코드가 그리는 모든 단색 상자(56×34 이상)의 바탕. 흰 그림이라 상자 색이 곱해진다 (UILibrary.py가 시트 화풍으로 생성)",
+   "border": [
+    46,
+    46,
+    46,
+    46
+   ],
+   "outset": [
+    4,
+    15,
+    15,
+    4
+   ],
+   "scale": 2.8
+  },
+  {
+   "key": "bar_box",
+   "file": "Derived/bar_ink.png",
+   "note": "높이 10~33의 가로 띠 상자 바탕 (생성)",
+   "border": [
+    20,
+    0,
+    22,
+    0
+   ],
+   "outset": [
+    2,
+    8,
+    6,
+    2
+   ]
+  },
+  {
+   "key": "halftone",
+   "file": "Derived/halftone.png",
+   "note": "화면 모서리 하프톤 장식 (생성, 강조색을 곱함)"
+  },
+  {
+   "key": "splat_team",
+   "file": "Derived/splat_white.png",
+   "note": "팀 색 잉크 얼룩 (05_23을 흰색으로, 색을 곱함)"
+  },
+  {
+   "key": "tape_team",
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_04.png",
+   "note": "TEAM A/B 테이프, 라임이 팀 색으로 바뀜",
+   "outset": [
+    6,
+    6,
+    4,
+    3
+   ],
+   "team": true
   }
  ]
 }

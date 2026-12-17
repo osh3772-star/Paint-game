@@ -19,6 +19,12 @@ public partial class Drift {
         ui.Circle(203,804,364,Navy);
         ui.Circle(203,804,347,Ink);
         for(int j=0;j<9;j++) ui.Rect(1150+j*17,0,8,90,Slate,-27);
+        // Mood decals from the sheets: halftone in the corner, faint ink splats.
+        Color dots=accentColor;dots.a=.2f;
+        ui.Art("halftone",930,-30,380,380,dots);
+        Color ink=accentColor;ink.a=.13f;
+        ui.Art("splat_team",-70,470,300,250,ink);
+        ui.Art("splat_team",1000,560,200,166,ink);
         ui.Rect(0,0,1280,7,accentColor);
     }
     void Headline(string label,string kicker,Color tint) {

@@ -123,6 +123,16 @@ public partial class Drift {
         ui.Art(key,x-w/2,y-size/2+bob,w,size);
         return true;
     }
+    // TEAM A / TEAM B on a strip of tape in that team's colour, centred on cx.
+    bool TeamTape(float cx,float y,int team,int size) {
+        if(!ui.Has("tape_team")) return false;
+        string text=team==1?"TEAM  A":"TEAM  B";
+        float h=size*2.2f,w=ui.Measure(text,size)+h*1.4f;
+        ui.Art("tape_team",cx-w/2,y,w,h,null,ColorOf(team));
+        var label=ui.Label(cx-w/2,y,w,h,text,size,Ink);
+        label.rectTransform.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(.2f*h,w)*Mathf.Rad2Deg);
+        return true;
+    }
     // A dark plate sized to a centered line of text, to keep it readable over busy art.
     void Backing(float cx,float y,float h,string text,int size) {
         float w=ui.Measure(text,size)+h*.9f;

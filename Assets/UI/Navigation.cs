@@ -146,6 +146,8 @@ public partial class Drift {
             field.Splat(f,f.Point(f.w*(.5f+.32f*Mathf.Sin(t*.9f)),f.h*(.5f+.26f*Mathf.Cos(t*1.8f))),1+(k/22)%2,2.3f);
         }
         float bob=Mathf.Sin(t*2.6f)*5;
+        ui.Art("splat_team",380,330,320,266,new Color(field.a.r,field.a.g,field.a.b,.85f));
+        ui.Art("splat_team",-40,150,260,216,new Color(field.b.r,field.b.g,field.b.b,.85f));
         ui.Circle(293,336,252,Glass);
         for(int j=0;j<14;j++) {
             float a=j*2.14f;
