@@ -41,3 +41,14 @@ $blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
 MeshReview는 제작 PC의 blender-asset-qa 스킬에 포함된 검사기와 검토 화면 생성기를 참조한다. game 프로필로 평면 겹침 허용치 0.00012, 파트 간격 허용치 0.04m를 썼다. 다수의 떨어진 섬을 묶은 경기장·로비 컬렉션은 2.6m를 썼다. 모델 위치와 별개인 소품의 원점과 해수면 아래의 지형은 바닥 높이 경고가 남는다. 자정 온실의 내부에서 서로 맞닿는 면도 비용 절감 후보로 기록돼 있다.
 
 `Workshop.Icon`이 Unity 프리뷰 씬에서 피코를 직접 렌더해 아이콘을 생성한다. 임포트 스케일과 회전은 `Workshop.Models`로 확인할 수 있다. 외부 모델·상용 음원·힉스필드 크레딧을 사용하지 않았다.
+
+## 외부 제작 모델 연결
+
+AI에는 [제작 명세서 한 파일](AssetOrder.md)을 전달한다. 반환된 IncomingArt를 Unity 프로젝트 루트 또는 그 상위에 놓는다. 양쪽에 같은 ID가 있으면 프로젝트 루트의 모델을 먼저 사용한다. 외부 스크립트와 Blender 소스는 직접 실행하지 않는다.
+
+1. Unity 메뉴의 **Drift → Art → Check incoming FBX**를 실행한다. 결과는 `QA/IncomingReport.txt`에 기록된다. 이 단계는 모델을 설치하지 않는다.
+2. **Drift → Art → Import validated FBX**를 실행하면 조건이 맞는 모델만 `Assets/Resources/Studio/Incoming/`으로 옮긴다. 기존 파일이 있으면 건너뛴다. 최초 수입 뒤 수정본은 원본을 백업하고 별도로 교체한다. Unity 실행본은 새로 빌드해야 반영된다.
+3. 고해상도 메시와 경량 메시가 필요한 모델은 둘 다 검사한다. LOD1은 LOD0 삼각형의 40% 이하여야 한다. 두 모델의 가동 피벗은 6mm 이내로 맞춘다. 경량 메시의 부품은 원본의 회전축을 공유한다.
+4. 가동 중 간섭, 재질의 실제 표현, 사용 조건과 산출물 목록은 별도로 확인한다. 도구는 FBX의 계층과 렌더링 속성, 수치 기준을 확인한다.
+
+셀프 테스트는 Blender 백그라운드 모드에서 `Tools/TestDelivery.py`를 실행한 후 `./Tools/Run.ps1 ArtIntake ArtProbe2`로 재현한다. 테스트 파일은 QA 안에만 생성한다. 수호자 파트와 경량 모델 및 회복 캡슐은 통과하고 바퀴·발사구를 생략한 모델은 거절되는 것이 정상이다.

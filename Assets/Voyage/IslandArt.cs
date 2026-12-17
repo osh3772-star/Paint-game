@@ -17,6 +17,21 @@ internal static partial class IslandArt {
         if(!Asset(id)) return null;
         var t=Pico.Model("Incoming/"+id,parent,tint);
         t.localPosition=at;t.localRotation=Quaternion.Euler(0,yaw,0);
+        if(Asset(id+"_LOD1")) {
+            var near=t.GetComponentsInChildren<MeshRenderer>(true);
+            var low=Pico.Model("Incoming/"+id+"_LOD1",t,tint);
+            var distant=low.GetComponentsInChildren<MeshRenderer>(true);
+            foreach(var child in distant) {
+                if(child.transform==low) continue;
+                var joint=t.Find(child.name);
+                if(!joint) continue;
+                child.transform.SetParent(joint,false);
+                child.transform.localPosition=Vector3.zero;child.transform.localRotation=Quaternion.identity;
+            }
+            var lod=t.gameObject.AddComponent<LODGroup>();
+            lod.SetLODs(new[]{new LOD(.15f,near),new LOD(.0025f,distant)});
+            lod.RecalculateBounds();
+        }
         return t;
     }
     static Transform Holder(string name,Transform parent,Vector3 at=default) {

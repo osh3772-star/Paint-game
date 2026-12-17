@@ -76,6 +76,7 @@ public static class Workshop {
             }
         }
     }
+    public static void ArtIntake()=>ArtDelivery.TestIntake();
     public static void Probe() {
         EditorSceneManager.OpenScene(Main);
         EditorApplication.EnterPlaymode();
