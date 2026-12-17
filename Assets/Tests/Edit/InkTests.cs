@@ -37,6 +37,16 @@ public class InkTests {
             Assert.AreEqual(24*32*144-4*144,counts[0]);
             for(int i=1;i<=2;i++) Assert.AreEqual(bytes.Count(v=>v==i),counts[i]);
             Assert.AreEqual(4*144,bytes.Count(v=>v==255));
+            byte[] packet=(byte[])Field.GetMethod("Pack").Invoke(second,null);
+            uint hash=(uint)Field.GetMethod("Checksum").Invoke(second,null);
+            Field.GetMethod("Clear").Invoke(first,null);
+            Assert.IsFalse((bool)Field.GetMethod("Restore").Invoke(first,new object[]{packet,hash^1u}));
+            Assert.AreEqual(0,counts[1]+counts[2]);
+            Assert.IsFalse((bool)Field.GetMethod("Restore").Invoke(first,new object[]{new byte[]{3,1},hash}));
+            Assert.IsTrue((bool)Field.GetMethod("Restore").Invoke(first,new object[]{packet,hash}));
+            CollectionAssert.AreEqual(bytes,other);
+            for(int j=1;j<=2;j++) Assert.AreEqual(bytes.Count(v=>v==j),counts[j]);
+            Debug.Log($"DRIFT packet={packet.Length} hash={hash:X8}");
             Field.GetMethod("Clear").Invoke(first,null);
             Assert.AreEqual(0,counts[1]+counts[2]);
             Assert.AreEqual(4*144,bytes.Count(v=>v==255));

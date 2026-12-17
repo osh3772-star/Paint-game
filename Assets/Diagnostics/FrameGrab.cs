@@ -7,6 +7,9 @@ public sealed class FrameGrab : MonoBehaviour {
     RenderTexture output;
     Camera source;
     int wait;
+    public bool verifyGpu;
+    public int verified,failed,different;
+    uint previous;
     string path;
     public bool saving {get;private set;}
     public void Setup(Camera camera,int width,int height) {
@@ -24,6 +27,17 @@ public sealed class FrameGrab : MonoBehaviour {
         if(!source) return;
         Canvas.ForceUpdateCanvases();
         source.Render();
+        if(verifyGpu) {
+            // A one-pixel fence on the center lane forces completion without encoding whole frames.
+            var copy=AsyncGPUReadback.Request(output,0,output.width*47/100,1,output.height*42/100,1,0,1);
+            copy.WaitForCompletion();
+            if(!copy.done || copy.hasError) failed++;
+            else {
+                uint current=copy.GetData<uint>()[0];verified++;
+                if(current!=previous) different++;
+                previous=current;
+            }
+        }
         if(wait<=0 || --wait!=0) return;
         string dest=path;
         AsyncGPUReadback.Request(output,0,TextureFormat.RGBA32,r=>{

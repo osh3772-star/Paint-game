@@ -4,7 +4,7 @@ using UnityEngine;
 
 // Surface coordinates are quantized before either simulation or transport.
 // Zero is unpainted, 1 and 2 are teams, 255 marks inaccessible floor.
-public sealed class InkField : IDisposable {
+public sealed partial class InkField : IDisposable {
     public const int Size=1024, Density=12;
     public struct Dab {
         public byte face, team;

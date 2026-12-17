@@ -16,9 +16,27 @@ public sealed class Splashes {
     readonly int[] buckets=new int[4];
     Mesh bead,hoop;
     public Splashes() {
-        var temp=GameObject.CreatePrimitive(PrimitiveType.Sphere);
-        bead=temp.GetComponent<MeshFilter>().sharedMesh;
-        temp.SetActive(false);Object.Destroy(temp);
+        // Small droplets use an octagonal sphere instead of a dense primitive.
+        const int sides=8;
+        var verts=new Vector3[26];
+        int[] indices=new int[48*3];int at=0;
+        verts[0]=Vector3.down*.5f;verts[25]=Vector3.up*.5f;
+        for(int j=0;j<3;j++) {
+            float a=(j-1)*Mathf.PI*.25f;
+            for(int s=0;s<sides;s++) {
+                float b=s*Mathf.PI*2/sides;
+                int x=1+j*sides+s,y=1+j*sides+(s+1)%sides;
+                verts[x]=.5f*new Vector3(Mathf.Cos(a)*Mathf.Sin(b),Mathf.Sin(a),Mathf.Cos(a)*Mathf.Cos(b));
+                if(j==0) {indices[at++]=0;indices[at++]=y;indices[at++]=x;}
+                if(j==2) {indices[at++]=x;indices[at++]=y;indices[at++]=25;}
+                else {
+                    indices[at++]=x;indices[at++]=y;indices[at++]=x+sides;
+                    indices[at++]=y;indices[at++]=y+sides;indices[at++]=x+sides;
+                }
+            }
+        }
+        bead=new Mesh{name="Pearl",vertices=verts,triangles=indices};
+        bead.RecalculateNormals();
         const int N=24;
         var v=new Vector3[N*2];
         var tris=new int[N*6];
@@ -44,7 +62,7 @@ public sealed class Splashes {
         }
     }
     void Add(Vector3 origin,int team,float life,float r,Vector3 velocity,Vector3 accel,bool ripple=false) {
-        beads[next++%beads.Length]=new Bead{from=origin,team=team,life=life,span=life,radius=r,initial=velocity,accel=accel,ring=ripple};
+        beads[next++%(Preferences.Light?244:beads.Length)]=new Bead{from=origin,team=team,life=life,span=life,radius=r,initial=velocity,accel=accel,ring=ripple};
     }
     public void Step(Pilot p,float dt,Chirps audio) {
         int id=p.id;
@@ -92,5 +110,5 @@ public sealed class Splashes {
             Graphics.RenderMeshInstanced(parameters,i<2?bead:hoop,0,matrices[i],buckets[i]);
         }
     }
-    public void Dispose() {Object.Destroy(hoop);}
+    public void Dispose() {Object.Destroy(hoop);Object.Destroy(bead);}
 }

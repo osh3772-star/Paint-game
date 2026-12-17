@@ -8,6 +8,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Harbor.unity
     guid: b16cd9401948fd44ba74247eae89813f
+  - enabled: 1
+    path: Assets/Scenes/StormLab.unity
+    guid: 3ebe50a8355d61b46a1a6d1f7eb07826
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

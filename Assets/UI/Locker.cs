@@ -15,21 +15,25 @@ public partial class Drift {
     void OpenSettings() {settingsFrom=Shown;tab=0;Go(Page.Settings);}
     void Settings() {
         Panel(L("설정","Options"),66,54,534,48);
-        Choice(L("분류","Page"),new[]{L("조작","Controls"),L("소리와 화면","Sound & display"),L("키 설정","Keyboard")}[tab],d=>{tab=Wrap(tab+d,3);focus=0;});
+        Choice(L("분류","Page"),new[]{L("조작","Controls"),L("화면","Display"),L("소리와 언어","Audio & language"),L("키 설정","Keyboard")}[tab],d=>{tab=Wrap(tab+d,4);focus=0;});
         if(tab==0) {
             Choice(L("마우스 감도","Mouse"),prefs.mouse.ToString(),d=>prefs.mouse=Change(prefs.mouse,d,25));
             Choice(L("스틱 감도","Stick"),prefs.stick.ToString(),d=>prefs.stick=Change(prefs.stick,d,25));
             Check(L("상하 반전","Invert Y"),prefs.invert,()=>prefs.invert=!prefs.invert);
             Check(L("자이로","Gyro"),prefs.gyro,()=>prefs.gyro=!prefs.gyro);
             Choice(L("자이로 감도","Gyro gain"),prefs.tilt.ToString(),d=>prefs.tilt=Change(prefs.tilt,d,25));
-        } else if(tab==1) {
+        } else if(tab==2) {
             Choice(L("효과음","Effects"),prefs.fx.ToString(),d=>prefs.fx=Mathf.Clamp(prefs.fx+d,0,10));
             Choice(L("음악","Music"),prefs.music.ToString(),d=>prefs.music=Mathf.Clamp(prefs.music+d,0,10));
             Choice(L("메뉴 소리","Interface"),prefs.menu.ToString(),d=>prefs.menu=Mathf.Clamp(prefs.menu+d,0,10));
+            Check("English",prefs.english,()=>prefs.english=!prefs.english);
+        } else if(tab==1) {
             Choice(L("해상도","Resolution"),new[]{"1280 × 720","1600 × 900","1920 × 1080","2560 × 1440"}[prefs.res],d=>prefs.res=Wrap(prefs.res+d,4));
             Check(L("전체 화면","Fullscreen"),prefs.wide,()=>prefs.wide=!prefs.wide);
-            Check(L("고화질","High quality"),prefs.quality==1,()=>prefs.quality=1-prefs.quality);
-            Check("English",prefs.english,()=>prefs.english=!prefs.english);
+            Choice(L("그래픽","Graphics"),prefs.quality==1?L("고화질","High"):L("내장 그래픽","Integrated"),d=>prefs.quality=1-prefs.quality);
+            Choice(L("렌더링 해상도","Render scale"),Preferences.percents[prefs.scale]+"%",d=>prefs.scale=Wrap(prefs.scale+d,3));
+            Choice(L("초당 프레임","Frame limit"),Preferences.caps[prefs.refresh]+" FPS",d=>prefs.refresh=Wrap(prefs.refresh+d,4));
+            Row(L("저사양 추천 설정","Low power preset"),()=>{prefs.res=0;prefs.quality=0;prefs.refresh=1;prefs.scale=0;});
         } else {
             string[] actions={L("점프","Jump"),L("잠수","Dive"),L("보조","Sub"),L("스페셜","Special"),L("지도","Map"),L("정면","Center"),L("이쪽","Here"),L("좋아","Nice")};
             for(int i=0;i<actions.Length;i++) {
@@ -43,7 +47,7 @@ public partial class Drift {
                 prefs.bindings[capture]=key.name;capture=-1;break;
             }
         }
-        if(tab!=2) Row(L("저장 후 돌아가기","Save and return"),Back);
+        if(tab!=3) Row(L("저장 후 돌아가기","Save and return"),Back);
         ui.Box(642,54,564,610,Glass);
         ui.Label(680,86,486,60,L("기본 조작","Default controls"),29,Lime,MiddleLeft);
         string guide=L("이동     WASD   /   왼쪽 스틱\n조준     마우스   /   오른쪽 스틱\n칠하기     좌클릭   /   RT\n잠수·충전     우클릭·Shift   /   LT\n점프     Space   /   A\n보조     E   /   RB\n스페셜     Q   /   오른쪽 스틱 클릭\n지도     Tab   /   LB\n정면     R   /   Y\n신호     1·2   /   십자키 위·아래",

@@ -9,7 +9,7 @@ public sealed class RunCheck : MonoBehaviour {
     }
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Launch() {
-        if(Arg("-jdRound")!=null) new GameObject("Run check").AddComponent<RunCheck>();
+        if(Arg("-jdRound")!=null && Arg("-jdStress")==null) new GameObject("Run check").AddComponent<RunCheck>();
     }
     IEnumerator Start() {
         yield return null;

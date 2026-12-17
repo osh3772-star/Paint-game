@@ -152,10 +152,35 @@ public partial class Drift {
             if(p==me && last<1 && p.meter==1) audioBank.Play(Cue.Alert);
         }
     }
+    readonly List<Marker>[] markers={new(),new(),new(),new()};
+    int markerColor=-1;
+    Marker NewMarker(int index) {
+        var obj=Pico.Model(index>=2?"WPN_Shower_A":"WPN_Seed_A",court.root.transform,ColorOf(index%2+1)).gameObject;
+        obj.SetActive(false);
+        var marker=obj.AddComponent<Marker>();
+        markers[index].Add(marker);
+        return marker;
+    }
+    void TidyMarkers(bool fill=false) {
+        if(splashes==null) return;
+        for(int key=0;key<4;key++) {
+            var pool=markers[key];
+            foreach(var marker in pool) {
+                marker.gameObject.SetActive(false);
+                if(markerColor!=accent) Destroy(marker.gameObject);
+            }
+            if(markerColor!=accent) pool.Clear();
+            if(fill) while(pool.Count<(key>=2?cfg.burstCount*4:4)) NewMarker(key);
+        }
+        markerColor=accent;
+    }
     void BloomView(Pilot p,Vector3 point,float delay,bool high,float radius) {
         if(splashes==null) return;
-        var g=Pico.Model(high?"WPN_Shower_A":"WPN_Seed_A",court.root.transform,ColorOf(p.team)).gameObject;
-        var marker=g.AddComponent<Marker>();
-        marker.Begin(high?point+Vector3.up*10:p.Eye,point,delay,high,radius);
+        int key=p.team-1+(high?2:0);
+        var group=markers[key];
+        Marker marker=null;
+        for(int i=0;i<group.Count;i++) if(!group[i].gameObject.activeSelf) {marker=group[i];break;}
+        if(!marker && group.Count<48) marker=NewMarker(key);
+        marker?.Begin(high?point+Vector3.up*10:p.Eye,point,delay,high,radius);
     }
 }

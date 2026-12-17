@@ -13,7 +13,7 @@ Shader "Drift/Glaze" {
  CBUFFER_START(UnityPerMaterial)
  float4 _A, _B;
  CBUFFER_END
- float _Night;
+ float _Night, _Economy;
  float4 _Riders[8];
  struct V {float4 p:POSITION; float2 uv:TEXCOORD1; half4 c:COLOR; float3 n:NORMAL;};
  struct F {float4 p:SV_POSITION; float2 uv:TEXCOORD0; half4 c:COLOR; float3 n:TEXCOORD1;float3 w:TEXCOORD2;};
@@ -78,9 +78,12 @@ Shader "Drift/Glaze" {
     float team=smoothstep(-.21,.21,m.g-m.r);
     float3 gel=lerp(_A.rgb,_B.rgb,team);
     float3 light=normalize(float3(-.51,1,.28));
+    float2 grad=0;
+    UNITY_BRANCH if(_Economy<.5) {
     float2 dx=SAMPLE_TEXTURE2D(_Field,sampler_Field,tex+float2(.0009,0)).rg-m;
     float2 dy=SAMPLE_TEXTURE2D(_Field,sampler_Field,tex+float2(0,.0009)).rg-m;
-    float2 grad=float2(dx.x+dx.y,dy.x+dy.y);
+    grad=float2(dx.x+dx.y,dy.x+dy.y);
+    }
     float ripple=sin(uv.x*6+uv.y*3)+cos(uv.y*8.3-uv.x*4.6);
     float3 n=normalize(i.n+float3(-grad.x+.077*ripple,0,grad.y+.077*cos(uv.y*8)));
     float gleam=saturate(dot(n,normalize(float3(-.46,.515,.87)+view)));

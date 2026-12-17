@@ -6,6 +6,7 @@ using System.Collections.Generic;
 public partial class Drift : MonoBehaviour {
     bool debugPanel, infinite, invulnerable;
     float fps;
+    [NonSerialized] public StormLab lab;
     Curtain curtain;
     public InkField field;
     public Rules cfg;
@@ -21,6 +22,9 @@ public partial class Drift : MonoBehaviour {
     public static readonly Color Navy=new Color32(24,37,59,255), Lime=new Color32(209,255,72,255);
     public Color ColorOf(int team)=>team==1?field.a:field.b;
     void Start() {
+        if(!lab && RunCheck.Arg("-jdStress")!=null) {
+            enabled=false;UnityEngine.SceneManagement.SceneManager.LoadScene("StormLab");return;
+        }
         cfg=JsonUtility.FromJson<Rules>(Resources.Load<TextAsset>("Rules").text);
         curtain=new Curtain(transform);
         ui=new Readout(transform);
@@ -31,9 +35,10 @@ public partial class Drift : MonoBehaviour {
         court=new Court(new Color32(255,97,41,255),new Color32(36,90,255,255));
         field=court.field;
         audioBank=new Chirps(transform);Boot();
-        if(RunCheck.Arg("-jdRound")!=null && RunCheck.Arg("-jdReview")==null) {page=Page.Play;mapIndex=int.Parse(RunCheck.Arg("-jdMap","0"));StartRound();}
+        if(lab) {page=Page.Play;mapIndex=1;cfg.duration=2800;StartRound();}
+        else if(RunCheck.Arg("-jdRound")!=null && RunCheck.Arg("-jdReview")==null) {page=Page.Play;mapIndex=int.Parse(RunCheck.Arg("-jdMap","0"));StartRound();}
         else page=Page.Title;
-        QualitySettings.vSyncCount=0;Application.targetFrameRate=120;
+        QualitySettings.vSyncCount=0;Application.targetFrameRate=PeerCheck.Active?60:Preferences.caps[prefs.refresh];
         Cursor.lockState=CursorLockMode.None;
     }
     Pilot AddPilot(int id,int team) {
@@ -48,7 +53,8 @@ public partial class Drift : MonoBehaviour {
         if(PeerCheck.Active) {if(link!=null) DriveTest(dt);return;}
         if(Online) NetworkTick(dt);
         else if(page==Page.Play && overlay==Page.None) TickRound(dt);
-        if(page==Page.Play) FollowView(dt);
+        if(lab) lab.View(cam);
+        else if(page==Page.Play) FollowView(dt);
         else {
             cam.transform.SetPositionAndRotation(new Vector3(0,12,-22),Quaternion.Euler(30,9,0));
             cam.fieldOfView=58;

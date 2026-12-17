@@ -28,16 +28,18 @@ public partial class Drift {
         foreach(var p in crew) {p.root.gameObject.SetActive(false);Destroy(p.root.gameObject);}
         if(fitting!=null) fitting.root.gameObject.SetActive(false);
         DropPodium();crew.Clear();field.Clear();me=null;finishing=false;dabs.Clear();sendIn=0;
+        TidyMarkers(true);
         splashes?.Reset(field.a,field.b);
         ArrayClear();blooms.Clear();opened=false;
         field.onDab=Host?dabs.Add:null;
         for(int i=0;i<(soloTest?1:8);i++) {
             var s=link?.seats[i];
-            if(Online && (s==null || s.team==0 || s.left)) continue;
+            if(Online && (s==null || s.team==0)) continue;
             var p=AddPilot(i,s?.team??(1+i%2));
             if(s!=null) {p.name=s.name;p.kit=Mathf.Clamp(s.kit,0,cfg.kits.Length-1);}
             if(i==(link?.local??0)) {me=p;p.name=nick;if(!Online) p.kit=prefs.kit;}
             Respawn(p);
+            if(s?.left==true) {p.left=true;p.root.gameObject.SetActive(false);}
         }
         me??=crew[0];
         if(practice) {
@@ -90,7 +92,7 @@ public partial class Drift {
                 continue;
             }
             if(practice && p!=me) {p.hurt-=dt;p.hit-=dt;p.flash-=dt;continue;}
-            Orders o=p==me?Local():Online?(Time.realtimeSinceStartup-p.lastMove>.4f?default:remote[p.id]):Dummy(p);
+            Orders o=lab?lab.Sample(p):p==me?Local():Online?(Time.realtimeSinceStartup-p.lastMove>.4f?default:remote[p.id]):Dummy(p);
             TickPilot(p,o,dt);
             remote[p.id]=new Orders{shoot=o.shoot};
         }

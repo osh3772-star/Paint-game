@@ -38,7 +38,7 @@ public partial class Drift {
     string ModeName=>L("컬러 러시","Color Rush");
     static int Wrap(int i,int n)=>(i%n+n)%n;
     static int Change(int i,int d,int max)=>Mathf.Clamp(i+d,1,max);
-    bool testing=>PeerCheck.Active || RunCheck.Arg("-jdRound")!=null || Application.isBatchMode;
+    bool testing=>lab || PeerCheck.Active || RunCheck.Arg("-jdRound")!=null || Application.isBatchMode;
     Task signIn;
     void Boot() {
         prefs=testing?new Preferences():Preferences.Load();
@@ -46,11 +46,16 @@ public partial class Drift {
         if(!string.IsNullOrWhiteSpace(prefs.nick)) nick=prefs.nick;
         accent=prefs.palette;
         field.Colors(Tint(1),Tint(2));
-        prefs.Apply(controls,audioBank,!testing);
+        if(testing) {
+            prefs.quality=RunCheck.Arg("-jdQuality","0")=="1"?1:0;
+            prefs.scale=Mathf.Clamp(int.Parse(RunCheck.Arg("-jdScale","2")),0,2);
+            if(!Application.isEditor || lab) prefs.Video(cam,false);
+        }
+        prefs.Apply(controls,audioBank,cam,!testing);
         if(!testing) signIn=Link.Login();
     }
     void Save(bool screen=false) {
-        prefs.Apply(controls,audioBank,screen && !testing);
+        prefs.Apply(controls,audioBank,cam,screen && !testing);
         if(!testing) prefs.Store();
     }
     void Go(Page to) {
@@ -71,11 +76,11 @@ public partial class Drift {
         await l.Open(host,join,localRoom,pwd,hidden,id);
         pwd="";
         if(!this) {await l.Close();return;}
-        if(l.error!=null) {Alert(l.error);return;}
+        if(l.error!=null) {Alert(Link.Describe(l.reason,prefs.english));return;}
         Probe(l);Go(Page.Room);
     }
     async void Leave(string reason=null) {
-        DropPodium();practice=soloTest=false;overlay=Page.None;page=Page.Connect;debugPanel=false;Time.timeScale=1;
+        ResetTransfers();TidyMarkers();DropPodium();practice=soloTest=false;overlay=Page.None;page=Page.Connect;debugPanel=false;Time.timeScale=1;
         foreach(var p in crew) p.root.gameObject.SetActive(false);
         field.onDab=null;
         if(link!=null) {var l=link;link=null;await l.Close();}
@@ -179,7 +184,10 @@ public partial class Drift {
         heldAt=Time.unscaledTime+(heldDir==value?.105f:.33f);heldDir=value;return value;
     }
     void Menus() {
-        if(link?.error!=null) {Leave(link.error);return;}
+        if(link?.error!=null) {
+            if(link.retryable) Recover();else Leave(Link.Describe(link.reason,prefs.english));
+            return;
+        }
         var k=Keyboard.current;var pad=Gamepad.current;var m=Mouse.current;
         if(curtain.Busy) return;
         if(Curtain.Back && capture>=0) {capture=-1;return;}

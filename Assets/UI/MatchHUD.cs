@@ -26,7 +26,7 @@ public partial class Drift {
         DrawClock();
         if(Spectating) {
             ui.Box(422,618,436,58,Glass);
-            ui.Label(428,618,424,58,L("관전 중  /  ","Watching  /  ")+me.name,22,Paper);
+            ui.Label(428,618,424,58,L("←   관전 중  /  ","←   Watching  /  ")+me.name+"    →",22,Paper);
         } else {
             Tanks();
             if(me.Alive) Reticle();
@@ -69,7 +69,7 @@ public partial class Drift {
         int t=Mathf.CeilToInt(phase==Phase.Live?remaining:cfg.duration);
         bool rush=!practice && t<=10;
         ui.Box(533,15,214,78,Navy);
-        ui.Stamp(534,13,212,51,practice?"LAB":$"{t/60}:{t%60:00}",36,rush?Lime:Paper);
+        ui.Stamp(534,13,212,51,lab?"8 × SP":practice?"LAB":$"{t/60}:{t%60:00}",36,rush?Lime:Paper);
         ui.Label(538,58,204,24,$"{field.Percent(1):0.0}%   /   {field.Percent(2):0.0}%",16,Soft);
         AreaBar(555,84,170,4);
         int a=0,b=0;

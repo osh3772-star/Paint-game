@@ -16,8 +16,12 @@ public partial class Drift {
     public void Probe(Link l) {
         link=l;link.receive=Message;
         link.leaving=s=>{
+            outgoing.RemoveAll(t=>t.seat==s);
             var p=FindPilot(s.id);
-            if(p!=null) {p.left=true;p.root.gameObject.SetActive(false);}
+            if(p!=null && link.playing && phase<=Phase.Live) {
+                p.left=true;p.root.gameObject.SetActive(false);
+                Announce(p.name+L("  이탈"," left"));
+            }
         };
         page=Page.Room;lastPacket=Time.realtimeSinceStartup;
     }
@@ -31,18 +35,23 @@ public partial class Drift {
         return a>0 && b>0;
     }
     void BeginMatch() {
-        link.playing=true;page=Page.Sync;
+        ResetTransfers();link.playing=true;page=Page.Sync;overlay=Page.None;
         if(!PeerCheck.Active) cfg.duration=link.minutes*60;
         mapIndex=link.map;accent=link.accent;field.Colors(Tint(1),Tint(2));
         foreach(var s in link.seats) if(s!=null) s.loaded=s.id==0;
-        link.Write(Op.Start,w=>{w.Write(cfg.duration);});
+        link.Write(Op.Start,w=>{w.Write(cfg.duration);w.Write(false);});
         StartRound();
         loadDeadline=Time.realtimeSinceStartup+10;
     }
     void Message(Op op,Seat s,BinaryReader r) {
         lastPacket=Time.realtimeSinceStartup;
         if(Host) {
-            if(op==Op.Loaded) s.loaded=true;
+            if(op==Op.Hello) {Welcome(s);return;}
+            if(op==Op.Loaded && !s.loaded && link.playing) {
+                s.loaded=true;
+                if(page==Page.Play) StartTransfer(s);
+                return;
+            }
             if(op==Op.Signal && page==Page.Play && s.id<8 && phase==Phase.Live) {
                 remote[s.id].ping=r.ReadByte();remote[s.id].travel=r.ReadByte();
                 remote[s.id].sub=r.ReadBoolean();remote[s.id].special=r.ReadBoolean();
@@ -64,7 +73,8 @@ public partial class Drift {
                 p.correct=(pos-p.Pos).sqrMagnitude>.5f || pos.z*(p.team==1?1:-1)>cfg.protectedZ;
                 p.yaw=yaw;p.pitch=Mathf.Clamp(pitch,-60,71);
                 p.velocity=(pos-p.lastPoint)/elapsed;p.lastPoint=pos;
-                p.ground=Physics.Raycast(p.Pos+Vector3.up*.22f,Vector3.down,out var h,.5f,1)?field.Read(h):0;
+                p.grounded=Physics.Raycast(p.Pos+Vector3.up*.22f,Vector3.down,out var h,.5f,1);
+                p.ground=p.grounded?field.Read(h):0;
                 if(p.ground!=0 && p.ground!=p.team) form=Form.Slowed;
                 if(form==Form.Flow && p.ground!=p.team) form=Form.Skim;
                 if(form==Form.Climb && (!Physics.Raycast(p.Pos+Vector3.up*.44f,p.Facing*Vector3.forward,out var wall,1,1)
@@ -78,12 +88,15 @@ public partial class Drift {
         switch(op) {
             case Op.Start:
                 cfg.duration=r.ReadSingle();mapIndex=link.map;accent=link.accent;field.Colors(Tint(1),Tint(2));
-                page=Page.Sync;link.playing=true;
+                ResetTransfers();needsField=r.ReadBoolean();
+                page=Page.Sync;overlay=Page.None;link.playing=true;loadDeadline=Time.realtimeSinceStartup+12;
                 StartRound();
                 link.Write(Op.Loaded);
                 break;
+            case Op.State: AcceptChunk(r);break;
+            case Op.Resume: Resume(r);break;
             case Op.Go:
-                page=Page.Play;break;
+                if(!needsField) page=Page.Play;break;
             case Op.Bloom:
                 var owner=FindPilot(r.ReadByte());if(owner!=null) BloomView(owner,Vec(r),r.ReadSingle(),r.ReadBoolean(),r.ReadSingle());
                 break;
@@ -91,17 +104,18 @@ public partial class Drift {
                 int n=r.ReadByte();
                 for(int i=0;i<n;i++) {
                     var dab=new InkField.Dab(r.ReadByte(),r.ReadByte(),r.ReadUInt16(),r.ReadUInt16(),r.ReadUInt16());
-                    field.Apply(dab,out _);
+                    ReceivePaint(dab);
                 }
                 break;
             case Op.World:
                 if(page==Page.Play && !finishing) ReadWorld(r);
                 break;
             case Op.Finish:
+                if(needsField || !link.playing) return;
                 ReadWorld(r);
-                finishing=true;phase=Phase.End;remaining=1.5f;
+                finishing=true;overlay=Page.None;focus=0;optionsLast=0;phase=Phase.End;remaining=1.5f;
                 int a=r.ReadInt32(),b=r.ReadInt32();
-                if(a!=field.count[1]||b!=field.count[2]) Debug.LogError("Score mismatch");
+                if(a!=field.count[1]||b!=field.count[2] || field.Checksum()!=r.ReadUInt32()) {Debug.LogError("Score mismatch");link.Fault("state");}
                 audioBank.Play(Cue.End);
                 break;
             case Op.Back: LobbyAgain();break;
@@ -113,7 +127,7 @@ public partial class Drift {
         p.body.height=h;p.body.center=Vector3.up*h*.5f;
     }
     void LobbyAgain() {
-        DropPodium();link.playing=false;page=Page.Room;overlay=Page.None;focus=0;forced=null;
+        ResetTransfers();TidyMarkers();DropPodium();link.playing=false;page=Page.Room;overlay=Page.None;focus=0;forced=null;
         foreach(var p in crew) p.root.gameObject.SetActive(false);
         if(Host) {
             foreach(var s in link.seats) if(s!=null) {
@@ -141,7 +155,15 @@ public partial class Drift {
     }
     void ReadWorld(BinaryReader r) {
         var before=phase;
+        int lastSecond=Mathf.CeilToInt(remaining);
         phase=(Phase)r.ReadByte();remaining=r.ReadSingle();
+        int second=Mathf.CeilToInt(remaining);
+        if(!needsField && second<lastSecond) {
+            if(phase==Phase.Countdown || phase==Phase.Live && second<=10) audioBank.Play(Cue.Clock);
+            if(phase==Phase.Live && (second==10 || second==60)) {
+                Announce(second==60?L("마지막 1분","Last minute"):L("10초 남음","10 seconds"));audioBank.Play(Cue.Alert);
+            }
+        }
         if(before==Phase.Countdown && phase==Phase.Live) Announce("GO!",.7f);
         int n=r.ReadByte();
         for(int i=0;i<n;i++) {
@@ -156,19 +178,26 @@ public partial class Drift {
             if(p==me && (hit>p.hit+.025f || flash>p.flash+.04f)) audioBank.Play(Cue.Hit);
             p.hit=hit;p.flash=flash;p.killer=r.ReadInt32();
             p.points=r.ReadInt32();p.outs=r.ReadInt32();p.assists=r.ReadInt32();p.downs=r.ReadInt32();p.uses=r.ReadInt32();
-            p.meter=r.ReadSingle();p.charge=r.ReadSingle();p.signal=r.ReadInt32();p.signalTime=r.ReadSingle();
+            float oldMeter=p.meter;
+            p.meter=r.ReadSingle();if(p==me && oldMeter<1 && p.meter>=1 && !needsField) audioBank.Play(Cue.Alert);
+            p.charge=r.ReadSingle();p.signal=r.ReadInt32();p.signalTime=r.ReadSingle();
             float oldFlight=p.flight;
             p.flight=r.ReadSingle();if(p.flight>0) p.to=Vec(r);
             int shot=r.ReadInt32();p.tip=Vec(r);
             if(shot!=p.shot && p!=me) audioBank.Play(Cue.Spray,p.Pos,.45f);
             p.shot=shot;
+            if(needsField) {p.yaw=yaw;p.pitch=pitch;p.form=form;p.lastPoint=pos;}
             if(p.flight>0) {p.body.enabled=false;p.root.position=pos;p.lastPoint=pos;continue;}
             if(oldFlight>0) p.Warp(pos);
             p.root.gameObject.SetActive(p.Alive && !p.left);
-            if(alive && !p.Alive) audioBank.Play(Cue.Out,pos);
+            if(alive && !p.Alive) {
+                audioBank.Play(Cue.Out,pos);
+                if(p.killer==me.id && !Spectating && !needsField) Announce(p.name+"  OUT");
+            }
             if(!p.Alive || p.left) continue;
-            if(!alive) {p.Warp(pos);p.yaw=yaw;p.pitch=pitch;}
+            if(!alive) {p.Warp(pos);p.yaw=yaw;p.pitch=pitch;p.art?.Spawn();}
             if(p!=me || Spectating) {
+                p.grounded=Physics.Raycast(pos+Vector3.up*.22f,Vector3.down,.52f,1);
                 p.velocity=(pos-p.lastPoint)*24;p.lastPoint=pos;p.yaw=yaw;p.pitch=pitch;p.form=form;
                 SetShape(p);
             } else if(fix || Vector3.Distance(pos,p.Pos)>5) {
@@ -190,6 +219,8 @@ public partial class Drift {
     }
     void NetworkTick(float dt) {
         link.Tick();
+        if(link.error!=null) return;
+        if(!Host && page==Page.Sync && Time.realtimeSinceStartup>loadDeadline) {link.Fault("timeout",true);return;}
         if(page==Page.Sync && Host) {
             bool all=true;
             foreach(var s in link.seats) if(s!=null && !s.left && !s.loaded) all=false;
@@ -199,13 +230,13 @@ public partial class Drift {
         if(page!=Page.Play) return;
         sendIn-=dt;
         if(Host) {
-            TickRound(dt);
+            TickRound(dt);PumpTransfers();
             if(sendIn<=0 || phase==Phase.End && !finishing) {
                 sendIn=1f/24;
                 FlushPaint();
                 if(phase==Phase.End && !finishing) {
-                    finishing=true;
-                    link.Write(Op.Finish,w=>{WriteWorld(w);w.Write(field.count[1]);w.Write(field.count[2]);});
+                    finishing=true;overlay=Page.None;focus=0;optionsLast=0;
+                    link.Write(Op.Finish,w=>{WriteWorld(w);w.Write(field.count[1]);w.Write(field.count[2]);w.Write(field.Checksum());});
                 } else if(!finishing) link.Write(Op.World,WriteWorld,false);
             }
         } else {
@@ -216,6 +247,7 @@ public partial class Drift {
                 if(p!=me || Spectating) p.root.position=Vector3.Lerp(p.Pos,p.lastPoint,1-Mathf.Exp(-22*dt));
                 p.Show(dt);
             }
+            if(Spectating && phase==Phase.Live) SwitchView();
             if(phase!=Phase.Live || !me.Alive || Spectating) return;
             if(me.flight>0) return;
             var o=Local();

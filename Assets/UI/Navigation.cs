@@ -106,7 +106,7 @@ public partial class Drift {
                 if(Tile(0,384,382,512,65,L("확인","OK"),23)) action=Back;
                 break;
             default:
-                ui.Box(390,305,500,110,Glass);ui.Label(390,305,500,110,Shown==Page.Sync?L("경기장 준비 중","Loading arena"):L("연결 중","Connecting"),28,Lime);
+                ui.Box(390,305,500,110,Glass);ui.Label(390,305,500,110,rejoining?L("다시 연결하는 중","Reconnecting"):needsField?L("칠한 구역 동기화 중","Syncing paint"):Shown==Page.Sync?L("경기장 준비 중","Loading arena"):L("연결 중","Connecting"),28,Lime);
                 break;
         }
         if(Shown!=Page.Title) {

@@ -25,8 +25,8 @@ public static class Workshop {
         PlayerSettings.bundleVersion="1.0.0";
         PlayerSettings.runInBackground=true;
         PlayerSettings.fullScreenMode=FullScreenMode.Windowed;
-        PlayerSettings.defaultScreenWidth=1600;
-        PlayerSettings.defaultScreenHeight=900;
+        PlayerSettings.defaultScreenWidth=1280;
+        PlayerSettings.defaultScreenHeight=720;
         PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone,"dev.jellydrift.harbor");
         var scene=EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects);
         var cam=Camera.main;
@@ -47,6 +47,23 @@ public static class Workshop {
         AssetDatabase.SaveAssets();
         Debug.Log($"DRIFT {GraphicsSettings.currentRenderPipeline.name} tier {QualitySettings.GetQualityLevel()} post FX {volume.sharedProfile.name}");
     }
+    const string Trial="Assets/Scenes/StormLab.unity";
+    [MenuItem("Drift/Prepare stress scene")]
+    public static void TrialScene() {
+        PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneWindows64,false);
+        PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneWindows64,new[]{GraphicsDeviceType.Direct3D11});
+        var sample="Assets/Resources/Bead.mat";
+        if(!AssetDatabase.LoadAssetAtPath<Material>(sample)) {
+            var pigment=new Material(Resources.Load<Shader>("Coat")){enableInstancing=true};
+            AssetDatabase.CreateAsset(pigment,sample);
+        }
+        var s=EditorSceneManager.OpenScene(Main);
+        GameObject.Find("Harbor").AddComponent<StormLab>();
+        if(!EditorSceneManager.SaveScene(s,Trial,true)) throw new Exception("Writing benchmark scene failed");
+        EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Main,true),new EditorBuildSettingsScene(Trial,true)};
+        AssetDatabase.SaveAssets();
+        Debug.Log("DRIFT created "+Trial);
+    }
     public static void Icon()=>Badge.Make();
     public static void Models() {
         foreach(var guid in AssetDatabase.FindAssets("t:Model",new[]{"Assets/Resources/Studio"})) {
@@ -66,7 +83,7 @@ public static class Workshop {
     [MenuItem("Drift/Build Windows")]
     public static void Build() {
         var r=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
-            scenes=new[]{Main},locationPathName=(System.Environment.GetEnvironmentVariable("JD_OUT")??"Builds/Windows")+"/JellyDrift.exe",
+            scenes=new[]{Main,Trial},locationPathName=(System.Environment.GetEnvironmentVariable("JD_OUT")??"Builds/Windows")+"/JellyDrift.exe",
             target=BuildTarget.StandaloneWindows64,options=BuildOptions.CompressWithLz4});
         if(r.summary.result!=BuildResult.Succeeded) throw new Exception(r.summary.result.ToString());
         Debug.Log("DRIFT OK "+r.summary.totalSize);
