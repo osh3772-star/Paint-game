@@ -45,15 +45,21 @@ public partial class Drift {
             ui.Circle(640+buoy.x*10.33f,354-buoy.z*10.33f,12,Amber);
             for(int side=1;side<=2;side++) ui.Box(616,348-CargoGoal(side).z*10.33f,48,11,ColorOf(side));
         }
+        var target=destination>0?FindPilot(destination-1):null;
+        bool selected=destination==0 || LandingAlly(me,target);
         foreach(var q in crew) if(q.team==me.team && !q.left && q.Alive) {
             float x=640+q.Pos.x*10.33f,y=354-q.Pos.z*10.33f;
             ui.Box(x-9,y-9,18,18,q==me?Paper:Navy);
-            if(q.id+1==destination) ui.Label(x-60,y-37,120,27,q.name,17,Lime);
+            if(selected && q==target) ui.Label(x-60,y-37,120,27,q.name,17,Lime);
         }
-        var point=destination==0?Pad(me):FindPilot(destination-1)?.Pos??Pad(me);
-        ui.Label(612+point.x*10.33f,324-point.z*10.33f,56,60,"◎",41,Lime);
-        if(framed) Backing(640,636,38,L("← →  목적지     점프  출발     지도 닫기  취소","← → Destination    Jump to launch    Release to cancel"),17);
-        ui.Label(337,634,606,43,L("← →  목적지     점프  출발     지도 닫기  취소","← → Destination    Jump to launch    Release to cancel"),17,Paper);
+        if(selected) {
+            var point=target==null?Pad(me):target.Pos;
+            ui.Label(612+point.x*10.33f,324-point.z*10.33f,56,60,"◎",41,Lime);
+        }
+        string hint=selected?L("← →  목적지     점프  출발     지도 닫기  취소","← → Destination    Jump to launch    Release to cancel")
+            :L("목적지가 사라졌습니다.  ← →  다시 선택","Destination unavailable. Use ← → to choose again.");
+        if(framed) Backing(640,636,38,hint,17);
+        ui.Label(337,634,606,43,hint,17,Paper);
     }
     int[] choices=new int[6];
     Orders Local() {
@@ -80,9 +86,12 @@ public partial class Drift {
             if(destination==ally.id+1) idx=n;
             choices[n++]=ally.id+1;
         }
-        destination=choices[Wrap(Mathf.Max(0,idx)+delta,n)];
-        // A confirm on a target that just disappeared must not launch to home instead.
-        return launch && idx>=0?destination+1:0;
+        if(idx<0) {
+            // Keep a lost target unselected until the player navigates or reopens the map.
+            if(destination>=0) launch=false; // never redirect a confirm on the loss frame
+            destination=delta==0?-1:choices[delta>0?0:n-1];
+        } else destination=choices[Wrap(idx+delta,n)];
+        return launch && destination>=0?destination+1:0;
     }
     void Travel(Pilot p,int option) {
         if(option<=0 || p.flight>0 || !p.Alive || !p.grounded) return;
