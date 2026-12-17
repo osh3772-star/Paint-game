@@ -1,1 +1,1 @@
-{"name":"Drift.Play","references":["Unity.InputSystem"],"optionalUnityReferences":["TestAssemblies"]}
+{"name":"Drift.Play","references":["Unity.InputSystem","UnityEngine.UI"],"optionalUnityReferences":["TestAssemblies"]}
