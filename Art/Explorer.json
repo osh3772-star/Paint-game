@@ -1,0 +1,26 @@
+{
+  "CHR_Vela_A": {
+    "Chest": 1908,
+    "Gauge": 64,
+    "Head": 5904,
+    "Tress0": 2864,
+    "Tress1": 2384,
+    "Tress2": 2832,
+    "Tress3": 3264,
+    "Thigh.L": 336,
+    "Shin.L": 416,
+    "Step.L": 664,
+    "Arm.L": 384,
+    "Elbow.L": 296,
+    "Palm.L": 392,
+    "Thigh.R": 336,
+    "Shin.R": 416,
+    "Step.R": 664,
+    "Arm.R": 384,
+    "Elbow.R": 296,
+    "Palm.R": 392
+  },
+  "CHR_Ripple_A": {
+    "Jet": 1644
+  }
+}

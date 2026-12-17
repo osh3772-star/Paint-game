@@ -1,6 +1,22 @@
 using UnityEngine;
-public class Pico {
-    static readonly string[] names={"Coral","Picnic","Prism","Bubble","Rhythm","Fanfare","Coral","Picnic"};
+public abstract class Performer {
+    protected readonly Pilot p;
+    public bool celebrate,defeat;
+    protected MeshFilter[] shell;
+    protected Performer(Pilot pilot) {p=pilot;}
+    public abstract void Spawn();
+    public abstract void Animate(float dt);
+    public void Outline(RenderParams parameters) {
+        shell??=p.root.GetComponentsInChildren<MeshFilter>(true);
+        foreach(var part in shell) if(part && part.gameObject.activeInHierarchy) {
+            var mesh=part.sharedMesh;
+            var matrix=part.transform.localToWorldMatrix;
+            for(int i=0;i<mesh.subMeshCount;i++) Graphics.RenderMesh(parameters,mesh,i,matrix);
+        }
+    }
+}
+public class Pico : Performer {
+    internal static readonly string[] names={"Coral","Picnic","Prism","Bubble","Rhythm","Fanfare","Coral","Picnic"};
     static readonly Color32[] lens={new(88,255,235,255),new(255,199,34,255),new(237,114,255,255),new(86,173,255,255)};
     public static Transform Model(string name,Transform parent,Color team,int style=0) {
         var proto=Resources.Load<GameObject>("Studio/"+name);
@@ -20,7 +36,6 @@ public class Pico {
         }
         return obj.transform;
     }
-    readonly Pilot p;
     readonly Transform face,torso,left,right,hand,free,crest;
     Transform tool;
     readonly Color color;
@@ -28,9 +43,8 @@ public class Pico {
     float clock,squash,turn,action,flash,recoil,spawn=1;
     int slot=-1,oldShot;
     bool onGround;
-    public bool celebrate,defeat;
-    public Pico(Pilot player,Color tint,int style) {
-        color=tint;p=player;
+    public Pico(Pilot player,Color tint,int style):base(player) {
+        color=tint;
         p.walker=Model("CHR_Pico_A",p.root,color,style);
         p.drop=Model("CHR_Pico_Flow",p.root,color,style);
         p.drop.gameObject.SetActive(false);
@@ -45,17 +59,8 @@ public class Pico {
         baseScale=(style&1)==0?new Vector3(.91f,.91f,.91f):new Vector3(1.025f,.848f,1.02f);
         p.walker.localScale=baseScale;
     }
-    MeshFilter[] shell;
-    public void Outline(RenderParams parameters) {
-        shell??=p.root.GetComponentsInChildren<MeshFilter>(true);
-        foreach(var part in shell) if(part && part.gameObject.activeInHierarchy) {
-            var mesh=part.sharedMesh;
-            var matrix=part.transform.localToWorldMatrix;
-            for(int i=0;i<mesh.subMeshCount;i++) Graphics.RenderMesh(parameters,mesh,i,matrix);
-        }
-    }
-    public void Spawn()=>spawn=0;
-    public void Animate(float dt) {
+    public override void Spawn()=>spawn=0;
+    public override void Animate(float dt) {
         if(slot!=p.kit) {
             slot=p.kit;shell=null;
             if(tool) Object.Destroy(tool.gameObject);

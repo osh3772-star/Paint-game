@@ -11,11 +11,15 @@ public partial class Drift {
         Go(Page.Main);yield return Shot("home");
         Choose(Page.Style);yield return Shot("style");
         Go(Page.Main);Choose(Page.Kit);yield return Shot("kit");
-        prefs.look=27;prefs.kit=1;yield return Shot("wheel");
+        prefs.look=10;angle=37;yield return Shot("look2");
+        prefs.look=21;angle=194;yield return Shot("look3");
+        prefs.look=27;angle=0;prefs.kit=1;yield return Shot("wheel");
         prefs.look=0;prefs.kit=0;Go(Page.Main);Go(Page.Solo);yield return Shot("solo");
         Go(Page.Main);OpenSettings();yield return Shot("settings");
         Go(Page.Main);
         StartPractice();yield return new WaitForSeconds(.55f);yield return Shot("practice");
+        forced=new Orders{dive=true};
+        yield return Shot("dive");forced=null;
         practice=soloTest=false;LocalGame();
         yield return Shot("intro");
         yield return new WaitForSeconds(3.3f);

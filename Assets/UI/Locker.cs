@@ -63,7 +63,7 @@ public partial class Drift {
         Panel(L("꾸미기","Style"));
         int v=prefs.look;
         Choice(L("체형","Body"),v%2==0?"A":"B",d=>prefs.look=v^1);
-        Choice(L("젤리 머리","Crest"),(1+v/2%4).ToString(),d=>prefs.look=(v&~6)|(Wrap(v/2+d,4)*2));
+        Choice(L("헤어","Hair"),(1+v/2%4).ToString(),d=>prefs.look=(v&~6)|(Wrap(v/2+d,4)*2));
         Choice(L("눈 색","Eyes"),(1+v/8%4).ToString(),d=>prefs.look=(v&7)|(Wrap(v/8+d,4)*8));
         if(!Online) Choice(L("팀 색","Palette"),PaletteName(prefs.palette),d=>{accent=prefs.palette=Wrap(prefs.palette+d,5);UpdateRules();});
         Choice(L("회전","Rotate"),((int)angle)+"°",d=>angle=Mathf.Repeat(angle+30*d,360));
