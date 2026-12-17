@@ -103,7 +103,13 @@ public partial class Drift {
         ui.Art("slider_track",x,y,w,h);
         ui.Gauge("slider_fill",x,y,w,h,t,Image.FillMethod.Horizontal);
         float kh=h*1.15f,kw=ui.Wide("slider_knob",kh);
-        var knob=ui.Art("slider_knob",x+w*t-kw/2,y+h/2-kh*.62f,kw,kh);
+        float kx=x+w*t-kw/2,ky=y+h/2-kh*.62f;
+        var knob=ui.Art("slider_knob",kx,ky,kw,kh);
+        if(ClickedControl(x,y,w,h)) {
+            int target=Mathf.RoundToInt(Mathf.Lerp(min,max,Mathf.InverseLerp(x,x+w,pointer.x)));
+            int delta=target-value;
+            action=delta==0?null:()=>{change(delta);Step(id,delta>0?1:-1);};
+        } else if(ClickedControl(kx,ky,kw,kh)) action=null; // Thumb overhang is not a row increment.
         if(stepId==id) {float k=Wobble(Now-stepAt);Scale(new Vector3(1-.14f*k,1+.18f*k,1),knob);}
     }
     // Earned items as icons: lit for each one found, dark for the rest.

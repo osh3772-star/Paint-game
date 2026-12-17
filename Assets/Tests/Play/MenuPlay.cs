@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using System.Collections;
 using System.Reflection;
+using System.Linq;
+using UnityEngine.UI;
 public class MenuPlay {
     Gamepad pad;
     IEnumerator Tap(GamepadButton key) {
@@ -13,6 +15,55 @@ public class MenuPlay {
         yield return null;yield return null;
         InputSystem.QueueStateEvent(pad,new GamepadState());
         yield return null;yield return null;
+    }
+    IEnumerator Click(Mouse mouse,RectTransform target,float fraction) {
+        Rect r=target.rect;
+        var point=RectTransformUtility.WorldToScreenPoint(null,target.TransformPoint(Mathf.Lerp(r.xMin,r.xMax,fraction),r.center.y,0));
+        InputSystem.QueueStateEvent(mouse,new MouseState{position=point}.WithButton(MouseButton.Left));
+        yield return null;yield return null;
+        InputSystem.QueueStateEvent(mouse,new MouseState{position=point});
+        yield return null;yield return null;
+    }
+    [UnityTest] public IEnumerator SettingsPointerTargets() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var game=GameObject.Find("Harbor").GetComponent("Drift");
+        const BindingFlags priv=BindingFlags.NonPublic|BindingFlags.Instance;
+        var type=game.GetType();
+        var prefs=type.GetField("prefs",priv).GetValue(game);
+        var sens=prefs.GetType().GetField("mouse");var fx=prefs.GetType().GetField("fx");
+        var oldSens=sens.GetValue(prefs);var oldFx=fx.GetValue(prefs);
+        var ui=type.GetField("ui",priv).GetValue(game);
+        var skin=(IDictionary)ui.GetType().GetField("skin",priv).GetValue(ui);
+        var stepper=skin["stepper"];
+        int Tab()=>(int)type.GetField("tab",priv).GetValue(game);
+        RectTransform TopArt(string name)=>game.GetComponentsInChildren<Image>()
+            .Where(v=>v.enabled && v.sprite && v.sprite.name==name).OrderByDescending(v=>v.transform.position.y).First().rectTransform;
+        var mouse=InputSystem.AddDevice<Mouse>();
+        pad=InputSystem.AddDevice<Gamepad>();
+        try {
+            type.GetMethod("OpenSettings",priv).Invoke(game,null);
+            yield return new WaitForSecondsRealtime(.3f);
+            // Sample the visible track body, excluding its decorative sprite margins.
+            yield return Click(mouse,TopArt("slider_track"),.04f);Assert.AreEqual(1,sens.GetValue(prefs));
+            yield return Click(mouse,TopArt("slider_track"),.5f); Assert.AreEqual(13,sens.GetValue(prefs));
+            yield return Click(mouse,TopArt("slider_track"),.96f);Assert.AreEqual(25,sens.GetValue(prefs));
+            yield return Click(mouse,TopArt("stepper_blank"),.1f);Assert.AreEqual(3,Tab());
+            yield return Tap(GamepadButton.South);Assert.AreEqual(0,Tab(),"A advances even with the mouse over the left arrow");
+            yield return Click(mouse,TopArt("stepper_blank"),.9f);Assert.AreEqual(1,Tab());
+            yield return Click(mouse,TopArt("stepper_blank"),.9f);Assert.AreEqual(2,Tab());
+            yield return Click(mouse,TopArt("slider_track"),.04f);Assert.AreEqual(0,fx.GetValue(prefs));
+            yield return Click(mouse,TopArt("slider_track"),.04f);Assert.AreEqual(0,fx.GetValue(prefs),"Clicking mute again must not increment");
+            yield return Click(mouse,TopArt("slider_track"),.96f);Assert.AreEqual(10,fx.GetValue(prefs));
+
+            skin.Remove("stepper");yield return null;yield return null;
+            var plainLeft=game.GetComponentsInChildren<Text>().Where(v=>v.enabled && v.text=="‹")
+                .OrderByDescending(v=>v.transform.position.y).First();
+            yield return Click(mouse,plainLeft.rectTransform,.5f);Assert.AreEqual(1,Tab());
+        } finally {
+            if(stepper!=null) skin["stepper"]=stepper;
+            sens.SetValue(prefs,oldSens);fx.SetValue(prefs,oldFx);
+            InputSystem.RemoveDevice(pad);InputSystem.RemoveDevice(mouse);
+        }
     }
     [UnityTest] public IEnumerator GamepadWalkthrough() {
         yield return SceneManager.LoadSceneAsync("Harbor");

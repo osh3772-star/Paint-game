@@ -174,24 +174,38 @@ public partial class Drift {
         if(focus==id && cycle!=null && dir!=0) action=()=>cycle(dir);
         if(fire) action=run;
     }
-    // A stepper with arrows around the value when the art is mapped.
-    // left and right show two colour chips before the stepper, for the team palette rows.
+    // Use the same animated/scrolled row as Tile. A track's far end is a valid target.
+    bool ClickedControl(float x,float y,float w,float h) =>
+        clicked && new Rect(rowX,rowShown,rowW,rowStep-6).Contains(pointer) &&
+        pointer.x>=x && pointer.x<=x+w && pointer.y>=y && pointer.y<y+h;
+
+    // Draw both the skinned and plain arrows in the same hit regions.
+    // left and right show two colour chips before the skinned stepper, for the team palette rows.
     void Choice(string caption,string value,Action<int> change,Color? left=null,Color? right=null) {
-        if(!ui.Has("stepper")) {Row(caption,()=>change(1),"‹  "+value+"  ›",change);return;}
+        bool skinned=ui.Has("stepper");
         int id=rowIndex;
-        Row(caption,()=>{change(1);Step(id,1);},null,d=>{change(d);Step(id,d);});
+        void Adjust(int d) {change(d);if(skinned) Step(id,d);}
+        Row(caption,()=>Adjust(1),null,Adjust);
         if(rowShown<0) return;
-        float h=rowStep-14,cap=h*1.05f,w=Mathf.Clamp(ui.Measure(value,17)+2*cap+12,h*4.2f,rowW*.6f);
+        int size=skinned?17:18;
+        float h=rowStep-14,cap=h*1.05f,w=Mathf.Clamp(ui.Measure(value,size)+2*cap+12,h*4.2f,rowW*.6f);
         float x=rowX+rowW-w-(rowStep-6)*.3f,y=rowShown+4;
-        float slide=stepId==id?stepDir*16*(1-OutCubic((Now-stepAt)/.2f)):0;
-        ui.Art("stepper",x,y,w,h);
-        var shown=ui.Label(x+cap+slide,y,w-2*cap,h,value,17,Paper);
-        if(stepId==id) shown.color=new Color(1,1,1,Mathf.Lerp(.2f,1,OutCubic((Now-stepAt)/.2f)))*Paper;
-        if(left.HasValue && ui.Has("swatch")) {
+        float slide=skinned && stepId==id?stepDir*16*(1-OutCubic((Now-stepAt)/.2f)):0;
+        var ink=skinned?Paper:focus==id?Navy:Soft;
+        if(skinned) ui.Art("stepper",x,y,w,h);
+        else {
+            ui.Label(x,y,cap,h,"‹",size,ink);
+            ui.Label(x+w-cap,y,cap,h,"›",size,ink);
+        }
+        var shown=ui.Label(x+cap+slide,y,w-2*cap,h,value,size,ink);
+        if(skinned && stepId==id) shown.color=new Color(1,1,1,Mathf.Lerp(.2f,1,OutCubic((Now-stepAt)/.2f)))*Paper;
+        if(skinned && left.HasValue && ui.Has("swatch")) {
             float cw=ui.Wide("swatch",h);
             ui.Art("swatch",x-2*cw-10,y,cw,h,left);
             ui.Art("swatch",x-cw-4,y,cw,h,right??left);
         }
+        // Replace the row's pending +1 only for an actual click on the left arrow.
+        if(ClickedControl(x,y,cap,h)) action=()=>Adjust(-1);
     }
     void Check(string caption,bool value,Action change) {
         string key=value?"toggle_on":"toggle_off";
