@@ -173,7 +173,7 @@ public class Harbor {
         var prefs=t.GetField("prefs",priv).GetValue(g);var ui=t.GetField("ui",priv).GetValue(g);
         var tally=(int[])Get(g,"tally");var cells=(int[])Get(Get(g,"field"),"count");
         var oldRule=rule.GetValue(g);var oldPhase=phase.GetValue(g);var oldLanguage=Get(prefs,"english");
-        int ca=cells[1],cb=cells[2],ta=tally[1],tb=tally[2];
+        int total=cells[0],ca=cells[1],cb=cells[2],ta=tally[1],tb=tally[2];
         string[] Frame(string mode,string state,int a,int b,bool english=true) {
             rule.SetValue(g,Enum.Parse(rule.FieldType,mode));phase.SetValue(g,Enum.Parse(phase.FieldType,state));
             Set(prefs,"english",english);tally[1]=a;tally[2]=b;
@@ -198,9 +198,25 @@ public class Harbor {
             CollectionAssert.Contains(draw,"무승부");
             CollectionAssert.Contains(draw,"동점 판정 · 칠한 칸 수    A 1001   /   B 1001");
             Assert.IsFalse(Frame("Courier","Score",4,3).Any(s=>s.StartsWith("Tiebreak")));
-            Assert.IsFalse(Frame("Turf","Score",0,0).Any(s=>s.StartsWith("Tiebreak")));
+            // A real one-cell lead must still be visible when both turf labels round to 12.34%.
+            cells[0]=100000;cells[1]=12342;cells[2]=12341;
+            var close=Frame("Turf","Score",0,0);
+            string rounded=12.34f.ToString("0.00")+"%";
+            CollectionAssert.Contains(close,rounded+"    /    "+rounded);
+            CollectionAssert.Contains(close,"Victory");
+            CollectionAssert.Contains(close,"Painted cells    A 12342   /   B 12341");
+            cells[2]=12343;
+            var closeKo=Frame("Turf","Score",0,0,false);
+            CollectionAssert.Contains(closeKo,"패배");
+            CollectionAssert.Contains(closeKo,"칠한 칸 수    A 12342   /   B 12343");
+            cells[2]=cells[1];
+            var exactDraw=Frame("Turf","Score",0,0);
+            CollectionAssert.Contains(exactDraw,"Draw");
+            Assert.IsFalse(exactDraw.Any(s=>s.Contains("Painted cells")));
+            cells[2]=22000;
+            Assert.IsFalse(Frame("Turf","Score",0,0).Any(s=>s.Contains("Painted cells")));
         } finally {
-            cells[1]=ca;cells[2]=cb;tally[1]=ta;tally[2]=tb;
+            cells[0]=total;cells[1]=ca;cells[2]=cb;tally[1]=ta;tally[2]=tb;
             Set(prefs,"english",oldLanguage);phase.SetValue(g,oldPhase);rule.SetValue(g,oldRule);
         }
     }

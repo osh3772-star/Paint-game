@@ -156,11 +156,14 @@ public partial class Drift {
         if(Ribbon(lead>=0 || Spectating,420,76-drop,330,62)) ui.Label(420,72-drop,330,66,win,40,lead<0 && !Spectating?Paper:Navy);
         else ui.Label(425,71,354,70,win,44,Lime,TextAnchor.MiddleLeft);
         ui.Art(lead>=0 || Spectating?"slash_win":"slash_lose",800,50,360,140,new Color(1,1,1,.85f));
-        ui.Stamp(769,80,425,56,SummaryScore(),29,Paper);
+        string summary=SummaryScore(out bool sameDisplay);
+        ui.Stamp(769,80,425,56,summary,29,Paper);
         AreaBar(423,155,778,16);
-        // Objective points tie: RelativeScore compares exact painted cells, not rounded percentages.
-        if(SpecialRule && tally[1]==tally[2])
-            ui.Label(423,171,778,24,L("동점 판정 · 칠한 칸 수","Tiebreak · Painted cells")+$"    A {field.count[1]}   /   B {field.count[2]}",16,Soft);
+        // Objective ties use paint as a tiebreak. Turf uses exact cells even when the percentages look tied.
+        if(sameDisplay && (SpecialRule || lead!=0)) {
+            string reason=SpecialRule?L("동점 판정 · 칠한 칸 수","Tiebreak · Painted cells"):L("칠한 칸 수","Painted cells");
+            ui.Label(423,171,778,24,reason+$"    A {field.count[1]}   /   B {field.count[2]}",16,Soft);
+        }
         Pilot best=null;int merit=-1;
         foreach(var p in crew) {
             int score=p.points/144+30*p.outs+15*p.assists;

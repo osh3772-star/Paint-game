@@ -30,7 +30,13 @@ public partial class Drift {
         if(SpecialRule && tally[team]!=tally[3-team]) return tally[team]-tally[3-team];
         return field.count[team]-field.count[3-team];
     }
-    string SummaryScore()=>SpecialRule?$"{tally[1]}    /    {tally[2]}":$"{field.Percent(1):0.00}%    /    {field.Percent(2):0.00}%";
+    string SummaryScore()=>SummaryScore(out _);
+    string SummaryScore(out bool sameDisplay) {
+        string Display(int team)=>SpecialRule?tally[team].ToString():$"{field.Percent(team):0.00}%";
+        string a=Display(1),b=Display(2);
+        sameDisplay=a==b;
+        return $"{a}    /    {b}";
+    }
     Vector3 CargoGoal(int team)=>new(0,0,team==1?19.4f:-19.4f);
     Vector3 Ground(Vector3 v) {
         var cast=new Vector3(v.x,7,v.z);
