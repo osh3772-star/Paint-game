@@ -3640,6 +3640,27 @@
    ]
   },
   {
+   "file": "Derived/pill_ink.png",
+   "size": [
+    240,
+    80
+   ]
+  },
+  {
+   "file": "Derived/fade_h.png",
+   "size": [
+    256,
+    8
+   ]
+  },
+  {
+   "file": "Derived/ribbon_white.png",
+   "size": [
+    1160,
+    300
+   ]
+  },
+  {
    "file": "Derived/splat_white.png",
    "size": [
     172,

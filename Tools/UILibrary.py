@@ -319,6 +319,21 @@ def ink_bar():
     return _ink_shape((120, 40), (2, 2, 114, 32), 15, 4, .9, 1.0, .74, (3, 5), glare=False, dots=False)
 
 
+def ink_pill():
+    """Tintable row pill without the sheet pill's end-cap gloss arcs. 240x80, body (3,3)-(232,71), caps 44."""
+    return _ink_shape((240, 80), (3, 3, 232, 71), 34, 5, .88, 1.0, .72, (4, 6), glare=False, dots=False)
+
+
+def fade_h():
+    """White fading to clear from left to right, for a scrim that separates a menu column from the 3D scene."""
+    x = np.linspace(0, 1, 256)
+    alpha = np.clip(1 - x, 0, 1) ** 1.4
+    a = np.zeros((8, 256, 4), np.uint8)
+    a[..., :3] = 255
+    a[..., 3] = (alpha * 255).astype(np.uint8)[None, :]
+    return Image.fromarray(a)
+
+
 def halftone():
     """Halftone dot field fading from the top-right corner, white for tinting; a mood decal."""
     from PIL import ImageDraw
@@ -359,6 +374,9 @@ def build_derived():
         ("box_ink.png", ink_box()),
         ("bar_ink.png", ink_bar()),
         ("halftone.png", halftone()),
+        ("pill_ink.png", ink_pill()),
+        ("fade_h.png", fade_h()),
+        ("ribbon_white.png", tint_base("05_Result_Victory_Banners/05_Result_Victory_Banners_01.png")),
         ("splat_white.png", tint_base("05_Result_Victory_Banners/05_Result_Victory_Banners_23.png")),
     ]
 

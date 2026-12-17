@@ -14,12 +14,13 @@ public partial class Drift {
         if(!ui.Has(key)) return false;
         size=Mathf.Min(size,Mathf.RoundToInt(h*.45f));
         // The torn ends and their ink splats take about 13% of the strip at each side.
-        float tw=ui.Measure(text,size),w=Mathf.Min(max,Mathf.Max(tw+1.24f*h,tw/.74f)),pad=Mathf.Max(0,(w-tw)/2);
+        float tw=ui.Measure(text,size,true),w=Mathf.Min(max,Mathf.Max(tw+1.24f*h,tw/.74f)),pad=Mathf.Max(0,(w-tw)/2);
+        var shade=ui.Art(key,x+6,y+8,w,h,new Color(0,0,0,.55f));
         var strip=ui.Art(key,x,y,w,h);
-        var label=ui.Label(x+pad,y,w-2*pad,h,text,size,key=="tape_dark"?tint:Ink);
-        label.rectTransform.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(.2f*h,w)*Mathf.Rad2Deg);
+        var label=ui.Title(x+pad,y,w-2*pad,h,text,size,key=="tape_dark"?tint:Ink,MiddleCenter,key=="tape_dark"?2:0);
+        label.rectTransform.localRotation=Quaternion.Euler(0,0,TapeTilt(w,h));
         // Slapped on: lands oversized and settles with a small overshoot.
-        if(PageAge<.4f) {float s=Mathf.LerpUnclamped(1.3f,1,OutBack(PageAge/.32f));Scale(new Vector3(s,s,1),strip,label);}
+        if(PageAge<.4f) {float s=Mathf.LerpUnclamped(1.3f,1,OutBack(PageAge/.32f));Scale(new Vector3(s,s,1),shade,strip,label);}
         return true;
     }
     // Gamepad prompts as button icons. False without a pad or art, so callers keep their text line.
@@ -78,8 +79,10 @@ public partial class Drift {
         var mark=ui.Art(key,cx-w/2,cy-size/2,w,size,new Color(1,1,1,Mathf.Clamp01(t*4)));
         if(t<1) {
             float s=Mathf.LerpUnclamped(2.3f,1,land);
-            Scale(new Vector3(s,s,1),mark);mark.rectTransform.localRotation=Quaternion.Euler(0,0,(1-land)*-16);
+            Scale(new Vector3(s,s,1),mark);
         }
+        // Settles a little tilted, like a stamp.
+        mark.rectTransform.localRotation=Quaternion.Euler(0,0,t<1?(1-land)*-16-6*land:-6);
         return true;
     }
     // Speaker name tag.
@@ -127,11 +130,40 @@ public partial class Drift {
     bool TeamTape(float cx,float y,int team,int size) {
         if(!ui.Has("tape_team")) return false;
         string text=team==1?"TEAM  A":"TEAM  B";
-        float h=size*2.2f,w=ui.Measure(text,size)+h*1.4f;
+        float h=size*2.2f,w=ui.Measure(text,size,true)+h*1.4f;
+        ui.Art("tape_team",cx-w/2+4,y+6,w,h,new Color(0,0,0,.55f));
         ui.Art("tape_team",cx-w/2,y,w,h,null,ColorOf(team));
-        var label=ui.Label(cx-w/2,y,w,h,text,size,Ink);
-        label.rectTransform.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(.2f*h,w)*Mathf.Rad2Deg);
+        var label=ui.Title(cx-w/2,y,w,h,text,size,Paper,MiddleCenter,1.8f);
+        label.rectTransform.localRotation=Quaternion.Euler(0,0,TapeTilt(w,h));
         return true;
+    }
+    // The tapes rise 0.086 px per px and the ribbons 0.062; stretching changes the drawn angle, so text follows it.
+    static float TapeTilt(float w,float h)=>Mathf.Atan2(.25f*h,w)*Mathf.Rad2Deg;
+    // The ribbon face leans a little more than its outline's mean slope; lettering follows the face.
+    static float RibbonTilt(float w,float h)=>1.3f*Mathf.Atan2(.062f*h/118f,w/610f)*Mathf.Rad2Deg;
+    // One prompt bar for every screen: an opaque strip under a lime rule, hints from x 100, the version at the right.
+    bool PromptBar(string msg,bool version) {
+        if(!ui.Has("box")) return false;
+        ui.Rect(-20,664,1320,72,new Color32(14,14,18,242));
+        ui.Rect(-20,664,1320,3,Lime);
+        if(msg!=null) ui.Label(100,670,900,46,msg,17,Paper,MiddleLeft);
+        else if(!PadHints(100,675,34,17,Paper)) KeyHints(100,673,38);
+        if(version) ui.Label(860,670,360,46,L("비공식 팬 프로젝트","UNOFFICIAL FAN PROJECT")+"   /   "+Application.version,14,new Color(1,1,1,.5f),MiddleRight);
+        return true;
+    }
+    // Keyboard hints as keycaps.
+    void KeyHints(float x,float y,float h) {
+        string[] caps={"↑↓","ENTER","ESC"};
+        string[] words={L("이동","Move"),L("선택","Select"),L("뒤로","Back")};
+        for(int i=0;i<caps.Length;i++) {
+            float cw=Mathf.Max(h*1.5f,ui.Measure(caps[i],14,true)+26);
+            ui.Box(x,y+2,cw,h-4,Slate);
+            ui.Title(x,y+1,cw,h-4,caps[i],14,Paper,MiddleCenter,0);
+            x+=cw+8;
+            float tw=ui.Measure(words[i],17);
+            ui.Label(x,y,tw+4,h,words[i],17,Paper,MiddleLeft);
+            x+=tw+30;
+        }
     }
     // A dark plate sized to a centered line of text, to keep it readable over busy art.
     void Backing(float cx,float y,float h,string text,int size) {
@@ -139,9 +171,50 @@ public partial class Drift {
         ui.Box(cx-w/2,y,w,h,Glass);
     }
     // Large panel art in place of a flat box. Returns the art, or null when the flat box was drawn.
+    // Containers: the generated charcoal ink panel (for "panel" and the retired "panel_soft") or a sheet frame,
+    // always with the sheets' hard offset shadow under it.
     Image Sheet(float x,float y,float w,float h,Color fallback,string key="panel") {
-        var g=ui.Art(key,x,y,w,h);
-        if(!g) ui.Box(x,y,w,h,fallback);
-        return g;
+        if((key=="panel" || key=="panel_soft") && ui.Has("box")) {
+            ui.Box(x+8,y+10,w,h,new Color(0,0,0,.85f));
+            var box=ui.Box(x,y,w,h,Charcoal);
+            float s=Mathf.Min(w,h)*.75f;
+            ui.Art("halftone",x+w-s-10,y+10,s,s,new Color(1,1,1,.05f));
+            return box;
+        }
+        if(!ui.Has(key)) {ui.Box(x,y,w,h,fallback);return null;}
+        ui.Art(key,x+8,y+10,w,h,new Color(0,0,0,.85f));
+        return ui.Art(key,x,y,w,h);
+    }
+    // Dims the game or menu behind a modal.
+    void Scrim(float alpha=.55f) {
+        if(ui.Has("box")) ui.Rect(-2600,-1600,6500,3900,new Color(0,0,0,alpha));
+    }
+    // Readable names for Input System key paths shown in hints.
+    static string KeyName(string k) {
+        if(string.IsNullOrEmpty(k)) return k;
+        switch(k) {
+            case "leftShift":case "rightShift":return "Shift";
+            case "leftCtrl":case "rightCtrl":return "Ctrl";
+            case "leftAlt":case "rightAlt":return "Alt";
+            case "space":return "Space";case "tab":return "Tab";case "enter":return "Enter";
+            case "escape":return "Esc";case "backspace":return "Backspace";
+        }
+        return k.Length<=2?k.ToUpperInvariant():char.ToUpperInvariant(k[0])+k.Substring(1);
+    }
+    // A row that shows its options as a strip of tabs, the current one lit; left and right still step it.
+    bool Segments(string[] options,int index,System.Action<int> change) {
+        if(!ui.Has("row") || !ui.Has("button_focus")) return false;
+        int id=rowIndex;
+        Row("",()=>change(1),null,d=>{change(d);Step(id,d);});
+        if(rowShown<0) return true;
+        bool hot=focus==id;
+        float h=rowStep-14,gap=6,w=(rowW-2*h*.3f-gap*(options.Length-1))/options.Length,x=rowX+h*.3f,y=rowShown+4;
+        for(int i=0;i<options.Length;i++) {
+            bool on=i==index;
+            ui.Art(on?"button_focus":"row",x,y,w,h,on?(hot?(Color?)null:new Color(.85f,.85f,.85f)):new Color32(48,48,54,255));
+            ui.Title(x,y-1,w,h,options[i],16,on?Navy:Soft,MiddleCenter,0);
+            x+=w+gap;
+        }
+        return true;
     }
 }

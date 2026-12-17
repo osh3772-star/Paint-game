@@ -62,6 +62,23 @@ public partial class Drift {
             bool over=Mathf.Abs(p.x-pointer.x)<51 && Mathf.Abs(p.y-pointer.y)<47;
             if(clicked && over) {chosen=i;focus=0;}
             bool current=chosen==i,open=i<=logbook.cleared;
+            if(ui.Has("ring_open")) {
+                // Island nodes from the sheets' ring sockets: locked, open, cleared and selected.
+                string ring=current?"ring_selected":i<logbook.cleared?"ring_cleared":open?"ring_open":"ring_locked";
+                float rs=current?98+3*Mathf.Sin(Now*3):i<logbook.cleared?88:80;
+                ui.Art(ring,p.x-rs/2+5,p.y-rs/2+7,rs,rs,new Color(0,0,0,.5f));
+                ui.Art(ring,p.x-rs/2,p.y-rs/2,rs,rs);
+                ui.Title(p.x-35,p.y-23,70,44,(i+1).ToString("00"),24,current?Lime:open?Paper:Soft,MiddleCenter,3);
+                if(i<logbook.cleared && !Icons("star",p.x-25,p.y+30,16,logbook.stars[i],3,1))
+                    for(int j=0;j<3;j++) ui.Circle(p.x+13*j-13,p.y+32,5.1f,logbook.stars[i]>j?Amber:Navy);
+                var badge=open?null:ui.Art("mystery",p.x+18,p.y-50,26,28);
+                if(badge) badge.rectTransform.localRotation=Quaternion.Euler(0,0,7*Mathf.Sin(Now*2.2f+i));
+                if(current) {
+                    float hop=Drop(Now-pinAt,40),bob=3.5f*Mathf.Sin(Now*3.1f);
+                    ui.Art("pin_anchor",p.x+24,p.y-78-hop+bob,34,44);
+                }
+                continue;
+            }
             ui.Circle(p.x,p.y,current?49+Mathf.Sin(Time.unscaledTime*3)*2:43,current?Amber:grid);
             for(int k=0;k<4;k++) {
                 float a=k*1.63f+i*1.18f;
@@ -127,7 +144,10 @@ public partial class Drift {
         if(dir!=0) focus=gearCursor=Wrap(gearCursor+dir,3);
         for(int i=0;i<3;i++) {
             int id=i;float x=68+i*389;
-            Sheet(x,140,366,300,Navy,logbook.gadget==i?"rivet_glow":"rivet_panel");
+            bool fitted=logbook.gadget==i;
+            if(fitted && ui.Has("box")) ui.Box(x-7,133,380,314,Lagoon);
+            Sheet(x,140,366,300,Navy,ui.Has("box")?"rivet_panel":fitted?"rivet_glow":"rivet_panel");
+            if(fitted) Tape(x+214,122,34,L("장착 중","Equipped"),14,Lime,150);
             ui.Label(x+22,160,322,46,"0"+(i+1)+"  /  Lv."+(1+logbook.tuning[i]),22,Lagoon,MiddleLeft);
             ui.Label(x+22,221,194,54,Gadget(i),27,Paper,MiddleLeft);
             if(!gearArt[i]) gearArt[i]=Resources.Load<Texture2D>("Covers/Gear"+i);
@@ -139,6 +159,7 @@ public partial class Drift {
             if(Tile(i,x+20,343,326,65,logbook.gadget==i?L("장착 중","Equipped"):L("장착","Equip"),20)) action=()=>{logbook.gadget=gearCursor=id;StoreJournal();};
         }
         int g=gearCursor,cost=logbook.Cost(g);
+        if(ui.Has("box")) Sheet(56,450,1168,88,Glass);
         ui.Label(75,454,1132,48,Gadget(g)+"    /    "+Benefit(g),20,Paper,MiddleLeft);
         ui.Label(75,492,1132,38,L("사용 대기시간   ","Cooldown   ")+GadgetDelay(g).ToString("0.0")+" s"+(cost==0?"":"       →       "+(GadgetDelay(g)-1).ToString("0.0")+" s"),17,Soft,MiddleLeft);
         string pay=cost==0?L("최대 레벨","Maximum level"):L("강화    부품 ","Upgrade    Parts ")+cost+(cost>logbook.parts?L("   부족","   needed"):"");
@@ -157,17 +178,23 @@ public partial class Drift {
         string[] h={L("바닷길","Paint"),L("잠수","Dive"),L("신호기","Relays"),L("피코","Pico"),L("회수","Salvage"),L("항해 지도","Chart"),L("귀환","Extract")};
         string[] lines={
             L("좌클릭 · RT로 바닥을 칠하세요. 물에 빠지면 구조가 필요합니다.","Paint with left click or RT. Falling into the sea costs one rescue."),
-            keys[1]+" · LT    "+L("내 색에서 빠르게 이동하고 잉크를 채웁니다.","Move faster and refill inside your own color."),
+            KeyName(keys[1])+" · LT    "+L("내 색에서 빠르게 이동하고 잉크를 채웁니다.","Move faster and refill inside your own color."),
             L("주변 바닥을 칠하고 고리 안에 서면 신호기가 켜집니다.","Paint the ground and stand inside each ring to power it up."),
-            keys[6]+" · ↑    "+L("동료 장비 사용. 적이 모이면 파동 드럼을 써 보세요.","Use your gadget. Try a pulse drum against groups."),
+            KeyName(keys[6])+" · ↑    "+L("동료 장비 사용. 적이 모이면 파동 드럼을 써 보세요.","Use your gadget. Try a pulse drum against groups."),
             L("항로 조각, 금고와 회복 캡슐에 다가가세요. 귀환하면 부품을 받습니다.","Approach stars, vaults and healing pods. Extract to keep salvage."),
-            keys[4]+" · LB    "+L("길게 눌러 내 위치와 남은 목표를 확인합니다.","Hold to show the route and remaining objectives."),
+            KeyName(keys[4])+" · LB    "+L("길게 눌러 내 위치와 남은 목표를 확인합니다.","Hold to show the route and remaining objectives."),
             L("목표를 달성한 뒤 반대편의 빛나는 발판으로 이동하세요.","After completing the mission, reach the glowing pad at the far end.")
         };
         Sheet(68,142,1144,412,Navy,"rivet_panel");
         for(int i=0;i<h.Length;i++) {
-            ui.Label(91,156+i*54,186,46,h[i],20,Lagoon,MiddleLeft);
-            ui.Label(278,156+i*54,905,46,lines[i],18,Paper,MiddleLeft);
+            string[] marks={"splat_team","squid","ring_open","drone","chest","compass","pin_anchor"};
+            bool mark=ui.Has(marks[i]);
+            if(mark) {
+                float my=158+i*54,mw=ui.Wide(marks[i],38);
+                ui.Art(marks[i],104-mw/2,my+3,mw,38,i==0?Lime:Color.white,Lagoon);
+            }
+            ui.Title(mark?134:91,156+i*54,186,46,h[i],20,Lagoon,MiddleLeft,mark?1.6f:0);
+            ui.Label(300,156+i*54,880,46,lines[i],18,Paper,MiddleLeft);
         }
         optionsLast=1;
         if(Tile(0,68,574,287,53,L("돌아가기","Back"),18)) action=Back;

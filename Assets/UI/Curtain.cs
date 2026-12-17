@@ -2,9 +2,11 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
+// Full-screen loading cover. With the UI skin it is laid out like the sheets: charcoal ground, halftone,
+// a lime splat with the title tape slapped over it, LOADING on a dark tape, a spinning ring and an ink wave.
 public sealed class Curtain {
     readonly CanvasGroup group;
-    readonly Image spinner;
+    readonly RectTransform spinner,tag;
     float progress;
     System.Action next;
     public static bool Back => Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
@@ -17,46 +19,80 @@ public sealed class Curtain {
         var c=root.GetComponent<Canvas>();
         c.renderMode=RenderMode.ScreenSpaceOverlay;
         c.sortingOrder=100;
+        var scaler=root.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution=new Vector2(1280,720);
+        scaler.screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
         group=root.GetComponent<CanvasGroup>();
         group.alpha=0;
         var bg=new GameObject("Backdrop",typeof(Image)).GetComponent<Image>();
         bg.transform.SetParent(root.transform,false);
         bg.rectTransform.anchorMin=Vector2.zero;
         bg.rectTransform.anchorMax=Vector2.one;
-        bg.rectTransform.sizeDelta=Vector2.zero;
-        bg.color=new Color32(24,37,59,255);
-        var label=new GameObject("Loading text",typeof(Text)).GetComponent<Text>();
-        label.transform.SetParent(bg.transform,false);
-        label.rectTransform.sizeDelta=new Vector2(450,100);
-        label.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        label.fontSize=27;
-        label.fontStyle=FontStyle.BoldAndItalic;
-        label.color=new Color32(209,255,72,255);
-        label.alignment=TextAnchor.MiddleCenter;
-        label.text="SPLATOON   4   +   RAIDERS      /      LOADING";
+        bg.rectTransform.sizeDelta=new Vector2(400,400);
         var skin=Resources.Load<UISkin>("UISkin");
-        if(skin) foreach(var e in skin.entries) if(e.key=="ink_wave" && e.sprite) {
-            var wave=new GameObject("Wave",typeof(Image)).GetComponent<Image>();
-            wave.transform.SetParent(bg.transform,false);
-            wave.sprite=e.sprite;wave.raycastTarget=false;wave.color=new Color(0,0,0,.55f);
-            var r=wave.rectTransform;
-            r.anchorMin=new Vector2(0,0);r.anchorMax=new Vector2(1,0);r.pivot=new Vector2(.5f,0);
-            r.sizeDelta=new Vector2(0,Screen.height*.22f);r.anchoredPosition=Vector2.zero;
+        Sprite Find(string key) {
+            if(skin) foreach(var e in skin.entries) if(e.key==key) return e.sprite;
+            return null;
         }
-        if(skin) foreach(var e in skin.entries) if(e.key=="spinner" && e.sprite) {
-            spinner=new GameObject("Spinner",typeof(Image)).GetComponent<Image>();
-            spinner.transform.SetParent(bg.transform,false);
-            spinner.sprite=e.sprite;spinner.preserveAspect=true;spinner.raycastTarget=false;
-            spinner.rectTransform.sizeDelta=new Vector2(88,88);
-            spinner.rectTransform.anchoredPosition=new Vector2(0,-96);
+        var display=Resources.Load<Font>("Fonts/NotoSansKR-Black");
+        if(!Find("tape_lime") || !Find("tape_dark") || !display) {
+            bg.color=new Color32(24,37,59,255);
+            var plain=Words(bg.transform,Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"),"SPLATOON   4   +   RAIDERS      /      LOADING",27,new Color32(209,255,72,255),0,0,450,100,0);
+            plain.fontStyle=FontStyle.BoldAndItalic;
+            return;
         }
+        bg.color=new Color32(14,14,17,255);
+        // Layout in 1280x720 units, (x,y) is the top-left corner.
+        Image Art(string key,float x,float y,float w,float h,Color tint,float tilt=0) {
+            var s=Find(key);
+            if(!s) return null;
+            var g=new GameObject(key,typeof(Image)).GetComponent<Image>();
+            g.transform.SetParent(bg.transform,false);
+            g.sprite=s;g.color=tint;g.raycastTarget=false;g.preserveAspect=false;
+            Place(g.rectTransform,x,y,w,h,tilt);
+            return g;
+        }
+        float Wide(string key,float h) {var s=Find(key);return s?h*s.rect.width/s.rect.height:h;}
+        Art("halftone",820,-140,600,600,new Color(1,1,1,.07f));
+        Art("halftone",-200,380,460,460,new Color(1,1,1,.04f));
+        Art("ink_wave",-40,560,1360,200,new Color(0,0,0,.6f));
+        Art("splat_team",48,368,Wide("splat_team",200),200,new Color32(209,255,72,255));
+        Art("tape_lime",98,454,460,74,new Color(0,0,0,.55f),3);
+        Art("tape_lime",90,446,460,74,Color.white,3);
+        Words(bg.transform,display,"SPLATOON  4  +  RAIDERS",28,new Color32(13,13,16,255),320-640,360-483,400,70,3.5f);
+        Art("tape_dark",86,538,520,96,new Color(0,0,0,.55f),3);
+        var dark=Art("tape_dark",78,530,520,96,Color.white,3);
+        var title=Words(bg.transform,display,"LOADING",54,new Color32(242,242,240,255),338-640,360-578,440,90,3.5f);
+        var ink=title.gameObject.AddComponent<InkText>();
+        ink.outline=4;ink.shadow=new Vector2(0,-6);ink.slant=.18f;
+        tag=dark?dark.rectTransform:null;
+        var ring=Art("spinner",1084,540,120,120,Color.white);
+        spinner=ring?ring.rectTransform:null;
+    }
+    static void Place(RectTransform r,float x,float y,float w,float h,float tilt) {
+        r.sizeDelta=new Vector2(w,h);
+        r.anchoredPosition=new Vector2(x+w*.5f-640,360-y-h*.5f);
+        r.localRotation=Quaternion.Euler(0,0,tilt);
+    }
+    static Text Words(Transform parent,Font font,string msg,int size,Color color,float cx,float cy,float w,float h,float tilt) {
+        var t=new GameObject("Words",typeof(Text)).GetComponent<Text>();
+        t.transform.SetParent(parent,false);
+        t.font=font;t.fontSize=size;t.color=color;t.alignment=TextAnchor.MiddleCenter;
+        t.horizontalOverflow=HorizontalWrapMode.Overflow;t.verticalOverflow=VerticalWrapMode.Overflow;
+        t.raycastTarget=false;t.text=msg;
+        t.rectTransform.sizeDelta=new Vector2(w,h);
+        t.rectTransform.anchoredPosition=new Vector2(cx,cy);
+        t.rectTransform.localRotation=Quaternion.Euler(0,0,tilt);
+        return t;
     }
     public void Go(System.Action action) {next=action;progress=.01f;}
     public void Tick() {
         if(!Busy) return;
         progress=Mathf.MoveTowards(progress,next!=null?1:0,Time.unscaledDeltaTime*6);
         group.alpha=progress;
-        if(spinner) spinner.rectTransform.localRotation=Quaternion.Euler(0,0,-Time.unscaledTime*300);
+        if(spinner) spinner.localRotation=Quaternion.Euler(0,0,-Time.unscaledTime*300);
+        if(tag) {float s=1+.03f*Mathf.Sin(Time.unscaledTime*6);tag.localScale=new Vector3(s,s,1);}
         if(progress==1 && next!=null) {
             var callback=next;
             next=null;

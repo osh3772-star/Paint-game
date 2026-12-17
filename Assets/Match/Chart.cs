@@ -25,12 +25,15 @@ public partial class Drift {
         if(Time.unscaledTime>chartRefresh) {
             chartRefresh=Time.unscaledTime+.17f;
             Color32 a=field.a,b=field.b;
+            bool art=ui.Has("box");
+            Color32 wall=art?new Color32(206,208,216,255):(Color32)Navy,floor=art?new Color32(52,56,64,255):(Color32)Soft;
             for(int i=0;i<sources.Length;i++) {
                 int value=sources[i]==0?255:field.cells[sources[i]];
-                mapPixels[i]=value==1?a:value==2?b:value==255?Navy:Soft;
+                mapPixels[i]=value==1?a:value==2?b:value==255?wall:floor;
             }
             chart.SetPixels32(mapPixels);chart.Apply(false,false);
         }
+        Scrim(.4f);
         bool framed=MapFrame();
         if(!framed) ui.Box(333,28,614,658,Glass);
         ui.Picture(454,75,372,558,chart);

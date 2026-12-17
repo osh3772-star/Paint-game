@@ -26,8 +26,9 @@ public partial class Drift {
     Action<string> commit;
     Action action;
     IList<ISessionInfo> rooms;
-    static readonly Color Paper=new Color32(244,248,255,255),Soft=new Color32(167,193,217,255),
-        Slate=new Color32(44,62,85,255),Glass=new Color32(14,24,43,243);
+    // The sheets' palette: charcoal containers, off-white text, neutral grey captions.
+    static readonly Color Paper=new Color32(242,242,240,255),Soft=new Color32(176,176,186,255),
+        Slate=new Color32(54,54,60,255),Glass=new Color32(20,20,24,242),Charcoal=new Color32(30,30,34,255);
     static readonly int[,] Pairs={{0xff6129,0x245aff},{0xf61d82,0x00c886},{0xffd91a,0x8835ee},{0xe69f00,0x0072b2},{0x06ddd9,0xe63353}};
     Color Tint(int side) {
         int c=Pairs[accent,side-1];
@@ -119,8 +120,9 @@ public partial class Drift {
         }
         editing+=typed;typed="";
         if(editing.Length>maxLength) editing=editing[..maxLength];
+        Scrim();
         Sheet(240,72,800,576,Glass);
-        ui.Label(260,98,760,51,prompt,30,Lime);
+        if(!Tape(216,46,62,prompt,30,Lime,500)) ui.Label(260,98,760,51,prompt,30,Lime);
         Sheet(310,162,660,61,Slate,"field");
         ui.Label(320,162,640,61,(prompt==L("비밀번호","Password")?new string('•',editing.Length):editing)+"_",26,Paper);
         focus=Wrap(focus+dir,41);
@@ -135,40 +137,66 @@ public partial class Drift {
             ui.Label(270,564,740,36,L("X 지우기    LB 대소문자    START 완료","X Delete     LB Case     START Done"),17,Soft);
     }
     // off only changes the look (a dashed grey pill); the tile still fires as before.
-    bool Tile(int id,float x,float y,float w,float h,string text,int size,bool left=false,bool off=false) {
+    // primary marks the one forward action of a screen: it stays lime even when not focused.
+    bool Tile(int id,float x,float y,float w,float h,string text,int size,bool left=false,bool off=false,bool primary=false) {
         bool over=pointer.x>=x && pointer.x<x+w && pointer.y>=y && pointer.y<y+h;
         if(over && (clicked || (pointer-lastPointer).sqrMagnitude>1)) focus=id;
         bool hot=focus==id;
         bool dim=off && ui.Has("button_off");
-        var pill=ui.Art(hot?"button_focus":dim?"button_off":"button",x,y,w,h,hot && dim?new Color(.72f,.72f,.72f):(Color?)null);
+        // Lime fill means focus. The screen's forward action, when not focused, is a dark pill ringed in lime.
+        bool lit=hot,ring=primary && !hot && !dim && ui.Has("row");
+        string key=lit?"button_focus":dim?"button_off":ui.Has("row")?"row":"button";
+        Color? tint=hot && dim?new Color(.72f,.72f,.72f):key=="row"?new Color32(68,68,76,255):(Color?)null;
+        if(ring) ui.Art("row",x-4,y-4,w+8,h+8,Lime);
+        // Small square tiles (the on-screen keyboard) are keycaps, not pills.
+        bool cap=w<=64 && ui.Has("box");
+        var pill=cap?ui.Box(x,y,w,h,hot?Lime:new Color32(68,68,76,255)):ui.Art(key,x,y,w,h,tint);
         bool art=pill;
         if(!art) ui.Box(x,y,w,h,hot?Lime:Slate);
-        float inset=art?Mathf.Max(14,h*.42f):14;
-        var caption=ui.Label(x+inset,y,w-2*inset,h,text,size,hot?Navy:dim?Soft:Paper,left?MiddleLeft:MiddleCenter);
+        float inset=art?Mathf.Max(16,h*.45f):14;
+        var caption=art?ui.Title(x+inset,y-1,w-2*inset,h,text,size,lit?Navy:dim?Soft:ring?Lime:Paper,left?MiddleLeft:MiddleCenter,0):
+            ui.Label(x+inset,y,w-2*inset,h,text,size,hot?Navy:Paper,left?MiddleLeft:MiddleCenter);
         if(hot && art) {float k=Wobble(Now-focusAt);Scale(new Vector3(1+.045f*k,1-.08f*k,1),pill,caption);}
         return over&&clicked || hot && accept;
     }
-    float rowX,rowY,rowW,rowStep,rowShown;
+    float rowX,rowY,rowW,rowStep,rowShown,rowGap,gapLast;
+    // A small tape label that opens a group of rows; the rows after it move down to make room.
+    void Group(string label,Color tint) {
+        if(!ui.Has("tape_dark") || scroll>0) return;
+        float y=rowY+(rowIndex-scroll)*rowStep+rowGap;
+        rowGap+=27;
+        float w=ui.Measure(label,13,true)+44;
+        ui.Art("tape_dark",rowX-10,y-3,w,27);
+        ui.Title(rowX-10,y-3,w,27,label,13,tint,MiddleCenter,0,TapeTilt(w,27));
+    }
     int rowIndex,scroll;
-    void Panel(string heading,float x=66,float y=54,float width=520,float step=52,int visible=9) {
-        if(ui.Has("panel")) x-=36*(1-OutCubic(PageAge/.24f));
-        Sheet(x,y,width,610,Glass);
-        if(!Tape(x+18,y+36,62,heading,31,Lime,width-36)) {
+    // fit sizes the panel to last frame's row count; pages with content below the rows pass false.
+    void Panel(string heading,float x=66,float y=54,float width=520,float step=52,int visible=9,bool fit=true) {
+        bool art=ui.Has("box");
+        if(art) x-=36*(1-OutCubic(PageAge/.24f));
+        // A dark fade under the menu column separates it from the bright scene.
+        if(art && x<300) ui.Art("fade_h",-40,-40,x+width+380,800,new Color(0,0,0,.66f));
+        gapLast=rowGap;rowGap=0;
+        float tall=art && fit && optionsLast>0?Mathf.Clamp(96+Mathf.Min(optionsLast,visible)*step+20+gapLast,220,610):610;
+        Sheet(x,y,width,tall,Glass);
+        // The heading tape straddles the panel's top edge and hangs past its left side.
+        bool taped=Tape(x-22,y-24,64,heading,30,Lime,width-4);
+        if(!taped) {
             ui.Box(x+28,y+26,58,6,Lime);
             ui.Label(x+28,y+38,width-56,58,heading,33,Paper,MiddleLeft);
         }
-        rowIndex=0;rowX=x+25;rowY=y+111;rowW=width-50;rowStep=step;
+        rowIndex=0;rowX=x+25;rowY=y+(taped?78:111);rowW=width-50;rowStep=step;
         scroll=Mathf.Max(0,focus-visible+1);
         if(scroll>0) ui.Label(x+width-85,y+38,55,58,"↑",23,Lime);
     }
-    void Row(string caption,Action run,string value=null,Action<int> cycle=null) {
+    void Row(string caption,Action run,string value=null,Action<int> cycle=null,bool primary=false) {
         int id=rowIndex++;
         optionsLast=rowIndex;
-        float y=rowY+(id-scroll)*rowStep;
+        float y=rowY+(id-scroll)*rowStep+rowGap;
         rowShown=-1;
-        if(id<scroll || y+rowStep>rowY+472) return;
+        if(id<scroll || y-rowGap+rowStep>rowY+472) return;
         rowShown=y;
-        bool fire=Tile(id,rowX,y,rowW,rowStep-6,caption,20,true);
+        bool fire=Tile(id,rowX,y,rowW,rowStep-6,caption,20,true,false,primary);
         float edge=ui.Has("button")?(rowStep-6)*.45f:20;
         if(value!=null) ui.Label(rowX+16,y,rowW-16-edge,rowStep-6,value,18,focus==id?Navy:Soft,MiddleRight);
         if(focus==id && cycle!=null && dir!=0) action=()=>cycle(dir);

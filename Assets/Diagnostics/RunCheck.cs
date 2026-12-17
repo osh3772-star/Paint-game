@@ -22,6 +22,7 @@ public sealed class RunCheck : MonoBehaviour {
         grab.Setup(Camera.main,1920,1080);
         if(Arg("-jdReview")=="4") {yield return g.LeagueReview(grab,Arg("-jdRound"));yield break;}
         if(Arg("-jdReview")=="6") {yield return g.SkinReview(grab,Arg("-jdRound"));yield break;}
+        if(Arg("-jdReview")=="7") {yield return g.SkinQuick(grab,Arg("-jdRound"));yield break;}
         if(Arg("-jdReview")=="2" || Arg("-jdReview")=="3") {
             yield return g.VoyageReview(grab,Arg("-jdRound"),Arg("-jdReview")=="3");
             yield break;

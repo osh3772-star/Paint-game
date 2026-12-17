@@ -18,34 +18,54 @@ public partial class Drift {
             case Page.Name:
                 Panel(L("선수 등록","Registration"));
                 Row(L("이름","Name"),()=>Edit(L("이름","Name"),nick,12,v=>nick=string.IsNullOrWhiteSpace(v)?"Pilot":v),nick);
-                Row(L("입장하기","Enter"),()=>{prefs.nick=nick;Save();Go(Page.Hub);});
+                Row(L("입장하기","Enter"),()=>{prefs.nick=nick;Save();Go(Page.Hub);},null,null,true);
                 break;
             case Page.Main:
-                Panel(L("스플래툰 4   /   대전","SPLATOON 4   /   BATTLE"),66,54,520,46,10);
+                Panel(L("스플래툰 4   /   대전","SPLATOON 4   /   BATTLE"),66,54,520,41,10);
+                Group(L("온라인","ONLINE"),Lime);
                 Row(L("방 만들기","Host a room"),()=>{localRoom=false;pwd="";Go(Page.Setup);});
                 Row(L("코드로 참가","Join by code"),()=>{localRoom=false;targetId=null;pwd="";Go(Page.Join);});
                 Row(L("공개 방 찾기","Browse rooms"),Browse);
+                Group(L("오프라인","OFFLINE"),Lagoon);
                 Row(L("연습장","Practice"),StartPractice);
                 Row(L("혼자 대전","Solo match"),()=>Go(Page.Solo),"4  vs  4");
+                Group(L("준비","GEAR UP"),Orchid);
                 Row(L("장비","Kits"),()=>Choose(Page.Kit),L(cfg.kits[prefs.kit].title,cfg.kits[prefs.kit].en));
                 Row(L("꾸미기","Style"),()=>Choose(Page.Style));
                 Row(L("설정","Options"),OpenSettings);
                 Row(L("닉네임","Name"),()=>Edit(L("닉네임","Name"),nick,12,v=>{if(v.Length>0) {prefs.nick=nick=v;Save();}}),nick);
                 Row(L("모드 선택","Switch game"),()=>Go(Page.Hub));
-                Sheet(771,625,393,49,Glass,"panel_soft");
-                ui.Label(776,627,383,44,signIn?.IsFaulted==true?"OFFLINE":signIn?.IsCompletedSuccessfully==true?"ONLINE  /  "+nick:"BATTLE  /  04",19,Paper);
+                string status=signIn?.IsFaulted==true?"OFFLINE":signIn?.IsCompletedSuccessfully==true?"ONLINE":"BATTLE";
+                if(ui.Has("nameplate_avatar")) {
+                    // The player's nameplate sits under the character on the stage.
+                    const float ph=70;float pw=ui.Wide("nameplate_avatar",ph),px=1232-pw,py=572;
+                    ui.Art("nameplate_avatar",px+7,py+9,pw,ph,new Color(0,0,0,.5f));
+                    ui.Art("nameplate_avatar",px,py,pw,ph);
+                    ui.Art("squid",px+ph*.13f,py+ph*.2f,ph*.6f,ph*.56f,null,Tint(1));
+                    ui.Title(px+pw*.27f,py+ph*.28f,pw*.62f,ph*.4f,nick+"   ·   "+L(cfg.kits[prefs.kit].title,cfg.kits[prefs.kit].en),18,Paper,TextAnchor.MiddleLeft,2);
+                    if(ui.Has("tape_lime")) {
+                        float sw=ui.Measure(status,14,true)+56;
+                        ui.Art("tape_lime",px+30+4,py-22+6,sw,34,new Color(0,0,0,.85f));
+                        ui.Art("tape_lime",px+30,py-22,sw,34);
+                        ui.Title(px+30,py-22,sw,34,status,14,Ink,TextAnchor.MiddleCenter,0,TapeTilt(sw,34));
+                    } else ui.Title(px+pw*.3f,py-24,pw*.6f,26,status,14,Lime,TextAnchor.MiddleLeft,1.6f);
+                } else {
+                    Sheet(771,625,393,49,Glass,"panel_soft");
+                    ui.Title(776,626,383,44,status+"  /  "+nick,19,Lime,TextAnchor.MiddleCenter,2,2.5f);
+                }
                 break;
             case Page.Solo:
-                Panel(L("혼자 대전","Solo match"));
+                Panel(L("혼자 대전","Solo match"),66,54,520,52,9,false);
                 Row(L("경기 시작","Start match"),()=>{
                     cfg.duration=minutes*60;
                     practice=soloTest=false;
                     curtain.Go(LocalGame);
-                });
+                },null,null,true);
                 RulesRows();
                 Row(L("장비","Kits"),()=>Choose(Page.Kit),L(cfg.kits[prefs.kit].title,cfg.kits[prefs.kit].en));
                 ui.Box(94,531,463,96,Slate);
-                ui.Label(102,537,447,78,PlayHint(),18,Paper);
+                Tape(78,512,40,L("규칙","Rules"),18,Lagoon,200);
+                ui.Label(102,541,447,78,PlayHint(),18,Paper);
                 break;
             case Page.Setup:
                 Panel(L("방 만들기","New room"),66,54,520,46,10);
@@ -56,7 +76,7 @@ public partial class Drift {
                     Password();
                 }
                 RulesRows();
-                Row(L("방 열기","Create"),()=>OpenRoom(true));
+                Row(L("방 열기","Create"),()=>OpenRoom(true),null,null,true);
                 break;
             case Page.Join:
                 Panel(L("참가","Join"));
@@ -65,7 +85,7 @@ public partial class Drift {
                     Row(localRoom?"IPv4":L("참가 코드","Join code"),()=>Edit(localRoom?"IPv4":L("참가 코드","Join code"),join,18,v=>join=v),join);
                 }
                 if(!localRoom) Password();
-                Row(L("참가하기","Join room"),()=>OpenRoom(false,targetId));
+                Row(L("참가하기","Join room"),()=>OpenRoom(false,targetId),null,null,true);
                 break;
             case Page.Browse:
                 Panel(L("공개 대기실","Open rooms"),66,54,720);
@@ -98,6 +118,7 @@ public partial class Drift {
                 }
                 return;
             case Page.Pause:
+                Scrim();
                 Panel(AtSea?L("탐사 메뉴","Expedition"):L("경기 메뉴","Match menu"));
                 Row(L("계속하기","Resume"),Back);
                 if(AtSea) {
@@ -114,17 +135,27 @@ public partial class Drift {
             case Page.Settings:Settings();break;
             case Page.Input:KeyboardPanel();break;
             case Page.Message:
-                Sheet(223,207,834,306,Glass);ui.Label(241,242,798,106,problem,23,Paper);
-                if(Tile(0,384,382,512,65,L("확인","OK"),23)) action=Back;
+                Scrim();
+                if(ui.Has("box")) {
+                    Sheet(330,236,620,250,Glass);
+                    Tape(306,210,58,L("알림","Notice"),26,Orchid,300);
+                    ui.Label(350,280,580,100,problem,22,Paper);
+                    if(Tile(0,490,396,300,62,L("확인","OK"),22,false,false,true)) action=Back;
+                } else {
+                    Sheet(223,207,834,306,Glass);ui.Label(241,242,798,106,problem,23,Paper);
+                    if(Tile(0,384,382,512,65,L("확인","OK"),23)) action=Back;
+                }
                 break;
             default:
                 Sheet(390,305,500,110,Glass,"panel_soft");ui.Label(390,305,500,110,rejoining?L("다시 연결하는 중","Reconnecting"):needsField?L("칠한 구역 동기화 중","Syncing paint"):Shown==Page.Sync?L("경기장 준비 중","Loading arena"):L("연결 중","Connecting"),28,Lime);
                 break;
         }
-        if(Shown!=Page.Title) {
+        if(Shown!=Page.Title && !(Shown==Page.Input && ui.Has("box"))) {
+            if(!PromptBar(null,false)) {
             ui.Box(64,672,524,38,Navy);
-            if(!PadHints(78,674,34,16,Paper)) ui.Label(71,671,510,37,Gamepad.current!=null?L("십자키  이동       A  선택       B  뒤로","D-PAD  Move       A  Select       B  Back"):
+            if(!PadHints(70,677,34,16,Paper)) ui.Label(71,671,510,37,Gamepad.current!=null?L("십자키  이동       A  선택       B  뒤로","D-PAD  Move       A  Select       B  Back"):
                 L("방향키  이동      ENTER  선택      ESC  뒤로","ARROWS  Move      ENTER  Select      ESC  Back"),16,Paper);
+            }
         }
     }
     void ConnectionMeter() {
@@ -146,8 +177,11 @@ public partial class Drift {
             field.Splat(f,f.Point(f.w*(.5f+.32f*Mathf.Sin(t*.9f)),f.h*(.5f+.26f*Mathf.Cos(t*1.8f))),1+(k/22)%2,2.3f);
         }
         float bob=Mathf.Sin(t*2.6f)*5;
-        ui.Art("splat_team",380,330,320,266,new Color(field.a.r,field.a.g,field.a.b,.85f));
-        ui.Art("splat_team",-40,150,260,216,new Color(field.b.r,field.b.g,field.b.b,.85f));
+        if(!TitleArt(bob,t)) TitlePlain(bob,t);
+        if(Keyboard.current?.anyKey.wasPressedThisFrame==true || accept || clicked ||
+            Gamepad.current?.startButton.wasPressedThisFrame==true) action=()=>Go(string.IsNullOrEmpty(prefs.nick)?Page.Name:Page.Hub);
+    }
+    void TitlePlain(float bob,float t) {
         ui.Circle(293,336,252,Glass);
         for(int j=0;j<14;j++) {
             float a=j*2.14f;
@@ -173,8 +207,6 @@ public partial class Drift {
         ui.Label(108,521+bob*.28f,392,66,L("아무 키나 눌러 시작","PRESS ANY KEY"),23,Navy);
         ui.Box(110,636,388,38,Navy);
         ui.Label(84,635,440,40,L("비공식 팬 프로젝트","UNOFFICIAL FAN PROJECT")+"    /    "+Application.version,15,Paper);
-        if(Keyboard.current?.anyKey.wasPressedThisFrame==true || accept || clicked ||
-            Gamepad.current?.startButton.wasPressedThisFrame==true) action=()=>Go(string.IsNullOrEmpty(prefs.nick)?Page.Name:Page.Hub);
     }
     int titleStroke=-1;
     void Password()=>Row(L("비밀번호","Password"),()=>Edit(L("비밀번호","Password"),pwd,64,v=>pwd=v),pwd.Length==0?L("없음","None"):"••••••••");

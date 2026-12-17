@@ -3,8 +3,8 @@ using UnityEngine.InputSystem;
 using static UnityEngine.TextAnchor;
 
 public partial class Drift {
-    static readonly Color Ink=new Color32(11,17,33,255), Lagoon=new Color32(64,236,211,255),
-        Amber=new Color32(255,197,58,255), Orchid=new Color32(182,161,255,255);
+    static readonly Color Ink=new Color32(13,13,16,255), Lagoon=new Color32(28,224,255,255),
+        Amber=new Color32(255,190,30,255), Orchid=new Color32(255,52,150,255);
     readonly Texture2D[] artCards=new Texture2D[3];
     Texture2D CardArt(int i) {
         if(!artCards[i]) artCards[i]=Resources.Load<Texture2D>("Covers/"+(i==0?"Match":i==1?"Campaign":"Shore"));
@@ -12,8 +12,16 @@ public partial class Drift {
     }
     void Backdrop(Color accentColor) {
         float fade=ui.fade;ui.fade=1;
-        ui.Rect(-2600,-1600,6500,3900,Ink);
+        bool decor=ui.Has("halftone") && ui.Has("splat_team");
+        ui.Rect(-2600,-1600,6500,3900,decor?new Color32(24,24,28,255):Ink);
         ui.fade=fade;
+        if(decor) {
+            // Charcoal ground, a faint halftone field, and one full-strength splat the title tape is slapped over.
+            ui.Art("halftone",860,-120,560,560,new Color(1,1,1,.07f));
+            ui.Art("halftone",-160,380,420,420,new Color(1,1,1,.04f));
+            ui.Art("splat_team",-46,-40,ui.Wide("splat_team",150),150,accentColor);
+            return;
+        }
         ui.Circle(1085,-79,386,Navy);
         ui.Circle(1085,-79,366,Ink);
         ui.Circle(203,804,364,Navy);
@@ -32,12 +40,15 @@ public partial class Drift {
             ui.Rect(68,47,7,59,tint);
             ui.Label(93,35,810,56,label,34,Paper,MiddleLeft);
         }
-        ui.Label(95,85,743,25,kicker,15,tint,MiddleLeft);
+        if(ui.Has("box")) ui.Title(98,94,743,25,kicker,15,tint,MiddleLeft,1.8f);
+        else ui.Label(95,85,743,25,kicker,15,tint,MiddleLeft);
     }
     void Footer(string msg=null) {
+        if(PromptBar(msg,true)) return;
         bool pad=Gamepad.current!=null;
-        ui.Rect(68,647,1144,2,Slate);
-        if(msg!=null || !PadHints(70,661,33,17,Soft)) ui.Label(68,654,786,47,msg??(pad?L("십자키   이동       A   선택       B   뒤로","D-PAD   Move       A   Select       B   Back"):
+        if(ui.Has("box")) ui.Rect(-20,650,1320,80,new Color(0,0,0,.72f));
+        else ui.Rect(68,647,1144,2,Slate);
+        if(msg!=null || !PadHints(70,661,33,17,Paper)) ui.Label(68,654,786,47,msg??(pad?L("십자키   이동       A   선택       B   뒤로","D-PAD   Move       A   Select       B   Back"):
             L("방향키   이동       ENTER   선택       ESC   뒤로","ARROWS   Move       ENTER   Select       ESC   Back")),17,Soft,MiddleLeft);
         ui.Label(869,654,343,47,L("비공식 팬 프로젝트","UNOFFICIAL FAN PROJECT")+"    /    "+Application.version,15,Soft,MiddleRight);
     }
@@ -50,25 +61,45 @@ public partial class Drift {
         optionsLast=8;
         Backdrop(Lime);
         Headline(L("게임 선택","Choose a game"),"SPLATOON    /    4 + RAIDERS",Lime);
-        if(!ui.Art("squid",919,56,46,43,null,Tint(1))) {ui.Circle(942,77,19,Tint(1));ui.Circle(954,69,6,Paper);}
-        ui.Label(977,49,220,51,nick,24,Paper,MiddleLeft);
+        if(ui.Has("nameplate_avatar")) {
+            // Player nameplate: squid in the ring, name on the band.
+            const float px=948,py=36,ph=72;
+            float pw=ui.Wide("nameplate_avatar",ph);
+            ui.Art("nameplate_avatar",px+6,py+8,pw,ph,new Color(0,0,0,.5f));
+            ui.Art("nameplate_avatar",px,py,pw,ph);
+            ui.Art("squid",px+ph*.13f,py+ph*.2f,ph*.6f,ph*.56f,null,Tint(1));
+            ui.Title(px+pw*.27f,py+ph*.3f,pw*.6f,ph*.36f,nick,22,Paper,MiddleLeft,2);
+        } else {
+            if(!ui.Art("squid",919,56,46,43,null,Tint(1))) {ui.Circle(942,77,19,Tint(1));ui.Circle(954,69,6,Paper);}
+            ui.Label(977,49,220,51,nick,24,Paper,MiddleLeft);
+        }
         for(int i=0;i<2;i++) {
             float x=68+i*590;
             bool expedition=i==1;
             if(Hover(i,x,144,554,402)) action=()=>Go(expedition?Page.Chart:Page.Main);
             bool hot=focus==i;
-            float y=hot?134:148;
+            bool art=ui.Has("box");
+            float y=art?148:hot?134:148;
             Color pop=expedition?Lagoon:Lime;
-            ui.Box(x+3,y+8,554,390,Color.black);
+            if(art) ui.Box(x+11,y+13,554,390,new Color(0,0,0,.55f));
+            else ui.Box(x+3,y+8,554,390,Color.black);
             ui.Box(x-4,y-4,562,397,hot?pop:Slate);
             ui.Box(x,y,554,389,Navy);
-            var art=ui.Picture(x+9,y+10,536,237,CardArt(i));
-            art.uvRect=expedition?new Rect(.122f,.302f,.76f,.638f):new Rect(.02f,.432f,.851f,.565f);
-            if(!hot) art.color=new Color(.79f,.84f,.9f,ui.fade);
+            var cover=ui.Picture(x+9,y+10,536,237,CardArt(i));
+            cover.uvRect=expedition?new Rect(.122f,.302f,.76f,.638f):new Rect(.02f,.432f,.851f,.565f);
+            if(!hot) cover.color=new Color(.79f,.84f,.9f,ui.fade);
             ui.Rect(x+9,y+242,536,5,pop);
-            ui.Box(x+21,y+26,138,37,Glass);
-            ui.Label(x+21,y+25,138,37,expedition?"01   /   SOLO":"4 vs 4   /   TEAM",15,pop);
-            ui.Label(x+26,y+258,463,57,expedition?L("스플래툰 레이더스","Splatoon Raiders"):L("스플래툰 4","Splatoon 4"),34,Paper,MiddleLeft);
+            string chip=expedition?"01  /  SOLO":"4 vs 4  /  TEAM";
+            if(art && ui.Has("tape_dark")) {
+                float cw=ui.Measure(chip,16,true)+64;
+                ui.Art("tape_dark",x-14+5,y+16+7,cw,46,new Color(0,0,0,.5f));
+                ui.Art("tape_dark",x-14,y+16,cw,46);
+                ui.Title(x-14,y+16,cw,46,chip,16,pop,MiddleCenter,1.6f,2.5f);
+            } else {
+                ui.Box(x+21,y+26,138,37,Glass);
+                ui.Label(x+21,y+25,138,37,chip,15,pop);
+            }
+            ui.Title(x+26,y+258,463,57,expedition?L("스플래툰 레이더스","Splatoon Raiders"):L("스플래툰 4","Splatoon 4"),34,Paper,MiddleLeft,3);
             ui.Label(x+28,y+312,450,32,expedition?L("탐사편    /    사라진 항로","Expedition    /    The Lost Passage"):L("대전편    /    항구 리그","Battle    /    Harbor League"),19,pop,MiddleLeft);
             string detail=expedition?
                 (logbook.cleared==0?L("피코와 함께 여섯 섬의 신호를 되찾으세요.","Restore signals across six islands with Pico."):
@@ -79,7 +110,14 @@ public partial class Drift {
             ui.Label(x+465,y+287,62,68,"→",31,hot?Ink:Paper);
         }
         string[] tabs={L("장비","Loadout"),L("꾸미기","Style"),L("기록","Journal"),L("설정","Options"),L("제작 정보","Credits"),L("게임 종료","Exit")};
-        for(int i=0;i<tabs.Length;i++) if(Tile(i+2,68+i*192,567,184,57,tabs[i],20)) {
+        // Each tab carries a sheet icon at its left; exit keeps none so it reads apart from the others.
+        string[] glyphs={"squid","swatch","scroll","gear","rosette",null};
+        for(int i=0;i<tabs.Length;i++) {
+            if(glyphs[i]==null || !ui.Has(glyphs[i]) || !ui.Has("box")) continue;
+            float gx=68+i*192+18,gy=567+12,gs=33,gw=ui.Wide(glyphs[i],gs);
+            tabIcons[i]=(glyphs[i],gx,gy,gw,gs);
+        }
+        for(int i=0;i<tabs.Length;i++) if(TabWithIcon(i,tabs[i])) {
             int pick=i;
             action=()=>{switch(pick) {
                 case 0:Choose(Page.Kit);break;
@@ -103,7 +141,8 @@ public partial class Drift {
             L("모드 선택 그림은 작업 폴더의 Nintendo 참고 자료를 사용했습니다.","Mode art uses Nintendo reference images supplied in the project folder."),
             SystemInfo.graphicsDeviceName+"    /    "+SystemInfo.graphicsDeviceType+"    /    "+Screen.width+" × "+Screen.height};
         for(int i=0;i<4;i++) {
-            ui.Label(101,164+i*79,190,56,headings[i],19,Orchid,MiddleLeft);
+            if(ui.Has("box")) ui.Title(101,164+i*79,190,56,headings[i],20,Orchid,MiddleLeft,1.8f);
+            else ui.Label(101,164+i*79,190,56,headings[i],19,Orchid,MiddleLeft);
             ui.Label(294,164+i*79,875,56,details[i],18,Paper,MiddleLeft);
         }
         ui.Label(101,476,1085,44,"Splatoon © Nintendo. This fan project is not affiliated with or endorsed by Nintendo.",17,Soft,MiddleLeft);
