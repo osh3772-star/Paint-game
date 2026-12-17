@@ -30,6 +30,34 @@ public class Harbor {
             }
         } finally {Set(prefs,"english",original);}
     }
+    [UnityTest] public IEnumerator PauseFreezesOfflineMovementEffects() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var g=GameObject.Find("Harbor").GetComponent("Drift");
+        const System.Reflection.BindingFlags priv=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+        var t=g.GetType();var fx=t.GetField("splashes",priv).GetValue(g);
+        if(fx==null) Assert.Ignore("This effect integration test needs a graphics device.");
+        Set(g,"soloTest",true);t.GetMethod("LocalGame").Invoke(g,null);
+        var phase=t.GetField("phase");phase.SetValue(g,Enum.Parse(phase.FieldType,"Live"));
+        var me=Get(g,"me");
+        Set(me,"velocity",Vector3.forward*4);Set(me,"grounded",true);
+        var form=me.GetType().GetField("form");form.SetValue(me,Enum.Parse(form.FieldType,"Flow"));
+        var back=t.GetMethod("Back",priv);back.Invoke(g,null); // offline Pause, no further pilot ticks
+        Assert.AreEqual("Pause",t.GetProperty("Shown",priv).GetValue(g).ToString());
+        var f=fx.GetType();
+        var step=(float[])f.GetField("step",priv).GetValue(fx);step[0]=0;
+        f.GetMethod("Splash").Invoke(fx,new object[]{((Transform)Get(me,"root")).position,1,1,0f});
+        var beads=(Array)f.GetField("beads",priv).GetValue(fx);
+        float Life(int i)=>(float)Get(beads.GetValue(i),"life");
+        int slot=Enumerable.Range(0,beads.Length).First(i=>Life(i)>0);
+        float initial=Life(slot);var next=f.GetField("next",priv);var before=next.GetValue(fx);
+        yield return null;yield return null;
+        Assert.AreEqual(0f,step[0],"Frozen velocity must not schedule another footstep");
+        Assert.AreEqual(before,next.GetValue(fx),"A paused swimmer must not emit new wakes");
+        Assert.AreEqual(initial,Life(slot),"Existing droplets should remain frozen behind Pause");
+        back.Invoke(g,null); // resume real offline play
+        yield return null;yield return null;
+        Assert.Less(Life(slot),initial,"Existing droplets should continue on resume");
+    }
     [UnityTest] public IEnumerator PracticeKits() {
         yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
         var g=GameObject.Find("Harbor").GetComponent("Drift");

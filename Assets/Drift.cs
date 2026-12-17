@@ -69,8 +69,12 @@ public partial class Drift : MonoBehaviour {
         if(!InMatch) Present();
         Stage();field.Flush();ScoreMusic();
         if(splashes!=null && InMatch && phase==Phase.Live) {
-            foreach(var p in crew) splashes.Step(p,dt,audioBank);
-            splashes.Render(dt);
+            // Offline overlays freeze the match. Redraw existing droplets without aging
+            // them or sampling a frozen pilot for more footsteps and swim wakes.
+            float effectDt=(Online || overlay==Page.None)?dt:0f;
+            if(effectDt>0)
+                foreach(var p in crew) splashes.Step(p,effectDt,audioBank);
+            splashes.Render(effectDt);
         }
         bool active=Playing && !debugPanel;
         Cursor.lockState=active?CursorLockMode.Locked:CursorLockMode.None;
