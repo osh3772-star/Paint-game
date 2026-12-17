@@ -70,6 +70,36 @@ public class Harbor {
         Assert.AreEqual(painted,counts[1]);
         Assert.AreEqual(finish,root.position);
     }
+    [UnityTest] public IEnumerator OnlyPaintDueByTheBuzzerCounts() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var g=GameObject.Find("Harbor").GetComponent("Drift");
+        var type=g.GetType();
+        Set(g,"soloTest",true);type.GetMethod("LocalGame").Invoke(g,null);
+        Set(g,"forced",Activator.CreateInstance(type.Assembly.GetType("Orders")));
+        const System.Reflection.BindingFlags priv=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+        var tick=type.GetMethod("TickRound",priv);
+        void Tick(float dt)=>tick.Invoke(g,new object[]{dt});
+        Tick((float)Get(g,"remaining"));
+        Assert.AreEqual("Live",Get(g,"phase").ToString());
+
+        var p=Get(g,"me");var field=Get(g,"field");
+        var queue=type.GetMethod("Queue",priv);
+        var read=field.GetType().GetMethod("Read",new[]{typeof(RaycastHit)});
+        void QueueAt(float z,float delay)=>queue.Invoke(g,new object[]{p,new Vector3(0,0,z),.8f,0f,delay,false});
+        int OwnerAt(float z) {
+            Assert.IsTrue(Physics.Raycast(new Vector3(0,2,z),Vector3.down,out var floor,4,1));
+            return (int)read.Invoke(field,new object[]{floor});
+        }
+        Assert.AreEqual(0,OwnerAt(-4));Assert.AreEqual(0,OwnerAt(4));
+        QueueAt(-4,.01f);QueueAt(4,.04f);
+        Set(g,"remaining",.025f);Tick(.1f);
+        Assert.AreEqual("End",Get(g,"phase").ToString());
+        Assert.AreEqual(1,OwnerAt(-4),"Paint due before the buzzer must count");
+        Assert.AreEqual(0,OwnerAt(4),"A long frame must not count late paint");
+        Tick(2);
+        Assert.AreEqual("Score",Get(g,"phase").ToString());
+        Assert.AreEqual(0,OwnerAt(4));
+    }
     [UnityTest] public IEnumerator PaintAndClimb() {
         yield return SceneManager.LoadSceneAsync("Harbor");
         yield return null;

@@ -105,10 +105,10 @@ public partial class Drift {
         }
         return top;
     }
-    Orders Dummy(Pilot p) {
+    Orders Dummy(Pilot p)=>Dummy(p,Time.deltaTime);
+    Orders Dummy(Pilot p,float dt) {
         var b=thinkers[p.id];
         if(b==null || walkways==null) return default;
-        float dt=Time.deltaTime;
         var stats=cfg.kits[p.kit];
         bool carry=activeRule==Rule.Courier && p.id==holder;
         float elapsed=cfg.duration-remaining;

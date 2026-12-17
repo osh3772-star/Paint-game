@@ -59,8 +59,17 @@ public partial class Drift {
     }
     void ArrayClear()=>System.Array.Clear(remote,0,remote.Length);
     void Announce(string msg,float length=1.6f) {notice=msg;noticeTime=length;}
+    void FinishRound() {
+        phase=Phase.End;remaining=1.6f;audioBank.Play(Cue.End);
+        foreach(var p in crew) p.firing=false;
+    }
     void TickRound(float dt) {
         if(dt<=0) return;
+        if(phase==Phase.Live && !practice) {
+            if(remaining<=0) {FinishRound();return;}
+            // Only the part of this frame before the buzzer belongs to the match.
+            dt=Mathf.Min(dt,remaining);
+        }
         int prev=Mathf.CeilToInt(remaining);
         if(!practice || phase==Phase.Countdown) remaining-=dt;
         int next=Mathf.CeilToInt(remaining);
@@ -79,12 +88,7 @@ public partial class Drift {
         if(phase==Phase.Score) {
             return;
         }
-        if(remaining<=0) {
-            phase=Phase.End;remaining=1.6f;audioBank.Play(Cue.End);
-            foreach(var p in crew) p.firing=false;
-            return;
-        }
-        if(prev!=next) {
+        if(prev!=next && next>0) {
             if(next==60 || next==10) {Announce(next==60?L("마지막 1분","Last minute"):L("10초 남음","10 seconds"));audioBank.Play(Cue.Alert);}
             if(next<=10) audioBank.Play(Cue.Clock);
         }
@@ -96,15 +100,12 @@ public partial class Drift {
                 continue;
             }
             if(practice && p!=me) {p.hurt-=dt;p.hit-=dt;p.flash-=dt;continue;}
-            Orders o=lab?lab.Sample(p):p==me?Local():Online && !Bot(p)?(Time.realtimeSinceStartup-p.lastMove>.4f?default:remote[p.id]):Dummy(p);
+            Orders o=lab?lab.Sample(p):p==me?Local():Online && !Bot(p)?(Time.realtimeSinceStartup-p.lastMove>.4f?default:remote[p.id]):Dummy(p,dt);
             TickPilot(p,o,dt);
             remote[p.id]=new Orders{shoot=o.shoot};
         }
         Resolve(dt);
-        if(ObjectiveTick(dt)) {
-            phase=Phase.End;remaining=1.6f;audioBank.Play(Cue.End);
-            foreach(var q in crew) q.firing=false;
-        }
+        if(ObjectiveTick(dt) || (!practice && remaining<=0)) FinishRound();
     }
     void TickPilot(Pilot p,Orders o,float dt) {
         Travel(p,o.travel);
