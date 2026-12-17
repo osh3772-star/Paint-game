@@ -35,7 +35,7 @@ public partial class Drift {
     void Itinerary() {
         optionsLast=5;
         Backdrop(Lagoon);
-        Headline(L("사라진 항로","The Lost Passage"),"SPLATOON RAIDERS    /    "+L("항해 지도","SEA CHART"),Lagoon);
+        Headline(L("사라진 항로","The Lost Passage"),L("탐사 캠페인    /    항해 지도","EXPEDITION    /    SEA CHART"),Lagoon);
         ui.Label(771,52,426,47,L("조각  ","Stars  ")+logbook.Stars+"/18       "+L("부품  ","Parts  ")+logbook.parts,20,Amber,MiddleRight);
         Color grid=new Color32(43,93,107,120);
         bool sheet=ui.Art("blueprint",68,137,698,389);

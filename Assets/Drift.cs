@@ -26,8 +26,8 @@ public partial class Drift : MonoBehaviour {
             enabled=false;UnityEngine.SceneManagement.SceneManager.LoadScene("StormLab");return;
         }
         cfg=JsonUtility.FromJson<Rules>(Resources.Load<TextAsset>("Rules").text);
-        curtain=new Curtain(transform);
         ui=new Readout(transform);
+        curtain=new Curtain(transform,ui.BodyFont,()=>Application.productName+"   /   "+L("불러오는 중","LOADING"));
         cam=Camera.main;cam.nearClipPlane=.055f;
         if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
             splashes=new Splashes();

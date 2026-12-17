@@ -8,6 +8,28 @@ using System;
 public class Harbor {
     static object Get(object target,string key)=>target.GetType().GetField(key).GetValue(target);
     static void Set(object target,string key,object val)=>target.GetType().GetField(key).SetValue(target,val);
+    [UnityTest] public IEnumerator LoadingUsesCurrentLanguage() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var g=GameObject.Find("Harbor").GetComponent("Drift");
+        const System.Reflection.BindingFlags priv=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+        var prefs=g.GetType().GetField("prefs",priv).GetValue(g);
+        var curtain=g.GetType().GetField("curtain",priv).GetValue(g);
+        var go=curtain.GetType().GetMethod("Go");
+        var busy=curtain.GetType().GetProperty("Busy");
+        var label=g.transform.Find("Loading/Backdrop/Loading text").GetComponent<UnityEngine.UI.Text>();
+        bool original=(bool)Get(prefs,"english");
+        try {
+            foreach(bool english in new[]{false,true}) {
+                Set(prefs,"english",english);
+                go.Invoke(curtain,new object[]{(Action)(()=>{})});
+                Assert.That(label.text,Does.StartWith(Application.productName));
+                Assert.That(label.text,Does.EndWith(english?"LOADING":"불러오는 중"));
+                float deadline=Time.realtimeSinceStartup+3;
+                while((bool)busy.GetValue(curtain) && Time.realtimeSinceStartup<deadline) yield return null;
+                Assert.IsFalse((bool)busy.GetValue(curtain),"Loading transition did not finish");
+            }
+        } finally {Set(prefs,"english",original);}
+    }
     [UnityTest] public IEnumerator PracticeKits() {
         yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
         var g=GameObject.Find("Harbor").GetComponent("Drift");

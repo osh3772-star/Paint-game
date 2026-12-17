@@ -5,13 +5,16 @@ using UnityEngine.UI;
 public sealed class Curtain {
     readonly CanvasGroup group;
     readonly Image spinner;
+    readonly Text label;
+    readonly System.Func<string> caption;
     float progress;
     System.Action next;
     public static bool Back => Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
         Gamepad.current?.buttonEast.wasPressedThisFrame == true;
     public bool Busy => progress > 0 || next != null;
 
-    public Curtain(Transform parent) {
+    public Curtain(Transform parent,Font font,System.Func<string> caption) {
+        this.caption=caption;
         var root=new GameObject("Loading",typeof(Canvas),typeof(CanvasGroup),typeof(CanvasScaler));
         root.transform.SetParent(parent,false);
         var c=root.GetComponent<Canvas>();
@@ -25,15 +28,14 @@ public sealed class Curtain {
         bg.rectTransform.anchorMax=Vector2.one;
         bg.rectTransform.sizeDelta=Vector2.zero;
         bg.color=new Color32(24,37,59,255);
-        var label=new GameObject("Loading text",typeof(Text)).GetComponent<Text>();
+        label=new GameObject("Loading text",typeof(Text)).GetComponent<Text>();
         label.transform.SetParent(bg.transform,false);
         label.rectTransform.sizeDelta=new Vector2(450,100);
-        label.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        label.font=font;
         label.fontSize=27;
         label.fontStyle=FontStyle.BoldAndItalic;
         label.color=new Color32(209,255,72,255);
         label.alignment=TextAnchor.MiddleCenter;
-        label.text="SPLATOON   4   +   RAIDERS      /      LOADING";
         var skin=Resources.Load<UISkin>("UISkin");
         if(skin) foreach(var e in skin.entries) if(e.key=="ink_wave" && e.sprite) {
             var wave=new GameObject("Wave",typeof(Image)).GetComponent<Image>();
@@ -51,7 +53,10 @@ public sealed class Curtain {
             spinner.rectTransform.anchoredPosition=new Vector2(0,-96);
         }
     }
-    public void Go(System.Action action) {next=action;progress=.01f;}
+    public void Go(System.Action action) {
+        label.text=caption();
+        next=action;progress=.01f;
+    }
     public void Tick() {
         if(!Busy) return;
         progress=Mathf.MoveTowards(progress,next!=null?1:0,Time.unscaledDeltaTime*6);

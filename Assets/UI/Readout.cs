@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public class Readout {
     readonly Canvas root;
     readonly Font font;
+    public Font BodyFont=>font;
     sealed class Group<T> where T:Graphic {
         public readonly List<T> elements=new();
         public int cursor;

@@ -21,7 +21,7 @@ public partial class Drift {
                 Row(L("입장하기","Enter"),()=>{prefs.nick=nick;Save();Go(Page.Hub);});
                 break;
             case Page.Main:
-                Panel(L("스플래툰 4   /   대전","SPLATOON 4   /   BATTLE"),66,54,520,46,10);
+                Panel(L("항구 리그   /   대전","Harbor League   /   Battle"),66,54,520,46,10);
                 Row(L("방 만들기","Host a room"),()=>{localRoom=false;pwd="";Go(Page.Setup);});
                 Row(L("코드로 참가","Join by code"),()=>{localRoom=false;targetId=null;pwd="";Go(Page.Join);});
                 Row(L("공개 방 찾기","Browse rooms"),Browse);
@@ -158,15 +158,15 @@ public partial class Drift {
         ui.Circle(505,441,73,field.a);
         ui.Circle(83,283,65,field.b);
         ui.Stamp(61,127+bob,466,64,"FAN   EDITION",24,Lime,8);
-        string[] words={"SPLATOON","4 + RAIDERS"};
         for(int i=0;i<2;i++) {
+            string word=i==0?"JELLY":"DRIFT";
             float x=37+17*i,y=179+i*92+bob;int size=i==0?102:83;
             for(int j=0;j<12;j++) {
                 float angle=j*Mathf.PI/6;
-                ui.Stamp(x+Mathf.Cos(angle)*8,y+Mathf.Sin(angle)*8+4,520,155,words[i],size,Navy,8);
+                ui.Stamp(x+Mathf.Cos(angle)*8,y+Mathf.Sin(angle)*8+4,520,155,word,size,Navy,8);
             }
-            ui.Stamp(x,y+6,520,155,words[i],size,i==0?field.b:field.a,8);
-            ui.Stamp(x,y,520,155,words[i],size,i==0?Paper:Lime,8);
+            ui.Stamp(x,y+6,520,155,word,size,i==0?field.b:field.a,8);
+            ui.Stamp(x,y,520,155,word,size,i==0?Paper:Lime,8);
         }
         ui.Box(107,527,395,69,Navy);
         ui.Box(107,521+bob*.28f,395,66,Lime);
