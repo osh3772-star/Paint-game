@@ -5,7 +5,7 @@ public sealed class Marker : MonoBehaviour {
     bool vertical;
     public void Begin(Vector3 start,Vector3 end,float time,bool high,float size) {
         from=start;to=end;span=time;vertical=high;scale=size;
-        transform.position=from;transform.localScale=Vector3.one*.36f;
+        transform.position=from;transform.localScale=Vector3.one;
     }
     void Update() {
         age+=Time.deltaTime;

@@ -1,0 +1,58 @@
+{
+  "CHR_Pico_A": {
+    "Body": 2200,
+    "Bell": 5992,
+    "Crest0": 960,
+    "Crest1": 896,
+    "Crest2": 1360,
+    "Crest3": 584,
+    "BootL": 1196,
+    "GloveL": 672,
+    "BootR": 1196,
+    "GloveR": 672
+  },
+  "CHR_Pico_Flow": {
+    "Skipper": 2104
+  },
+  "WPN_Coral_A": {
+    "Coral": 1580
+  },
+  "WPN_Picnic_A": {
+    "Picnic": 900
+  },
+  "WPN_Prism_A": {
+    "Prism": 908
+  },
+  "WPN_Bubble_A": {
+    "Bubble": 1380
+  },
+  "WPN_Rhythm_A": {
+    "Rhythm": 1572
+  },
+  "WPN_Fanfare_A": {
+    "Fanfare": 1052
+  },
+  "WPN_Seed_A": {
+    "Seed": 768
+  },
+  "WPN_Shower_A": {
+    "Shower": 1024
+  },
+  "MAP_SunPier_A": {
+    "PierSide0": 14956,
+    "PierSide1": 10980,
+    "PierSide2": 14076,
+    "PierSide3": 13180,
+    "Coast": 3372
+  },
+  "MAP_Atrium_A": {
+    "GardenSide0": 18496,
+    "GardenSide1": 19024,
+    "GardenSide2": 18496,
+    "GardenSide3": 19024,
+    "Nocturne": 3372
+  },
+  "MAP_Showroom_A": {
+    "Carousel": 16200
+  }
+}

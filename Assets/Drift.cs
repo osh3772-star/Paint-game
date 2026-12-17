@@ -11,6 +11,7 @@ public partial class Drift : MonoBehaviour {
     public Rules cfg;
     Camera cam;
     Court court;
+    Splashes splashes;
     Readout ui;
     readonly Controls controls=new();
     readonly Shoulder shoulder=new();
@@ -23,18 +24,20 @@ public partial class Drift : MonoBehaviour {
         cfg=JsonUtility.FromJson<Rules>(Resources.Load<TextAsset>("Rules").text);
         curtain=new Curtain(transform);
         ui=new Readout(transform);
-        cam=Camera.main;
+        cam=Camera.main;cam.nearClipPlane=.055f;
+        if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
+            splashes=new Splashes();
         GameObject.Find("Platform")?.SetActive(false);
         court=new Court(new Color32(255,97,41,255),new Color32(36,90,255,255));
         field=court.field;
         audioBank=new Chirps(transform);Boot();
-        if(RunCheck.Arg("-jdRound")!=null) {page=Page.Play;StartRound();}
+        if(RunCheck.Arg("-jdRound")!=null && RunCheck.Arg("-jdReview")==null) {page=Page.Play;mapIndex=int.Parse(RunCheck.Arg("-jdMap","0"));StartRound();}
         else page=Page.Title;
         QualitySettings.vSyncCount=0;Application.targetFrameRate=120;
         Cursor.lockState=CursorLockMode.None;
     }
     Pilot AddPilot(int id,int team) {
-        var p=new Pilot(id,team,court.root.transform,ColorOf(team),cfg);
+        var p=new Pilot(id,team,court.root.transform,ColorOf(team),cfg,link?.seats[id]?.look??(id==0?prefs.look:id*3));
         crew.Add(p);return p;
     }
     void Update() {
@@ -50,7 +53,12 @@ public partial class Drift : MonoBehaviour {
             cam.transform.SetPositionAndRotation(new Vector3(0,12,-22),Quaternion.Euler(30,9,0));
             cam.fieldOfView=58;
         }
-        field.Flush();
+        if(!InMatch) Present();
+        Stage();field.Flush();ScoreMusic();
+        if(splashes!=null && InMatch && phase==Phase.Live) {
+            foreach(var p in crew) splashes.Step(p,dt,audioBank);
+            splashes.Render(dt);
+        }
         bool active=Playing && !debugPanel;
         Cursor.lockState=active?CursorLockMode.Locked:CursorLockMode.None;
         ui.Begin();
@@ -58,9 +66,9 @@ public partial class Drift : MonoBehaviour {
         Menus();
         ui.End();
     }
-    void OnDestroy() {controls.gyro.Dispose();if(chart) Destroy(chart);audioBank?.Dispose();court?.Dispose();Cursor.lockState=CursorLockMode.None;}
+    void OnDestroy() {splashes?.Dispose();controls.gyro.Dispose();if(chart) Destroy(chart);if(sky) Destroy(sky);if(allyEcho) Destroy(allyEcho);audioBank?.Dispose();court?.Dispose();Cursor.lockState=CursorLockMode.None;}
     void OnGUI() {
-        GUI.Label(new Rect(10,10,150,32),$"{fps:F0} fps   F3");
+        if(page==Page.Play && phase==Phase.Live) GUI.Label(new Rect(12,12,145,32),Online?$"{fps:F0} fps":$"{fps:F0} fps   F3");
         if (!debugPanel || Online || page!=Page.Play) return;
         GUILayout.BeginArea(new Rect(10,50,200,260),"Workshop",GUI.skin.window);
         infinite=GUILayout.Toggle(infinite,"Infinite pigment");

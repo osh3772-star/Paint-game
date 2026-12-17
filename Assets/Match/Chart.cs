@@ -79,6 +79,14 @@ public partial class Drift {
         p.root.position=Vector3.Lerp(p.from,p.to,t)+Vector3.up*(cfg.flyHeight*4*t*(1-t));
         if(p.flight==0) {p.Warp(p.to);p.correct=true;p.lastPoint=p.Pos;p.lastMove=Time.realtimeSinceStartup;}
     }
+    Material allyEcho;
+    void Ally(Pilot ally) {
+        if(ally.art==null || !Physics.Linecast(cam.transform.position,ally.Eye,1)) return;
+        if(!allyEcho) allyEcho=new Material(Resources.Load<Shader>("Echo"));
+        Color c=ColorOf(ally.team);c.a=.52f;allyEcho.SetColor("_Tint",c);
+        var pars=new RenderParams(allyEcho){camera=cam,receiveShadows=false,shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off};
+        ally.art.Outline(pars);
+    }
     void TeamOverlay() {
         foreach(var q in crew) {
             if(q.left || !q.Alive) continue;
@@ -86,7 +94,7 @@ public partial class Drift {
             if(q.team!=me.team) continue;
             if(q!=me && !q.Hidden) {
                 Tag(q.Pos+Vector3.up*2.06f,q.name,Paper,16);
-                if(Physics.Linecast(cam.transform.position,q.Eye,1)) Tag(q.Eye,"♟",ColorOf(q.team),34);
+                Ally(q);
             }
             if(q.signalTime>0) Tag(q.Pos+Vector3.up*2.56f,q.signal==1?L("이쪽!","Here!"):L("좋아!","Nice!"),Lime,21);
         }
@@ -94,12 +102,22 @@ public partial class Drift {
     void Tag(Vector3 point,string text,Color color,int size) {
         var v=cam.WorldToViewportPoint(point);
         if(v.z<=.2f || v.x<0 || v.x>1 || v.y<0 || v.y>1) return;
-        float x=640+(v.x-.5f)*Mathf.Sqrt(1280*720*cam.aspect);
-        float y=360-(v.y-.5f)*Mathf.Sqrt(1280*720/cam.aspect);
+        float x=640+(v.x-.5f)*Mathf.Max(1280,720*cam.aspect);
+        float y=360-(v.y-.5f)*Mathf.Max(720,1280/cam.aspect);
         ui.Label(x-75,y-16,150,36,text,size,Navy);
         ui.Label(x-75,y-18,150,36,text,size,color);
     }
     void FollowView(float dt) {
+        if(phase==Phase.Score) {Podium(dt);return;}
+        if(phase==Phase.Countdown) {
+            foreach(var p in crew) p.Show(dt);
+            if(remaining>1.64f) {
+                Vector3 center=new Vector3(0,1.05f,(me.team==1?-1:1)*cfg.spawnZ);
+                var eye=center+me.Facing*new Vector3(.2f,.6f,4.5f+remaining*.28f);
+                cam.transform.SetPositionAndRotation(eye,Quaternion.LookRotation(center-eye));cam.fieldOfView=48;
+                return;
+            }
+        }
         Pilot watch=me;
         if(!me.Alive && me.killer>=0) {
             var last=FindPilot(me.killer);

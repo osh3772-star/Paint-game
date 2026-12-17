@@ -34,7 +34,8 @@ public class Pilot {
     public float[] recent=new float[8];
     public bool Alive=>dead<=0;
     public bool firing;
-    public Pilot(int seat,int t,Transform parent,Color color,Rules rules) {
+    public Pico art;
+    public Pilot(int seat,int t,Transform parent,Color color,Rules rules,int style=0) {
         id=seat;team=t;name="P"+(id+1);
         root=new GameObject(name).transform;
         root.SetParent(parent,false);
@@ -43,18 +44,8 @@ public class Pilot {
         body.height=1.62f;body.center=Vector3.up*.81f;body.radius=.35f;
         body.skinWidth=.035f;body.stepOffset=.32f;body.slopeLimit=49;
         tank=rules.capacity;
-        walker=Model(PrimitiveType.Capsule,root,new Vector3(.72f,.81f,.72f),color);
-        drop=Model(PrimitiveType.Sphere,root,new Vector3(.78f,.39f,1.04f),color);
-        drop.gameObject.SetActive(false);
-    }
-    static Transform Model(PrimitiveType type,Transform root,Vector3 scale,Color tint) {
-        var g=GameObject.CreatePrimitive(type);
-        g.GetComponent<Collider>().enabled=false;
-        g.transform.SetParent(root,false);
-        g.transform.localScale=scale;
-        g.transform.localPosition=Vector3.up*(type==PrimitiveType.Sphere?.2f:.81f);
-        g.GetComponent<Renderer>().sharedMaterial=Coat.Get(tint);
-        return g.transform;
+        if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
+            art=new Pico(this,color,style);
     }
     public void Warp(Vector3 p) {
         body.enabled=false;root.position=p;body.enabled=true;
@@ -62,11 +53,10 @@ public class Pilot {
     }
     public void Show(float dt) {
         root.rotation=Facing;
+        if(art==null) return;
         walker.gameObject.SetActive(!Diving);
         drop.gameObject.SetActive(Diving);
-        var scale=Hidden?.04f:form==Form.Flow?.56f:1;
-        drop.localScale=Vector3.Lerp(drop.localScale,new Vector3(.78f,.39f,1.04f)*scale,1-Mathf.Exp(-18*dt));
-        drop.localRotation=Quaternion.Euler(form==Form.Climb?-85:0,0,0);
+        art.Animate(dt);
     }
     public void Move(Orders input,InkField field,Rules r,float dt) {
         yaw+=input.look.x;

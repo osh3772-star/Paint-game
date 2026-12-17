@@ -49,7 +49,7 @@ public partial class Drift {
         if(p.tank<kit.cost) return;
         p.cooldown=kit.period;
         if(!(p==me && infinite)) p.tank-=kit.cost;
-        p.shot++;
+        p.shot++;p.tip=p.Pos+p.Facing*new Vector3(.2f,.52f,1.3f);
         audioBank.Play(Cue.Spray,p.Pos,p==me?.9f:.46f);
         if(kit.kind==1) {
             bool swing=!p.held;
@@ -153,10 +153,8 @@ public partial class Drift {
         }
     }
     void BloomView(Pilot p,Vector3 point,float delay,bool high,float radius) {
-        var g=GameObject.CreatePrimitive(PrimitiveType.Sphere);
-        g.GetComponent<Collider>().enabled=false;
-        g.GetComponent<Renderer>().sharedMaterial=Coat.Get(ColorOf(p.team));
-        g.transform.SetParent(court.root.transform);
+        if(splashes==null) return;
+        var g=Pico.Model(high?"WPN_Shower_A":"WPN_Seed_A",court.root.transform,ColorOf(p.team)).gameObject;
         var marker=g.AddComponent<Marker>();
         marker.Begin(high?point+Vector3.up*10:p.Eye,point,delay,high,radius);
     }

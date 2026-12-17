@@ -16,7 +16,7 @@ public sealed class FrameGrab : MonoBehaviour {
         source.targetTexture=output;
         source.enabled=false;
         foreach(var c in FindObjectsByType<Canvas>(FindObjectsSortMode.None)) if(c.isRootCanvas) {
-            c.renderMode=RenderMode.ScreenSpaceCamera;c.worldCamera=source;c.planeDistance=.25f;
+            c.renderMode=RenderMode.ScreenSpaceCamera;c.worldCamera=source;c.planeDistance=.16f;
         }
     }
     public void Grab(string file) {wait=6;path=file;saving=true;}

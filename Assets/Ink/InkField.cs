@@ -30,6 +30,7 @@ public sealed class InkField : IDisposable {
     public readonly byte[] cells=new byte[Size*Size];
     readonly Texture2D atlas;
     readonly Material material;
+    Texture2D contact;
     public Color a,b;
     int left=2,row=2,rowHeight;
     bool dirty;
@@ -53,12 +54,15 @@ public sealed class InkField : IDisposable {
             else UnityEngine.Object.DestroyImmediate(item);
         }
         foreach(var m in meshes) Release(m);
-        Release(material);Release(atlas);
+        Release(material);Release(atlas);if(contact) Release(contact);
     }
     public void Clear() {
         for(int i=0;i<cells.Length;i++) if(cells[i]!=255) cells[i]=0;
         count[1]=count[2]=0;
-        atlas.GetRawTextureData<ushort>().CopyFrom(new ushort[cells.Length]);
+        if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null) {
+            var pixels=atlas.GetRawTextureData<ushort>();
+            for(int i=0;i<pixels.Length;i++) pixels[i]=0;
+        }
         dirty=true;
     }
     public void Flush() {
@@ -106,7 +110,28 @@ public sealed class InkField : IDisposable {
         box.gameObject.AddComponent<MeshFilter>().sharedMesh=m;
         box.gameObject.AddComponent<MeshRenderer>().sharedMaterial=material;
     }
+    // Static court shadow. Only the art shader samples it, never the paint classifier.
+    void BakeContact(List<Bounds> blockers) {
+        const int density=9,w=36*density,h=54*density;
+        var texels=new byte[w*h];
+        foreach(var box in blockers) {
+            var min=box.min;var max=box.max;
+            int x0=Mathf.Max(0,(int)((min.x+17)*density)),x1=Mathf.Min(w,(int)((max.x+20)*density));
+            int y0=Mathf.Max(0,(int)((min.z+25)*density)),y1=Mathf.Min(h,(int)((max.z+28)*density));
+            for(int y=y0;y<y1;y++) for(int x=x0;x<x1;x++) {
+                float u=(x+.5f)/density-18,v=(y+.5f)/density-27;
+                float dx=Mathf.Max(0,Mathf.Max(min.x-u,u-max.x)),dy=Mathf.Max(0,Mathf.Max(min.z-v,v-max.z));
+                float ao=Mathf.Clamp01(1-Mathf.Sqrt(dx*dx+dy*dy)*1.6f);
+                float projected=Mathf.Max(Mathf.Max(min.x-u+.9f,u-max.x-.9f),Mathf.Max(min.z-v-.46f,v-max.z+.46f));
+                float shadow=Mathf.Clamp01(.5f-projected*4.5f);
+                texels[y*w+x]=(byte)Mathf.Max(texels[y*w+x],Mathf.RoundToInt(147*ao*ao+108*shadow));
+            }
+        }
+        contact=new Texture2D(w,h,TextureFormat.R8,false,true){wrapMode=TextureWrapMode.Clamp};
+        contact.SetPixelData(texels,0);contact.Apply(false,true);material.SetTexture("_Contact",contact);
+    }
     public void Seal(List<Bounds> occluded) {
+        if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null) BakeContact(occluded);
         count[0]=0;
         foreach(var f in faces) {
             if(!f.scores) continue;

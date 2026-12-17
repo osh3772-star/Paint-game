@@ -14,17 +14,31 @@ public partial class Drift {
                 Row(L("입장하기","Enter"),()=>{prefs.nick=nick;Save();Go(Page.Main);});
                 break;
             case Page.Main:
-                Panel(L("플레이","Play"));
+                Panel(L("플레이","Play"),66,54,520,46,10);
                 Row(L("방 만들기","Host a room"),()=>{localRoom=false;pwd="";Go(Page.Setup);});
                 Row(L("코드로 참가","Join by code"),()=>{localRoom=false;targetId=null;pwd="";Go(Page.Join);});
                 Row(L("공개 방 찾기","Browse rooms"),Browse);
-                Row(L("연습장","Practice"),()=>StartPractice());
-                Row(L("장비","Kits"),()=>Choose(Page.Kit),cfg.kits[prefs.kit].title);
+                Row(L("연습장","Practice"),StartPractice);
+                Row(L("혼자 대전","Solo match"),()=>Go(Page.Solo),"4  vs  4");
+                Row(L("장비","Kits"),()=>Choose(Page.Kit),L(cfg.kits[prefs.kit].title,cfg.kits[prefs.kit].en));
                 Row(L("꾸미기","Style"),()=>Choose(Page.Style));
                 Row(L("설정","Options"),OpenSettings);
                 Row(L("닉네임","Name"),()=>Edit(L("닉네임","Name"),nick,12,v=>{if(v.Length>0) {prefs.nick=nick=v;Save();}}),nick);
                 Row(L("게임 종료","Exit"),()=>Application.Quit());
-                ui.Label(720,585,475,44,signIn?.IsFaulted==true?"OFFLINE":signIn?.IsCompletedSuccessfully==true?"ONLINE  /  "+nick:"JELLY DRIFT",23,Paper,MiddleRight);
+                ui.Box(771,625,393,49,Glass);
+                ui.Label(776,627,383,44,signIn?.IsFaulted==true?"OFFLINE":signIn?.IsCompletedSuccessfully==true?"ONLINE  /  "+nick:"JELLY DRIFT",19,Paper);
+                break;
+            case Page.Solo:
+                Panel(L("혼자 대전","Solo match"));
+                Row(L("경기 시작","Start match"),()=>{
+                    cfg.duration=minutes*60;
+                    practice=soloTest=false;
+                    curtain.Go(LocalGame);
+                });
+                RulesRows();
+                Row(L("장비","Kits"),()=>Choose(Page.Kit),L(cfg.kits[prefs.kit].title,cfg.kits[prefs.kit].en));
+                ui.Box(94,531,463,96,Slate);
+                ui.Label(102,537,447,78,L("움직이는 상대와 함께하는 4 대 4 연습 경기\n가장 넓게 칠한 팀이 승리합니다.","A 4 vs 4 scrimmage with moving dummies.\nCover the most ground to win."),18,Paper);
                 break;
             case Page.Setup:
                 Panel(L("방 만들기","New room"));
@@ -65,12 +79,14 @@ public partial class Drift {
                 Row(L("돌아가기","Back"),Back);
                 break;
             case Page.Play:
-                if(Online) ui.Label(950,24,296,38,$"{link.Rtt} ms    {link.kbps/1024f:0.0} KB/s",17,Paper);
+                if(Online && phase==Phase.Live) ConnectionMeter();
                 if(phase==Phase.Score) {
                     if(Host || !Online) {
-                        if(Tile(0,410,593,460,58,Online?L("대기실로","Return to room"):L("다시 플레이","Rematch"),21))
-                            action=()=>{if(Host) LobbyAgain();else LocalGame();};
-                    } else ui.Label(350,593,580,58,L("방장이 다음 경기를 준비 중입니다.","Waiting for the host"),21,Paper);
+                        optionsLast=2;
+                        if(Tile(0,396,591,512,60,Online?L("대기실로","Return to room"):L("다시 플레이","Rematch"),21))
+                            action=()=>{if(Host) LobbyAgain();else curtain.Go(LocalGame);};
+                        if(Tile(1,924,591,304,60,L("나가기","Leave"),21)) action=()=>Leave();
+                    } else {ui.Box(396,591,832,60,Glass);ui.Label(397,591,830,60,L("방장이 다음 경기를 준비 중입니다.    ESC · B  나가기","Waiting for the host.    ESC · B  Leave"),20,Paper);}
                 }
                 return;
             case Page.Pause:
@@ -93,7 +109,20 @@ public partial class Drift {
                 ui.Box(390,305,500,110,Glass);ui.Label(390,305,500,110,Shown==Page.Sync?L("경기장 준비 중","Loading arena"):L("연결 중","Connecting"),28,Lime);
                 break;
         }
-        if(Shown!=Page.Title) ui.Label(65,669,1150,40,L("방향키  이동      ENTER  선택      ESC  뒤로","ARROWS  Move      ENTER  Select      ESC  Back"),16,Paper,MiddleLeft);
+        if(Shown!=Page.Title) {
+            ui.Box(64,672,524,38,Navy);
+            ui.Label(71,671,510,37,Gamepad.current!=null?L("십자키  이동       A  선택       B  뒤로","D-PAD  Move       A  Select       B  Back"):
+                L("방향키  이동      ENTER  선택      ESC  뒤로","ARROWS  Move      ENTER  Select      ESC  Back"),16,Paper);
+        }
+    }
+    void ConnectionMeter() {
+        int ping=(int)link.Rtt;
+        ui.Box(999,24,244,47,Glass);
+        for(int i=0;i<4;i++) {
+            int h=7+5*i;
+            ui.Box(1013+i*7,58-h,5,h,(ping>225?1:ping>150?2:ping>80?3:4)>i?(ping<=150?Lime:field.a):Slate);
+        }
+        ui.Label(1046,24,188,47,$"{ping} ms    {link.kbps/1024f:0.0} KB/s",16,Paper);
     }
     void Title() {
         float t=Time.unscaledTime;
@@ -103,17 +132,39 @@ public partial class Drift {
             var f=field.faces[0];
             field.Splat(f,f.Point(f.w*(.5f+.32f*Mathf.Sin(t*.9f)),f.h*(.5f+.26f*Mathf.Cos(t*1.8f))),1+(k/22)%2,2.3f);
         }
-        ui.Box(85,146,580,377,Glass);
-        ui.Label(115,173,500,55,"04   /   COLOR RUSH",23,Lime,MiddleLeft);
-        ui.Label(112,218,510,186,"JELLY\nDRIFT",90,Paper,MiddleLeft);
-        ui.Label(116,432,500,50,L("아무 키나 눌러 시작","PRESS ANY KEY"),25,Lime,MiddleLeft);
+        float bob=Mathf.Sin(t*2.6f)*5;
+        ui.Circle(293,336,252,Glass);
+        for(int j=0;j<14;j++) {
+            float a=j*2.14f;
+            float r=250+22*Mathf.Sin(j+3.5f*t);
+            float rad=9+(1+Mathf.Sin(j*1.7f+t*3))*13;
+            ui.Circle(300+Mathf.Cos(a)*r,336+Mathf.Sin(a)*r,rad,j%4==0?Lime:Navy);
+        }
+        ui.Circle(505,441,73,field.a);
+        ui.Circle(83,283,65,field.b);
+        ui.Stamp(61,127+bob,466,64,"COLOR   RUSH",24,Lime,8);
+        string[] words={"JELLY","DRIFT"};
+        for(int i=0;i<2;i++) {
+            float x=45+27*i,y=182+i*117+bob;
+            for(int j=0;j<12;j++) {
+                float angle=j*Mathf.PI/6;
+                ui.Stamp(x+Mathf.Cos(angle)*8,y+Mathf.Sin(angle)*8+4,520,155,words[i],132,Navy,8);
+            }
+            ui.Stamp(x,y+6,520,155,words[i],132,i==0?field.b:field.a,8);
+            ui.Stamp(x,y,520,155,words[i],132,i==0?Paper:Lime,8);
+        }
+        ui.Box(107,527,395,69,Navy);
+        ui.Box(107,521+bob*.28f,395,66,Lime);
+        ui.Label(108,521+bob*.28f,392,66,L("아무 키나 눌러 시작","PRESS ANY KEY"),23,Navy);
+        ui.Box(180,636,248,38,Navy);
+        ui.Label(84,635,440,40,"JELLY DRIFT    /    "+Application.version,15,Paper);
         if(Keyboard.current?.anyKey.wasPressedThisFrame==true || accept || clicked ||
             Gamepad.current?.startButton.wasPressedThisFrame==true) action=()=>Go(string.IsNullOrEmpty(prefs.nick)?Page.Name:Page.Main);
     }
     int titleStroke=-1;
     void Password()=>Row(L("비밀번호","Password"),()=>Edit(L("비밀번호","Password"),pwd,64,v=>pwd=v),pwd.Length==0?L("없음","None"):"••••••••");
     void RulesRows() {
-        Row(L("경기 방식","Rules"),()=>{},ModeName);
+        Row(L("경기 방식","Rules"),null,ModeName);
         Choice(L("경기장","Map"),MapName(mapIndex),d=>{mapIndex=1-mapIndex;UpdateRules();});
         Choice(L("제한 시간","Minutes"),minutes+L("분"," min"),d=>{minutes=1+Wrap(minutes-1+d,5);UpdateRules();});
         Choice(L("색 조합","Colors"),PaletteName(accent),d=>{accent=Wrap(accent+d,5);UpdateRules();});
@@ -142,7 +193,7 @@ public partial class Drift {
         if(Host) Row(Startable()?L("경기 시작","Start"):L("상대와 준비를 기다리는 중","Waiting for players"),()=>{if(Startable()) BeginMatch();});
         else if(mine.team>0) Row(mine.ready?L("준비 취소","Unready"):L("준비 완료","Ready"),()=>link.Write(Op.Ready,w=>w.Write(!mine.ready)));
         Choice(L("팀 선택","Team"),mine.team==0?L("관전","Watch"):mine.team==1?"A":"B",d=>UpdateSeat(Host?3-mine.team:Wrap(mine.team+d,3)));
-        Row(L("장비","Kit"),()=>Choose(Page.Kit),cfg.kits[prefs.kit].title);
+        Row(L("장비","Kit"),()=>Choose(Page.Kit),L(cfg.kits[prefs.kit].title,cfg.kits[prefs.kit].en));
         Row(L("꾸미기","Style"),()=>Choose(Page.Style));
         if(Host) {
             Row(L("팀 섞기","Shuffle teams"),Shuffle);

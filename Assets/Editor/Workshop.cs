@@ -47,6 +47,18 @@ public static class Workshop {
         AssetDatabase.SaveAssets();
         Debug.Log($"DRIFT {GraphicsSettings.currentRenderPipeline.name} tier {QualitySettings.GetQualityLevel()} post FX {volume.sharedProfile.name}");
     }
+    public static void Icon()=>Badge.Make();
+    public static void Models() {
+        foreach(var guid in AssetDatabase.FindAssets("t:Model",new[]{"Assets/Resources/Studio"})) {
+            var path=AssetDatabase.GUIDToAssetPath(guid);
+            var obj=AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            Debug.Log($"DRIFT {obj.name} scale {obj.transform.localScale} angles {obj.transform.eulerAngles}");
+            foreach(var m in obj.GetComponentsInChildren<MeshRenderer>()) {
+                var mesh=m.GetComponent<MeshFilter>().sharedMesh;
+                Debug.Log($"DRIFT {m.name} pivot {m.transform.position} bounds {m.bounds.center} {m.bounds.size} mats {string.Join(",",System.Array.ConvertAll(m.sharedMaterials,v=>v?v.name:"?"))} colors {mesh.colors.Length}");
+            }
+        }
+    }
     public static void Probe() {
         EditorSceneManager.OpenScene(Main);
         EditorApplication.EnterPlaymode();

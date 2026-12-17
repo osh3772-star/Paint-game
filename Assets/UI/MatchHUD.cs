@@ -1,67 +1,174 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+
 public partial class Drift {
+    // Two independent tracks leave unpainted ground visible between them.
+    void AreaBar(float x,float y,float w,float h,float progress=1) {
+        ui.Box(x,y,w,h,Slate);
+        float a=field.Percent(1)*w*.01f*progress,b=field.Percent(2)*w*.01f*progress;
+        if(a>.1f) ui.Box(x,y,a,h,field.a);
+        if(b>.1f) ui.Box(x+w-b,y,b,h,field.b);
+    }
     void DrawHUD() {
         if(phase==Phase.Score) {Results();return;}
+        if(phase==Phase.End) {
+            float r=Mathf.SmoothStep(0,1,(1.55f-remaining)*1.35f);
+            ui.Box(300,221,680,265,Glass);
+            ui.Stamp(302,237,676,102,"TIME UP!",70,Lime,4);
+            AreaBar(345,395,590,18,r);
+            ui.Label(354,333,572,57,$"{field.Percent(1)*r:0.00}%      /      {field.Percent(2)*r:0.00}%",32,Paper);
+            ui.Label(345,419,590,51,MapName(mapIndex),19,Soft);
+            return;
+        }
+        if(phase==Phase.Countdown && remaining>1.64f) {Lineup();return;}
         if(opened && me.Alive && phase==Phase.Live) {MapPanel();return;}
         TeamOverlay();
-        ui.Box(978,623,250,57,Navy);
-        ui.Box(989,661,228*me.meter,9,Lime);
-        ui.Label(978,623,250,38,me.meter>=1?L("Q   소나기 준비","Q   READY"):$"SP    {me.meter*100:F0}%",19,Paper);
-        if(me.charge>0) ui.Box(596,395,88*me.charge,6,Lime);
-        float t=phase==Phase.Live?remaining:phase==Phase.Countdown?cfg.duration:0;
-        ui.Box(532,14,216,68,Navy);
-        ui.Label(532,13,216,49,practice?L("연습","PRACTICE"):$"{(int)t/60}:{(int)t%60:00}",36,t<=10?Lime:Color.white);
-        ui.Label(532,53,216,24,$"{field.Percent(1):0.00}%   /   {field.Percent(2):0.00}%",16,Color.white);
+        DrawClock();
+        if(Spectating) {
+            ui.Box(422,618,436,58,Glass);
+            ui.Label(428,618,424,58,L("관전 중  /  ","Watching  /  ")+me.name,22,Paper);
+        } else {
+            Tanks();
+            if(me.Alive) Reticle();
+            if(me.hp<100) {
+                Color c=ColorOf(3-me.team);c.a=.65f;
+                float w=(100-me.hp)*.16f+4;
+                ui.Box(0,0,w,720,c);ui.Box(1280-w,0,w,720,c);ui.Box(0,0,1280,w,c);ui.Box(0,720-w,1280,w,c);
+            }
+        }
+        if(phase==Phase.Countdown) {
+            ui.Circle(640,166,55,Navy);
+            ui.Stamp(500,116,280,100,Mathf.CeilToInt(remaining).ToString(),64,Lime,5);
+        } else if(!me.Alive) {
+            var last=FindPilot(me.killer);
+            ui.Box(421,110,438,114,Glass);
+            ui.Label(431,122,418,36,last!=null?L("상대  /  ","Tagged by  /  ")+last.name:L("경기장 이탈","Out of bounds"),18,Soft);
+            ui.Label(431,157,418,54,L("복귀까지  ","Respawn in  ")+me.dead.ToString("0.0"),29,Lime);
+        } else if(noticeTime>0) {
+            ui.Box(448,110,384,64,Navy);
+            ui.Label(448,110,384,64,notice,30,Lime);
+        }
+        if(practice) {
+            ui.Box(434,632,412,48,Glass);
+            ui.Label(434,632,412,48,L("연습장   /   ESC · START  장비 변경","Practice   /   ESC · START  Switch kit"),17,Paper);
+        }
+    }
+    void Reticle() {
+        bool hit=me.hit>0;
+        float r=14+(hit?6:0)+me.charge*4;
+        for(int i=0;i<4;i++) {
+            float a=i*Mathf.PI*.5f+(hit?Mathf.PI*.25f:0);
+            float x=640+Mathf.Cos(a)*r,y=360+Mathf.Sin(a)*r;
+            var g=ui.Box(x-6,y-2.6f,12,5.2f,Navy);g.rectTransform.localRotation=Quaternion.Euler(0,0,-a*Mathf.Rad2Deg);
+            var h=ui.Box(x-4.5f,y-1.25f,9,2.5f,hit?Lime:Paper);h.rectTransform.localRotation=g.rectTransform.localRotation;
+        }
+        ui.Circle(640,360,4,Navy);ui.Circle(640,360,2.5f,hit?Lime:Paper);
+        if(me.charge>0) {ui.Box(593,395,94,8,Navy);ui.Box(596,397,88*me.charge,4,Lime);}
+    }
+    void DrawClock() {
+        int t=Mathf.CeilToInt(phase==Phase.Live?remaining:cfg.duration);
+        bool rush=!practice && t<=10;
+        ui.Box(533,15,214,78,Navy);
+        ui.Stamp(534,13,212,51,practice?"LAB":$"{t/60}:{t%60:00}",36,rush?Lime:Paper);
+        ui.Label(538,58,204,24,$"{field.Percent(1):0.0}%   /   {field.Percent(2):0.0}%",16,Soft);
+        AreaBar(555,84,170,4);
+        int a=0,b=0;
         foreach(var p in crew) {
-            int x=p.team==1?360+(p.id/2)*41:884-(p.id/2)*41;
-            ui.Box(x,21,33,33,Navy);
-            ui.Box(x+4,25,25,25,p.Alive && !p.left?ColorOf(p.team):Color.grey);
-            ui.Label(x,21,33,33,p.Alive?(p==me?"P":""):"×",18,Color.white);
+            int x=p.team==1?501-(a++)*47:779+(b++)*47;
+            bool alive=p.Alive && !p.left;
+            if(p==me && !Spectating) ui.Circle(x,45,23,Lime);
+            ui.Circle(x,45,21,Navy);
+            ui.Circle(x,45,16,alive?ColorOf(p.team):Slate);
+            if(alive) {
+                ui.Box(x-11,40,22,10,Navy);
+                ui.Circle(x-11,45,5,Navy);ui.Circle(x+11,45,5,Navy);
+                ui.Circle(x-5,45,2.4f,Paper);ui.Circle(x+5,45,2.4f,Paper);
+            } else ui.Label(x-15,28,30,33,p.left?"–":"×",23,Soft);
         }
-        ui.Label(600,320,80,80,me.hit>0?"×":"+",me.hit>0?57:36,me.hit>0?Lime:Navy);
-        if(me.hp<100) {
-            Color c=ColorOf(3-me.team);c.a=.7f;
-            float w=(100-me.hp)*.18f+3;
-            ui.Box(0,0,w,720,c);ui.Box(1280-w,0,w,720,c);ui.Box(0,0,1280,w,c);ui.Box(0,720-w,1280,w,c);
+    }
+    void Tanks() {
+        bool low=me.tank<cfg.kits[me.kit].cost;
+        bool ready=me.meter>=1;
+        ui.Box(42,604,263,82,Navy);
+        ui.Label(60,608,105,37,"INK  "+Mathf.FloorToInt(me.tank),19,low?Lime:Paper,TextAnchor.MiddleLeft);
+        ui.Label(166,608,119,37,$"{me.hp:0} HP",18,Soft,TextAnchor.MiddleRight);
+        ui.Box(60,647,225,17,Slate);
+        ui.Box(60,647,225*Mathf.Clamp01(me.tank/cfg.capacity),17,ColorOf(me.team));
+        float seed=60+225*cfg.seedCost/cfg.capacity;
+        ui.Box(seed,644,3,23,Paper);
+        ui.Box(60,672,225*Mathf.Clamp01(me.hp/100),4,Lime);
+        if(low && me.Alive) {
+            ui.Box(461,438,358,52,Navy);
+            ui.Label(461,438,358,52,L("잉크 부족   /   아군 색에 잠수","Low ink   /   Dive in your color"),20,Lime);
         }
-        ui.Box(44,623,244,57,Navy);
-        ui.Box(53,661,226*me.tank/cfg.capacity,9,ColorOf(me.team));
-        ui.Label(52,623,220,36,me.tank<cfg.kits[me.kit].cost?"잉크 부족  /  잠수":$"INK    {me.tank:F0}    /    {me.hp:F0} HP",19,Color.white);
-        if(phase==Phase.Countdown || phase==Phase.End || !me.Alive || noticeTime>0) {
-            string msg=phase==Phase.Countdown?Mathf.CeilToInt(remaining).ToString():phase==Phase.End?"TIME UP":!me.Alive?$"복귀까지  {me.dead:0.0}":notice;
-            ui.Box(422,130,436,70,Navy);ui.Label(422,130,436,70,msg,36,Lime);
+        ui.Box(975,604,263,82,ready?Lime:Navy);
+        string key=Gamepad.current!=null?"R3":prefs.bindings[3].ToUpperInvariant();
+        ui.Label(992,609,229,39,ready?key+L("  소나기 준비","  DOWNPOUR"):$"SP    {me.meter*100:F0}%",20,ready?Navy:Paper);
+        for(int i=0;i<10;i++) {
+            float x=993+i*23;
+            ui.Box(x,650,19,16,Slate);
+            float level=Mathf.Clamp01(me.meter*10-i);
+            if(level>0) ui.Box(x,650,19*level,16,ready?Navy:Lime);
         }
+    }
+    void Lineup() {
+        ui.Box(406,45,468,82,Glass);
+        ui.Label(416,50,448,31,ModeName+"    /    "+(cfg.duration/60).ToString("0")+L("분"," min"),17,Soft);
+        ui.Label(416,79,448,42,MapName(mapIndex),26,Paper);
+        ui.Circle(640,203,51,Navy);
+        ui.Stamp(518,155,244,94,Mathf.CeilToInt(remaining).ToString(),57,Lime,6);
+        for(int i=0;i<2;i++) {
+            float x=i==0?79:650;
+            int idx=0,count=0;
+            foreach(var p in crew) if(p.team==i+1) count++;
+            ui.Box(x,552,551,95,Navy);ui.Box(x+14,564,523,6,ColorOf(i+1));
+            ui.Label(x+14,575,523,26,"TEAM  "+(i==0?"A":"B"),16,Soft);
+            float width=523f/Mathf.Max(1,count);
+            foreach(var p in crew) if(p.team==i+1) {
+                var name=ui.Label(x+14+width*idx++,599,width,36,p.name,19,p==me?Lime:Paper);
+                Fit(name,12);
+            }
+        }
+    }
+    static void Fit(UnityEngine.UI.Text text,int min) {
+        text.horizontalOverflow=HorizontalWrapMode.Wrap;
+        text.resizeTextForBestFit=true;
+        text.resizeTextMinSize=min;text.resizeTextMaxSize=text.fontSize;
     }
     void Results() {
         int lead=field.count[me.team]-field.count[3-me.team];
-        ui.Box(76,54,1128,526,Glass);
-        string win=lead==0?L("무승부","Draw"):lead>0?L("승리","Victory"):L("패배","Defeat");
-        ui.Label(112,74,530,72,win,49,Lime,TextAnchor.MiddleLeft);
-        ui.Label(642,80,515,60,$"{field.Percent(1):0.00}%    /    {field.Percent(2):0.00}%",38,Paper,TextAnchor.MiddleRight);
-        ui.Box(112,155,1056,15,Slate);
-        float a=field.Percent(1)*10.56f,b=field.Percent(2)*10.56f;
-        ui.Box(112,155,a,15,field.a);ui.Box(1168-b,155,b,15,field.b);
+        string win=lead==0?L("무승부","Draw"):Spectating?(field.count[1]>field.count[2]?"TEAM A":"TEAM B")+L(" 승리"," wins"):lead>0?L("승리","Victory"):L("패배","Defeat");
+        ui.Box(396,51,832,526,Glass);
+        ui.Label(425,71,354,70,win,44,Lime,TextAnchor.MiddleLeft);
+        ui.Stamp(769,80,425,56,$"{field.Percent(1):0.00}%    /    {field.Percent(2):0.00}%",29,Paper);
+        AreaBar(423,155,778,16);
         Pilot best=null;int merit=-1;
         foreach(var p in crew) {
             int score=p.points/144+30*p.outs+15*p.assists;
             if(!p.left && score>merit) {best=p;merit=score;}
         }
-        int[] rows=new int[3];
+        int rowsA=0,rowsB=0;
         for(int i=0;i<2;i++) {
-            float x=112+i*540;
-            ui.Label(x,195,516,41,i==0?"TEAM A":"TEAM B",20,Paper,TextAnchor.MiddleLeft);
-            ui.Label(x,195,502,41,L("칠 면적       처치     도움     특수","Area       KO      AST      SP"),16,Soft,TextAnchor.MiddleRight);
+            float x=423+i*396;
+            ui.Label(x,195,180,41,i==0?"TEAM A":"TEAM B",19,Paper,TextAnchor.MiddleLeft);
+            ui.Label(x+182,195,66,41,L("칠 ㎡","Area"),14,Soft);
+            ui.Label(x+248,195,44,41,L("처치","KO"),14,Soft);
+            ui.Label(x+292,195,44,41,L("도움","AST"),14,Soft);
+            ui.Label(x+336,195,44,41,L("특수","SP"),14,Soft);
         }
         foreach(var p in crew) {
-            float x=112+(p.team-1)*540,y=243+rows[p.team]++*72;
-            ui.Box(x,y,516,64,Slate);
-            ui.Box(x,y,7,64,ColorOf(p.team));
-            ui.Label(x+20,y,232,64,p.name,20,p==me?Lime:Paper,TextAnchor.MiddleLeft);
-            if(p==best || p.left) ui.Label(x+155,y,84,64,p.left?L("이탈","LEFT"):"MVP",15,Lime);
-            ui.Label(x+235,y,77,64,(p.points/144f).ToString("0.0"),19,Paper);
-            ui.Label(x+318,y,58,64,p.outs.ToString(),20,Paper);
-            ui.Label(x+383,y,58,64,p.assists.ToString(),20,Paper);
-            ui.Label(x+446,y,58,64,p.uses.ToString(),20,Paper);
+            float x=423+(p.team-1)*396,y=242+(p.team==1?rowsA++:rowsB++)*72;
+            ui.Box(x,y,382,64,Slate);ui.Box(x,y,7,64,ColorOf(p.team));
+            bool badge=p==best || p.left;
+            var name=ui.Label(x+15,y+(badge?4:12),160,41,p.name,18,p==me && !Spectating?Lime:Paper,TextAnchor.MiddleLeft);
+            Fit(name,12);
+            if(badge) ui.Label(x+16,y+37,145,18,p.left?L("이탈","LEFT"):"MVP",14,Lime,TextAnchor.MiddleLeft);
+            ui.Label(x+182,y,66,64,(p.points/144f).ToString("0.0"),17,Paper);
+            ui.Label(x+248,y,44,64,p.outs.ToString(),18,Paper);
+            ui.Label(x+292,y,44,64,p.assists.ToString(),18,Paper);
+            ui.Label(x+336,y,44,64,p.uses.ToString(),18,Paper);
         }
+        ui.Box(43,590,309,60,Navy);
+        ui.Label(52,590,291,60,MapName(mapIndex),21,Paper);
     }
 }

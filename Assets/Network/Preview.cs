@@ -113,7 +113,7 @@ public partial class Drift {
         p.body.height=h;p.body.center=Vector3.up*h*.5f;
     }
     void LobbyAgain() {
-        link.playing=false;page=Page.Room;overlay=Page.None;focus=0;forced=null;
+        DropPodium();link.playing=false;page=Page.Room;overlay=Page.None;focus=0;forced=null;
         foreach(var p in crew) p.root.gameObject.SetActive(false);
         if(Host) {
             foreach(var s in link.seats) if(s!=null) {

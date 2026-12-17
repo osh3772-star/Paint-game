@@ -4,7 +4,7 @@ using static UnityEngine.TextAnchor;
 public partial class Drift {
     bool practice;
     Pilot fitting;
-    int fitLook=-1,fitKit=-1;
+    int fitLook=-1,fitKit=-1,fitAccent=-1;
     void StartPractice() {
         curtain.Go(()=>{
             practice=soloTest=true;
@@ -67,16 +67,17 @@ public partial class Drift {
         TryOn();
     }
     void TryOn() {
-        if(fitting==null || fitLook!=prefs.look || fitKit!=prefs.kit) {
-            if(fitting!=null) Destroy(fitting.root.gameObject);
-            fitting=new Pilot(0,1,transform,Tint(1),cfg);
+        if(fitting==null || fitLook!=prefs.look || fitKit!=prefs.kit || fitAccent!=accent) {
+            fitAccent=accent;
+            if(fitting!=null) {fitting.root.gameObject.SetActive(false);Destroy(fitting.root.gameObject);}
+            fitting=new Pilot(0,1,transform,Tint(1),cfg,prefs.look);
             fitting.kit=fitKit=prefs.kit;fitLook=prefs.look;
             fitting.Warp(new Vector3(0,40,0));
             fitting.body.enabled=false;
         }
         fitting.root.gameObject.SetActive(true);
         fitting.yaw=153+angle;fitting.Show(Time.deltaTime);
-        cam.transform.SetPositionAndRotation(new Vector3(-.91f,41,-3.34f),Quaternion.Euler(3,0,0));
+        cam.transform.SetPositionAndRotation(Shown==Page.Kit?new Vector3(-1.3f,40.69f,-4.7f):new Vector3(-.91f,41,-3.34f),Quaternion.Euler(Shown==Page.Kit?5:3,0,0));
         cam.fieldOfView=40;
     }
     void Kits() {
@@ -89,12 +90,15 @@ public partial class Drift {
         }
         var kit=cfg.kits[prefs.kit];
         TryOn();
-        ui.Box(644,465,569,198,Glass);
-        ui.Label(672,478,490,40,L(kit.title,kit.en),26,Paper,MiddleLeft);
-        Meter(524,L("거리","Range"),kit.range/40);
-        Meter(556,L("연사","Rate"),.09f/kit.period);
-        Meter(588,L("면적","Paint"),kit.radius/2);
-        ui.Label(672,616,520,33,L("보조  젤리 씨앗     /     스페셜  소나기","Sub  Seed     /     Special  Downpour"),17,Soft,MiddleLeft);
+        ui.Box(644,457,569,208,Glass);
+        ui.Label(672,466,490,40,L(kit.title,kit.en),24,Paper,MiddleLeft);
+        string hint=kit.kind switch {1=>L("누르고 이동","Hold and roll"),2=>L("모은 뒤 놓기","Charge and release"),
+            3=>L("포물선","Arc"),4=>L("모은 뒤 연사","Charge for a volley"),5=>L("범위 확산","Area bursts"),_=>L("누르고 연속 칠","Hold to spray")};
+        ui.Label(878,468,285,37,hint,16,Lime,MiddleRight);
+        Meter(506,L("거리","Range"),kit.range/40);
+        Meter(534,L("연사","Rate"),.09f/kit.period);
+        Meter(562,L("면적","Paint"),kit.radius/2);
+        ui.Label(672,594,534,62,L("보조 · 젤리 씨앗    던진 자리에 잉크가 터집니다.\n특수 · 소나기    칠 게이지를 모아 넓게 뿌립니다.","Sub · Seed    Toss a seed to splash a patch.\nSP · Downpour    Fill the gauge to shower a wide area."),16,Soft,MiddleLeft);
     }
     void Meter(int y,string label,float ratio) {
         ui.Label(672,y,170,30,label,18,Paper,MiddleLeft);

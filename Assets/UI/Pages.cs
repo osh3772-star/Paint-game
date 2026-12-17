@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 using Unity.Services.Multiplayer;
 using static UnityEngine.TextAnchor;
 
-public enum Page {None,Title,Main,Connect,Room,Sync,Play,Name,Kit,Style,Setup,Join,Browse,Settings,Pause,Input,Message,Members}
+public enum Page {None,Title,Main,Connect,Room,Sync,Play,Name,Kit,Style,Setup,Join,Browse,Settings,Pause,Input,Message,Members,Solo}
 public partial class Drift {
     Page page,overlay,previous,settingsFrom,writingPage;
     Page Shown=>overlay==Page.None?page:overlay;
@@ -14,7 +14,7 @@ public partial class Drift {
     bool Playing=>InMatch && phase!=Phase.Score && overlay==Page.None;
     Preferences prefs;
     string nick="Pilot",join="",roomName="Drift Club",pwd="",problem="";
-    int focus,optionsLast,dir,tab,filter,member,entryFrame;
+    int focus,optionsLast,dir,tab,filter,entryFrame;
     bool accept,clicked,hidden=true,upper=true;
     int mapIndex,minutes=3,accent;
     bool localRoom;
@@ -54,6 +54,7 @@ public partial class Drift {
         if(!testing) prefs.Store();
     }
     void Go(Page to) {
+        Keyboard.current?.SetIMEEnabled(to==Page.Input);
         capture=-1;
         if(fitting!=null) fitting.root.gameObject.SetActive(false);
         if(InMatch && to!=Page.Main && to!=Page.Room && to!=Page.Play) overlay=to;
@@ -74,7 +75,7 @@ public partial class Drift {
         Probe(l);Go(Page.Room);
     }
     async void Leave(string reason=null) {
-        practice=soloTest=false;overlay=Page.None;page=Page.Connect;debugPanel=false;Time.timeScale=1;
+        DropPodium();practice=soloTest=false;overlay=Page.None;page=Page.Connect;debugPanel=false;Time.timeScale=1;
         foreach(var p in crew) p.root.gameObject.SetActive(false);
         field.onDab=null;
         if(link!=null) {var l=link;link=null;await l.Close();}
@@ -116,7 +117,6 @@ public partial class Drift {
         ui.Label(320,162,640,61,(prompt==L("비밀번호","Password")?new string('•',editing.Length):editing)+"_",26,Paper);
         focus=Wrap(focus+dir,41);
         for(int i=0;i<40;i++) {
-            int j=i;
             string token=(upper?letters:letters.ToLowerInvariant())[i].ToString();
             if(Tile(i,310+(i%10)*66,246+(i/10)*58,60,49,token==" "? "␣":token,20) && k?.enterKey.wasPressedThisFrame!=true)
                 action=()=>{if(editing.Length<maxLength) editing+=token;};
@@ -167,6 +167,7 @@ public partial class Drift {
             case Page.Settings:Save(true);Go(settingsFrom);return;
             case Page.Kit:case Page.Style:UpdateSeat();Go(previous);return;
             case Page.Name:Go(Page.Title);return;
+            case Page.Solo:accent=prefs.palette;field.Colors(Tint(1),Tint(2));Go(Page.Main);return;
             default:Go(Online?Page.Room:Page.Main);return;
         }
     }
@@ -182,8 +183,8 @@ public partial class Drift {
         var k=Keyboard.current;var pad=Gamepad.current;var m=Mouse.current;
         if(curtain.Busy) return;
         if(Curtain.Back && capture>=0) {capture=-1;return;}
-        if(Curtain.Back || pad?.startButton.wasPressedThisFrame==true && Shown is Page.Play or Page.Pause) {Back();return;}
-        float scale=Mathf.Sqrt(Screen.width*Screen.height/(1280f*720));
+        if(Curtain.Back && Shown!=Page.Title || pad?.startButton.wasPressedThisFrame==true && Shown is Page.Play or Page.Pause) {Back();return;}
+        float scale=Mathf.Min(Screen.width/1280f,Screen.height/720f);
         lastPointer=pointer;
         var raw=m?.position.ReadValue()??Vector2.zero;
         pointer=new Vector2((raw.x-Screen.width*.5f)/scale+640,360-(raw.y-Screen.height*.5f)/scale);
@@ -197,6 +198,8 @@ public partial class Drift {
         dir=change/2;
         if(Math.Abs(change)==1 && optionsLast>0) focus=Wrap(focus+change*(Shown==Page.Input?10:1),optionsLast);
         if(Shown==Page.Input) optionsLast=41;
+        else if(m!=null && optionsLast>1 && Mathf.Abs(m.scroll.ReadValue().y)>.1f)
+            focus=Mathf.Clamp(focus-(int)Mathf.Sign(m.scroll.ReadValue().y),0,optionsLast-1);
         if(change!=0) audioBank.Play(Cue.Button,null,.38f);
         action=null;
         DrawPage();

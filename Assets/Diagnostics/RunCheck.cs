@@ -2,8 +2,8 @@ using System;
 using System.Collections;
 using UnityEngine;
 public sealed class RunCheck : MonoBehaviour {
+    static readonly string[] args=Environment.GetCommandLineArgs();
     public static string Arg(string key,string fallback=null) {
-        var args=Environment.GetCommandLineArgs();
         int i=Array.IndexOf(args,key);
         return i>=0 && i+1<args.Length?args[i+1]:fallback;
     }
@@ -16,6 +16,9 @@ public sealed class RunCheck : MonoBehaviour {
         var g=FindFirstObjectByType<Drift>();
         var grab=gameObject.AddComponent<FrameGrab>();
         grab.Setup(Camera.main,1920,1080);
+        if(Arg("-jdReview")!=null) {
+            yield return g.ScreenReview(grab,Arg("-jdRound"));yield break;
+        }
         g.cfg.duration=float.Parse(Arg("-jdDuration","180"),System.Globalization.CultureInfo.InvariantCulture);
         float start=Time.realtimeSinceStartup,begin=start,worst=0;
         int frames=0;

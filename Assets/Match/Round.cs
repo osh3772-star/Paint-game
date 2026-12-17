@@ -8,7 +8,11 @@ public partial class Drift {
     public Chirps audioBank;
     string notice;
     float noticeTime;
-    Vector3 Pad(Pilot p)=>new Vector3(((p.id/2)-1.5f)*1.65f,.07f,(p.team==1?-1:1)*cfg.spawnZ);
+    Vector3 Pad(Pilot p) {
+        int lane=0;
+        foreach(var s in crew) if(s.team==p.team && s.id<p.id) lane++;
+        return new Vector3((lane-1.5f)*1.65f,.07f,(p.team==1?-1:1)*cfg.spawnZ);
+    }
     void Respawn(Pilot p) {
         p.root.gameObject.SetActive(true);
         p.Warp(practice && p.id>0?new Vector3((p.id-2)*3,.1f,-14):Pad(p));
@@ -18,11 +22,13 @@ public partial class Drift {
         p.cooldown=0;p.lockout=0;p.correct=false;p.yaw=p.team==1?0:180;p.pitch=14;
         p.killer=-1;p.firing=false;
         System.Array.Clear(p.recent,0,p.recent.Length);
-        p.Show(1);
+        p.Show(1);p.art?.Spawn();
     }
     public void StartRound() {
         foreach(var p in crew) {p.root.gameObject.SetActive(false);Destroy(p.root.gameObject);}
-        crew.Clear();field.Clear();me=null;finishing=false;dabs.Clear();sendIn=0;
+        if(fitting!=null) fitting.root.gameObject.SetActive(false);
+        DropPodium();crew.Clear();field.Clear();me=null;finishing=false;dabs.Clear();sendIn=0;
+        splashes?.Reset(field.a,field.b);
         ArrayClear();blooms.Clear();opened=false;
         field.onDab=Host?dabs.Add:null;
         for(int i=0;i<(soloTest?1:8);i++) {
@@ -73,7 +79,7 @@ public partial class Drift {
             return;
         }
         if(prev!=next) {
-            if(next==60 || next==10) {Announce(next==60?"마지막 1분":"10초 남음");audioBank.Play(Cue.Alert);}
+            if(next==60 || next==10) {Announce(next==60?L("마지막 1분","Last minute"):L("10초 남음","10 seconds"));audioBank.Play(Cue.Alert);}
             if(next<=10) audioBank.Play(Cue.Clock);
         }
         foreach(var p in crew) {

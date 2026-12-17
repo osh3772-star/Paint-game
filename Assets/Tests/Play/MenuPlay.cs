@@ -32,7 +32,7 @@ public class MenuPlay {
             Assert.AreEqual("Name",Where());
             yield return Tap(D);yield return Tap(A);
             Assert.AreEqual("Main",Where());
-            for(int i=0;i<6;i++) yield return Tap(D);
+            for(int i=0;i<7;i++) yield return Tap(D);
             yield return Tap(A);Assert.AreEqual("Settings",Where());
             yield return Tap(GamepadButton.DpadRight);
             yield return Tap(B);
