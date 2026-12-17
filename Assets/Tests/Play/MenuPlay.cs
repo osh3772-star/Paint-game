@@ -65,6 +65,38 @@ public class MenuPlay {
             InputSystem.RemoveDevice(pad);InputSystem.RemoveDevice(mouse);
         }
     }
+    [UnityTest] public IEnumerator MovementDoesNotNavigateMenus() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var game=GameObject.Find("Harbor").GetComponent("Drift");
+        const BindingFlags priv=BindingFlags.NonPublic|BindingFlags.Instance;
+        var type=game.GetType();
+        string Where()=>type.GetProperty("Shown",priv).GetValue(game).ToString();
+        int State(string name)=>(int)type.GetField(name,priv).GetValue(game);
+        pad=InputSystem.AddDevice<Gamepad>();
+        try {
+            type.GetMethod("StartPractice",priv).Invoke(game,null);
+            var curtain=type.GetField("curtain",priv).GetValue(game);
+            var busy=curtain.GetType().GetProperty("Busy");
+            float until=Time.realtimeSinceStartup+5;
+            while((bool)busy.GetValue(curtain) && Time.realtimeSinceStartup<until) yield return null;
+            Assert.IsFalse((bool)busy.GetValue(curtain));Assert.AreEqual("Play",Where());
+
+            var moving=new GamepadState{leftStick=Vector2.down};
+            InputSystem.QueueStateEvent(pad,moving);yield return null;yield return null;
+            Assert.AreEqual(0,State("heldDir"),"Walking must not arm menu-repeat or play its button cue");
+            var pausing=moving;
+            InputSystem.QueueStateEvent(pad,pausing.WithButton(GamepadButton.Start));yield return null;yield return null;
+            Assert.AreEqual("Pause",Where());
+            InputSystem.QueueStateEvent(pad,moving);yield return new WaitForSecondsRealtime(.55f);
+            Assert.AreEqual(0,State("focus"),"Holding movement through pause must leave Resume selected");
+
+            InputSystem.QueueStateEvent(pad,new GamepadState());yield return null;yield return null;
+            yield return Tap(GamepadButton.DpadDown);
+            Assert.AreEqual(1,State("focus"),"A fresh direction after release must still navigate");
+            yield return Tap(GamepadButton.East);
+            Assert.AreEqual("Play",Where());
+        } finally {InputSystem.RemoveDevice(pad);}
+    }
     [UnityTest] public IEnumerator GamepadWalkthrough() {
         yield return SceneManager.LoadSceneAsync("Harbor");
         yield return null;

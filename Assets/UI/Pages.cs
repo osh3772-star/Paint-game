@@ -240,7 +240,7 @@ public partial class Drift {
         }
     }
     float heldAt;
-    int heldDir;
+    int heldDir,playDirection;
     int Repeat(int value) {
         if(value==0) {heldDir=0;return 0;}
         if(heldDir==value && Time.unscaledTime<heldAt) return 0;
@@ -253,19 +253,30 @@ public partial class Drift {
         }
         var k=Keyboard.current;var pad=Gamepad.current;var m=Mouse.current;
         if(curtain.Busy) return;
+        var stick=pad?.leftStick.ReadValue()??Vector2.zero;
+        var axis=pad?.dpad.ReadValue()??Vector2.zero;
+        int step=k?.upArrowKey.isPressed==true || axis.y>.5f || stick.y>.65f?-1:k?.downArrowKey.isPressed==true || axis.y<-.5f || stick.y<-.65f?1:0;
+        int horizontal=k?.leftArrowKey.isPressed==true || axis.x<-.5f || stick.x<-.65f?-1:k?.rightArrowKey.isPressed==true || axis.x>.5f || stick.x>.65f?1:0;
+        int direction=step!=0?step:horizontal*2;
+        bool passive=Shown==Page.Play && (phase!=Phase.Score || Online && !Host && !AtSea);
+        if(passive) {
+            playDirection=direction;
+            heldDir=0;focus=optionsLast=0;
+        }
         if(Curtain.Back && capture>=0) {capture=-1;return;}
         if(Curtain.Back && Shown!=Page.Title || pad?.startButton.wasPressedThisFrame==true && Shown is Page.Play or Page.Pause) {Back();return;}
         float scale=Mathf.Min(Screen.width/1280f,Screen.height/720f);
         lastPointer=pointer;
         var raw=m?.position.ReadValue()??Vector2.zero;
         pointer=new Vector2((raw.x-Screen.width*.5f)/scale+640,360-(raw.y-Screen.height*.5f)/scale);
+        // Render the HUD-only page (including the connection meter or client wait text)
+        // without routing movement and map controls through menu focus or button audio.
+        if(passive) {DrawPage();return;}
         clicked=m?.leftButton.wasPressedThisFrame==true;
         accept=k?.enterKey.wasPressedThisFrame==true || pad?.buttonSouth.wasPressedThisFrame==true;
-        var stick=pad?.leftStick.ReadValue()??Vector2.zero;
-        var axis=pad?.dpad.ReadValue()??Vector2.zero;
-        int step=k?.upArrowKey.isPressed==true || axis.y>.5f || stick.y>.65f?-1:k?.downArrowKey.isPressed==true || axis.y<-.5f || stick.y<-.65f?1:0;
-        int horizontal=k?.leftArrowKey.isPressed==true || axis.x<-.5f || stick.x<-.65f?-1:k?.rightArrowKey.isPressed==true || axis.x>.5f || stick.x>.65f?1:0;
-        int change=Repeat(step!=0?step:horizontal*2);
+        // A direction held across gameplay and a menu is not a new navigation press.
+        if(direction!=playDirection) playDirection=0;
+        int change=Repeat(direction==playDirection?0:direction);
         dir=change/2;
         if(Shown==Page.Hub && change!=0) {
             if(dir!=0) focus=focus<2?1-focus:2+Wrap(focus-2+dir,6);
