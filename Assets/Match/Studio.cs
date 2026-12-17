@@ -17,7 +17,7 @@ public partial class Drift {
             podium.body.enabled=false;
             podium.kit=me.kit;podium.grounded=true;podium.yaw=151;podium.pitch=0;
             if(podium.art!=null) {
-                int lead=field.count[me.team]-field.count[3-me.team];
+                int lead=RelativeScore(me.team);
                 podium.art.celebrate=lead>0;podium.art.defeat=lead<0;
                 podium.art.Spawn();
             }
@@ -34,7 +34,8 @@ public partial class Drift {
             lobby=Pico.Model("MAP_Showroom_A",transform,Color.white);
             lobby.position=new Vector3(0,40,0);lobby.rotation=Quaternion.Euler(0,180,0);
         }
-        if(mapIndex!=current) {
+        Shader.SetGlobalFloat("_Coast",AtSea?1:0);
+        if(!AtSea && mapIndex!=current) {
             current=mapIndex;
             if(skyline) Destroy(skyline.gameObject);
             skyline=Pico.Model(current==0?"MAP_SunPier_A":"MAP_Atrium_A",court.root.transform,Color.white);

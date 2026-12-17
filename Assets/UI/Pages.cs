@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 using Unity.Services.Multiplayer;
 using static UnityEngine.TextAnchor;
 
-public enum Page {None,Title,Main,Connect,Room,Sync,Play,Name,Kit,Style,Setup,Join,Browse,Settings,Pause,Input,Message,Members,Solo}
+public enum Page {None,Title,Main,Connect,Room,Sync,Play,Name,Kit,Style,Setup,Join,Browse,Settings,Pause,Input,Message,Members,Solo,Hub,Chart,Workshop,Credits,Journal,Brief,HowTo}
 public partial class Drift {
     Page page,overlay,previous,settingsFrom,writingPage;
     Page Shown=>overlay==Page.None?page:overlay;
@@ -42,6 +42,7 @@ public partial class Drift {
     Task signIn;
     void Boot() {
         prefs=testing?new Preferences():Preferences.Load();
+        OpenJournal();
         prefs.kit=Mathf.Clamp(prefs.kit,0,cfg.kits.Length-1);
         if(!string.IsNullOrWhiteSpace(prefs.nick)) nick=prefs.nick;
         accent=prefs.palette;
@@ -80,6 +81,7 @@ public partial class Drift {
         Probe(l);Go(Page.Room);
     }
     async void Leave(string reason=null) {
+        if(AtSea) {ReturnToSea();return;}
         ResetTransfers();TidyMarkers();DropPodium();practice=soloTest=false;overlay=Page.None;page=Page.Connect;debugPanel=false;Time.timeScale=1;
         foreach(var p in crew) p.root.gameObject.SetActive(false);
         field.onDab=null;
@@ -164,7 +166,11 @@ public partial class Drift {
         switch(Shown) {
             case Page.Title:return;
             case Page.Connect:case Page.Sync:return;
-            case Page.Main:Go(Page.Title);return;
+            case Page.Hub:Go(Page.Title);return;
+            case Page.Main:case Page.Credits:case Page.Journal:Go(Page.Hub);return;
+            case Page.Chart:Go(Page.Hub);focus=1;return;
+            case Page.Workshop:case Page.Brief:Go(Page.Chart);return;
+            case Page.HowTo:Go(guideBefore);return;
             case Page.Input:Go(writingPage);return;
             case Page.Room:Leave();return;
             case Page.Play:if(phase!=Phase.Score) Go(Page.Pause);else Leave();return;
@@ -204,7 +210,10 @@ public partial class Drift {
         int horizontal=k?.leftArrowKey.isPressed==true || axis.x<-.5f || stick.x<-.65f?-1:k?.rightArrowKey.isPressed==true || axis.x>.5f || stick.x>.65f?1:0;
         int change=Repeat(step!=0?step:horizontal*2);
         dir=change/2;
-        if(Math.Abs(change)==1 && optionsLast>0) focus=Wrap(focus+change*(Shown==Page.Input?10:1),optionsLast);
+        if(Shown==Page.Hub && change!=0) {
+            if(dir!=0) focus=focus<2?1-focus:2+Wrap(focus-2+dir,6);
+            else focus=focus<2?(focus==0?2:5):(focus<5?0:1);
+        } else if(Math.Abs(change)==1 && optionsLast>0) focus=Wrap(focus+change*(Shown==Page.Input?10:1),optionsLast);
         if(Shown==Page.Input) optionsLast=41;
         else if(m!=null && optionsLast>1 && Mathf.Abs(m.scroll.ReadValue().y)>.1f)
             focus=Mathf.Clamp(focus-(int)Mathf.Sign(m.scroll.ReadValue().y),0,optionsLast-1);

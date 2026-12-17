@@ -25,6 +25,8 @@ public partial class Drift {
         p.Show(1);p.art?.Spawn();
     }
     public void StartRound() {
+        recorded=false;
+        if(court.island!=null || court.arena!=mapIndex) ChangeStage(null);
         foreach(var p in crew) {p.root.gameObject.SetActive(false);Destroy(p.root.gameObject);}
         if(fitting!=null) fitting.root.gameObject.SetActive(false);
         DropPodium();crew.Clear();field.Clear();me=null;finishing=false;dabs.Clear();sendIn=0;
@@ -125,7 +127,7 @@ public partial class Drift {
         var previous=p.form;
         if(!Online || p==me) p.Move(o,field,cfg,dt);
         float side=p.team==1?1:-1;
-        if(p.Pos.z*side>cfg.protectedZ) p.body.Move(Vector3.forward*(side*cfg.protectedZ-p.Pos.z));
+        if(!AtSea && p.Pos.z*side>cfg.protectedZ) p.body.Move(Vector3.forward*(side*cfg.protectedZ-p.Pos.z));
         if(p.Pos.y<cfg.dropY) {Out(p,null);return;}
         if(previous!=p.form && p.form==Form.Flow) audioBank.Play(Cue.Dive,p.Pos);
         p.hurt-=dt;p.shield-=dt;p.hit-=dt;p.flash-=dt;
@@ -137,6 +139,10 @@ public partial class Drift {
     }
     void Hurt(Pilot target,Pilot source,float amount) {
         if(!target.Alive || target.shield>0 || target==me && invulnerable) return;
+        if(AtSea) {
+            if(target==me && easy) amount*=.5f;
+            if(target!=me && !EnemyVulnerable(target)) return;
+        }
         target.hp-=amount;target.hurt=cfg.recovery;
         if(source!=null) {
             target.recent[source.id]=remaining;
@@ -153,9 +159,10 @@ public partial class Drift {
         if(source!=null) {
             source.outs++;
             foreach(var q in crew) if(q!=source && q.team==source.team && p.recent[q.id]>0 && p.recent[q.id]-remaining<6) q.assists++;
-            if(source==me) Announce(p.name+"  OUT");
+            if(source==me && !AtSea) Announce(p.name+"  OUT");
             if(Physics.Raycast(p.Eye,Vector3.down,out var ground,3,1)) source.points+=field.Splat(ground,source.team,1.7f);
         }
         p.root.gameObject.SetActive(false);
+        if(AtSea) VoyageOut(p);
     }
 }

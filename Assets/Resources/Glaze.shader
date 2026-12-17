@@ -13,7 +13,7 @@ Shader "Drift/Glaze" {
  CBUFFER_START(UnityPerMaterial)
  float4 _A, _B;
  CBUFFER_END
- float _Night, _Economy;
+ float _Night, _Economy, _Coast;
  float4 _Riders[8];
  struct V {float4 p:POSITION; float2 uv:TEXCOORD1; half4 c:COLOR; float3 n:NORMAL;};
  struct F {float4 p:SV_POSITION; float2 uv:TEXCOORD0; half4 c:COLOR; float3 n:TEXCOORD1;float3 w:TEXCOORD2;};
@@ -36,7 +36,18 @@ Shader "Drift/Glaze" {
     base*=1-(seam*.32+stud*.47)*fade-.09*alternate;
     float3 guide=lerp(float3(.076,.3,.38),float3(.075,.61,.71),_Night);
     float3 enamel=lerp(float3(.92,.99,.96),float3(.68,.80,.99),_Night);
-    if(i.n.y>.5) {
+    if(i.n.y>.5 && _Coast>.5) {
+        float2 h=abs(frac(uv/4)-.5);
+        float grating=smoothstep(.32,.34,h.x)*step(.52,frac(uv.y*3));
+        base=lerp(base*float3(.79,1.04,1),guide,.34*grating);
+        float lip=(1-smoothstep(.022,.037,min(h.x,h.y)))*fade;
+        base=lerp(base,guide,lip*.53);
+        if(p.y>.15) base*=float3(1.08,1,.92);
+        if(abs(i.n.y)<.997) {
+            float z=abs(i.n.x)>.06?p.x:p.z;
+            if(abs(frac(z*1.4)-.5)>.34) base=lerp(guide,enamel,.55);
+        }
+    } else if(i.n.y>.5) {
         float z=abs(p.z);
         float side=min(18-abs(p.x),27-z);
         float3 accent=p.z<0?_A.rgb:_B.rgb;

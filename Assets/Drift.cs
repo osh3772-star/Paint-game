@@ -52,7 +52,14 @@ public partial class Drift : MonoBehaviour {
         float dt=Time.deltaTime;
         if(PeerCheck.Active) {if(link!=null) DriveTest(dt);return;}
         if(Online) NetworkTick(dt);
-        else if(page==Page.Play && overlay==Page.None) TickRound(dt);
+        else if(page==Page.Play && overlay==Page.None) {
+            if(AtSea) VoyageTick(dt);else TickRound(dt);
+        }
+        if(InMatch && !recorded && !AtSea && phase==Phase.Score && !practice && !Spectating && me!=null) {
+            recorded=true;
+            logbook.RecordMatch(me.kit,RelativeScore(me.team),me.outs,me.downs,me.points);
+            StoreJournal();
+        }
         if(lab) lab.View(cam);
         else if(page==Page.Play) FollowView(dt);
         else {
@@ -68,11 +75,13 @@ public partial class Drift : MonoBehaviour {
         bool active=Playing && !debugPanel;
         Cursor.lockState=active?CursorLockMode.Locked:CursorLockMode.None;
         ui.Begin();
-        if(page==Page.Play && overlay==Page.None) DrawHUD();
+        if(page==Page.Play && overlay==Page.None) {
+            if(AtSea) VoyageHud();else DrawHUD();
+        }
         Menus();
         ui.End();
     }
-    void OnDestroy() {splashes?.Dispose();controls.gyro.Dispose();if(chart) Destroy(chart);if(sky) Destroy(sky);if(allyEcho) Destroy(allyEcho);audioBank?.Dispose();court?.Dispose();Cursor.lockState=CursorLockMode.None;}
+    void OnDestroy() {IslandArt.Release();splashes?.Dispose();controls.gyro.Dispose();if(chart) Destroy(chart);if(sky) Destroy(sky);if(allyEcho) Destroy(allyEcho);audioBank?.Dispose();court?.Dispose();Cursor.lockState=CursorLockMode.None;}
     void OnGUI() {
         if(page==Page.Play && phase==Phase.Live) GUI.Label(new Rect(12,12,145,32),Online?$"{fps:F0} fps":$"{fps:F0} fps   F3");
         if (!debugPanel || Online || page!=Page.Play) return;

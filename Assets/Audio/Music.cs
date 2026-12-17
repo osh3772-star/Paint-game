@@ -4,7 +4,7 @@ public partial class Drift {
     AudioSource song,fade;
     void ScoreMusic() {
         if(Application.isBatchMode) return;
-        string next=InMatch?phase==Phase.Score?"Finish":!practice && remaining<=60 && phase==Phase.Live?"Surge":"Splash":
+        string next=InMatch?phase==Phase.Score?"Finish":AtSea?(chosen==5?"Surge":"Jetty"):!practice && remaining<=60 && phase==Phase.Live?"Surge":"Splash":
             Online?"Jetty":"Foam";
         if(next!=cue) {
             cue=next;

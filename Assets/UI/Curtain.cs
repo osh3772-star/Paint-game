@@ -32,7 +32,7 @@ public sealed class Curtain {
         label.fontStyle=FontStyle.BoldAndItalic;
         label.color=new Color32(209,255,72,255);
         label.alignment=TextAnchor.MiddleCenter;
-        label.text="JELLY DRIFT   /   LOADING";
+        label.text="SPLATOON   4   +   RAIDERS      /      LOADING";
     }
     public void Go(System.Action action) {next=action;progress=.01f;}
     public void Tick() {

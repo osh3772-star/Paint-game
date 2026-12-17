@@ -15,7 +15,8 @@ public class Pilot {
     public Vector3 velocity; public Vector3 Pos=>root.position;
     public Quaternion Facing=>Quaternion.Euler(0,yaw,0);
     public Quaternion Aim=>Quaternion.Euler(pitch,yaw,0);
-    public Vector3 Eye=>Pos+Vector3.up*1.19f;
+    public float eyeHeight=1.19f;
+    public Vector3 Eye=>Pos+Vector3.up*eyeHeight;
     public Form form;
     public bool Diving=>form==Form.Flow || form==Form.Climb || form==Form.Skim;
     public bool Hidden=>form==Form.Flow && velocity.sqrMagnitude<.5f;
@@ -33,9 +34,9 @@ public class Pilot {
     public float dead,shield,hurt,hit,flash;
     public float[] recent=new float[8];
     public bool Alive=>dead<=0;
-    public bool firing;
+    public bool firing,showingWarning;
     public Performer art;
-    public Pilot(int seat,int t,Transform parent,Color color,Rules rules,int style=0,bool companion=false) {
+    public Pilot(int seat,int t,Transform parent,Color color,Rules rules,int style=0,bool companion=false,bool machine=false) {
         id=seat;team=t;name="P"+(id+1);
         root=new GameObject(name).transform;
         root.SetParent(parent,false);
@@ -44,7 +45,7 @@ public class Pilot {
         body.height=1.62f;body.center=Vector3.up*.81f;body.radius=.35f;
         body.skinWidth=.035f;body.stepOffset=.32f;body.slopeLimit=49;
         tank=rules.capacity;
-        if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
+        if(!machine && SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
             art=companion?new Pico(this,color,style):new Vela(this,color,style);
     }
     public void Warp(Vector3 p) {

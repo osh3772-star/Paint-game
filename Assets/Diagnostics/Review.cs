@@ -8,6 +8,7 @@ public partial class Drift {
             yield return new WaitUntil(()=>!grab.saving);
         }
         yield return Shot("title");
+        Go(Page.Hub);yield return Shot("hub");focus=1;yield return Shot("explore");
         Go(Page.Main);yield return Shot("home");
         Choose(Page.Style);yield return Shot("style");
         Go(Page.Main);Choose(Page.Kit);yield return Shot("kit");

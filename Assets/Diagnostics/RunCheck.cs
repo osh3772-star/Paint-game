@@ -16,6 +16,10 @@ public sealed class RunCheck : MonoBehaviour {
         var g=FindFirstObjectByType<Drift>();
         var grab=gameObject.AddComponent<FrameGrab>();
         grab.Setup(Camera.main,1920,1080);
+        if(Arg("-jdReview")=="2" || Arg("-jdReview")=="3") {
+            yield return g.VoyageReview(grab,Arg("-jdRound"),Arg("-jdReview")=="3");
+            yield break;
+        }
         if(Arg("-jdReview")!=null) {
             yield return g.ScreenReview(grab,Arg("-jdRound"));yield break;
         }

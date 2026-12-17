@@ -26,7 +26,7 @@ public partial class Drift {
             chartRefresh=Time.unscaledTime+.17f;
             Color32 a=field.a,b=field.b;
             for(int i=0;i<sources.Length;i++) {
-                int value=field.cells[sources[i]];
+                int value=sources[i]==0?255:field.cells[sources[i]];
                 mapPixels[i]=value==1?a:value==2?b:value==255?Navy:Soft;
             }
             chart.SetPixels32(mapPixels);chart.Apply(false,false);
@@ -48,6 +48,7 @@ public partial class Drift {
         if(forced.HasValue) return forced.Value;
         if(debugPanel || overlay!=Page.None) {opened=false;return default;}
         var o=controls.Sample();
+        if(AtSea) {opened=o.chart;return opened?default:o;}
         if(o.chart) {
             if(!opened) destination=0;
             opened=true;
@@ -108,6 +109,7 @@ public partial class Drift {
         ui.Label(x-75,y-18,150,36,text,size,color);
     }
     void FollowView(float dt) {
+        if(AtSea) {VoyageCamera(dt);return;}
         if(phase==Phase.Score) {Podium(dt);return;}
         if(phase==Phase.Countdown) {
             foreach(var p in crew) p.Show(dt);

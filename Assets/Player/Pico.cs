@@ -59,12 +59,13 @@ public class Pico : Performer {
         baseScale=(style&1)==0?new Vector3(.91f,.91f,.91f):new Vector3(1.025f,.848f,1.02f);
         p.walker.localScale=baseScale;
     }
+    public string accessory;
     public override void Spawn()=>spawn=0;
     public override void Animate(float dt) {
         if(slot!=p.kit) {
             slot=p.kit;shell=null;
             if(tool) Object.Destroy(tool.gameObject);
-            tool=Model("WPN_"+names[slot]+"_A",hand,color);
+            tool=accessory!=null?IslandArt.Fixture(accessory,hand,Vector3.zero,color):Model("WPN_"+names[slot]+"_A",hand,color);
             tool.localPosition=new Vector3(.056f,-.105f,.416f);
             if(slot==6||slot==7) tool.localScale=Vector3.one*.8f;
         }

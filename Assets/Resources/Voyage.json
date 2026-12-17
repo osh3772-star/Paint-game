@@ -1,0 +1,10 @@
+{
+  "rescues":2,"restore":1.15,"defend":25.0,"respawn":2.2,"gadgetRange":21,
+  "chargeRing":2.18,"defenseRing":3.6,"rescueShield":4.0,
+  "units":[
+    {"hp":82,"range":12,"period":2.6,"tell":0.77,"power":16,"radius":1.18,"speed":2.14},
+    {"hp":127,"range":18,"period":3.4,"tell":1.10,"power":24,"radius":1.88,"speed":0},
+    {"hp":98,"range":14,"period":3.2,"tell":0.93,"power":14,"radius":1.33,"speed":1.8},
+    {"hp":1340,"range":30,"period":3.8,"tell":1.35,"power":32,"radius":2.21,"speed":0}
+  ]
+}

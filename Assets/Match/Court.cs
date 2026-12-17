@@ -1,11 +1,14 @@
 using UnityEngine;
 using System.Collections.Generic;
-public sealed class Court {
+public sealed partial class Court {
     public readonly GameObject root=new GameObject("Arena");
     public readonly InkField field;
     readonly List<Bounds> blocked=new();
-    public Court(Color a,Color b) {
-        field=new InkField(a,b);
+    public readonly Passage island;
+    public readonly int arena;
+    public Court(Color a,Color b,Passage passage=null,int layout=0) {
+        field=new InkField(a,b);island=passage;arena=layout;
+        if(passage!=null) {BuildIsland(passage);return;}
         Box(0,0,36,1,54,0,true,0);
         for(int sign=-1;sign<=1;sign+=2) {
             Box(0,sign*11,8,2.5f,4);

@@ -5,16 +5,23 @@ using static UnityEngine.TextAnchor;
 public partial class Drift {
     void DrawPage() {
         switch(Shown) {
+            case Page.Hub:Hub();return;
+            case Page.Credits:Credits();return;
+            case Page.Journal:Journal();return;
+            case Page.HowTo:Guide();return;
+            case Page.Chart:Itinerary();return;
+            case Page.Brief:Briefing();return;
+            case Page.Workshop:WorkshopMenu();return;
             case Page.Title:
                 Title();
                 break;
             case Page.Name:
                 Panel(L("선수 등록","Registration"));
                 Row(L("이름","Name"),()=>Edit(L("이름","Name"),nick,12,v=>nick=string.IsNullOrWhiteSpace(v)?"Pilot":v),nick);
-                Row(L("입장하기","Enter"),()=>{prefs.nick=nick;Save();Go(Page.Main);});
+                Row(L("입장하기","Enter"),()=>{prefs.nick=nick;Save();Go(Page.Hub);});
                 break;
             case Page.Main:
-                Panel(L("플레이","Play"),66,54,520,46,10);
+                Panel(L("스플래툰 4   /   대전","SPLATOON 4   /   BATTLE"),66,54,520,46,10);
                 Row(L("방 만들기","Host a room"),()=>{localRoom=false;pwd="";Go(Page.Setup);});
                 Row(L("코드로 참가","Join by code"),()=>{localRoom=false;targetId=null;pwd="";Go(Page.Join);});
                 Row(L("공개 방 찾기","Browse rooms"),Browse);
@@ -24,9 +31,9 @@ public partial class Drift {
                 Row(L("꾸미기","Style"),()=>Choose(Page.Style));
                 Row(L("설정","Options"),OpenSettings);
                 Row(L("닉네임","Name"),()=>Edit(L("닉네임","Name"),nick,12,v=>{if(v.Length>0) {prefs.nick=nick=v;Save();}}),nick);
-                Row(L("게임 종료","Exit"),()=>Application.Quit());
+                Row(L("모드 선택","Switch game"),()=>Go(Page.Hub));
                 ui.Box(771,625,393,49,Glass);
-                ui.Label(776,627,383,44,signIn?.IsFaulted==true?"OFFLINE":signIn?.IsCompletedSuccessfully==true?"ONLINE  /  "+nick:"JELLY DRIFT",19,Paper);
+                ui.Label(776,627,383,44,signIn?.IsFaulted==true?"OFFLINE":signIn?.IsCompletedSuccessfully==true?"ONLINE  /  "+nick:"BATTLE  /  04",19,Paper);
                 break;
             case Page.Solo:
                 Panel(L("혼자 대전","Solo match"));
@@ -79,6 +86,7 @@ public partial class Drift {
                 Row(L("돌아가기","Back"),Back);
                 break;
             case Page.Play:
+                if(AtSea) {if(phase==Phase.Score) VoyageActions();return;}
                 if(Online && phase==Phase.Live) ConnectionMeter();
                 if(phase==Phase.Score) {
                     if(Host || !Online) {
@@ -90,8 +98,12 @@ public partial class Drift {
                 }
                 return;
             case Page.Pause:
-                Panel(L("경기 메뉴","Match menu"));
+                Panel(AtSea?L("탐사 메뉴","Expedition"):L("경기 메뉴","Match menu"));
                 Row(L("계속하기","Resume"),Back);
+                if(AtSea) {
+                    Row(L("탐사 안내","Field guide"),OpenGuide);
+                    Row(L("섬 다시 시작","Retry island"),StartVoyage);
+                }
                 if(practice) Row(L("장비 바꾸기","Switch kit"),()=>Choose(Page.Kit));
                 Row(L("설정","Options"),OpenSettings);
                 Row(L("나가기","Leave"),()=>Leave());
@@ -142,24 +154,24 @@ public partial class Drift {
         }
         ui.Circle(505,441,73,field.a);
         ui.Circle(83,283,65,field.b);
-        ui.Stamp(61,127+bob,466,64,"COLOR   RUSH",24,Lime,8);
-        string[] words={"JELLY","DRIFT"};
+        ui.Stamp(61,127+bob,466,64,"FAN   EDITION",24,Lime,8);
+        string[] words={"SPLATOON","4 + RAIDERS"};
         for(int i=0;i<2;i++) {
-            float x=45+27*i,y=182+i*117+bob;
+            float x=37+17*i,y=179+i*92+bob;int size=i==0?102:83;
             for(int j=0;j<12;j++) {
                 float angle=j*Mathf.PI/6;
-                ui.Stamp(x+Mathf.Cos(angle)*8,y+Mathf.Sin(angle)*8+4,520,155,words[i],132,Navy,8);
+                ui.Stamp(x+Mathf.Cos(angle)*8,y+Mathf.Sin(angle)*8+4,520,155,words[i],size,Navy,8);
             }
-            ui.Stamp(x,y+6,520,155,words[i],132,i==0?field.b:field.a,8);
-            ui.Stamp(x,y,520,155,words[i],132,i==0?Paper:Lime,8);
+            ui.Stamp(x,y+6,520,155,words[i],size,i==0?field.b:field.a,8);
+            ui.Stamp(x,y,520,155,words[i],size,i==0?Paper:Lime,8);
         }
         ui.Box(107,527,395,69,Navy);
         ui.Box(107,521+bob*.28f,395,66,Lime);
         ui.Label(108,521+bob*.28f,392,66,L("아무 키나 눌러 시작","PRESS ANY KEY"),23,Navy);
-        ui.Box(180,636,248,38,Navy);
-        ui.Label(84,635,440,40,"JELLY DRIFT    /    "+Application.version,15,Paper);
+        ui.Box(110,636,388,38,Navy);
+        ui.Label(84,635,440,40,L("비공식 팬 프로젝트","UNOFFICIAL FAN PROJECT")+"    /    "+Application.version,15,Paper);
         if(Keyboard.current?.anyKey.wasPressedThisFrame==true || accept || clicked ||
-            Gamepad.current?.startButton.wasPressedThisFrame==true) action=()=>Go(string.IsNullOrEmpty(prefs.nick)?Page.Name:Page.Main);
+            Gamepad.current?.startButton.wasPressedThisFrame==true) action=()=>Go(string.IsNullOrEmpty(prefs.nick)?Page.Name:Page.Hub);
     }
     int titleStroke=-1;
     void Password()=>Row(L("비밀번호","Password"),()=>Edit(L("비밀번호","Password"),pwd,64,v=>pwd=v),pwd.Length==0?L("없음","None"):"••••••••");

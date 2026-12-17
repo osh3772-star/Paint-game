@@ -58,7 +58,13 @@ public class Readout {
         return txt;
     }
     public RawImage Picture(float x,float y,float w,float h,Texture tex) {
-        var g=Item(pictures,x,y,w,h,Color.white);g.texture=tex;return g;
+        var g=Item(pictures,x,y,w,h,Color.white);g.texture=tex;g.uvRect=new Rect(0,0,1,1);return g;
+    }
+    public Image Rect(float x,float y,float w,float h,Color c,float tilt=0) {
+        var g=Item(shapes,x,y,w,h,c);
+        g.sprite=null;g.type=Image.Type.Simple;
+        if(tilt!=0) g.rectTransform.localRotation=Quaternion.Euler(0,0,tilt);
+        return g;
     }
     static Sprite rounded,disc;
     static Font heavy;

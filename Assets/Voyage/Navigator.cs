@@ -1,0 +1,179 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using static UnityEngine.TextAnchor;
+
+public partial class Drift {
+    string MissionCounter() {
+        if(complete) return L("탈출 발판으로","Reach the pad");
+        if(chosen==1) return L("남은 경비대   ","Patrols left   ")+Threats();
+        if(chosen==3) return L("수신기 방어   ","Hold the ring   ")+Mathf.Min(25,(int)guardClock)+" / 25 s";
+        if(chosen==4 && activated==2) return L("금고를 찾아 회수","Recover the vault");
+        if(chosen==5 && activated==2) return L("수호자 카리용 격파","Defeat Carillon");
+        return L("신호 복구   ","Relays   ")+activated+" / "+court.island.relays.Count;
+    }
+    Site CurrentGoal() {
+        if(complete) return escape;
+        Site best=null;float dist=float.MaxValue;
+        foreach(var s in sites) {
+            if(s.taken || s.kind!=SiteType.Relay && (chosen!=4 || activated<2 || s.kind!=SiteType.Vault)) continue;
+            float r=(s.pos-me.Pos).sqrMagnitude;
+            if(r<dist) {dist=r;best=s;}
+        }
+        return best;
+    }
+    void VoyageHud() {
+        if(phase==Phase.End || phase==Phase.Score) {VoyageResult();return;}
+        if(phase==Phase.Countdown) {
+            ui.Box(344,416,592,155,Glass);
+            ui.Label(352,424,576,36,"ISLAND   /   0"+(chosen+1),17,Lagoon);
+            ui.Label(352,461,576,62,IslandName(chosen),36,Paper);
+            ui.Label(352,520,576,40,AimText(chosen),19,Soft);
+            return;
+        }
+        if(opened && me.Alive) {SeaMap();return;}
+        ui.Box(39,32,329,91,Glass);
+        ui.Label(57,39,294,35,"0"+(chosen+1)+"     "+IslandName(chosen),17,Soft,MiddleLeft);
+        ui.Label(57,70,294,42,MissionCounter(),22,Lagoon,MiddleLeft);
+        ui.Box(976,32,265,91,Glass);
+        ui.Label(992,39,231,36,L("조각   ","Stars   ")+collected+" / 3",18,Amber,MiddleLeft);
+        ui.Label(992,39,231,36,tookVault?L("금고 획득","VAULT ✓"):L("금고  —","VAULT —"),17,tookVault?Amber:Soft,MiddleRight);
+        ui.Label(992,77,231,35,L("구조   ","Rescue   ")+(easy?"∞":rescuesLeft.ToString()),17,Soft,MiddleLeft);
+        ui.Label(992,77,231,35,ClockText((int)elapsed),18,Paper,MiddleRight);
+        if(guardian!=null && guardian.p.Alive) {
+            ui.Box(420,29,440,64,Glass);
+            ui.Label(436,31,407,32,EnemyVulnerable(guardian.p)?guardian.p.name:L("카리용   /   방어막","Carillon   /   Shielded"),17,Paper);
+            ui.Box(442,67,396,12,Slate);
+            ui.Box(442,67,396*guardian.p.hp/guardian.profile.hp,12,EnemyVulnerable(guardian.p)?field.b:Soft);
+        }
+        if(!me.Alive) {
+            ui.Box(403,278,474,118,Glass);
+            ui.Label(410,284,460,104,L("피코가 구조 중   ","Pico to the rescue   ")+me.dead.ToString("0.0"),26,Lagoon);
+            return;
+        }
+        Tanks();Reticle();
+        if(me.flash>0 || me.hp<35) {
+            var v=ColorOf(2);v.a=.85f;
+            float d=me.hp<35?12:6;
+            ui.Rect(0,0,d,720,v);ui.Rect(1280-d,0,d,720,v);ui.Rect(0,0,1280,d,v);ui.Rect(0,720-d,1280,d,v);
+        }
+        var target=CurrentGoal();
+        if(target!=null) GuideTo(target.pos+Vector3.up*2.48f,complete?L("탈출","EXIT"):target.kind==SiteType.Vault?L("금고","VAULT"):L("신호","RELAY"),Lagoon);
+        if(target?.kind==SiteType.Relay && (me.Pos-target.pos).sqrMagnitude<14) {
+            ui.Box(495,489,290,24,Navy);
+            ui.Box(500,494,280*Mathf.Clamp01(target.charge),14,Lagoon);
+        }
+        foreach(var s in sites) {
+            if(s.taken || target==s || (me.Pos-s.pos).sqrMagnitude>190) continue;
+            if(s.kind==SiteType.Star) Tag(s.pos+Vector3.up*1.54f,"★",Amber,20);
+            if(s.kind==SiteType.Vault) Tag(s.pos+Vector3.up*1.84f,L("금고","VAULT"),Amber,17);
+        }
+        Watch closest=null;float nearest=9999;
+        foreach(var w in sentries) if(w.p.Alive) {
+            float d=(w.p.Pos-me.Pos).sqrMagnitude;
+            if(d<nearest) {closest=w;nearest=d;}
+            if(w==guardian || d>380 || Physics.Linecast(cam.transform.position,w.p.Eye,1)) continue;
+            var p=cam.WorldToViewportPoint(w.p.Eye+Vector3.up*.98f);
+            if(p.z<.4f || p.x<0 || p.x>1 || p.y<.16f || p.y>.81f) continue;
+            float x=640+(p.x-.5f)*Mathf.Max(1280,720*cam.aspect),y=360-(p.y-.5f)*Mathf.Max(720,1280/cam.aspect);
+            ui.Rect(x-28,y-4,56,9,Navy);
+            ui.Rect(x-26,y-2,52*w.p.hp/w.profile.hp,5,w.p.showingWarning?Amber:field.b);
+            if(w.p.showingWarning) ui.Label(x-25,y-38,50,34,"!",25,Amber);
+        }
+        if(chosen==1 && closest!=null && !complete && nearest>70) GuideTo(closest.p.Eye+Vector3.up*1.53f,L("경비대","TARGET"),Amber);
+        if(chosen==5 && activated>=2 && !complete && (guardian.p.Pos-me.Pos).sqrMagnitude>260) GuideTo(guardian.p.Eye+Vector3.up*2.5f,L("수호자","BOSS"),Amber);
+        if(noticeTime>0) {
+            ui.Box(364,111,552,51,Glass);
+            ui.Label(367,111,546,51,notice,20,Lime);
+        }
+        if(me.shield>.05f) {
+            ui.Box(42,556,262,39,Navy);
+            ui.Label(43,556,260,39,L("방어막    ","Shield    ")+me.shield.ToString("0.0")+" s",17,Lagoon);
+        }
+        bool pad=Gamepad.current!=null;
+        ui.Box(429,613,422,69,Glass);
+        string key=pad?"↑":prefs.bindings[6].ToUpperInvariant();
+        string status=support>0?support.ToString("0.0")+" s":L("사용 가능","READY");
+        ui.Label(437,616,406,32,key+"    "+Gadget(logbook.gadget)+"     /     "+status,17,support>0?Soft:Lagoon);
+        ui.Label(437,645,406,32,(pad?"LB":prefs.bindings[4].ToUpperInvariant())+L("    지도 보기","    View chart"),15,Paper);
+    }
+    void GuideTo(Vector3 dest,string name,Color c) {
+        var v=dest-me.Pos;int meters=Mathf.RoundToInt(new Vector2(v.x,v.z).magnitude);
+        if(meters<=2) return;
+        var p=cam.WorldToViewportPoint(dest);
+        float x=640+(p.x-.5f)*Mathf.Max(1280,720*cam.aspect),y=360-(p.y-.5f)*Mathf.Max(720,1280/cam.aspect);
+        if(p.z<.4f) {
+            x=Vector3.Dot(v,cam.transform.right)<0?0:1280;y=332;
+        }
+        string msg=(x<125?"←  ":"")+name+"   "+meters+" m"+(x>1155?"  →":"");
+        x=Mathf.Clamp(x,125,1155);y=Mathf.Clamp(y,189,545);
+        if(Mathf.Abs(x-640)<108 && Mathf.Abs(y-360)<75) y=279;
+        ui.Box(x-80,y-19,160,38,Glass);
+        ui.Label(x-80,y-20,160,38,msg,16,c);
+        ui.Circle(x,y+23,5,c);
+    }
+    void SeaMap() {
+        ui.Box(252,42,776,636,Glass);
+        ui.Label(728,87,265,45,IslandName(chosen),24,Lagoon,MiddleLeft);
+        ui.Label(728,137,263,42,MissionCounter(),18,Paper,MiddleLeft);
+        const int wx=492,wy=361;
+        Vector2 ScreenPoint(Vector3 p)=>new(wx+10.6f*p.x,wy-10.6f*p.z);
+        var sea=court.island;
+        foreach(var lane in sea.lanes) {
+            var ends=sea.DeckEnds(lane.a,lane.b);
+            Vector2 a=ScreenPoint(ends.a),b=ScreenPoint(ends.b);
+            float w=Mathf.Max(40,Mathf.Abs(b.x-a.x)+1),d=Mathf.Max(40,Mathf.Abs(b.y-a.y)+1);
+            ui.Rect((a.x+b.x-w)*.5f,(a.y+b.y-d)*.5f,w,d,Soft);
+        }
+        foreach(var tile in sea.piers) {
+            var p=ScreenPoint(tile.at);
+            ui.Rect(p.x-tile.w*5.3f,p.y-tile.d*5.3f,tile.w*10.6f,tile.d*10.6f,Soft);
+        }
+        Color Icon(SiteType kind)=>kind switch {SiteType.Relay=>Lagoon,SiteType.Health=>Lime,SiteType.Exit=>Paper,SiteType.Vault=>Orchid,_=>Amber};
+        foreach(var s in sites) if(!s.taken) {
+            var p=ScreenPoint(s.pos);
+            ui.Circle(p.x,p.y,10,Navy);ui.Circle(p.x,p.y,7,Icon(s.kind));
+        }
+        foreach(var w in sentries) if(w.p.Alive) {
+            var p=ScreenPoint(w.p.Pos);ui.Circle(p.x,p.y,6,field.b);
+        }
+        var m=ScreenPoint(me.Pos);ui.Circle(m.x,m.y,12,Navy);ui.Circle(m.x,m.y,9,field.a);
+        ui.Label(m.x-12,m.y-13,24,26,"▲",14,Navy).rectTransform.localRotation=Quaternion.Euler(0,0,-me.yaw);
+        string[] legends={L("나","Player"),L("적","Patrol"),L("신호","Relay"),L("항로 조각","Star"),L("금고","Vault"),L("회복","Health"),L("탈출","Exit")};
+        Color[] inks={field.a,field.b,Lagoon,Amber,Orchid,Lime,Paper};
+        for(int i=0;i<7;i++) {
+            ui.Circle(744,228+i*49,8,inks[i]);
+            ui.Label(776,209+i*49,196,39,legends[i],18,Paper,MiddleLeft);
+        }
+        ui.Label(723,586,283,44,L("지도 키를 놓으면 닫힙니다.","Release map to close."),16,Soft,MiddleLeft);
+    }
+    void VoyageResult() {
+        if(phase==Phase.End) {
+            ui.Box(337,271,606,151,Glass);
+            ui.Stamp(345,276,590,135,escaped?"ALL ABOARD!":"SIGNAL LOST",68,escaped?Lime:Amber,3);
+            return;
+        }
+        bool last=chosen==Logbook.Count-1 && escaped;
+        Backdrop(escaped?Lagoon:Amber);
+        Headline(escaped?(last?L("항로를 되찾았습니다","Passage restored"):L("탐사 완료","Mission complete")):L("구조 신호 끊김","Signal lost"),
+            "ISLAND    0"+(chosen+1)+"    /    "+IslandName(chosen),escaped?Lagoon:Amber);
+        ui.Box(68,139,524,385,Navy);
+        ui.Box(621,139,591,385,Navy);
+        ui.Stamp(94,160,474,237,escaped?Rank(gradeEarned):"RETRY",escaped?175:89,escaped?Amber:Soft,5);
+        ui.Label(88,402,484,57,escaped?L("부품 획득  +","Parts  +")+partsWon:L("귀환하면 보상이 저장됩니다.","Extract to save your rewards."),22,Paper);
+        ui.Label(88,460,484,39,L("보유 부품   ","Balance   ")+logbook.parts,17,Soft);
+        string[] captions={L("소요 시간","Time"),L("항로 조각","Stars"),L("금고","Vault"),L("격파","Tags"),L("다운","Downs")};
+        string[] values={ClockText(Mathf.CeilToInt(finishTime)),collected+" / 3",tookVault?L("회수","Recovered"):"—",me.outs.ToString(),me.downs.ToString()};
+        for(int i=0;i<5;i++) {
+            ui.Label(650,167+i*51,525,46,captions[i],20,Soft,MiddleLeft);
+            ui.Label(650,167+i*51,525,46,values[i],21,Paper,MiddleRight);
+        }
+        ui.Label(650,435,528,72,last?L("피코의 무전    여섯 불빛이 다시 이어졌어!\n이제 길 잃은 배들도 집에 돌아올 수 있어.","Pico    All six lights are shining!\nThe lost fleet can sail home."):
+            escaped?L("S 등급    조각 3개 · 금고 회수 · 다운 없음","S rank    3 stars, vault, no downs"):L("피코의 방패를 장착하고 다시 도전해 보세요.","Try equipping Pico's shield."),17,Lagoon,MiddleLeft);
+        Footer(saveHealth==""?null:SaveMessage());
+    }
+    void VoyageActions() {
+        optionsLast=2;
+        if(Tile(0,68,553,551,67,escaped?L("항해 지도로","Return to chart"):L("다시 도전","Retry"),21)) action=escaped?ReturnToSea:StartVoyage;
+        if(Tile(1,643,553,569,67,escaped?L("같은 섬 다시 탐사","Replay island"):L("항해 지도로","Return to chart"),21)) action=escaped?StartVoyage:ReturnToSea;
+    }
+}
