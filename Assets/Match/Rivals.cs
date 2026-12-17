@@ -7,6 +7,7 @@ public partial class Drift {
     Footpaths walkways;
     static readonly string[] aliases={"Fenn","Lumi","Rook","Koi","Mara","Puck","Tavi","Nori"};
     static string BotName(int i)=>aliases[i]+" · CPU";
+    static int BotLook(int seat)=>new Outfit(seat%3,seat%5,(seat+2)%5,seat==2?1:0,seat==3?1:0,seat==4?2:0,seat==3?1:0,seat%2).Code;
     int BotKit(int i) {
         // Team pairs alternate close-range cover and long-range paint.
         int[] loadouts={6,0,1,7,5,3,2,4};
@@ -22,7 +23,7 @@ public partial class Drift {
         for(int i=1;i<8;i++) if(link.seats[i]==null) {
             int team=n1<=n2?1:2;
             link.seats[i]=new Seat{id=i,team=team,bot=true,ready=true,loaded=true,peer=ulong.MaxValue-(ulong)i-20,
-                name=BotName(i),look=(i*5)%32,kit=BotKit(i)};
+                name=BotName(i),look=BotLook(i),kit=BotKit(i)};
             if(team==1) n1++;else n2++;
         }
     }

@@ -36,7 +36,14 @@ public class Pilot {
     public bool Alive=>dead<=0;
     public bool firing,showingWarning,carrying;
     public Performer art;
+    public int subLook {get;private set;}
+    public void ApplyWeaponStyle(int code) {
+        var look=Outfit.Read(code);
+        subLook=look.sub;
+        if(art is CrewPilot pilot)pilot.ChangeFinish(look.finish);
+    }
     public Pilot(int seat,int t,Transform parent,Color color,Rules rules,int style=0,bool companion=false,bool machine=false) {
+        subLook=Outfit.Read(style).sub;
         id=seat;team=t;name="P"+(id+1);
         root=new GameObject(name).transform;
         root.SetParent(parent,false);
@@ -46,7 +53,7 @@ public class Pilot {
         body.skinWidth=.035f;body.stepOffset=.32f;body.slopeLimit=49;
         tank=rules.capacity;
         if(!machine && SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
-            art=companion?new Pico(this,color,style):new Vela(this,color,style);
+            art=companion?new Pico(this,color,style):new CrewPilot(this,color,style);
     }
     public void Warp(Vector3 p) {
         body.enabled=false;root.position=p;body.enabled=true;

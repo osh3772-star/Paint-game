@@ -16,6 +16,10 @@ public class Readout {
     readonly Group<Text> words=new();
     readonly Group<Image> shapes=new();
     readonly Group<RawImage> pictures=new();
+    readonly Group<Image> art=new();
+    readonly Dictionary<string,UISkin.Entry> skin=new();
+    readonly Dictionary<long,Material> swaps=new();
+    Shader swapShader;
     int used;
     public Readout(Transform parent) {
         var go=new GameObject("Scoreboard",typeof(Canvas),typeof(CanvasScaler));
@@ -28,9 +32,72 @@ public class Readout {
         s.screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
         font=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Arial"},32);
         if(!font) font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        var set=Resources.Load<UISkin>("UISkin");
+        if(set) foreach(var e in set.entries) if(e.sprite && !string.IsNullOrEmpty(e.key)) skin[e.key]=e;
+        swapShader=Resources.Load<Shader>("UITeamSwap");
+        if(swapShader && !swapShader.isSupported) swapShader=null;
     }
-    public void Begin()=>used=0;
-    public void End() {words.Finish();shapes.Finish();pictures.Finish();}
+    // Multiplies the alpha of everything drawn while it is below 1, for fades.
+    public float fade=1;
+    public void Begin() {used=0;fade=1;}
+    public void End() {words.Finish();shapes.Finish();pictures.Finish();art.Finish();}
+    public bool Has(string key)=>skin.ContainsKey(key);
+    readonly TextGenerator measure=new();
+    // Width a Label of this size would take, for fitting art around text before the text is drawn.
+    public float Measure(string msg,int size) {
+        var s=new TextGenerationSettings{font=font,fontSize=size,fontStyle=FontStyle.Bold,scaleFactor=1,lineSpacing=1,richText=false,
+            textAnchor=TextAnchor.MiddleLeft,horizontalOverflow=HorizontalWrapMode.Overflow,verticalOverflow=VerticalWrapMode.Overflow,
+            generationExtents=new Vector2(4000,400),pivot=new Vector2(.5f,.5f),color=Color.white,updateBounds=true};
+        return measure.GetPreferredWidth(msg??"",s);
+    }
+    // Width that keeps the sprite's proportions at the given height.
+    public float Wide(string key,float h) {
+        if(!skin.TryGetValue(key,out var e)) return h;
+        var r=e.sprite.rect;var o=e.outset;
+        return h*(r.width-o.x-o.z)/Mathf.Max(1,r.height-o.y-o.w);
+    }
+    // Draws a mapped sprite. Returns null when the key is not in UISkin.json so callers keep their plain shapes.
+    // a and b replace the lime and pink in sprites marked as team art.
+    // The rect is the body of the art; glow and margin listed as the entry's outset spill outside it.
+    public Image Art(string key,float x,float y,float w,float h,Color? tint=null,Color? a=null,Color? b=null) {
+        if(!skin.TryGetValue(key,out var e)) return null;
+        var r=e.sprite.rect;var o=e.outset;var edge=e.sprite.border;
+        bool sliced=edge!=Vector4.zero;
+        float sx,sy;
+        if(sliced) sx=sy=1/(e.scale>0?e.scale:(r.height-o.y-o.w)/Mathf.Max(1,h));
+        else {sx=w/Mathf.Max(1,r.width-o.x-o.z);sy=h/Mathf.Max(1,r.height-o.y-o.w);}
+        x-=o.x*sx;w+=(o.x+o.z)*sx;y-=o.w*sy;h+=(o.y+o.w)*sy;
+        var g=Item(art,x,y,w,h,tint??Color.white);
+        g.sprite=e.sprite;g.preserveAspect=false;
+        if(sliced) {
+            g.type=Image.Type.Sliced;g.fillCenter=true;
+            g.pixelsPerUnitMultiplier=Mathf.Max(1/sx,(edge.x+edge.z)/Mathf.Max(1,w)*1.01f,(edge.y+edge.w)/Mathf.Max(1,h)*1.01f);
+        } else {g.type=Image.Type.Simple;g.pixelsPerUnitMultiplier=1;}
+        g.material=e.team && (a.HasValue || b.HasValue)?Swap(a??new Color(.82f,1,.28f),b??new Color(1,.12f,.55f)):null;
+        return g;
+    }
+    // Same sprite revealed by fill amount, for gauges. A straight fill runs across the body only, not the outset.
+    public Image Gauge(string key,float x,float y,float w,float h,float amount,Image.FillMethod method,Color? tint=null,Color? a=null,Color? b=null,int origin=0) {
+        var g=Art(key,x,y,w,h,tint,a,b);
+        if(!g) return null;
+        var r=g.sprite.rect;var o=skin[key].outset;
+        amount=Mathf.Clamp01(amount);
+        if(method==Image.FillMethod.Horizontal) {float lead=origin==0?o.x:o.z;amount=(lead+amount*(r.width-o.x-o.z))/r.width;}
+        else if(method==Image.FillMethod.Vertical) {float lead=origin==0?o.y:o.w;amount=(lead+amount*(r.height-o.y-o.w))/r.height;}
+        g.type=Image.Type.Filled;g.fillMethod=method;g.fillOrigin=origin;g.fillClockwise=true;
+        g.fillAmount=amount;
+        return g;
+    }
+    Material Swap(Color a,Color b) {
+        if(!swapShader) return null;
+        Color32 p=a,q=b;
+        long id=(long)p.r<<40|(long)p.g<<32|(long)p.b<<24|(long)q.r<<16|(long)q.g<<8|q.b;
+        if(swaps.TryGetValue(id,out var m)) return m;
+        m=new Material(swapShader){hideFlags=HideFlags.DontSave};
+        m.SetColor("_SwapA",p);m.SetColor("_SwapB",q);
+        swaps[id]=m;
+        return m;
+    }
     T Item<T>(Group<T> group,float x,float y,float w,float h,Color c) where T:Graphic {
         if(group.cursor==group.elements.Count) {
             var graphic=new GameObject(typeof(T).Name,typeof(RectTransform),typeof(T)).GetComponent<T>();
@@ -44,6 +111,8 @@ public class Readout {
         g.enabled=true;
         var r=g.rectTransform;
         r.localRotation=Quaternion.identity;
+        r.localScale=Vector3.one;
+        c.a*=fade;
         r.sizeDelta=new Vector2(Mathf.Max(0,w),h);
         r.anchoredPosition=new Vector2(x+w*.5f-640,360-y-h*.5f);
         g.color=c;

@@ -1,0 +1,376 @@
+{
+  "id": "OBJ_Coffer_A",
+  "checks": [
+    {
+      "name": "no duplicate names",
+      "ok": true,
+      "detail": "['Body', 'Lid', 'Dock']"
+    },
+    {
+      "name": "object types only MESH/EMPTY",
+      "ok": true,
+      "detail": "['MESH', 'MESH', 'EMPTY']"
+    },
+    {
+      "name": "positive scale",
+      "ok": true,
+      "detail": "[[1.0, 1.0, 1.0], [1.0, 1.0, 1.0]]"
+    },
+    {
+      "name": "neutral pose: rotation 0 or FBX +-90deg X conversion",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "scale 1 on all objects",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Lid pivot at (0, 0.4, 0.9)",
+      "ok": true,
+      "detail": "(0.0, 0.4, 0.9)"
+    },
+    {
+      "name": "Body at origin",
+      "ok": true,
+      "detail": "(0.0, 0.0, 0.0)"
+    },
+    {
+      "name": "dims within +-5% of 1.16x0.82x0.90",
+      "ok": true,
+      "detail": "[1.196, 0.857, 0.922]"
+    },
+    {
+      "name": "ground contact min_z ~ 0",
+      "ok": true,
+      "detail": "-0.0"
+    },
+    {
+      "name": "total tris 17490 in 13000..26000",
+      "ok": true,
+      "detail": "{'Body': 11502, 'Lid': 5988}"
+    },
+    {
+      "name": "Body zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Body loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Body degenerate normals",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Body signed volume > 0 (no flipped normals)",
+      "ok": true,
+      "detail": "0.372115"
+    },
+    {
+      "name": "Body has UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "Body materials present",
+      "ok": true,
+      "detail": "['Shell', 'Metal', 'Rubber', 'Signal']"
+    },
+    {
+      "name": "Lid zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Lid loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Lid degenerate normals",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Lid signed volume > 0 (no flipped normals)",
+      "ok": true,
+      "detail": "0.266903"
+    },
+    {
+      "name": "Lid has UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "Lid materials present",
+      "ok": true,
+      "detail": "['Shell', 'Metal', 'Rubber', 'Signal']"
+    },
+    {
+      "name": "texture PNGs in export/",
+      "ok": true,
+      "detail": "['Metal_BaseColor.png', 'Metal_Metallic.png', 'Metal_Normal.png', 'Metal_Roughness.png', 'Rubber_BaseColor.png', 'Rubber_Metallic.png', 'Rubber_Normal.png', 'Rubber_Roughness.png', 'Shell_BaseColor.png', 'Shell_Metallic.png', 'Shell_Normal.png', 'Shell_Roughness.png', 'Signal_BaseColor.png', 'Signal_Metallic.png', 'Signal_Normal.png', 'Signal_Roughness.png']"
+    },
+    {
+      "name": "FBX references all texture PNGs",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Body material Shell has image textures",
+      "ok": true,
+      "detail": "['Shell_BaseColor', 'Shell_Normal.png', 'Shell_Roughness', 'Shell_Metallic']"
+    },
+    {
+      "name": "Shell image Shell_BaseColor file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Shell_BaseColor.png"
+    },
+    {
+      "name": "Shell image Shell_Normal.png file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Shell_Normal.png"
+    },
+    {
+      "name": "Shell image Shell_Roughness file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Shell_Roughness.png"
+    },
+    {
+      "name": "Shell image Shell_Metallic file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Shell_Metallic.png"
+    },
+    {
+      "name": "Body material Metal has image textures",
+      "ok": true,
+      "detail": "['Metal_BaseColor', 'Metal_Normal.png', 'Metal_Roughness', 'Metal_Metallic']"
+    },
+    {
+      "name": "Metal image Metal_BaseColor file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Metal_BaseColor.png"
+    },
+    {
+      "name": "Metal image Metal_Normal.png file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Metal_Normal.png"
+    },
+    {
+      "name": "Metal image Metal_Roughness file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Metal_Roughness.png"
+    },
+    {
+      "name": "Metal image Metal_Metallic file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Metal_Metallic.png"
+    },
+    {
+      "name": "Body material Rubber has image textures",
+      "ok": true,
+      "detail": "['Rubber_BaseColor', 'Rubber_Normal.png', 'Rubber_Roughness', 'Rubber_Metallic']"
+    },
+    {
+      "name": "Rubber image Rubber_BaseColor file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Rubber_BaseColor.png"
+    },
+    {
+      "name": "Rubber image Rubber_Normal.png file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Rubber_Normal.png"
+    },
+    {
+      "name": "Rubber image Rubber_Roughness file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Rubber_Roughness.png"
+    },
+    {
+      "name": "Rubber image Rubber_Metallic file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Rubber_Metallic.png"
+    },
+    {
+      "name": "Body material Signal has image textures",
+      "ok": true,
+      "detail": "['Signal_BaseColor', 'Signal_BaseColor', 'Signal_Normal.png', 'Signal_Roughness', 'Signal_Metallic']"
+    },
+    {
+      "name": "Signal image Signal_BaseColor file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Signal_BaseColor.png"
+    },
+    {
+      "name": "Signal image Signal_BaseColor file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Signal_BaseColor.png"
+    },
+    {
+      "name": "Signal image Signal_Normal.png file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Signal_Normal.png"
+    },
+    {
+      "name": "Signal image Signal_Roughness file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Signal_Roughness.png"
+    },
+    {
+      "name": "Signal image Signal_Metallic file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Signal_Metallic.png"
+    },
+    {
+      "name": "Lid material Shell has image textures",
+      "ok": true,
+      "detail": "['Shell_BaseColor', 'Shell_Normal.png', 'Shell_Roughness', 'Shell_Metallic']"
+    },
+    {
+      "name": "Shell image Shell_BaseColor file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Shell_BaseColor.png"
+    },
+    {
+      "name": "Shell image Shell_Normal.png file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Shell_Normal.png"
+    },
+    {
+      "name": "Shell image Shell_Roughness file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Shell_Roughness.png"
+    },
+    {
+      "name": "Shell image Shell_Metallic file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Shell_Metallic.png"
+    },
+    {
+      "name": "Lid material Metal has image textures",
+      "ok": true,
+      "detail": "['Metal_BaseColor', 'Metal_Normal.png', 'Metal_Roughness', 'Metal_Metallic']"
+    },
+    {
+      "name": "Metal image Metal_BaseColor file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Metal_BaseColor.png"
+    },
+    {
+      "name": "Metal image Metal_Normal.png file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Metal_Normal.png"
+    },
+    {
+      "name": "Metal image Metal_Roughness file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Metal_Roughness.png"
+    },
+    {
+      "name": "Metal image Metal_Metallic file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Metal_Metallic.png"
+    },
+    {
+      "name": "Lid material Rubber has image textures",
+      "ok": true,
+      "detail": "['Rubber_BaseColor', 'Rubber_Normal.png', 'Rubber_Roughness', 'Rubber_Metallic']"
+    },
+    {
+      "name": "Rubber image Rubber_BaseColor file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Rubber_BaseColor.png"
+    },
+    {
+      "name": "Rubber image Rubber_Normal.png file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Rubber_Normal.png"
+    },
+    {
+      "name": "Rubber image Rubber_Roughness file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Rubber_Roughness.png"
+    },
+    {
+      "name": "Rubber image Rubber_Metallic file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Rubber_Metallic.png"
+    },
+    {
+      "name": "Lid material Signal has image textures",
+      "ok": true,
+      "detail": "['Signal_BaseColor', 'Signal_BaseColor', 'Signal_Normal.png', 'Signal_Roughness', 'Signal_Metallic']"
+    },
+    {
+      "name": "Signal image Signal_BaseColor file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Signal_BaseColor.png"
+    },
+    {
+      "name": "Signal image Signal_BaseColor file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Signal_BaseColor.png"
+    },
+    {
+      "name": "Signal image Signal_Normal.png file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Signal_Normal.png"
+    },
+    {
+      "name": "Signal image Signal_Roughness file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Signal_Roughness.png"
+    },
+    {
+      "name": "Signal image Signal_Metallic file exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/OBJ_Coffer_A/export/OBJ_Coffer_A.fbm/Signal_Metallic.png"
+    },
+    {
+      "name": "socket Dock exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "socket Dock Unity pos (0, 0.31, 0)",
+      "ok": true,
+      "detail": "[0.0, 0.31, -0.0]"
+    },
+    {
+      "name": "socket Dock forward is Blender -Y (Unity +Z)",
+      "ok": true,
+      "detail": "(0.0, -1.0, 0.0)"
+    },
+    {
+      "name": "Lid swing/spin 0..-105 deg BVH overlap 0",
+      "ok": true,
+      "detail": "max overlap pairs 0"
+    },
+    {
+      "name": "Body loose parts all touch (56 parts)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Lid loose parts all touch (25 parts)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "preview sheet exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preview sheet 1200x800",
+      "ok": true,
+      "detail": "(1200, 800)"
+    }
+  ],
+  "failed": 0
+}

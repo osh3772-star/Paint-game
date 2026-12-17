@@ -4,6 +4,7 @@ using static UnityEngine.TextAnchor;
 public partial class Drift {
     bool practice;
     Pilot fitting;
+    Transform previewSub;
     int fitLook=-1,fitKit=-1,fitAccent=-1;
     void StartPractice() {
         curtain.Go(()=>{
@@ -17,15 +18,15 @@ public partial class Drift {
         Panel(L("설정","Options"),66,54,534,48);
         Choice(L("분류","Page"),new[]{L("조작","Controls"),L("화면","Display"),L("소리와 언어","Audio & language"),L("키 설정","Keyboard")}[tab],d=>{tab=Wrap(tab+d,4);focus=0;});
         if(tab==0) {
-            Choice(L("마우스 감도","Mouse"),prefs.mouse.ToString(),d=>prefs.mouse=Change(prefs.mouse,d,25));
-            Choice(L("스틱 감도","Stick"),prefs.stick.ToString(),d=>prefs.stick=Change(prefs.stick,d,25));
+            Slide(L("마우스 감도","Mouse"),prefs.mouse,1,25,d=>prefs.mouse=Change(prefs.mouse,d,25));
+            Slide(L("스틱 감도","Stick"),prefs.stick,1,25,d=>prefs.stick=Change(prefs.stick,d,25));
             Check(L("상하 반전","Invert Y"),prefs.invert,()=>prefs.invert=!prefs.invert);
             Check(L("자이로","Gyro"),prefs.gyro,()=>prefs.gyro=!prefs.gyro);
-            Choice(L("자이로 감도","Gyro gain"),prefs.tilt.ToString(),d=>prefs.tilt=Change(prefs.tilt,d,25));
+            Slide(L("자이로 감도","Gyro gain"),prefs.tilt,1,25,d=>prefs.tilt=Change(prefs.tilt,d,25));
         } else if(tab==2) {
-            Choice(L("효과음","Effects"),prefs.fx.ToString(),d=>prefs.fx=Mathf.Clamp(prefs.fx+d,0,10));
-            Choice(L("음악","Music"),prefs.music.ToString(),d=>prefs.music=Mathf.Clamp(prefs.music+d,0,10));
-            Choice(L("메뉴 소리","Interface"),prefs.menu.ToString(),d=>prefs.menu=Mathf.Clamp(prefs.menu+d,0,10));
+            Slide(L("효과음","Effects"),prefs.fx,0,10,d=>prefs.fx=Mathf.Clamp(prefs.fx+d,0,10));
+            Slide(L("음악","Music"),prefs.music,0,10,d=>prefs.music=Mathf.Clamp(prefs.music+d,0,10));
+            Slide(L("메뉴 소리","Interface"),prefs.menu,0,10,d=>prefs.menu=Mathf.Clamp(prefs.menu+d,0,10));
             Check("English",prefs.english,()=>prefs.english=!prefs.english);
         } else if(tab==1) {
             Choice(L("해상도","Resolution"),new[]{"1280 × 720","1600 × 900","1920 × 1080","2560 × 1440"}[prefs.res],d=>prefs.res=Wrap(prefs.res+d,4));
@@ -48,7 +49,7 @@ public partial class Drift {
             }
         }
         if(tab!=3) Row(L("저장 후 돌아가기","Save and return"),Back);
-        ui.Box(642,54,564,610,Glass);
+        Sheet(642,54,564,610,Glass);
         ui.Label(680,86,486,60,L("기본 조작","Default controls"),29,Lime,MiddleLeft);
         string guide=L("이동     WASD   /   왼쪽 스틱\n조준     마우스   /   오른쪽 스틱\n칠하기     좌클릭   /   RT\n잠수·충전     우클릭·Shift   /   LT\n점프     Space   /   A\n보조     E   /   RB\n스페셜     Q   /   오른쪽 스틱 클릭\n지도     Tab   /   LB\n정면     R   /   Y\n신호     1·2   /   십자키 위·아래",
             "Walk     WASD   /   Left stick\nAim     Mouse   /   Right stick\nPaint     Left click   /   RT\nDive & refill     Right click · Shift   /   LT\nJump     Space   /   A\nSub     E   /   RB\nSpecial     Q   /   R3\nMap     Tab   /   LB\nReset     R   /   Y\nSignal     1 · 2   /   D-pad up · down");
@@ -59,13 +60,24 @@ public partial class Drift {
         previous=Shown;filter=0;angle=0;
         Go(target);
     }
+    bool showWeapon;
     void Style() {
-        Panel(L("꾸미기","Style"));
-        int v=prefs.look;
-        Choice(L("체형","Body"),v%2==0?"A":"B",d=>prefs.look=v^1);
-        Choice(L("헤어","Hair"),(1+v/2%4).ToString(),d=>prefs.look=(v&~6)|(Wrap(v/2+d,4)*2));
-        Choice(L("눈 색","Eyes"),(1+v/8%4).ToString(),d=>prefs.look=(v&7)|(Wrap(v/8+d,4)*8));
-        if(!Online) Choice(L("팀 색","Palette"),PaletteName(prefs.palette),d=>{accent=prefs.palette=Wrap(prefs.palette+d,5);UpdateRules();});
+        Panel(L("꾸미기","Style"),66,54,520,42,11);
+        var outfit=Outfit.Read(prefs.look);
+        void Slot(int index,string name,string value) {
+            Choice(name,value,d=>prefs.look=outfit.Cycle(index,d));
+        }
+        string none=L("없음","None");
+        Slot(0,L("캐릭터","Character"),outfit.body switch {
+            0=>L("잉클링","Inkling"),1=>L("잉클링 B","Inkling B"),_=>L("옥토링","Octoling")});
+        Slot(1,L("헤어","Hair"),outfit.hair switch {1=>L("단발","Bob"),2=>L("장발","Long"),3=>L("스파이크","Spikes"),4=>L("트윈테일","Twin tails"),_=>L("기본","Original")});
+        Slot(2,L("의상","Outfit"),outfit.clothes switch {1=>L("후드","Hoodie"),2=>L("재킷","Jacket"),3=>L("세일러","Sailor"),4=>L("스포츠","Sport"),_=>L("기본","Original")});
+        Slot(3,L("모자","Hat"),outfit.hat switch {1=>L("스냅백","Snapback"),2=>L("뿔 투구","Horn helm"),_=>none});
+        Slot(4,L("헤드폰","Headphones"),outfit.phones switch {1=>L("핑크","Pink"),2=>"DJ",_=>none});
+        Slot(5,L("안경","Eyewear"),outfit.glasses switch {1=>L("둥근 안경","Round"),2=>L("별 안경","Star"),_=>none});
+        Slot(6,L("동행","Buddy"),outfit.fry==1?L("스몰프라이","Smallfry"):none);
+        Choice(L("무기 표시","Show weapon"),showWeapon?L("켜기","On"):L("끄기","Off"),d=>showWeapon=!showWeapon);
+        if(!Online) Choice(L("팀 색","Palette"),PaletteName(prefs.palette),d=>{accent=prefs.palette=Wrap(prefs.palette+d,5);UpdateRules();},Tint(1),Tint(2));
         Choice(L("회전","Rotate"),((int)angle)+"°",d=>angle=Mathf.Repeat(angle+30*d,360));
         Row(L("저장","Save"),Back);
         TryOn();
@@ -78,23 +90,45 @@ public partial class Drift {
             fitting.kit=fitKit=prefs.kit;fitLook=prefs.look;
             fitting.Warp(new Vector3(0,40,0));
             fitting.body.enabled=false;
+            previewSub=null;
         }
         fitting.root.gameObject.SetActive(true);
+        if(fitting.art is CrewPilot performer)performer.hideWeapon=Shown==Page.Style && !showWeapon;
         fitting.yaw=153+angle;fitting.Show(Time.deltaTime);
-        cam.transform.SetPositionAndRotation(Shown==Page.Kit?new Vector3(-1.3f,40.69f,-4.7f):new Vector3(-.91f,41,-3.34f),Quaternion.Euler(Shown==Page.Kit?5:3,0,0));
+        if(Shown==Page.Kit) {
+            if(!previewSub) {
+                previewSub=CastRig.Load(Marker.Model(prefs.kit,fitting.subLook),fitting.root,Color.clear);
+                previewSub.localScale=Vector3.one*.47f;
+            }
+            previewSub.position=new Vector3(1.02f,40.77f,0);
+            previewSub.rotation=Quaternion.Euler(-9,148+angle,14);
+        }
+        if(previewSub)previewSub.gameObject.SetActive(Shown==Page.Kit);
+        cam.transform.SetPositionAndRotation(Shown==Page.Kit?new Vector3(-1.3f,40.69f,-4.7f):new Vector3(-.89f,41.12f,-3.96f),Quaternion.Euler(Shown==Page.Kit?5:3,0,0));
         cam.fieldOfView=40;
     }
     void Kits() {
-        Panel(L("장비 선택","Loadout"),66,54,515,48);
+        Panel(L("장비 선택","Loadout"),66,54,515,39,12);
+        var look=Outfit.Read(prefs.look);
+        if(prefs.kit==0) Choice(L("슈터 외형","Shooter"),(look.finish&4)==0?L("잉크건","Ink gun"):L("슈터","Shooter"),d=>prefs.look=look.Cycle(9,d));
+        if(prefs.kit==5) Choice(L("팡파레 외형","Fanfare"),(look.finish&1)==0?L("활","Bow"):L("우산","Shield"),d=>prefs.look=look.Cycle(7,d));
+        if(prefs.kit==7) Choice(L("미니 휠 외형","Mini Wheel"),(look.finish&2)==0?L("붓","Brush"):L("검","Blade"),d=>prefs.look=look.Cycle(8,d));
+        if(prefs.kit is not (0 or 5 or 7)) Choice(L("회전","Rotate"),((int)angle)+"°",d=>angle=Mathf.Repeat(angle+30*d,360));
+        string sub=look.sub switch {1=>L("폭탄","Bomb"),2=>L("바운스","Bounce"),3=>L("점착","Sticky"),4=>L("지뢰","Mine"),5=>L("연막통","Smoke"),_=>L("자동","Auto")};
+        Choice(L("보조 외형","Sub skin"),sub,d=>prefs.look=look.Cycle(10,d));
+
         Choice(L("계열","Class"),new[]{L("모두","All"),L("연사","Stream"),L("굴림","Wheel"),L("집중","Focus"),L("곡사","Arc"),L("회전","Spin"),L("폭발","Burst")}[filter],d=>filter=Wrap(filter+d,Mathf.Min(6,cfg.kits.Length)+1));
         for(int i=0;i<cfg.kits.Length;i++) {
             if(filter!=0 && filter!=cfg.kits[i].kind+1) continue;
             int index=i;
-            Row(L(cfg.kits[i].title,cfg.kits[i].en),()=>{prefs.kit=index;if(practice) {me.kit=index;me.charge=0;me.rounds=0;me.tank=cfg.capacity;me.cooldown=0;}Save();},prefs.kit==i?"●":null);
+            bool radio=ui.Has("radio_on") && ui.Has("radio_off");
+            Row(L(cfg.kits[i].title,cfg.kits[i].en),()=>{prefs.kit=index;if(practice) {me.kit=index;me.charge=0;me.rounds=0;me.tank=cfg.capacity;me.cooldown=0;}Save();},radio?null:prefs.kit==i?"●":null);
+            if(radio && rowShown>=0) {float s=rowStep-18;ui.Art(prefs.kit==i?"radio_on":"radio_off",rowX+rowW-s-(rowStep-6)*.35f,rowShown+6,s,s);}
         }
+        Row(L("저장 후 돌아가기","Save and return"),Back);
         var kit=cfg.kits[prefs.kit];
         TryOn();
-        ui.Box(644,457,569,208,Glass);
+        Sheet(644,457,569,208,Glass);
         ui.Label(672,466,490,40,L(kit.title,kit.en),24,Paper,MiddleLeft);
         string hint=kit.kind switch {1=>L("누르고 이동","Hold and roll"),2=>L("모은 뒤 놓기","Charge and release"),
             3=>L("포물선","Arc"),4=>L("모은 뒤 연사","Charge for a volley"),5=>L("범위 확산","Area bursts"),_=>L("누르고 연속 칠","Hold to spray")};
@@ -106,6 +140,7 @@ public partial class Drift {
     }
     void Meter(int y,string label,float ratio) {
         ui.Label(672,y,170,30,label,18,Paper,MiddleLeft);
+        if(Bar(802,y+4,365,22,ratio)) return;
         ui.Box(802,y+9,365,12,Slate);
         ui.Box(802,y+9,365*Mathf.Clamp01(ratio),12,Lime);
     }

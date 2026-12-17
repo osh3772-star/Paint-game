@@ -5,7 +5,7 @@ using UnityEngine.Rendering.Universal;
 [Serializable] public sealed class Preferences {
     const string Key="JD.v1";
     public string nick="";
-    public int kit,look,palette,quality,res;
+    public int kit,look=Outfit.First,palette,quality,res;
     public int scale=2,refresh=1;
     public bool invert,gyro,wide,english;
     public int mouse=10,stick=10,tilt=10,fx=8,music=6,menu=7;
@@ -25,7 +25,7 @@ using UnityEngine.Rendering.Universal;
     public void Validate() {
         res=Mathf.Clamp(res,0,widths.Length-1);quality=Mathf.Clamp(quality,0,1);
         refresh=Mathf.Clamp(refresh,0,caps.Length-1);scale=Mathf.Clamp(scale,0,percents.Length-1);
-        look=Mathf.Clamp(look,0,31);palette=Mathf.Clamp(palette,0,4);
+        look=Outfit.Read(look).Code;palette=Mathf.Clamp(palette,0,4);
         fx=Mathf.Clamp(fx,0,10);menu=Mathf.Clamp(menu,0,10);music=Mathf.Clamp(music,0,10);
         stick=Mathf.Clamp(stick,1,25);mouse=Mathf.Clamp(mouse,1,25);tilt=Mathf.Clamp(tilt,1,25);
         if(bindings==null || bindings.Length!=8 || Array.Exists(bindings,string.IsNullOrWhiteSpace)) bindings=new Preferences().bindings;

@@ -1,0 +1,71 @@
+{
+  "character": "octoling",
+  "parts": {
+    "Headphones_Octoling": {
+      "verts": 2492,
+      "faces": 5255,
+      "nonmanifold": 614,
+      "zeroarea": 0
+    },
+    "Head": {
+      "verts": 20921,
+      "faces": 44255,
+      "nonmanifold": 5442,
+      "zeroarea": 0
+    },
+    "Arm_R": {
+      "verts": 5169,
+      "faces": 9792,
+      "nonmanifold": 2324,
+      "zeroarea": 0
+    },
+    "Arm_L": {
+      "verts": 1486,
+      "faces": 3203,
+      "nonmanifold": 432,
+      "zeroarea": 0
+    },
+    "Leg_R": {
+      "verts": 1028,
+      "faces": 1929,
+      "nonmanifold": 234,
+      "zeroarea": 0
+    },
+    "Leg_L": {
+      "verts": 495,
+      "faces": 939,
+      "nonmanifold": 55,
+      "zeroarea": 0
+    },
+    "Torso": {
+      "verts": 4006,
+      "faces": 7163,
+      "nonmanifold": 1300,
+      "zeroarea": 0
+    }
+  },
+  "accessory": {
+    "name": "Headphones_Octoling",
+    "verts": 2492,
+    "faces": 5255,
+    "nonmanifold": 614,
+    "zeroarea": 0
+  },
+  "height_target": 1.6,
+  "body_bbox": {
+    "min": [
+      -0.4478,
+      -0.4138,
+      0.0
+    ],
+    "max": [
+      0.4478,
+      0.4369,
+      1.5901
+    ],
+    "height": 1.5901,
+    "feet_z": 0.0
+  },
+  "body_faces": 67281,
+  "body_verts": 33105
+}

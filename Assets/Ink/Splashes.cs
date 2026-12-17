@@ -73,7 +73,7 @@ public sealed class Splashes {
         if(!p.Alive || p.left) return;
         if(shots[id]!=p.shot) {
             shots[id]=p.shot;
-            var start=p.Eye+p.Facing*new Vector3(.32f,-.22f,.72f);
+            var start=p.art is Machine enemy && enemy.muzzle?enemy.muzzle.position:p.Eye+p.Facing*new Vector3(.32f,-.22f,.72f);
             Vector3 delta=p.tip-start;
             if(delta.sqrMagnitude<1700 && delta.sqrMagnitude>.04f) {
                 float time=Mathf.Clamp(delta.magnitude/55,.065f,.32f);

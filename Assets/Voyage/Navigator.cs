@@ -24,30 +24,40 @@ public partial class Drift {
     void VoyageHud() {
         if(phase==Phase.End || phase==Phase.Score) {VoyageResult();return;}
         if(phase==Phase.Countdown) {
-            ui.Box(344,416,592,155,Glass);
+            Sheet(344,416,592,155,Glass,"panel_soft");
             ui.Label(352,424,576,36,"ISLAND   /   0"+(chosen+1),17,Lagoon);
             ui.Label(352,461,576,62,IslandName(chosen),36,Paper);
             ui.Label(352,520,576,40,AimText(chosen),19,Soft);
             return;
         }
         if(opened && me.Alive) {SeaMap();return;}
-        ui.Box(39,32,329,91,Glass);
+        Sheet(39,32,329,91,Glass,"hazard_panel");
         ui.Label(57,39,294,35,"0"+(chosen+1)+"     "+IslandName(chosen),17,Soft,MiddleLeft);
         ui.Label(57,70,294,42,MissionCounter(),22,Lagoon,MiddleLeft);
-        ui.Box(976,32,265,91,Glass);
-        ui.Label(992,39,231,36,L("조각   ","Stars   ")+collected+" / 3",18,Amber,MiddleLeft);
-        ui.Label(992,39,231,36,tookVault?L("금고 획득","VAULT ✓"):L("금고  —","VAULT —"),17,tookVault?Amber:Soft,MiddleRight);
-        ui.Label(992,77,231,35,L("구조   ","Rescue   ")+(easy?"∞":rescuesLeft.ToString()),17,Soft,MiddleLeft);
+        Sheet(976,32,265,91,Glass,"hazard_panel");
+        if(ui.Has("star") && ui.Has("chest")) {
+            ui.Label(992,39,90,36,L("조각","Stars"),18,Amber,MiddleLeft);
+            Icons("star",992+ui.Measure(L("조각","Stars"),18)+10,44,26,collected,3,2);
+            ui.Art("chest",1188,40,ui.Wide("chest",32),32,tookVault?Color.white:new Color(.25f,.27f,.33f,.9f));
+        } else {
+            ui.Label(992,39,231,36,L("조각   ","Stars   ")+collected+" / 3",18,Amber,MiddleLeft);
+            ui.Label(992,39,231,36,tookVault?L("금고 획득","VAULT ✓"):L("금고  —","VAULT —"),17,tookVault?Amber:Soft,MiddleRight);
+        }
+        if(easy || !Rings(992,77,35)) ui.Label(992,77,231,35,L("구조   ","Rescue   ")+(easy?"∞":rescuesLeft.ToString()),17,Soft,MiddleLeft);
         ui.Label(992,77,231,35,ClockText((int)elapsed),18,Paper,MiddleRight);
         if(guardian!=null && guardian.p.Alive) {
-            ui.Box(420,29,440,64,Glass);
+            Sheet(420,29,440,64,Glass,"warning_panel");
             ui.Label(436,31,407,32,EnemyVulnerable(guardian.p)?guardian.p.name:L("카리용   /   방어막","Carillon   /   Shielded"),17,Paper);
-            ui.Box(442,67,396,12,Slate);
-            ui.Box(442,67,396*guardian.p.hp/guardian.profile.hp,12,EnemyVulnerable(guardian.p)?field.b:Soft);
+            if(!Bar(442,62,396,20,guardian.p.hp/guardian.profile.hp,EnemyVulnerable(guardian.p)?field.b:Soft)) {
+                ui.Box(442,67,396,12,Slate);
+                ui.Box(442,67,396*guardian.p.hp/guardian.profile.hp,12,EnemyVulnerable(guardian.p)?field.b:Soft);
+            }
         }
         if(!me.Alive) {
-            ui.Box(403,278,474,118,Glass);
-            ui.Label(410,284,460,104,L("피코가 구조 중   ","Pico to the rescue   ")+me.dead.ToString("0.0"),26,Lagoon);
+            Sheet(403,278,474,118,Glass,"panel_soft");
+            bool buoy=ui.Art("buoy_base",418,291,90,90);
+            if(buoy) ui.Gauge("buoy_fill",418,291,90,90,1-me.dead/Mathf.Max(.01f,seaCfg.respawn),UnityEngine.UI.Image.FillMethod.Radial360,null,null,null,(int)UnityEngine.UI.Image.Origin360.Top);
+            ui.Label(buoy?470:410,284,buoy?400:460,104,L("피코가 구조 중   ","Pico to the rescue   ")+me.dead.ToString("0.0"),26,Lagoon);
             return;
         }
         Tanks();Reticle();
@@ -59,13 +69,15 @@ public partial class Drift {
         var target=CurrentGoal();
         if(target!=null) GuideTo(target.pos+Vector3.up*2.48f,complete?L("탈출","EXIT"):target.kind==SiteType.Vault?L("금고","VAULT"):L("신호","RELAY"),Lagoon);
         if(target?.kind==SiteType.Relay && (me.Pos-target.pos).sqrMagnitude<14) {
-            ui.Box(495,489,290,24,Navy);
-            ui.Box(500,494,280*Mathf.Clamp01(target.charge),14,Lagoon);
+            if(!Bar(495,486,290,28,target.charge,Lagoon)) {
+                ui.Box(495,489,290,24,Navy);
+                ui.Box(500,494,280*Mathf.Clamp01(target.charge),14,Lagoon);
+            }
         }
         foreach(var s in sites) {
             if(s.taken || target==s || (me.Pos-s.pos).sqrMagnitude>190) continue;
-            if(s.kind==SiteType.Star) Tag(s.pos+Vector3.up*1.54f,"★",Amber,20);
-            if(s.kind==SiteType.Vault) Tag(s.pos+Vector3.up*1.84f,L("금고","VAULT"),Amber,17);
+            if(s.kind==SiteType.Star && !WorldIcon(s.pos+Vector3.up*1.54f,"star",30)) Tag(s.pos+Vector3.up*1.54f,"★",Amber,20);
+            if(s.kind==SiteType.Vault && !WorldIcon(s.pos+Vector3.up*1.84f,"chest",34)) Tag(s.pos+Vector3.up*1.84f,L("금고","VAULT"),Amber,17);
         }
         Watch closest=null;float nearest=9999;
         foreach(var w in sentries) if(w.p.Alive) {
@@ -77,20 +89,21 @@ public partial class Drift {
             float x=640+(p.x-.5f)*Mathf.Max(1280,720*cam.aspect),y=360-(p.y-.5f)*Mathf.Max(720,1280/cam.aspect);
             ui.Rect(x-28,y-4,56,9,Navy);
             ui.Rect(x-26,y-2,52*w.p.hp/w.profile.hp,5,w.p.showingWarning?Amber:field.b);
-            if(w.p.showingWarning) ui.Label(x-25,y-38,50,34,"!",25,Amber);
+            if(w.p.showingWarning && !ui.Art("danger",x-17,y-44,34,34)) ui.Label(x-25,y-38,50,34,"!",25,Amber);
         }
         if(chosen==1 && closest!=null && !complete && nearest>70) GuideTo(closest.p.Eye+Vector3.up*1.53f,L("경비대","TARGET"),Amber);
         if(chosen==5 && activated>=2 && !complete && (guardian.p.Pos-me.Pos).sqrMagnitude>260) GuideTo(guardian.p.Eye+Vector3.up*2.5f,L("수호자","BOSS"),Amber);
         if(noticeTime>0) {
-            ui.Box(364,111,552,51,Glass);
-            ui.Label(367,111,546,51,notice,20,Lime);
+            var plate=Sheet(364,111,552,51,Glass,"panel_soft");
+            var line=ui.Label(367,111,546,51,notice,20,Lime);
+            if(plate) PopIn(Now-noticeAt,plate,line);
         }
         if(me.shield>.05f) {
-            ui.Box(42,556,262,39,Navy);
+            Sheet(42,556,262,39,Navy,"panel_soft");
             ui.Label(43,556,260,39,L("방어막    ","Shield    ")+me.shield.ToString("0.0")+" s",17,Lagoon);
         }
         bool pad=Gamepad.current!=null;
-        ui.Box(429,613,422,69,Glass);
+        Sheet(429,613,422,69,Glass,"hazard_panel");
         string key=pad?"↑":prefs.bindings[6].ToUpperInvariant();
         string status=support>0?support.ToString("0.0")+" s":L("사용 가능","READY");
         ui.Label(437,616,406,32,key+"    "+Gadget(logbook.gadget)+"     /     "+status,17,support>0?Soft:Lagoon);
@@ -112,7 +125,7 @@ public partial class Drift {
         ui.Circle(x,y+23,5,c);
     }
     void SeaMap() {
-        ui.Box(252,42,776,636,Glass);
+        Sheet(252,42,776,636,Glass,"blueprint");
         ui.Label(728,87,265,45,IslandName(chosen),24,Lagoon,MiddleLeft);
         ui.Label(728,137,263,42,MissionCounter(),18,Paper,MiddleLeft);
         const int wx=492,wy=361;
@@ -148,17 +161,20 @@ public partial class Drift {
     }
     void VoyageResult() {
         if(phase==Phase.End) {
-            ui.Box(337,271,606,151,Glass);
-            ui.Stamp(345,276,590,135,escaped?"ALL ABOARD!":"SIGNAL LOST",68,escaped?Lime:Amber,3);
+            Sheet(337,271,606,151,Glass,"panel_soft");
+            float drop=ui.Has(escaped?"ribbon_win":"ribbon_lose")?Drop(PhaseAge):0;
+            bool ribbon=Ribbon(escaped,420,310-drop,440,74);
+            ui.Stamp(345,276-drop,590,135,escaped?"ALL ABOARD!":"SIGNAL LOST",ribbon?54:68,ribbon?(escaped?Navy:Paper):escaped?Lime:Amber,3);
             return;
         }
         bool last=chosen==Logbook.Count-1 && escaped;
         Backdrop(escaped?Lagoon:Amber);
         Headline(escaped?(last?L("항로를 되찾았습니다","Passage restored"):L("탐사 완료","Mission complete")):L("구조 신호 끊김","Signal lost"),
             "ISLAND    0"+(chosen+1)+"    /    "+IslandName(chosen),escaped?Lagoon:Amber);
-        ui.Box(68,139,524,385,Navy);
-        ui.Box(621,139,591,385,Navy);
-        ui.Stamp(94,160,474,237,escaped?Rank(gradeEarned):"RETRY",escaped?175:89,escaped?Amber:Soft,5);
+        Sheet(68,139,524,385,Navy,"rivet_panel");
+        Sheet(621,139,591,385,Navy,"rivet_panel");
+        if(!escaped || !Emblem(Rank(gradeEarned),331,278,236))
+            ui.Stamp(94,160,474,237,escaped?Rank(gradeEarned):"RETRY",escaped?175:89,escaped?Amber:Soft,5);
         ui.Label(88,402,484,57,escaped?L("부품 획득  +","Parts  +")+partsWon:L("귀환하면 보상이 저장됩니다.","Extract to save your rewards."),22,Paper);
         ui.Label(88,460,484,39,L("보유 부품   ","Balance   ")+logbook.parts,17,Soft);
         string[] captions={L("소요 시간","Time"),L("항로 조각","Stars"),L("금고","Vault"),L("격파","Tags"),L("다운","Downs")};

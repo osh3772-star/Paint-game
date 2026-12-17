@@ -1,0 +1,25 @@
+{
+ "id": "ARN_Spawn_A",
+ "tris": 5940,
+ "per_object": {
+  "Body": 1600,
+  "InnerGroove": 768,
+  "OuterTrim": 768,
+  "TeamPlate0": 468,
+  "TeamPlate1": 468,
+  "TeamPlate2": 468,
+  "TeamPlate3": 468,
+  "DirectionNotch": 108,
+  "NotchStud0": 196,
+  "NotchStud1": 196,
+  "Marker0": 108,
+  "Marker1": 108,
+  "Marker2": 108,
+  "Marker3": 108
+ },
+ "dims": [
+  2.018,
+  2.018,
+  0.162
+ ]
+}

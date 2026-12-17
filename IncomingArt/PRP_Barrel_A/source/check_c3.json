@@ -1,0 +1,1200 @@
+{
+  "id": "PRP_Barrel_A",
+  "checks": [
+    {
+      "name": "no duplicate names",
+      "ok": true,
+      "detail": "['Barrel_Lid', 'Barrel_Bolt0', 'Barrel_Bolt1', 'Barrel_Bolt2', 'Barrel_Bolt3', 'Barrel_Bolt4', 'Barrel_Bolt5', 'Barrel_BungA', 'Barrel_BungB', 'Barrel_Handle', 'Barrel_HandlePlateL', 'Barrel_HandlePlateR', 'Barrel_Body', 'Barrel_RustPatch', 'Barrel_RustPatch2', 'Barrel_Drip0', 'Barrel_Drip1', 'Barrel_Drip2', 'Barrel_Seam', 'Barrel_HoopLo', 'Barrel_HoopHi', 'Barrel_Chime', 'Barrel_Rim']"
+    },
+    {
+      "name": "object types only MESH/EMPTY",
+      "ok": true,
+      "detail": "['MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH']"
+    },
+    {
+      "name": "positive scale",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neutral pose (0 or FBX +-90deg X)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "scale 1 on all objects",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "dims within +-5% of 0.80x0.80x1.04",
+      "ok": true,
+      "detail": "[0.832, 0.832, 1.065]"
+    },
+    {
+      "name": "ground contact min_z ~ 0.00",
+      "ok": true,
+      "detail": "-0.0"
+    },
+    {
+      "name": "zero-area tris == 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "loose verts == 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "UV0 UVMap on all meshes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all materials non-empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all FBX-referenced textures present on disk",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "pivot Barrel_Lid at [-0.395, 0, 1.005]",
+      "ok": true,
+      "detail": "[-0.395, 0.0, 1.005]"
+    },
+    {
+      "name": "pivot Barrel_BungA at [-0.395, 0, 1.005]",
+      "ok": true,
+      "detail": "[-0.395, 0.0, 1.005]"
+    },
+    {
+      "name": "pivot Barrel_BungB at [-0.395, 0, 1.005]",
+      "ok": true,
+      "detail": "[-0.395, 0.0, 1.005]"
+    },
+    {
+      "name": "pivot Barrel_Bolt0 at [-0.395, 0, 1.005]",
+      "ok": true,
+      "detail": "[-0.395, 0.0, 1.005]"
+    },
+    {
+      "name": "pivot Barrel_Bolt1 at [-0.395, 0, 1.005]",
+      "ok": true,
+      "detail": "[-0.395, 0.0, 1.005]"
+    },
+    {
+      "name": "pivot Barrel_Bolt2 at [-0.395, 0, 1.005]",
+      "ok": true,
+      "detail": "[-0.395, 0.0, 1.005]"
+    },
+    {
+      "name": "pivot Barrel_Bolt3 at [-0.395, 0, 1.005]",
+      "ok": true,
+      "detail": "[-0.395, 0.0, 1.005]"
+    },
+    {
+      "name": "pivot Barrel_Bolt4 at [-0.395, 0, 1.005]",
+      "ok": true,
+      "detail": "[-0.395, 0.0, 1.005]"
+    },
+    {
+      "name": "pivot Barrel_Bolt5 at [-0.395, 0, 1.005]",
+      "ok": true,
+      "detail": "[-0.395, 0.0, 1.005]"
+    },
+    {
+      "name": "pivot Barrel_HandlePlateL at [-0.395, 0, 1.005]",
+      "ok": true,
+      "detail": "[-0.395, 0.0, 1.005]"
+    },
+    {
+      "name": "pivot Barrel_HandlePlateR at [-0.395, 0, 1.005]",
+      "ok": true,
+      "detail": "[-0.395, 0.0, 1.005]"
+    },
+    {
+      "name": "pivot Barrel_Handle at [0, 0, 1.012]",
+      "ok": true,
+      "detail": "[0.0, 0.0, 1.012]"
+    },
+    {
+      "name": "static parts identity transform",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "movable parts touch another mesh (<=0.03 m)",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "fbx_objects": [
+    [
+      "Barrel_Lid",
+      "MESH"
+    ],
+    [
+      "Barrel_Bolt0",
+      "MESH"
+    ],
+    [
+      "Barrel_Bolt1",
+      "MESH"
+    ],
+    [
+      "Barrel_Bolt2",
+      "MESH"
+    ],
+    [
+      "Barrel_Bolt3",
+      "MESH"
+    ],
+    [
+      "Barrel_Bolt4",
+      "MESH"
+    ],
+    [
+      "Barrel_Bolt5",
+      "MESH"
+    ],
+    [
+      "Barrel_BungA",
+      "MESH"
+    ],
+    [
+      "Barrel_BungB",
+      "MESH"
+    ],
+    [
+      "Barrel_Handle",
+      "MESH"
+    ],
+    [
+      "Barrel_HandlePlateL",
+      "MESH"
+    ],
+    [
+      "Barrel_HandlePlateR",
+      "MESH"
+    ],
+    [
+      "Barrel_Body",
+      "MESH"
+    ],
+    [
+      "Barrel_RustPatch",
+      "MESH"
+    ],
+    [
+      "Barrel_RustPatch2",
+      "MESH"
+    ],
+    [
+      "Barrel_Drip0",
+      "MESH"
+    ],
+    [
+      "Barrel_Drip1",
+      "MESH"
+    ],
+    [
+      "Barrel_Drip2",
+      "MESH"
+    ],
+    [
+      "Barrel_Seam",
+      "MESH"
+    ],
+    [
+      "Barrel_HoopLo",
+      "MESH"
+    ],
+    [
+      "Barrel_HoopHi",
+      "MESH"
+    ],
+    [
+      "Barrel_Chime",
+      "MESH"
+    ],
+    [
+      "Barrel_Rim",
+      "MESH"
+    ]
+  ],
+  "mesh_count": 23,
+  "empty_count": 0,
+  "dims": [
+    0.832,
+    0.832,
+    1.0649
+  ],
+  "min": [
+    -0.416,
+    -0.416,
+    -0.0
+  ],
+  "max": [
+    0.416,
+    0.416,
+    1.0649
+  ],
+  "meshes": [
+    {
+      "name": "Barrel_Lid",
+      "location": [
+        -0.395,
+        0.0,
+        1.005
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 161,
+      "tris": 288,
+      "zero_area_tris": 0,
+      "boundary_edges": 32,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Body"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -1.41,
+        1.5,
+        -0.78,
+        2.02
+      ]
+    },
+    {
+      "name": "Barrel_Bolt0",
+      "location": [
+        -0.395,
+        0.0,
+        1.005
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 20,
+      "tris": 36,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.9,
+        0.9,
+        -0.02,
+        0.02
+      ]
+    },
+    {
+      "name": "Barrel_Bolt1",
+      "location": [
+        -0.395,
+        0.0,
+        1.005
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 20,
+      "tris": 36,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.9,
+        0.9,
+        -0.02,
+        0.02
+      ]
+    },
+    {
+      "name": "Barrel_Bolt2",
+      "location": [
+        -0.395,
+        0.0,
+        1.005
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 20,
+      "tris": 36,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.9,
+        0.9,
+        -0.02,
+        0.02
+      ]
+    },
+    {
+      "name": "Barrel_Bolt3",
+      "location": [
+        -0.395,
+        0.0,
+        1.005
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 20,
+      "tris": 36,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.9,
+        0.9,
+        -0.02,
+        0.02
+      ]
+    },
+    {
+      "name": "Barrel_Bolt4",
+      "location": [
+        -0.395,
+        0.0,
+        1.005
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 20,
+      "tris": 36,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.9,
+        0.9,
+        -0.02,
+        0.02
+      ]
+    },
+    {
+      "name": "Barrel_Bolt5",
+      "location": [
+        -0.395,
+        0.0,
+        1.005
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 20,
+      "tris": 36,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.9,
+        0.9,
+        -0.02,
+        0.02
+      ]
+    },
+    {
+      "name": "Barrel_BungA",
+      "location": [
+        -0.395,
+        0.0,
+        1.005
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 24,
+      "tris": 44,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.83,
+        1.0,
+        -0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "Barrel_BungB",
+      "location": [
+        -0.395,
+        0.0,
+        1.005
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 24,
+      "tris": 44,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.83,
+        1.0,
+        -0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "Barrel_Handle",
+      "location": [
+        0.0,
+        0.0,
+        1.012
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 434,
+      "tris": 840,
+      "zero_area_tris": 0,
+      "boundary_edges": 28,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.3,
+        0.29,
+        -0.02,
+        2.12
+      ]
+    },
+    {
+      "name": "Barrel_HandlePlateL",
+      "location": [
+        -0.395,
+        0.0,
+        1.005
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 8,
+      "tris": 12,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.07,
+        0.07,
+        -0.05,
+        0.05
+      ]
+    },
+    {
+      "name": "Barrel_HandlePlateR",
+      "location": [
+        -0.395,
+        0.0,
+        1.005
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 8,
+      "tris": 12,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.07,
+        0.07,
+        -0.05,
+        0.05
+      ]
+    },
+    {
+      "name": "Barrel_Body",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 729,
+      "tris": 1400,
+      "zero_area_tris": 0,
+      "boundary_edges": 56,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Body"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -2.41,
+        2.5,
+        -0.76,
+        2.0
+      ]
+    },
+    {
+      "name": "Barrel_RustPatch",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 325,
+      "tris": 576,
+      "zero_area_tris": 0,
+      "boundary_edges": 72,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Rust"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.67,
+        0.72,
+        -0.32,
+        1.53
+      ]
+    },
+    {
+      "name": "Barrel_RustPatch2",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 77,
+      "tris": 120,
+      "zero_area_tris": 0,
+      "boundary_edges": 32,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Rust"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.58,
+        -0.1,
+        1.06,
+        1.62
+      ]
+    },
+    {
+      "name": "Barrel_Drip0",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 16,
+      "tris": 28,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Rust"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.75,
+        1.0,
+        -0.14,
+        0.14
+      ]
+    },
+    {
+      "name": "Barrel_Drip1",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 16,
+      "tris": 28,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Rust"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.75,
+        1.0,
+        -0.1,
+        0.1
+      ]
+    },
+    {
+      "name": "Barrel_Drip2",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 16,
+      "tris": 28,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Rust"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.75,
+        1.0,
+        -0.08,
+        0.08
+      ]
+    },
+    {
+      "name": "Barrel_Seam",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 8,
+      "tris": 12,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.03,
+        0.03,
+        -0.95,
+        0.95
+      ]
+    },
+    {
+      "name": "Barrel_HoopLo",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 140,
+      "tris": 280,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.81,
+        0.81,
+        -0.81,
+        0.81
+      ]
+    },
+    {
+      "name": "Barrel_HoopHi",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 140,
+      "tris": 280,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.81,
+        0.81,
+        -0.81,
+        0.81
+      ]
+    },
+    {
+      "name": "Barrel_Chime",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 140,
+      "tris": 280,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.81,
+        0.81,
+        -0.81,
+        0.81
+      ]
+    },
+    {
+      "name": "Barrel_Rim",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "negative_scale": false,
+      "verts": 160,
+      "tris": 320,
+      "zero_area_tris": 0,
+      "boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "Barrel_Metal"
+      ],
+      "uv_present": true,
+      "uv_range": [
+        -0.8,
+        0.8,
+        -0.8,
+        0.8
+      ]
+    }
+  ],
+  "total_tris": 4808,
+  "total_verts": 2546,
+  "total_boundary_edges": 220,
+  "textures_referenced": [
+    "Barrel_Body_alb.png",
+    "Barrel_Body_met.png",
+    "Barrel_Body_nrm.png",
+    "Barrel_Body_rgh.png",
+    "Barrel_Metal_alb.png",
+    "Barrel_Metal_met.png",
+    "Barrel_Metal_nrm.png",
+    "Barrel_Metal_rgh.png",
+    "Barrel_Rust_alb.png",
+    "Barrel_Rust_met.png",
+    "Barrel_Rust_nrm.png",
+    "Barrel_Rust_rgh.png"
+  ],
+  "textures_on_disk": [
+    "Barrel_Body_alb.png",
+    "Barrel_Body_met.png",
+    "Barrel_Body_nrm.png",
+    "Barrel_Body_rgh.png",
+    "Barrel_Metal_alb.png",
+    "Barrel_Metal_met.png",
+    "Barrel_Metal_nrm.png",
+    "Barrel_Metal_rgh.png",
+    "Barrel_Rust_alb.png",
+    "Barrel_Rust_met.png",
+    "Barrel_Rust_nrm.png",
+    "Barrel_Rust_rgh.png"
+  ],
+  "empties": [],
+  "blend_objects": [
+    [
+      "Barrel_Lid",
+      "MESH"
+    ],
+    [
+      "Barrel_Bolt0",
+      "MESH"
+    ],
+    [
+      "Barrel_Bolt1",
+      "MESH"
+    ],
+    [
+      "Barrel_Bolt2",
+      "MESH"
+    ],
+    [
+      "Barrel_Bolt3",
+      "MESH"
+    ],
+    [
+      "Barrel_Bolt4",
+      "MESH"
+    ],
+    [
+      "Barrel_Bolt5",
+      "MESH"
+    ],
+    [
+      "Barrel_BungA",
+      "MESH"
+    ],
+    [
+      "Barrel_BungB",
+      "MESH"
+    ],
+    [
+      "Barrel_Handle",
+      "MESH"
+    ],
+    [
+      "Barrel_HandlePlateL",
+      "MESH"
+    ],
+    [
+      "Barrel_HandlePlateR",
+      "MESH"
+    ],
+    [
+      "Barrel_Body",
+      "MESH"
+    ],
+    [
+      "Barrel_RustPatch",
+      "MESH"
+    ],
+    [
+      "Barrel_RustPatch2",
+      "MESH"
+    ],
+    [
+      "Barrel_Drip0",
+      "MESH"
+    ],
+    [
+      "Barrel_Drip1",
+      "MESH"
+    ],
+    [
+      "Barrel_Drip2",
+      "MESH"
+    ],
+    [
+      "Barrel_Seam",
+      "MESH"
+    ],
+    [
+      "Barrel_HoopLo",
+      "MESH"
+    ],
+    [
+      "Barrel_HoopHi",
+      "MESH"
+    ],
+    [
+      "Barrel_Chime",
+      "MESH"
+    ],
+    [
+      "Barrel_Rim",
+      "MESH"
+    ]
+  ],
+  "blend_collections": {
+    "Rig_Movable": [
+      "Barrel_Bolt0",
+      "Barrel_Bolt1",
+      "Barrel_Bolt2",
+      "Barrel_Bolt3",
+      "Barrel_Bolt4",
+      "Barrel_Bolt5",
+      "Barrel_BungA",
+      "Barrel_BungB",
+      "Barrel_Handle",
+      "Barrel_HandlePlateL",
+      "Barrel_HandlePlateR",
+      "Barrel_Lid"
+    ],
+    "Static": [
+      "Barrel_Body",
+      "Barrel_Chime",
+      "Barrel_Drip0",
+      "Barrel_Drip1",
+      "Barrel_Drip2",
+      "Barrel_HoopHi",
+      "Barrel_HoopLo",
+      "Barrel_Rim",
+      "Barrel_RustPatch",
+      "Barrel_RustPatch2",
+      "Barrel_Seam"
+    ]
+  },
+  "movable_contact_min_dist_m": {
+    "Barrel_Lid": 0.0,
+    "Barrel_BungA": 0.0,
+    "Barrel_BungB": 0.0,
+    "Barrel_Bolt0": 0.0,
+    "Barrel_Bolt1": 0.0,
+    "Barrel_Bolt2": 0.0,
+    "Barrel_Bolt3": 0.0,
+    "Barrel_Bolt4": 0.0,
+    "Barrel_Bolt5": 0.0,
+    "Barrel_HandlePlateL": 0.0,
+    "Barrel_HandlePlateR": 0.0,
+    "Barrel_Handle": 0.0
+  },
+  "all_pass": true
+}

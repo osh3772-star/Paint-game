@@ -1,0 +1,460 @@
+{
+  "id": "SEA_Ferry_A",
+  "checks": [
+    {
+      "name": "LOD0 dim X",
+      "ok": true,
+      "detail": "5.600 vs target 5.40"
+    },
+    {
+      "name": "LOD0 dim Y",
+      "ok": true,
+      "detail": "10.395 vs target 10.00"
+    },
+    {
+      "name": "LOD0 dim Z",
+      "ok": true,
+      "detail": "4.232 vs target 4.20"
+    },
+    {
+      "name": "LOD0 ground/waterline z",
+      "ok": true,
+      "detail": "min z -0.616 vs -0.616"
+    },
+    {
+      "name": "LOD0 tris (target ~54000)",
+      "ok": true,
+      "detail": "49232"
+    },
+    {
+      "name": "LOD0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "LOD0 smooth shading",
+      "ok": true,
+      "detail": "100.0% polys smooth"
+    },
+    {
+      "name": "LOD0 unique names",
+      "ok": true,
+      "detail": "['Body', 'Radar', 'Dock', 'Signal']"
+    },
+    {
+      "name": "LOD0 part Body x1",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "LOD0 part Radar x1",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "LOD0 part Dock x1",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "LOD0 part Signal x1",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "LOD0 scale Body",
+      "ok": true,
+      "detail": "(1.0, 1.0, 1.0)"
+    },
+    {
+      "name": "LOD0 Body at origin",
+      "ok": true,
+      "detail": "loc=(0.0, 0.0, 0.0) rot=(1.5708, -0.0, 0.0)"
+    },
+    {
+      "name": "LOD0 scale Radar",
+      "ok": true,
+      "detail": "(1.0, 1.0, 1.0)"
+    },
+    {
+      "name": "LOD0 Radar neutral pose",
+      "ok": true,
+      "detail": "(1.5708, -0.0, 0.0)"
+    },
+    {
+      "name": "LOD0 scale Dock",
+      "ok": true,
+      "detail": "(1.0, 1.0, 1.0)"
+    },
+    {
+      "name": "LOD0 scale Signal",
+      "ok": true,
+      "detail": "(1.0, 1.0, 1.0)"
+    },
+    {
+      "name": "LOD0 UV0 Body",
+      "ok": true,
+      "detail": "1 layers"
+    },
+    {
+      "name": "LOD0 UV finite Body",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "LOD0 UV0 Radar",
+      "ok": true,
+      "detail": "1 layers"
+    },
+    {
+      "name": "LOD0 UV finite Radar",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "LOD0 materials incl Team/PBR",
+      "ok": true,
+      "detail": "['PBR_SEA_Ferry_A_Body', 'PBR_SEA_Ferry_A_Radar', 'Team']"
+    },
+    {
+      "name": "LOD0 socket Dock pos",
+      "ok": true,
+      "detail": "err=0.000 at (0.0, 4.0, 2.05)"
+    },
+    {
+      "name": "LOD0 socket Signal pos",
+      "ok": true,
+      "detail": "err=0.000 at (0.0, -4.85, 2.45)"
+    },
+    {
+      "name": "LOD1 dim X",
+      "ok": true,
+      "detail": "5.600 vs target 5.40"
+    },
+    {
+      "name": "LOD1 dim Y",
+      "ok": true,
+      "detail": "10.392 vs target 10.00"
+    },
+    {
+      "name": "LOD1 dim Z",
+      "ok": true,
+      "detail": "4.224 vs target 4.20"
+    },
+    {
+      "name": "LOD1 ground/waterline z",
+      "ok": true,
+      "detail": "min z -0.610 vs -0.616"
+    },
+    {
+      "name": "LOD1 tris <= 40% LOD0",
+      "ok": true,
+      "detail": "17230 <= 19693"
+    },
+    {
+      "name": "LOD1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "LOD1 smooth shading",
+      "ok": true,
+      "detail": "100.0% polys smooth"
+    },
+    {
+      "name": "LOD1 unique names",
+      "ok": true,
+      "detail": "['Dock', 'Signal', 'Body', 'Radar']"
+    },
+    {
+      "name": "LOD1 part Body x1",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "LOD1 part Radar x1",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "LOD1 part Dock x1",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "LOD1 part Signal x1",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "LOD1 scale Dock",
+      "ok": true,
+      "detail": "(1.0, 1.0, 1.0)"
+    },
+    {
+      "name": "LOD1 scale Signal",
+      "ok": true,
+      "detail": "(1.0, 1.0, 1.0)"
+    },
+    {
+      "name": "LOD1 scale Body",
+      "ok": true,
+      "detail": "(1.0, 1.0, 1.0)"
+    },
+    {
+      "name": "LOD1 Body at origin",
+      "ok": true,
+      "detail": "loc=(0.0, 0.0, 0.0) rot=(1.5708, -0.0, 0.0)"
+    },
+    {
+      "name": "LOD1 scale Radar",
+      "ok": true,
+      "detail": "(1.0, 1.0, 1.0)"
+    },
+    {
+      "name": "LOD1 Radar neutral pose",
+      "ok": true,
+      "detail": "(1.5708, -0.0, 0.0)"
+    },
+    {
+      "name": "LOD1 UV0 Body",
+      "ok": true,
+      "detail": "1 layers"
+    },
+    {
+      "name": "LOD1 UV finite Body",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "LOD1 UV0 Radar",
+      "ok": true,
+      "detail": "1 layers"
+    },
+    {
+      "name": "LOD1 UV finite Radar",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "LOD1 materials incl Team/PBR",
+      "ok": true,
+      "detail": "['PBR_SEA_Ferry_A_Body', 'PBR_SEA_Ferry_A_Radar', 'Team']"
+    },
+    {
+      "name": "LOD1 socket Dock pos",
+      "ok": true,
+      "detail": "err=0.000 at (0.0, 4.0, 2.05)"
+    },
+    {
+      "name": "LOD1 socket Signal pos",
+      "ok": true,
+      "detail": "err=0.000 at (0.0, -4.85, 2.45)"
+    },
+    {
+      "name": "socket Dock same LOD0/LOD1",
+      "ok": true,
+      "detail": "err=0.000"
+    },
+    {
+      "name": "socket Signal same LOD0/LOD1",
+      "ok": true,
+      "detail": "err=0.000"
+    },
+    {
+      "name": "texture Body albedo exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_albedo.png"
+    },
+    {
+      "name": "texture Body albedo in FBX",
+      "ok": true,
+      "detail": "SEA_Ferry_A_Body_albedo.png"
+    },
+    {
+      "name": "texture Body rough exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_rough.png"
+    },
+    {
+      "name": "texture Body rough in FBX",
+      "ok": true,
+      "detail": "SEA_Ferry_A_Body_rough.png"
+    },
+    {
+      "name": "texture Body normal exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_normal.png"
+    },
+    {
+      "name": "texture Body normal in FBX",
+      "ok": true,
+      "detail": "SEA_Ferry_A_Body_normal.png"
+    },
+    {
+      "name": "texture Body metal exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_metal.png"
+    },
+    {
+      "name": "texture Body metal in FBX",
+      "ok": true,
+      "detail": "SEA_Ferry_A_Body_metal.png"
+    },
+    {
+      "name": "texture Body emit exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_emit.png"
+    },
+    {
+      "name": "texture Body emit in FBX",
+      "ok": true,
+      "detail": "SEA_Ferry_A_Body_emit.png"
+    },
+    {
+      "name": "texture Radar albedo exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_albedo.png"
+    },
+    {
+      "name": "texture Radar albedo in FBX",
+      "ok": true,
+      "detail": "SEA_Ferry_A_Radar_albedo.png"
+    },
+    {
+      "name": "texture Radar rough exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_rough.png"
+    },
+    {
+      "name": "texture Radar rough in FBX",
+      "ok": true,
+      "detail": "SEA_Ferry_A_Radar_rough.png"
+    },
+    {
+      "name": "texture Radar normal exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_normal.png"
+    },
+    {
+      "name": "texture Radar normal in FBX",
+      "ok": true,
+      "detail": "SEA_Ferry_A_Radar_normal.png"
+    },
+    {
+      "name": "texture Radar metal exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_metal.png"
+    },
+    {
+      "name": "texture Radar metal in FBX",
+      "ok": true,
+      "detail": "SEA_Ferry_A_Radar_metal.png"
+    },
+    {
+      "name": "texture Radar emit exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_emit.png"
+    },
+    {
+      "name": "texture Radar emit in FBX",
+      "ok": true,
+      "detail": "SEA_Ferry_A_Radar_emit.png"
+    },
+    {
+      "name": "Team orange region == blue region",
+      "ok": true,
+      "detail": "IoU=0.931 orange 0.002 blue 0.002"
+    },
+    {
+      "name": "Team region fraction sane",
+      "ok": true,
+      "detail": "0.002"
+    }
+  ],
+  "unverified": [],
+  "passed": 74,
+  "failed": 0,
+  "lod0": {
+    "label": "LOD0",
+    "objects": [
+      "Body",
+      "Radar",
+      "Dock",
+      "Signal"
+    ],
+    "dims": [
+      5.6,
+      10.395,
+      4.232
+    ],
+    "z_range": [
+      -0.616,
+      3.615
+    ],
+    "tris": 49232,
+    "zero_area_tris": 0,
+    "smooth_frac": 1.0,
+    "materials": [
+      "PBR_SEA_Ferry_A_Body",
+      "PBR_SEA_Ferry_A_Radar",
+      "Team"
+    ],
+    "meshes": 2,
+    "empties": 2,
+    "team_faces": 36,
+    "sockets": {
+      "Dock": [
+        0.0,
+        4.0,
+        2.05
+      ],
+      "Signal": [
+        0.0,
+        -4.85,
+        2.45
+      ]
+    }
+  },
+  "lod1": {
+    "label": "LOD1",
+    "objects": [
+      "Dock",
+      "Signal",
+      "Body",
+      "Radar"
+    ],
+    "dims": [
+      5.6,
+      10.392,
+      4.224
+    ],
+    "z_range": [
+      -0.61,
+      3.614
+    ],
+    "tris": 17230,
+    "zero_area_tris": 0,
+    "smooth_frac": 1.0,
+    "materials": [
+      "PBR_SEA_Ferry_A_Body",
+      "PBR_SEA_Ferry_A_Radar",
+      "Team"
+    ],
+    "meshes": 2,
+    "empties": 2,
+    "team_faces": 36,
+    "sockets": {
+      "Dock": [
+        0.0,
+        4.0,
+        2.05
+      ],
+      "Signal": [
+        0.0,
+        -4.85,
+        2.45
+      ]
+    }
+  }
+}

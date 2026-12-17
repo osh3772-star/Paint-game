@@ -1,0 +1,108 @@
+{
+  "id": "SEA_Crane_A",
+  "target_dims": [
+    3.2,
+    6.4,
+    6.8
+  ],
+  "tri_target": 23000,
+  "lod0": {
+    "tris": 25080,
+    "dims": [
+      3.25,
+      6.59,
+      6.813
+    ],
+    "z_range": [
+      0.0,
+      6.813
+    ],
+    "fbx": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/SEA_Crane_A.fbx",
+    "per_part": {
+      "Body": 7520,
+      "Turn": 17560,
+      "textures": {
+        "Body": {
+          "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Body_albedo.png",
+          "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Body_rough.png",
+          "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Body_normal.png",
+          "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Body_metal.png",
+          "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Body_emit.png"
+        },
+        "Turn": {
+          "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Turn_albedo.png",
+          "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Turn_rough.png",
+          "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Turn_normal.png",
+          "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Turn_metal.png",
+          "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Turn_emit.png"
+        }
+      }
+    }
+  },
+  "lod1": {
+    "tris": 5516,
+    "dims": [
+      3.24,
+      6.581,
+      6.804
+    ],
+    "fbx": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/SEA_Crane_A_LOD1.fbx"
+  },
+  "sockets_blender": {
+    "Dock": [
+      0.0,
+      -3.1999999999999997,
+      2.45
+    ],
+    "Turn_axis": [
+      0.0,
+      0.2,
+      1.1
+    ]
+  },
+  "sockets_unity": {
+    "Dock": [
+      0.0,
+      2.45,
+      3.2
+    ],
+    "Turn_axis": [
+      0.0,
+      1.1,
+      -0.2
+    ]
+  },
+  "materials": [
+    "PBR_SEA_Crane_A_Body",
+    "PBR_SEA_Crane_A_Turn",
+    "Team"
+  ],
+  "textures": {
+    "Body": {
+      "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Body_albedo.png",
+      "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Body_rough.png",
+      "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Body_normal.png",
+      "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Body_metal.png",
+      "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Body_emit.png"
+    },
+    "Turn": {
+      "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Turn_albedo.png",
+      "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Turn_rough.png",
+      "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Turn_normal.png",
+      "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Turn_metal.png",
+      "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/export/textures/SEA_Crane_A_Turn_emit.png"
+    }
+  },
+  "parts": [
+    "Body",
+    "Turn",
+    "Dock"
+  ],
+  "preview_views": {
+    "front": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/preview/SEA_Crane_A_front.png",
+    "side": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/preview/SEA_Crane_A_side.png",
+    "rear34": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/preview/SEA_Crane_A_rear34.png",
+    "thumb": "/home/hatch/jellydrift/IncomingArt/SEA_Crane_A/preview/SEA_Crane_A_thumb.png"
+  },
+  "tool": "Blender 4.2.16 LTS (headless, bpy) + Cycles bake + Eevee"
+}

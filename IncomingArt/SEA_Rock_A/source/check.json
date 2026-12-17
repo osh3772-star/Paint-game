@@ -1,0 +1,1255 @@
+{
+  "id": "SEA_Rock_A",
+  "checks": [
+    {
+      "name": "no duplicate names",
+      "ok": true,
+      "detail": "['Boulder0', 'Boulder1', 'Boulder2', 'Ledge', 'Pebble0', 'Pebble1', 'Pebble2', 'Pebble3', 'Pebble4', 'Pebble5', 'Pebble6', 'Pebble7', 'Chip0', 'Chip1', 'Chip2', 'Chip3', 'Chip4', 'SEA_Rock_A']"
+    },
+    {
+      "name": "object types only MESH/EMPTY",
+      "ok": true,
+      "detail": "['MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'EMPTY']"
+    },
+    {
+      "name": "no Body / default names",
+      "ok": true,
+      "detail": "['Boulder0', 'Boulder1', 'Boulder2', 'Ledge', 'Pebble0', 'Pebble1', 'Pebble2', 'Pebble3', 'Pebble4', 'Pebble5', 'Pebble6', 'Pebble7', 'Chip0', 'Chip1', 'Chip2', 'Chip3', 'Chip4', 'SEA_Rock_A']"
+    },
+    {
+      "name": "single root empty named ID at world origin",
+      "ok": true,
+      "detail": "['SEA_Rock_A']"
+    },
+    {
+      "name": "part Boulder0 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Boulder0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Boulder1 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Boulder1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Boulder2 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Boulder2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Ledge parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Ledge scale positive",
+      "ok": true,
+      "detail": "[1.0, 0.9999998807907104, 0.9999998807907104]"
+    },
+    {
+      "name": "part Pebble0 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Pebble0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Pebble1 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Pebble1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Pebble2 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Pebble2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Pebble3 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Pebble3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Pebble4 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Pebble4 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Pebble5 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Pebble5 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Pebble6 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Pebble6 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Pebble7 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Pebble7 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Chip0 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Chip0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Chip1 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Chip1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Chip2 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Chip2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Chip3 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Chip3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Chip4 parent is root",
+      "ok": true,
+      "detail": "SEA_Rock_A"
+    },
+    {
+      "name": "part Chip4 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part set matches measurements.json",
+      "ok": true,
+      "detail": "['Boulder0', 'Boulder1', 'Boulder2', 'Chip0', 'Chip1', 'Chip2', 'Chip3', 'Chip4', 'Ledge', 'Pebble0', 'Pebble1', 'Pebble2', 'Pebble3', 'Pebble4', 'Pebble5', 'Pebble6', 'Pebble7']"
+    },
+    {
+      "name": "pivot Boulder0",
+      "ok": true,
+      "detail": "[-0.55, 0.1, -0.0]"
+    },
+    {
+      "name": "pivot Boulder1",
+      "ok": true,
+      "detail": "[0.85, -0.3, 0.0]"
+    },
+    {
+      "name": "pivot Boulder2",
+      "ok": true,
+      "detail": "[0.35, 0.8, -0.0]"
+    },
+    {
+      "name": "pivot Ledge",
+      "ok": true,
+      "detail": "[-1.05, 0.5, 1.05]"
+    },
+    {
+      "name": "pivot Pebble0",
+      "ok": true,
+      "detail": "[-1.15, -0.75, 0.0]"
+    },
+    {
+      "name": "pivot Pebble1",
+      "ok": true,
+      "detail": "[1.35, 0.45, -0.0]"
+    },
+    {
+      "name": "pivot Pebble2",
+      "ok": true,
+      "detail": "[-0.05, 1.15, -0.0]"
+    },
+    {
+      "name": "pivot Pebble3",
+      "ok": true,
+      "detail": "[0.15, -1.05, 0.0]"
+    },
+    {
+      "name": "pivot Pebble4",
+      "ok": true,
+      "detail": "[1.25, -0.95, 0.0]"
+    },
+    {
+      "name": "pivot Pebble5",
+      "ok": true,
+      "detail": "[-1.35, 0.55, -0.0]"
+    },
+    {
+      "name": "pivot Pebble6",
+      "ok": true,
+      "detail": "[-1.35, 1.0, -0.0]"
+    },
+    {
+      "name": "pivot Pebble7",
+      "ok": true,
+      "detail": "[0.95, 1.05, -0.0]"
+    },
+    {
+      "name": "pivot Chip0",
+      "ok": true,
+      "detail": "[-1.5, 0.9, -0.0]"
+    },
+    {
+      "name": "pivot Chip1",
+      "ok": true,
+      "detail": "[1.5, -0.9, 0.0]"
+    },
+    {
+      "name": "pivot Chip2",
+      "ok": true,
+      "detail": "[-1.5, -0.9, 0.0]"
+    },
+    {
+      "name": "pivot Chip3",
+      "ok": true,
+      "detail": "[1.35, 0.95, -0.0]"
+    },
+    {
+      "name": "pivot Chip4",
+      "ok": true,
+      "detail": "[-0.2, -1.25, 0.0]"
+    },
+    {
+      "name": "dims within +-5% of (3.2, 2.6, 1.8)",
+      "ok": true,
+      "detail": "[3.247, 2.661, 1.752]"
+    },
+    {
+      "name": "ground contact min_z ~ 0",
+      "ok": true,
+      "detail": "-0.0"
+    },
+    {
+      "name": "Boulder0 tris 1280",
+      "ok": true,
+      "detail": "1280"
+    },
+    {
+      "name": "Boulder0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Boulder0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Boulder0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Boulder0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Boulder0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Boulder0 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Boulder0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Boulder1 tris 1280",
+      "ok": true,
+      "detail": "1280"
+    },
+    {
+      "name": "Boulder1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Boulder1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Boulder1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Boulder1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Boulder1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Boulder1 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Boulder1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Boulder2 tris 320",
+      "ok": true,
+      "detail": "320"
+    },
+    {
+      "name": "Boulder2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Boulder2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Boulder2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Boulder2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Boulder2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Boulder2 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Boulder2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Ledge tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Ledge zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Ledge non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Ledge loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Ledge duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Ledge has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Ledge materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Ledge single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble0 tris 80",
+      "ok": true,
+      "detail": "80"
+    },
+    {
+      "name": "Pebble0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble0 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Pebble0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble1 tris 80",
+      "ok": true,
+      "detail": "80"
+    },
+    {
+      "name": "Pebble1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble1 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Pebble1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble2 tris 80",
+      "ok": true,
+      "detail": "80"
+    },
+    {
+      "name": "Pebble2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble2 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Pebble2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble3 tris 80",
+      "ok": true,
+      "detail": "80"
+    },
+    {
+      "name": "Pebble3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble3 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Pebble3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble4 tris 80",
+      "ok": true,
+      "detail": "80"
+    },
+    {
+      "name": "Pebble4 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble4 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble4 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble4 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble4 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble4 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Pebble4 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble5 tris 80",
+      "ok": true,
+      "detail": "80"
+    },
+    {
+      "name": "Pebble5 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble5 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble5 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble5 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble5 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble5 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Pebble5 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble6 tris 80",
+      "ok": true,
+      "detail": "80"
+    },
+    {
+      "name": "Pebble6 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble6 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble6 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble6 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble6 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble6 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Pebble6 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble7 tris 80",
+      "ok": true,
+      "detail": "80"
+    },
+    {
+      "name": "Pebble7 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble7 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble7 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble7 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Pebble7 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Pebble7 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Pebble7 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Chip0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "Chip0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Chip0 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Chip0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Chip1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "Chip1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Chip1 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Chip1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Chip2 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "Chip2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Chip2 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Chip2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Chip3 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "Chip3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Chip3 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Chip3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Chip4 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "Chip4 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip4 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip4 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip4 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Chip4 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Chip4 materials subset of ['Rock']",
+      "ok": true,
+      "detail": "['Rock']"
+    },
+    {
+      "name": "Chip4 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "total tris 3728 <= 6000",
+      "ok": true,
+      "detail": "3728"
+    },
+    {
+      "name": "part Boulder0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Boulder1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Boulder2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Ledge attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Pebble0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Pebble1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Pebble2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Pebble3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Pebble4 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Pebble5 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Pebble6 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Pebble7 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Chip0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Chip1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Chip2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Chip3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Chip4 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "textures present",
+      "ok": true,
+      "detail": "['rock_albedo.png', 'rock_metal.png', 'rock_normal.png', 'rock_rough.png']"
+    },
+    {
+      "name": "source .blend has collection SEA_Rock_A",
+      "ok": true,
+      "detail": "['SEA_Rock_A']"
+    },
+    {
+      "name": "source root SEA_Rock_A loc/rot/scale identity",
+      "ok": true,
+      "detail": "((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), (1.0, 1.0, 1.0))"
+    },
+    {
+      "name": "source Boulder0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Boulder0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Boulder1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Boulder1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Boulder2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Boulder2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Ledge modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Ledge UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Pebble0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Pebble0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Pebble1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Pebble1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Pebble2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Pebble2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Pebble3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Pebble3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Pebble4 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Pebble4 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Pebble5 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Pebble5 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Pebble6 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Pebble6 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Pebble7 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Pebble7 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Chip0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Chip0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Chip1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Chip1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Chip2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Chip2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Chip3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Chip3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Chip4 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Chip4 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source .blend texture references all exist",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

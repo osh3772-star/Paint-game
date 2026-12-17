@@ -1,0 +1,21 @@
+# OBJ_Cell_A
+
+- 제작 도구: Blender 4.2.16 LTS (헤드리스, bpy 스크립트 `source/build_OBJ_Cell_A_v2.py`)
+- 소스·이용조건: 외부 에셋·추출 파일 없음. 전부 새로 모델링한 오리지널. 원작/기존 게임 캐릭터·마크·무기·지도 미사용. 구버전 .blend는 `source/OBJ_Cell_A_v1_old.blend`에 백업됨.
+- 지정 치수(W x D x H): 0.66 x 0.66 x 0.84 m
+- 실측 치수(W x D x H): 0.676 x 0.690 x 0.840 m (+2.4% / +4.5% / +0.0%, ±5% 이내)
+- 삼각형 LOD0: 8432 (구예산의 약 10배 수준으로 고퀄 재설계; 상한 폐기 지시에 따름)
+- 메시 수: 11 — BandDark(768), BandSignal(768), Body(2112), BodyBase(1344), Diamond(16), FootRing(1152), Glint(224), LeafHandle(320), LeafVein(192), TopRing(768), TrimRing(768)
+- 재질·텍스처 (프로시저럴 PBR 베이크, FBX 내장 + export 폴더 PNG 참조):
+  - Shell: OBJ_Cell_A_Shell_BaseColor.png, OBJ_Cell_A_Shell_Metallic.png, OBJ_Cell_A_Shell_Roughness.png
+  - Rubber: OBJ_Cell_A_Rubber_BaseColor.png, OBJ_Cell_A_Rubber_Metallic.png, OBJ_Cell_A_Rubber_Roughness.png
+  - Signal: OBJ_Cell_A_Signal_BaseColor.png, OBJ_Cell_A_Signal_Metallic.png, OBJ_Cell_A_Signal_Roughness.png
+  - Gold: OBJ_Cell_A_Gold_BaseColor.png, OBJ_Cell_A_Gold_Metallic.png, OBJ_Cell_A_Gold_Roughness.png
+  - Team: OBJ_Cell_A_Team_BaseColor.png, OBJ_Cell_A_Team_Metallic.png, OBJ_Cell_A_Team_Roughness.png
+  - White: OBJ_Cell_A_White_BaseColor.png, OBJ_Cell_A_White_Metallic.png, OBJ_Cell_A_White_Roughness.png
+- 소켓: 없음 (지정 없음)
+- 원점: 접지면 중앙 (Blender Z=0이 지면, X/Y 중심 0)
+- 가동 각도/간섭 주의: 움직이는 부품 없음. 고정. 모든 메시 분리 상태(조인 없음), 컬렉션 OBJ_Cell_A에 정리, 베이크 텍스처 .blend 내장. LeafHandle(Team)만 팀색 전환 대상. Glint는 White 재질(고정 흰색)이라 팀색 전환 시 바뀌지 않음.
+- 미리보기: `preview/OBJ_Cell_A.png` (Eevee, 조명·그림자, 정면·측면·뒤 3/4·96px 축소)
+- 검수: FBX 재임포트 검수(`source/verify_hq.py`) 전 항목 통과 — 실측 치수·루트/중립 자세·삼각형 수·매니폴드/양의 부피·면적 0/중복 면 없음·UV0·PBR 텍스처 참조·음수 배율 없음·Team 범위(주황/파랑 전환)·96px 구분·지면 접촉 확인. 96px distinct 색 30종, 어두운 픽셀 47, 밝은 픽셀 1580.
+- 미검증: Unity 에디터 내 직접 가져오기·실기동 확인은 하지 않음 (Blender 재임포트 + FBX 이진 파싱으로만 검증).

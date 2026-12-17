@@ -32,7 +32,7 @@ public partial class Drift {
                 Row(L("설정","Options"),OpenSettings);
                 Row(L("닉네임","Name"),()=>Edit(L("닉네임","Name"),nick,12,v=>{if(v.Length>0) {prefs.nick=nick=v;Save();}}),nick);
                 Row(L("모드 선택","Switch game"),()=>Go(Page.Hub));
-                ui.Box(771,625,393,49,Glass);
+                Sheet(771,625,393,49,Glass,"panel_soft");
                 ui.Label(776,627,383,44,signIn?.IsFaulted==true?"OFFLINE":signIn?.IsCompletedSuccessfully==true?"ONLINE  /  "+nick:"BATTLE  /  04",19,Paper);
                 break;
             case Page.Solo:
@@ -114,27 +114,28 @@ public partial class Drift {
             case Page.Settings:Settings();break;
             case Page.Input:KeyboardPanel();break;
             case Page.Message:
-                ui.Box(223,207,834,306,Glass);ui.Label(241,242,798,106,problem,23,Paper);
+                Sheet(223,207,834,306,Glass);ui.Label(241,242,798,106,problem,23,Paper);
                 if(Tile(0,384,382,512,65,L("확인","OK"),23)) action=Back;
                 break;
             default:
-                ui.Box(390,305,500,110,Glass);ui.Label(390,305,500,110,rejoining?L("다시 연결하는 중","Reconnecting"):needsField?L("칠한 구역 동기화 중","Syncing paint"):Shown==Page.Sync?L("경기장 준비 중","Loading arena"):L("연결 중","Connecting"),28,Lime);
+                Sheet(390,305,500,110,Glass,"panel_soft");ui.Label(390,305,500,110,rejoining?L("다시 연결하는 중","Reconnecting"):needsField?L("칠한 구역 동기화 중","Syncing paint"):Shown==Page.Sync?L("경기장 준비 중","Loading arena"):L("연결 중","Connecting"),28,Lime);
                 break;
         }
         if(Shown!=Page.Title) {
             ui.Box(64,672,524,38,Navy);
-            ui.Label(71,671,510,37,Gamepad.current!=null?L("십자키  이동       A  선택       B  뒤로","D-PAD  Move       A  Select       B  Back"):
+            if(!PadHints(78,674,34,16,Paper)) ui.Label(71,671,510,37,Gamepad.current!=null?L("십자키  이동       A  선택       B  뒤로","D-PAD  Move       A  Select       B  Back"):
                 L("방향키  이동      ENTER  선택      ESC  뒤로","ARROWS  Move      ENTER  Select      ESC  Back"),16,Paper);
         }
     }
     void ConnectionMeter() {
         int ping=(int)link.Rtt;
-        ui.Box(999,24,244,47,Glass);
+        float top=ClockSkinned?78:24;
+        ui.Box(999,top,244,47,Glass);
         for(int i=0;i<4;i++) {
             int h=7+5*i;
-            ui.Box(1013+i*7,58-h,5,h,(ping>225?1:ping>150?2:ping>80?3:4)>i?(ping<=150?Lime:field.a):Slate);
+            ui.Box(1013+i*7,top+34-h,5,h,(ping>225?1:ping>150?2:ping>80?3:4)>i?(ping<=150?Lime:field.a):Slate);
         }
-        ui.Label(1046,24,188,47,$"{ping} ms    {link.kbps/1024f:0.0} KB/s",16,Paper);
+        ui.Label(1046,top,188,47,$"{ping} ms    {link.kbps/1024f:0.0} KB/s",16,Paper);
     }
     void Title() {
         float t=Time.unscaledTime;
@@ -179,7 +180,7 @@ public partial class Drift {
         Choice(L("경기 방식","Rules"),ModeName,d=>{rule=(Rule)Wrap((int)rule+d,3);UpdateRules();});
         Choice(L("경기장","Map"),MapName(mapIndex),d=>{mapIndex=Wrap(mapIndex+d,4);UpdateRules();});
         Choice(L("제한 시간","Minutes"),minutes+L("분"," min"),d=>{minutes=1+Wrap(minutes-1+d,5);UpdateRules();});
-        Choice(L("색 조합","Colors"),PaletteName(accent),d=>{accent=Wrap(accent+d,5);UpdateRules();});
+        Choice(L("색 조합","Colors"),PaletteName(accent),d=>{accent=Wrap(accent+d,5);UpdateRules();},Tint(1),Tint(2));
         if(Shown==Page.Setup || Shown==Page.Room) Check(L("빈자리 봇 채우기","Fill with bots"),fillSeats,()=>{fillSeats=!fillSeats;UpdateRules();});
     }
     string PaletteName(int p)=>new[]{L("귤과 바다","Citrus"),L("딸기와 민트","Mint"),L("레몬과 포도","Lemon"),L("색각 보조","Accessible"),L("산호와 청록","Lagoon")}[p];
@@ -213,7 +214,7 @@ public partial class Drift {
             Row(L("참가자 관리","Manage"),()=>Go(Page.Members));
             RulesRows();
         }
-        ui.Box(480,52,746,610,Glass);
+        Sheet(480,52,746,610,Glass);
         ui.Label(508,75,680,50,link.room+"    /    "+link.code,28,Lime,MiddleLeft);
         ui.Label(508,121,680,42,$"{ModeName}    /    {MapName(mapIndex)}    /    {minutes}:00"+(fillSeats?"    + CPU":""),19,Paper,MiddleLeft);
         int[] index={0,0,0};

@@ -38,7 +38,7 @@ public partial class Drift {
             var s=link?.seats[i];
             if(Online && (s==null || s.team==0)) continue;
             var p=AddPilot(i,s?.team??(1+i%2));
-            if(!Online && i>0 && !lab) {p.kit=BotKit(i);p.name=BotName(i);}
+            if(!Online && i>0) {p.kit=lab?i:BotKit(i);p.name=BotName(i);}
             if(s!=null) {p.name=s.name;p.kit=Mathf.Clamp(s.kit,0,cfg.kits.Length-1);}
             if(i==(link?.local??0)) {me=p;p.name=nick;if(!Online) p.kit=prefs.kit;}
             Respawn(p);

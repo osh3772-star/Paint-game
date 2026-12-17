@@ -39,7 +39,7 @@ public partial class Drift {
         q.yaw=180;q.pitch=6;q.hp=w.profile.hp;q.dead=0;q.firing=false;
         q.killer=-1;q.showingWarning=false;
         w.next=.9f+.21f*q.id;w.mend=1.8f;w.stun=0;w.nest=at;
-        q.Show(.1f);
+        q.art?.Spawn();q.Show(.1f);
     }
     bool EnemyVulnerable(Pilot p)=>guardian==null || guardian.p!=p || activated>=2;
     void Patrol(Watch s,float dt) {
@@ -56,7 +56,7 @@ public partial class Drift {
         p.firing=false;
         bool frenzy=boss && p.hp<k.hp*.48f;
         if(s.stun>0 || !me.Alive || locked) {
-            p.velocity=zero;s.next=Mathf.Max(.48f,s.next);
+            p.velocity=zero;p.showingWarning=false;s.next=Mathf.Max(.48f,s.next);
             p.Show(dt);return;
         }
         float goal=canSee?Mathf.Atan2(planar.x,planar.z)*Mathf.Rad2Deg:180+Mathf.Sin(elapsed*1.3f+p.id)*45;
@@ -105,7 +105,7 @@ public partial class Drift {
             }
             s.attacks++;
             s.next=k.period*(frenzy?.8f:1);
-            audioBank.Play(Cue.Clock,point,.66f);
+            audioBank.Play(boss?Cue.BossWarn:Cue.Clock,point,.66f);
         }
         p.showingWarning=canSee && s.next<.32f;
         p.Show(dt);
@@ -132,7 +132,7 @@ public partial class Drift {
             warnings.RemoveAt(i);
             if(!p.Alive) continue;
             FloorSplash(p,w.point,w.radius);
-            audioBank.Play(Cue.Plop,w.point,.9f);
+            audioBank.Play(Cue.Blast,w.point,.9f);
             splashes?.Splash(w.point+up*.48f,2,12,3.4f);
             if(me.Alive && (me.Pos-w.point).sqrMagnitude<w.radius*w.radius && !Physics.Linecast(w.point+up*.6f,me.Eye,1))
                 Hurt(me,p,w.source.profile.power);
@@ -173,8 +173,8 @@ public partial class Drift {
             }
         }
         support=GadgetDelay(g);burstTime=.41f;
-        splashes?.Splash(buddy.Pos,1,24,3.7f);
-        audioBank.Play(Cue.Alert);Announce(Gadget(g),1);
+        splashes?.Splash(buddy.art is Pico helper && helper.Port?helper.Port.position:buddy.Pos,1,24,3.7f);
+        audioBank.Play(Cue.Gadget);Announce(Gadget(g),1);
     }
     void FollowBuddy(float dt) {
         burstTime-=dt;

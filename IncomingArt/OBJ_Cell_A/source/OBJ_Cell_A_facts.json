@@ -1,0 +1,93 @@
+{
+  "id": "OBJ_Cell_A",
+  "dims_spec": [
+    0.66,
+    0.66,
+    0.84
+  ],
+  "dims_meas": [
+    0.676,
+    0.69,
+    0.84
+  ],
+  "bounds_min": [
+    -0.338,
+    -0.352,
+    0.0
+  ],
+  "bounds_max": [
+    0.338,
+    0.338,
+    0.84
+  ],
+  "tris": 8432,
+  "tris_per_mesh": {
+    "Body": 2112,
+    "BodyBase": 1344,
+    "FootRing": 1152,
+    "TrimRing": 768,
+    "TopRing": 768,
+    "BandDark": 768,
+    "BandSignal": 768,
+    "LeafHandle": 320,
+    "LeafVein": 192,
+    "Diamond": 16,
+    "Glint": 224
+  },
+  "meshes": [
+    "BandDark",
+    "BandSignal",
+    "Body",
+    "BodyBase",
+    "Diamond",
+    "FootRing",
+    "Glint",
+    "LeafHandle",
+    "LeafVein",
+    "TopRing",
+    "TrimRing"
+  ],
+  "materials": [
+    "Shell",
+    "Rubber",
+    "Signal",
+    "Gold",
+    "Team",
+    "White"
+  ],
+  "textures": {
+    "Shell": {
+      "BaseColor": "OBJ_Cell_A_Shell_BaseColor.png",
+      "Roughness": "OBJ_Cell_A_Shell_Roughness.png",
+      "Metallic": "OBJ_Cell_A_Shell_Metallic.png"
+    },
+    "Rubber": {
+      "BaseColor": "OBJ_Cell_A_Rubber_BaseColor.png",
+      "Roughness": "OBJ_Cell_A_Rubber_Roughness.png",
+      "Metallic": "OBJ_Cell_A_Rubber_Metallic.png"
+    },
+    "Signal": {
+      "BaseColor": "OBJ_Cell_A_Signal_BaseColor.png",
+      "Roughness": "OBJ_Cell_A_Signal_Roughness.png",
+      "Metallic": "OBJ_Cell_A_Signal_Metallic.png"
+    },
+    "Gold": {
+      "BaseColor": "OBJ_Cell_A_Gold_BaseColor.png",
+      "Roughness": "OBJ_Cell_A_Gold_Roughness.png",
+      "Metallic": "OBJ_Cell_A_Gold_Metallic.png"
+    },
+    "Team": {
+      "BaseColor": "OBJ_Cell_A_Team_BaseColor.png",
+      "Roughness": "OBJ_Cell_A_Team_Roughness.png",
+      "Metallic": "OBJ_Cell_A_Team_Metallic.png"
+    },
+    "White": {
+      "BaseColor": "OBJ_Cell_A_White_BaseColor.png",
+      "Roughness": "OBJ_Cell_A_White_Roughness.png",
+      "Metallic": "OBJ_Cell_A_White_Metallic.png"
+    }
+  },
+  "sockets_unity": {},
+  "origin_note": "접지면 중앙 (Blender Z=0이 지면, X/Y 중심 0)",
+  "notes": "움직이는 부품 없음. 고정. 모든 메시 분리 상태(조인 없음), 컬렉션 OBJ_Cell_A에 정리, 베이크 텍스처 .blend 내장. LeafHandle(Team)만 팀색 전환 대상. Glint는 White 재질(고정 흰색)이라 팀색 전환 시 바뀌지 않음."
+}

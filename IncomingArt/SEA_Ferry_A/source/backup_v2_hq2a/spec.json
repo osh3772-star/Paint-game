@@ -1,0 +1,119 @@
+{
+  "id": "SEA_Ferry_A",
+  "target_dims": [
+    5.4,
+    10.0,
+    4.2
+  ],
+  "tri_target": 54000,
+  "lod0": {
+    "tris": 42368,
+    "dims": [
+      5.423,
+      10.345,
+      4.232
+    ],
+    "z_range": [
+      -0.616,
+      3.615
+    ],
+    "fbx": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/SEA_Ferry_A.fbx",
+    "per_part": {
+      "Body": 40088,
+      "Radar": 2280,
+      "textures": {
+        "Body": {
+          "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_albedo.png",
+          "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_rough.png",
+          "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_normal.png",
+          "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_metal.png",
+          "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_emit.png"
+        },
+        "Radar": {
+          "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_albedo.png",
+          "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_rough.png",
+          "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_normal.png",
+          "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_metal.png",
+          "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_emit.png"
+        }
+      }
+    }
+  },
+  "lod1": {
+    "tris": 14827,
+    "dims": [
+      5.424,
+      10.345,
+      4.225
+    ],
+    "fbx": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/SEA_Ferry_A_LOD1.fbx"
+  },
+  "sockets_blender": {
+    "Dock": [
+      0.0,
+      4.0,
+      2.05
+    ],
+    "Signal": [
+      0.0,
+      -4.85,
+      2.45
+    ],
+    "Radar_axis": [
+      0.0,
+      -3.6,
+      3.42
+    ]
+  },
+  "sockets_unity": {
+    "Dock": [
+      0.0,
+      2.05,
+      -4.0
+    ],
+    "Signal": [
+      0.0,
+      2.45,
+      4.85
+    ],
+    "Radar_axis": [
+      0.0,
+      3.42,
+      3.6
+    ]
+  },
+  "materials": [
+    "PBR_SEA_Ferry_A_Body",
+    "PBR_SEA_Ferry_A_Radar",
+    "Team"
+  ],
+  "textures": {
+    "Body": {
+      "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_albedo.png",
+      "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_rough.png",
+      "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_normal.png",
+      "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_metal.png",
+      "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_emit.png"
+    },
+    "Radar": {
+      "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_albedo.png",
+      "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_rough.png",
+      "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_normal.png",
+      "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_metal.png",
+      "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_emit.png"
+    }
+  },
+  "parts": [
+    "Body",
+    "Radar",
+    "Dock",
+    "Signal"
+  ],
+  "preview_views": {
+    "front": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/preview/SEA_Ferry_A_front.png",
+    "side": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/preview/SEA_Ferry_A_side.png",
+    "rear34": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/preview/SEA_Ferry_A_rear34.png",
+    "thumb": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/preview/SEA_Ferry_A_thumb.png"
+  },
+  "tool": "Blender 4.2.16 LTS (headless, bpy) + Cycles bake + Eevee"
+}

@@ -119,9 +119,9 @@ public partial class Drift {
         }
         editing+=typed;typed="";
         if(editing.Length>maxLength) editing=editing[..maxLength];
-        ui.Box(240,72,800,576,Glass);
+        Sheet(240,72,800,576,Glass);
         ui.Label(260,98,760,51,prompt,30,Lime);
-        ui.Box(310,162,660,61,Slate);
+        Sheet(310,162,660,61,Slate,"field");
         ui.Label(320,162,640,61,(prompt==L("비밀번호","Password")?new string('•',editing.Length):editing)+"_",26,Paper);
         focus=Wrap(focus+dir,41);
         for(int i=0;i<40;i++) {
@@ -131,22 +131,32 @@ public partial class Drift {
         }
         if(Tile(40,310,498,660,54,L("완료","Done"),23) || pad?.startButton.wasPressedThisFrame==true || k?.enterKey.wasPressedThisFrame==true)
             action=()=>{Go(writingPage);commit(editing.Trim());};
-        ui.Label(270,564,740,36,L("X 지우기    LB 대소문자    START 완료","X Delete     LB Case     START Done"),17,Soft);
+        if(!PadHints(442,566,32,17,Soft,new[]{"prompt_x","prompt_l","prompt_plus"},new[]{L("지우기","Delete"),L("대소문자","Case"),L("완료","Done")}))
+            ui.Label(270,564,740,36,L("X 지우기    LB 대소문자    START 완료","X Delete     LB Case     START Done"),17,Soft);
     }
-    bool Tile(int id,float x,float y,float w,float h,string text,int size,bool left=false) {
+    // off only changes the look (a dashed grey pill); the tile still fires as before.
+    bool Tile(int id,float x,float y,float w,float h,string text,int size,bool left=false,bool off=false) {
         bool over=pointer.x>=x && pointer.x<x+w && pointer.y>=y && pointer.y<y+h;
         if(over && (clicked || (pointer-lastPointer).sqrMagnitude>1)) focus=id;
         bool hot=focus==id;
-        ui.Box(x,y,w,h,hot?Lime:Slate);
-        ui.Label(x+14,y,w-28,h,text,size,hot?Navy:Paper,left?MiddleLeft:MiddleCenter);
+        bool dim=off && ui.Has("button_off");
+        var pill=ui.Art(hot?"button_focus":dim?"button_off":"button",x,y,w,h,hot && dim?new Color(.72f,.72f,.72f):(Color?)null);
+        bool art=pill;
+        if(!art) ui.Box(x,y,w,h,hot?Lime:Slate);
+        float inset=art?Mathf.Max(14,h*.42f):14;
+        var caption=ui.Label(x+inset,y,w-2*inset,h,text,size,hot?Navy:dim?Soft:Paper,left?MiddleLeft:MiddleCenter);
+        if(hot && art) {float k=Wobble(Now-focusAt);Scale(new Vector3(1+.045f*k,1-.08f*k,1),pill,caption);}
         return over&&clicked || hot && accept;
     }
-    float rowX,rowY,rowW,rowStep;
+    float rowX,rowY,rowW,rowStep,rowShown;
     int rowIndex,scroll;
     void Panel(string heading,float x=66,float y=54,float width=520,float step=52,int visible=9) {
-        ui.Box(x,y,width,610,Glass);
-        ui.Box(x+28,y+26,58,6,Lime);
-        ui.Label(x+28,y+38,width-56,58,heading,33,Paper,MiddleLeft);
+        if(ui.Has("panel")) x-=36*(1-OutCubic(PageAge/.24f));
+        Sheet(x,y,width,610,Glass);
+        if(!Tape(x+18,y+36,62,heading,31,Lime,width-36)) {
+            ui.Box(x+28,y+26,58,6,Lime);
+            ui.Label(x+28,y+38,width-56,58,heading,33,Paper,MiddleLeft);
+        }
         rowIndex=0;rowX=x+25;rowY=y+111;rowW=width-50;rowStep=step;
         scroll=Mathf.Max(0,focus-visible+1);
         if(scroll>0) ui.Label(x+width-85,y+38,55,58,"↑",23,Lime);
@@ -155,14 +165,44 @@ public partial class Drift {
         int id=rowIndex++;
         optionsLast=rowIndex;
         float y=rowY+(id-scroll)*rowStep;
+        rowShown=-1;
         if(id<scroll || y+rowStep>rowY+472) return;
+        rowShown=y;
         bool fire=Tile(id,rowX,y,rowW,rowStep-6,caption,20,true);
-        if(value!=null) ui.Label(rowX+16,y,rowW-36,rowStep-6,value,18,focus==id?Navy:Soft,MiddleRight);
+        float edge=ui.Has("button")?(rowStep-6)*.45f:20;
+        if(value!=null) ui.Label(rowX+16,y,rowW-16-edge,rowStep-6,value,18,focus==id?Navy:Soft,MiddleRight);
         if(focus==id && cycle!=null && dir!=0) action=()=>cycle(dir);
         if(fire) action=run;
     }
-    void Choice(string caption,string value,Action<int> change)=>Row(caption,()=>change(1),"‹  "+value+"  ›",change);
-    void Check(string caption,bool value,Action change)=>Row(caption,change,value?"ON":"OFF",_=>change());
+    // A stepper with arrows around the value when the art is mapped.
+    // left and right show two colour chips before the stepper, for the team palette rows.
+    void Choice(string caption,string value,Action<int> change,Color? left=null,Color? right=null) {
+        if(!ui.Has("stepper")) {Row(caption,()=>change(1),"‹  "+value+"  ›",change);return;}
+        int id=rowIndex;
+        Row(caption,()=>{change(1);Step(id,1);},null,d=>{change(d);Step(id,d);});
+        if(rowShown<0) return;
+        float h=rowStep-14,cap=h*1.05f,w=Mathf.Clamp(ui.Measure(value,17)+2*cap+12,h*4.2f,rowW*.6f);
+        float x=rowX+rowW-w-(rowStep-6)*.3f,y=rowShown+4;
+        float slide=stepId==id?stepDir*16*(1-OutCubic((Now-stepAt)/.2f)):0;
+        ui.Art("stepper",x,y,w,h);
+        var shown=ui.Label(x+cap+slide,y,w-2*cap,h,value,17,Paper);
+        if(stepId==id) shown.color=new Color(1,1,1,Mathf.Lerp(.2f,1,OutCubic((Now-stepAt)/.2f)))*Paper;
+        if(left.HasValue && ui.Has("swatch")) {
+            float cw=ui.Wide("swatch",h);
+            ui.Art("swatch",x-2*cw-10,y,cw,h,left);
+            ui.Art("swatch",x-cw-4,y,cw,h,right??left);
+        }
+    }
+    void Check(string caption,bool value,Action change) {
+        string key=value?"toggle_on":"toggle_off";
+        if(!ui.Has(key)) {Row(caption,change,value?"ON":"OFF",_=>change());return;}
+        int id=rowIndex;
+        Row(caption,()=>{change();Flip(id);},null,_=>{change();Flip(id);});
+        if(rowShown<0) return;
+        float h=rowStep-16,w=ui.Wide(key,h);
+        var knob=ui.Art(key,rowX+rowW-w-(rowStep-6)*.3f,rowShown+5,w,h);
+        if(flipId==id && Now-flipAt<.3f) {float s=OutBack((Now-flipAt)/.24f);Scale(new Vector3(Mathf.LerpUnclamped(.6f,1,s),Mathf.LerpUnclamped(1.18f,1,s),1),knob);}
+    }
     void Back() {
         switch(Shown) {
             case Page.Title:return;
@@ -177,7 +217,9 @@ public partial class Drift {
             case Page.Play:if(phase!=Phase.Score) Go(Page.Pause);else Leave();return;
             case Page.Pause:Go(Page.None);return;
             case Page.Settings:Save(true);Go(settingsFrom);return;
-            case Page.Kit:case Page.Style:UpdateSeat();Go(previous);return;
+            case Page.Kit:case Page.Style:
+                if(practice && Shown==Page.Kit) me?.ApplyWeaponStyle(prefs.look);
+                UpdateSeat();Go(previous);return;
             case Page.Name:Go(Page.Title);return;
             case Page.Solo:accent=prefs.palette;field.Colors(Tint(1),Tint(2));Go(Page.Main);return;
             default:Go(Online?Page.Room:Page.Main);return;
@@ -220,7 +262,9 @@ public partial class Drift {
             focus=Mathf.Clamp(focus-(int)Mathf.Sign(m.scroll.ReadValue().y),0,optionsLast-1);
         if(change!=0) audioBank.Play(Cue.Button,null,.38f);
         action=null;
+        ui.fade=ui.Has("panel")?Mathf.Clamp01(PageAge/.16f):1;
         DrawPage();
+        ui.fade=1;
         if(action!=null) {var call=action;action=null;audioBank.Play(Cue.Button,null,.55f);call();}
     }
 }

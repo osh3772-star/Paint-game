@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>항구 리그 · 사라진 항로 | Harbor Radio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081e29;color:#fff7df;font:15px "Malgun Gothic",sans-serif}
+main,header{max-width:1120px;margin:auto;padding:0 4vw}
+header,.bar,button,.ctrl{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:80px;font:bold 12px monospace;letter-spacing:.14em}header b{color:#60efcd}main{display:grid;grid-template-columns:40% 1fr;gap:6%;padding-bottom:64px}
+aside{position:sticky;top:20px;align-self:start}svg{width:100%;display:block;border-radius:8px}
+h1{font-size:clamp(24px,3vw,36px);margin:12px 0 4px;letter-spacing:-.05em}
+p{margin:0;color:#9bb8be}button,a{font:inherit;background:none;border:none;color:inherit;cursor:pointer;text-decoration:none;padding:0}
+section button{width:100%;text-align:left;border-top:1px solid #28414a;padding:13px 10px}
+section button:hover,.on{background:#103845;color:#68f8d2}
+section span{flex:1;font-weight:bold}small{display:block;color:#aac5cc;font-weight:400;margin-top:4px}
+i,time{font:13px monospace;color:#87b4bc}.on i,a{color:#68f8d2}h2{font:bold 13px monospace;letter-spacing:.1em;color:#ff9966;margin:28px 0 14px}
+h2:first-child{margin-top:0}.ctrl{justify-content:center;margin:14px 0 20px}.ctrl button{padding:12px;font-weight:bold}
+#play{background:#65edc6;color:#052332;border-radius:50%;width:60px;height:60px;justify-content:center;font-size:21px}
+audio{display:none}input{width:100%;accent-color:#63ebc6;cursor:pointer}
+.bar{font:13px monospace;margin-top:15px}.bar button[aria-pressed=true]{color:#67f7d4}
+#disc{transform-origin:300px 258px;animation:spin 14s linear infinite;animation-play-state:paused}.live #disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#disc{animation:none}}
+@media(max-width:730px),(max-height:670px){aside{position:static}}@media(max-width:730px){main{display:block}aside{margin:0 auto 36px;max-width:380px}header{height:60px;font-size:10px}}
+</style>
+<header><b>◉ &nbsp; HARBOR RADIO</b>18 TRACKS &nbsp; / &nbsp; TOTAL_TIME</header>
+<main><aside>
+<svg viewBox="0 0 600 600" role="img" aria-label="청록색 물결과 주황빛 레코드가 겹치는 항구">
+<defs><pattern id="sea" width="100" height="38" patternUnits="userSpaceOnUse"><path d="M-25 20Q0 -3 25 20T75 20T125 20" fill="none" stroke="#102834" stroke-width="8"/></pattern>
+<pattern id="line" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0H7" stroke="#f45b38" stroke-width="3"/></pattern></defs>
+<path fill="#ff8654" d="M0 0H600V600H0Z"/><path fill="url(#line)" d="M0 0H600V400H0Z"/>
+<g id="disc"><circle cx="300" cy="258" r="214" fill="#0b2531"/>
+<circle cx="300" cy="258" r="160" stroke="#294654" stroke-width="90" stroke-dasharray="130 370" fill="none"/>
+<circle cx="300" cy="258" r="106" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="111" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="116" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="121" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="126" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="131" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="136" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="141" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="146" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="151" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="156" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="161" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="166" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="171" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="176" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="181" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="186" stroke="#46606b" opacity=".54" fill="none"/><circle cx="300" cy="258" r="191" stroke="#46606b" opacity=".54" fill="none"/>
+<circle cx="300" cy="258" r="89" fill="#ffe6ad"/><path fill="#fc6a43" d="M211 258a89 89 0 0 1 178 0Z"/><circle cx="300" cy="258" r="13" fill="#0b2531"/></g>
+<path fill="#57ebc4" d="M0 309Q75 263 186 334T416 333T600 312V600H0Z"/>
+<path fill="url(#sea)" d="M0 340Q75 294 186 365T416 364T600 343V426H0Z"/>
+<g fill="#0b2531" font-family="Malgun Gothic,sans-serif" font-weight="900"><text x="32" y="506" font-size="74" letter-spacing="-5">항구 리그</text><text x="32" y="574" font-size="68" letter-spacing="-5">사라진 항로</text><text x="475" y="565" font-size="38">♬</text></g></svg>
+<h1 id="title"></h1><p id="subtitle"></p>
+<audio preload="metadata"></audio>
+<div class="bar"><time id="now">0:00</time><input type="range" aria-label="재생 위치" min="0" max="1000" value="0"><time id="end"></time></div>
+<div class="ctrl"><button id="prev" aria-label="이전 곡">❚◀</button><button id="play" aria-label="재생 또는 일시 정지">▶</button><button id="next" aria-label="다음 곡">▶❚</button></div>
+<div class="bar"><button id="loop" aria-pressed="false">한 곡 반복</button><a id="ogg" download>OGG ↓</a><a id="wav" download>원본 WAV ↓</a></div>
+</aside><section></section></main>
+<script>
+const originals=true, tracks=/*TRACKS*/;
+const $=s=>document.querySelector(s), audio=$('audio'), list=$('section'), seek=$('input');
+const pad=x=>String(x).padStart(2,'0'), stamp=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t)%60);
+const groups={0:'01　출항 준비',3:'02　항구 리그',8:'03　사라진 항로',15:'04　귀환'};
+let index=0;
+const buttons=tracks.map((t,i)=>{
+ if(groups[i])list.insertAdjacentHTML('beforeend','<h2>'+groups[i]+'</h2>');
+ const b=document.createElement('button');
+ b.innerHTML='<i>'+pad(i+1)+'</i><span>'+t.title+'<small>'+t.scene+'</small></span><time>'+stamp(t.length)+'</time>';
+ b.onclick=()=>select(i,true);list.append(b);return b;
+});
+function select(i,start){
+ buttons[index].classList.remove('on');
+ index=(i+tracks.length)%tracks.length;
+ const t=tracks[index];buttons[index].classList.add('on');
+ $('#title').textContent=t.title;$('#subtitle').textContent=t.name+'　/　'+t.scene;
+ $('#end').textContent=stamp(t.length);$('#now').textContent='00:00';seek.value=0;
+ $('#wav').hidden=!originals;$('#wav').href='Original/'+t.id+'.wav';
+ audio.src=$('#ogg').href='Game/'+t.id+'.ogg';if(start)audio.play();
+}
+$('#prev').onclick=()=>select(index-1,true);$('#next').onclick=()=>select(index+1,true);
+audio.onended=()=>select(index+1,true);
+$('#play').onclick=()=>audio.paused?audio.play():audio.pause();
+audio.onplay=audio.onpause=()=>{document.body.classList.toggle('live',!audio.paused);$('#play').textContent=audio.paused?'▶':'Ⅱ'};
+$('#loop').onclick=()=>$('#loop').setAttribute('aria-pressed',audio.loop=!audio.loop);
+audio.ontimeupdate=()=>{seek.value=1000*audio.currentTime/(audio.duration||1);$('#now').textContent=stamp(audio.currentTime)};
+seek.oninput=()=>{if(audio.duration)audio.currentTime=seek.value*audio.duration/1000};
+audio.onerror=()=>$('#subtitle').textContent='압축을 풀고 Game 폴더 옆에서 열어 주세요.';
+select(0,false);
+</script></html>

@@ -1,0 +1,7835 @@
+{
+ "about": "생성 UI 조각 270개 카탈로그. border·inner는 Assets/Art/UI의 잘라낸 이미지 기준 픽셀 [왼쪽, 아래, 오른쪽, 위]. 게임_사용_키가 비어 있으면 아직 게임에서 쓰지 않는 조각이다. UISkin.json에 항목을 더하면 바로 쓸 수 있다.",
+ "sprites": [
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_01.png",
+   "size": [
+    1656,
+    240
+   ],
+   "key": "hud_team_bar_hex_clock",
+   "kind": "gauge",
+   "설명": "가운데 육각 시계창이 있는 양팀 페인트 바(왼쪽 라임, 오른쪽 핑크 부분 채움, 양 끝 잉크 스플랫)",
+   "색": "#C6E628 lime, #E92D81 pink, #1E1E1E dark track, #5A5A60 grey frame, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    718,
+    67,
+    723,
+    67
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Match HUD top-center clock box + two-team paint percent bar. Inner = hex clock window (x718-932,y68-173). Fills are baked (lime x313-691, pink x957-1336, y96-145, about 60% each) and fixed lime/pink, so draw dynamic team fills over the dark tracks (left track x129-697, right x952-1541) or use as frame only",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_02.png",
+   "size": [
+    460,
+    460
+   ],
+   "key": "special_gauge_empty",
+   "kind": "gauge",
+   "설명": "회색 12칸 원형 스페셜 게이지(빈 상태), 우상단 오징어 아이콘 배지",
+   "색": "#3C3C40 dark grey, #5A5A5E segment grey, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    142,
+    143,
+    173,
+    172
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Bottom-right special gauge, empty state. Ring has 12 segments, not the game's 10. Ring centre is about (214,246) with the dark inner disk r≈72. Neutral grey, but tinting the whole sprite would also tint the frame dark",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_03.png",
+   "size": [
+    460,
+    460
+   ],
+   "key": "special_gauge_charging_pink",
+   "kind": "gauge",
+   "설명": "핑크 6/12칸 충전 중인 원형 스페셜 게이지",
+   "색": "#FF2E9A pink, #4A2A38 dim pink, #3C3C40 grey, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    142,
+    143,
+    173,
+    172
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Special gauge, charging state. The left half (6 of 12 segments) is baked in pink. Fixed colour, not dynamic: use as reference art, or draw a radial-filled overlay on special_gauge_empty",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_04.png",
+   "size": [
+    504,
+    512
+   ],
+   "key": "special_gauge_full_lime",
+   "kind": "gauge",
+   "설명": "라임 네온 글로우가 켜진 12칸 가득 찬 스페셜 게이지(준비 완료) + 잉크 방울",
+   "색": "#D8F55A lime glow, #1A1A1A center, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    175,
+    178,
+    200,
+    206
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Special gauge 'ready' state (all 12 segments lit, with neon glow and droplets). Fixed lime colour",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_05.png",
+   "size": [
+    868,
+    288
+   ],
+   "key": "progress_bar_flag_yellow",
+   "kind": "bar_track",
+   "설명": "노란 잉크 스플랫 프레임에 깃발 아이콘이 붙은 빈 진행 바(약간 기울어짐)",
+   "색": "#F2DC00 yellow, #1E1E1E track, #555555 sheen, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    236,
+    106,
+    88,
+    76
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition voyage HUD progress bar (the flag marks the goal). Alternative: a bottom-left ink tank frame (yellow is fixed). The empty dark track is at x236-779, y77-182 and is tilted about 2 degrees. The irregular splat edges make it non-sliceable",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_06.png",
+   "size": [
+    300,
+    280
+   ],
+   "key": "squid_alive_lime",
+   "kind": "icon",
+   "설명": "라임색 오징어 플레이어 아이콘(생존), 잉크 튀김 포함",
+   "색": "#D4EE1E lime, black outline/eyes",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Match HUD player squid icon, alive (lime team). For dynamic palettes, desaturate it at import to make a tintable version (outline and eyes stay black)",
+   "게임_사용_키": "squid"
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_07.png",
+   "size": [
+    300,
+    280
+   ],
+   "key": "squid_dead_lime",
+   "kind": "icon",
+   "설명": "어두운 라임 오징어 아이콘에 빨간 X(사망)",
+   "색": "#8A8A1E dark olive, #FF5533 red X, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Match HUD player squid icon, dead/splatted (lime team)",
+   "게임_사용_키": "squid_out"
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_08.png",
+   "size": [
+    304,
+    284
+   ],
+   "key": "squid_alive_pink",
+   "kind": "icon",
+   "설명": "핑크 오징어 플레이어 아이콘(생존)",
+   "색": "#F0328C pink, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Match HUD squid icon, alive (pink team)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_09.png",
+   "size": [
+    300,
+    284
+   ],
+   "key": "squid_dead_pink",
+   "kind": "icon",
+   "설명": "어두운 핑크/와인색 오징어 아이콘에 빨간 X(사망)",
+   "색": "#8C2848 wine, #FF5533 red X, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Match HUD squid icon, dead (pink team)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_10.png",
+   "size": [
+    308,
+    280
+   ],
+   "key": "squid_alive_teal",
+   "kind": "icon",
+   "설명": "청록 오징어 플레이어 아이콘(생존)",
+   "색": "#3CD2B4 teal, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Match HUD squid icon, alive (teal team)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_11.png",
+   "size": [
+    308,
+    280
+   ],
+   "key": "squid_dead_teal",
+   "kind": "icon",
+   "설명": "어두운 청록 오징어 아이콘에 빨간 X(사망)",
+   "색": "#2E6E62 dark teal, #FF5533 red X, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Match HUD squid icon, dead (teal team)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_12.png",
+   "size": [
+    308,
+    280
+   ],
+   "key": "squid_alive_purple",
+   "kind": "icon",
+   "설명": "보라 오징어 플레이어 아이콘(생존)",
+   "색": "#8C46F0 purple, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Match HUD squid icon, alive (purple team)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_13.png",
+   "size": [
+    308,
+    280
+   ],
+   "key": "squid_dead_purple",
+   "kind": "icon",
+   "설명": "어두운 보라 오징어 아이콘에 빨간 X(사망)",
+   "색": "#4E2A8C dark purple, #FF5533 red X, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Match HUD squid icon, dead (purple team)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_14.png",
+   "size": [
+    960,
+    676
+   ],
+   "key": "minimap_frame",
+   "kind": "frame",
+   "설명": "격자 배경 미니맵 프레임(좌상단 라임·우하단 핑크 스플랫, 핑크/라임 코너 브래킷, 변 중앙 눈금)",
+   "색": "#1C1C1C grid bg, #D8EA26 lime, #FF3C96 pink, #5A5A60 grey frame",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    110,
+    92,
+    102,
+    98
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Match HUD minimap panel. The interior grid area (x107-861, y96-589) is opaque dark, so draw the map on top of it. Not 9-sliceable because the mid-edge tick marks sit in the stretch zone. Scale it uniformly (aspect about 1.42)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_01.png",
+   "size": [
+    532,
+    196
+   ],
+   "key": "tape_header_lime_splat",
+   "kind": "banner",
+   "설명": "양 끝에 검은 잉크 튄 라임 하프톤 기울어진 테이프 헤더",
+   "색": "#D4F000 lime, black splats/outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    60,
+    48,
+    62,
+    48
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Modal or page heading tape (lime accent), e.g. menu titles or the results Victory heading. Tilted about 4.5 degrees (rising right), so rotate the text to match. Tilt means no 9-slice; scale it uniformly",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_02.png",
+   "size": [
+    524,
+    192
+   ],
+   "key": "tape_header_pink",
+   "kind": "banner",
+   "설명": "광택 있는 핑크 기울어진 테이프 헤더(톱니 끝)",
+   "색": "#FF1E8C pink, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    55,
+    50,
+    54,
+    47
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Heading tape, e.g. a TEAM label for a pink team or a Defeat/notice header. Tilted about 4.5 degrees",
+   "게임_사용_키": "tape_pink"
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_03.png",
+   "size": [
+    524,
+    192
+   ],
+   "key": "tape_header_cyan",
+   "kind": "banner",
+   "설명": "광택 있는 시안 기울어진 테이프 헤더(톱니 끝)",
+   "색": "#00DCF5 cyan, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    55,
+    50,
+    53,
+    48
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Heading tape, e.g. a TEAM label for a blue/cyan team or a section header. Tilted about 4.5 degrees",
+   "게임_사용_키": "tape_cyan"
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_04.png",
+   "size": [
+    368,
+    132
+   ],
+   "key": "tape_small_lime",
+   "kind": "banner",
+   "설명": "작은 라임 하프톤 테이프(양끝 톱니)",
+   "색": "#D4F000 lime, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    30,
+    39,
+    28,
+    34
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Small label tape for the MVP tag, notices or sub-headings. Tilted about 4.5 degrees",
+   "게임_사용_키": "tape_lime"
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_05.png",
+   "size": [
+    372,
+    140
+   ],
+   "key": "tape_small_navy_lime_stripe",
+   "kind": "banner",
+   "설명": "아래쪽 라임 줄무늬가 있는 남색 작은 테이프",
+   "색": "#23232F navy, #C8F000 lime stripe",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    30,
+    45,
+    27,
+    38
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Dark label tape for the key-hint strip header, notices or the respawn label. Tilted about 4.5 degrees",
+   "게임_사용_키": "tape_dark"
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_06.png",
+   "size": [
+    1240,
+    524
+   ],
+   "key": "modal_panel_checker",
+   "kind": "panel",
+   "설명": "체커 무늬가 은은한 큰 다크 모달 패널(좌상단 사선 하이라이트, 우하단 잉크 장식)",
+   "색": "#1C1C1E dark, #3A3A3E checker, #3C3D42 grey frame, black outline",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    145,
+    135,
+    170,
+    134
+   ],
+   "inner": [
+    44,
+    48,
+    48,
+    43
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Main modal/menu panel for settings, pause, lobby or results. Corner decorations (TL stripes, TR/BL faint splats, BR splat) are inside the borders. The interior checker pattern and the top-edge sheen are not perfectly uniform: a portrait 520x610 stretch squeezes and elongates the checker cells, so draw it at about pixelsPerUnitMultiplier 2",
+   "게임_사용_키": "panel"
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_07.png",
+   "size": [
+    744,
+    440
+   ],
+   "key": "panel_header_tab_halftone",
+   "kind": "panel",
+   "설명": "좌상단에 기울어진 다크 헤더 탭이 붙은 하프톤 다크 패널",
+   "색": "#222226 dark, #2E2E34 halftone, #5A5A60 grey rim, black outline",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    545,
+    98,
+    110,
+    124
+   ],
+   "inner": [
+    40,
+    30,
+    30,
+    124
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Page panel with a heading tab (hub, journal/records, loadout or briefing). The heading text sits on the tab (x11-522, y11-104, tilted about 2 degrees). The left border is large (545) so the tab stays intact, and the minimum width is about 655 source px. Halftone dots in the TL/BR interior elongate when stretched",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_08.png",
+   "size": [
+    444,
+    316
+   ],
+   "key": "panel_slime_lime_accent",
+   "kind": "panel",
+   "설명": "울퉁불퉁한 슬라임 테두리에 라임 액센트 선이 들어간 다크 패널",
+   "색": "#1D1D1F dark, #A8B820 olive-lime accents, black outline",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    205,
+    150,
+    220,
+    150
+   ],
+   "inner": [
+    30,
+    30,
+    28,
+    28
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Message box or small dialog/notice panel. The wobbly hand-drawn edge and the asymmetric lime accent strokes are mostly in the borders. The stretch zone is narrow (19x16 px), so the gap in the right accent line lengthens when it grows tall",
+   "게임_사용_키": "panel_soft"
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_09.png",
+   "size": [
+    520,
+    132
+   ],
+   "key": "pill_idle",
+   "kind": "button",
+   "설명": "회색 테두리와 광택 호가 있는 다크 필 버튼(기본)",
+   "색": "#1C1C1E dark, #55555F grey ring, black outline",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    68,
+    0,
+    69,
+    0
+   ],
+   "inner": [
+    52,
+    26,
+    55,
+    22
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Menu row/tile, idle state (dark slate), about 470x46 at 0.35 scale. Vertical gradient, so scale the height uniformly",
+   "게임_사용_키": "button"
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_10.png",
+   "size": [
+    548,
+    164
+   ],
+   "key": "pill_focus",
+   "kind": "button",
+   "설명": "라임 네온 글로우 필 버튼(포커스/선택)",
+   "색": "#D4F000 lime, #F0FF9A highlight, black outline, olive glow",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    86,
+    0,
+    85,
+    0
+   ],
+   "inner": [
+    71,
+    41,
+    69,
+    42
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Menu row, focused state (lime with navy text). The glow adds about 12 px on each side compared with pill_idle. Halftone dots at the ends are inside the caps; faint middle halftone becomes slightly oval when stretched",
+   "게임_사용_키": "button_focus"
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_11.png",
+   "size": [
+    512,
+    124
+   ],
+   "key": "pill_disabled",
+   "kind": "button",
+   "설명": "톱니(점선)형 가장자리의 회색 필 버튼(비활성)",
+   "색": "#5D5D69 grey",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    62,
+    0,
+    60,
+    0
+   ],
+   "inner": [
+    45,
+    16,
+    43,
+    14
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Menu row, disabled/locked state. The notched edge repeats every 30 px. Use Image.Type=Tiled with this border so the notches repeat; Sliced lengthens them. Mid grey: a multiply tint gives only a darkened colour",
+   "게임_사용_키": "button_off"
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_12.png",
+   "size": [
+    260,
+    92
+   ],
+   "key": "pill_small_cyan",
+   "kind": "button",
+   "설명": "작은 시안 캡슐 버튼/칩",
+   "색": "#00E3FE cyan, #7FF4FF rim, black outline",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    46,
+    0,
+    47,
+    0
+   ],
+   "inner": [
+    30,
+    24,
+    32,
+    17
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Small chip: lobby TEAM seat tag (cyan team), toggle ON chip or a Choice stepper value pill",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_13.png",
+   "size": [
+    260,
+    92
+   ],
+   "key": "pill_small_pink",
+   "kind": "button",
+   "설명": "작은 핑크 캡슐 버튼/칩",
+   "색": "#FE1794 pink, #FF7AC0 rim, black outline",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    46,
+    0,
+    48,
+    0
+   ],
+   "inner": [
+    29,
+    23,
+    33,
+    16
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Small chip: lobby TEAM seat tag (pink team) or a highlighted tag",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_14.png",
+   "size": [
+    260,
+    92
+   ],
+   "key": "pill_small_dark",
+   "kind": "button",
+   "설명": "작은 다크 회색 캡슐 버튼/칩",
+   "색": "#36363C dark grey, #5A5A64 rim, black outline",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    46,
+    0,
+    47,
+    0
+   ],
+   "inner": [
+    28,
+    22,
+    31,
+    16
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Small chip, off/idle state: empty lobby seat, OFF toggle chip or a keyboard special key",
+   "게임_사용_키": "field"
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_15.png",
+   "size": [
+    476,
+    92
+   ],
+   "key": "seg_bar_empty",
+   "kind": "bar_track",
+   "설명": "14칸 세그먼트 스탯 바(모두 비어 있음)",
+   "색": "#2A2A2E dark segments, #4A4A52 frame, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    30,
+    28,
+    28,
+    25
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Loadout stat meter track (Range/Rate/Paint). There are 14 segments of about 25 px with a 30 px pitch between x28 and x446",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_16.png",
+   "size": [
+    476,
+    92
+   ],
+   "key": "seg_bar_lime_12of14",
+   "kind": "bar_fill",
+   "설명": "라임 12/14칸이 켜진 세그먼트 스탯 바",
+   "색": "#D4F000 lime, #2A2A2E, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    30,
+    28,
+    27,
+    25
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Loadout stat meter fill. Draw it over seg_bar_empty with Image.Type=Filled (Horizontal). Only 12 of 14 segments are lit, so values above about 0.86 show no further change",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_17.png",
+   "size": [
+    476,
+    92
+   ],
+   "key": "seg_bar_pink_12of14",
+   "kind": "bar_fill",
+   "설명": "핑크 12/14칸이 켜진 세그먼트 스탯 바",
+   "색": "#FF1E8C pink, #2A2A2E, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    30,
+    28,
+    27,
+    25
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Alternate-colour stat meter fill (same Filled-overlay trick as the lime version). Maximum about 12/14",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_18.png",
+   "size": [
+    476,
+    92
+   ],
+   "key": "seg_bar_cyan_6of7",
+   "kind": "bar_fill",
+   "설명": "시안 6/7칸(넓은 7세그먼트) 진행 바",
+   "색": "#00D2F0 cyan, #2A2A2E, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    30,
+    28,
+    27,
+    25
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "7-step meter, e.g. a workshop upgrade level or a stat. 6 of 7 wide segments are lit. Its segment layout does not match seg_bar_empty",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_19.png",
+   "size": [
+    476,
+    92
+   ],
+   "key": "bar_lime_fill_80",
+   "kind": "bar_fill",
+   "설명": "연속형 라임 채움 바(약 80% 채워짐)",
+   "색": "#D4F100 lime, #2A2A2E track, #4A4A52 frame, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    30,
+    28,
+    28,
+    25
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Continuous progress bar. The fill is baked from x30 to x368 (about 81%), and there is no matching empty continuous track, so use Filled mode only with a separate track. Good for the ink tank bar or XP bar",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_20.png",
+   "size": [
+    1232,
+    156
+   ],
+   "key": "tab_bar_strip_4",
+   "kind": "tab",
+   "설명": "라임 활성 탭 1개 + 회색 비활성 탭 3개 + 라임 밑줄 바가 합쳐진 탭 바",
+   "색": "#D4F000 lime, #45454D grey tabs, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Four tabs and the baseline are merged into one sprite. Approximate sub-rects (x,y from top-left): active lime tab x46-345 y8-124 (notch peak at y8); idle tabs x340-614, x616-890, x892-1172, y44-124; lime baseline x6-1226 y122-150. The active and first idle tab touch.",
+   "추천_용도": "Hub bottom tabs (184x57) or page tabs. Cut sub-rects in Multiple sprite mode: one idle trapezoid tab + one active tab (the baseline makes the active tab's bottom overlap)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_21.png",
+   "size": [
+    728,
+    268
+   ],
+   "key": "item_slot_trio_merged",
+   "kind": "slot",
+   "설명": "아이템 슬롯 3종(기본 회색 / 라임 글로우+스플랫 포커스 / 핑크 코너 선택)이 한 장으로 합쳐짐",
+   "색": "#1C1C1E dark, #4E4E56 grey rim, #D4F000 lime, #FF1E8C pink",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Three slot states are merged into one sprite. Sub-rects: idle x6-214 y34-242 (inner dark x24-196 y52-224); focused lime x227-483 y6-262 (includes splat/glow); selected pink-corner x503-723 y28-247.",
+   "추천_용도": "Square item/gear slots for loadout, workshop parts or the customize grid, after splitting into sub-rects (idle/focus/selected)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_22.png",
+   "size": [
+    212,
+    212
+   ],
+   "key": "slot_empty_dashed",
+   "kind": "slot",
+   "설명": "회색 점선 테두리만 있는 빈 슬롯(내부 투명)",
+   "색": "#5A5A64 grey dashes",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    46,
+    44,
+    42,
+    44
+   ],
+   "inner": [
+    16,
+    16,
+    14,
+    16
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Empty/locked slot or an empty lobby seat placeholder. Dashes repeat every 31 px and the borders are cut mid-gap, so use Image.Type=Tiled (Sliced lengthens the dashes). Grey dashes: a multiply tint gives a dark team colour",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_23.png",
+   "size": [
+    232,
+    220
+   ],
+   "key": "slot_mini_grid_2x2",
+   "kind": "slot",
+   "설명": "작은 다크 사각 슬롯 4개(2x2)가 합쳐짐, 우하단 슬롯에 제미나이 반짝이 워터마크",
+   "색": "#1C1C1E dark, #55555F grey rim, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Four mini slots are merged (sub-rects 99x99 at (6,6), (118,6), (6,118), (118,118)). A Gemini sparkle watermark is baked opaque onto the bottom-right slot (about x178-226, y157-207) and sticks out past its right edge, so use only the first three sub-rects.",
+   "추천_용도": "Small icon slots (journal collectibles, keyboard keys) after splitting; use the top-left slot sub-rect",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_01.png",
+   "size": [
+    312,
+    340
+   ],
+   "key": "medal_gold",
+   "kind": "badge",
+   "설명": "금색 원형 메달(중앙 잉크 스플랫 양각)과 아래 두 갈래 리본, 둘레에 검은 잉크 튀김 장식",
+   "색": "gold #EBBA27/#D59211, highlight #FBDA4A, dark brown outline #281703",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Results MVP tag / journal records 1st place / expedition S-grade reward",
+   "게임_사용_키": "medal"
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_02.png",
+   "size": [
+    312,
+    340
+   ],
+   "key": "medal_silver",
+   "kind": "badge",
+   "설명": "은색 원형 메달과 은색 리본, 검은 잉크 튀김 장식",
+   "색": "silver #ADBFCE/#8395AA, white #E8EFF6, near-black outline #13161B",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Journal records 2nd place / expedition A-grade reward; greyscale enough to tint as a team-colour medal",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_03.png",
+   "size": [
+    312,
+    340
+   ],
+   "key": "medal_bronze",
+   "kind": "badge",
+   "설명": "동색(브론즈) 원형 메달과 리본, 검은 잉크 튀김 장식",
+   "색": "bronze #F1AE71/#CD7B43/#B8632F, dark outline #1D0C06",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Journal records 3rd place / expedition B-grade reward",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_04.png",
+   "size": [
+    312,
+    212
+   ],
+   "key": "crown_gold",
+   "kind": "icon",
+   "설명": "금색 5봉 왕관(봉 끝 구슬, 굵은 검은 외곽선)",
+   "색": "gold #E7AE22/#C87909, highlight #FAE165, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Results screen MVP tag (crown next to MVP name) / lobby host marker / win-streak crown in records",
+   "게임_사용_키": "crown"
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_05.png",
+   "size": [
+    316,
+    212
+   ],
+   "key": "crown_silver",
+   "kind": "icon",
+   "설명": "은색 5봉 왕관",
+   "색": "silver #C5D4E0/#A6B7C7, shade #546074, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Records 2nd-rank crown; tintable alternative MVP crown in team colour",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_06.png",
+   "size": [
+    312,
+    212
+   ],
+   "key": "crown_bronze",
+   "kind": "icon",
+   "설명": "동색 5봉 왕관",
+   "색": "bronze #E7995E/#C87541, shade #76351D, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Records 3rd-rank crown (library only otherwise)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_07.png",
+   "size": [
+    312,
+    316
+   ],
+   "key": "badge_frame_hex_silver",
+   "kind": "frame",
+   "설명": "은색 금속 육각형 빈 뱃지 프레임(이중 테두리), 주변 검은 잉크 튀김, 내부 어두운 회색",
+   "색": "silver #C1C9D4/#757E8B, black ink #010202, interior #292929",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    80,
+    112,
+    71,
+    111
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Interior (about 24.5k px) is opaque leftover sheet background #292929, not transparent, because the flood fill could not reach the enclosed area. Put content on top; anything placed behind will not show through.",
+   "추천_용도": "Workshop upgrade part slot / field guide entry icon frame / journal badge holder",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_08.png",
+   "size": [
+    316,
+    304
+   ],
+   "key": "badge_frame_circle_silver",
+   "kind": "frame",
+   "설명": "은색 금속 원형 링 빈 뱃지 프레임, 검은 잉크 튀김, 내부 어두운 회색",
+   "색": "silver #BFC8D3/#6D747F, black ink, interior #292929",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    90,
+    84,
+    89,
+    83
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Interior disc (about 27.8k px) is opaque leftover sheet background #292929, not transparent",
+   "추천_용도": "Player emblem ring in lobby TEAM A/B seats / style page preview ring / expedition island marker base",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_09.png",
+   "size": [
+    320,
+    316
+   ],
+   "key": "badge_frame_shield_silver",
+   "kind": "frame",
+   "설명": "은색 금속 방패형 빈 뱃지 프레임, 검은 잉크 튀김, 내부 어두운 회색",
+   "색": "silver #BFC8D3/#6F7884, black ink, interior #292929",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    84,
+    104,
+    93,
+    86
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Interior (about 25k px) is opaque leftover sheet background #292929, not transparent",
+   "추천_용도": "Loadout weapon/rank emblem holder / journal records rank badge",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_10.png",
+   "size": [
+    332,
+    244
+   ],
+   "key": "ticket_gold",
+   "kind": "icon",
+   "설명": "기울어진 금색 티켓(검은 잉크 스플랫 위 별, 바코드, 절취선)",
+   "색": "gold #FCE08C/#E6A849, black ink #252525/#0B0A08",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition collectible or workshop part-cost currency (ticket) / results reward icon",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_11.png",
+   "size": [
+    264,
+    272
+   ],
+   "key": "coin_gold",
+   "kind": "icon",
+   "설명": "금색 코인(잉크 스플랫 양각, 측면 두께가 보이는 3/4 시점)",
+   "색": "gold #DB980A/#F4C223/#FDDF48, brown outline #4D2E04",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Workshop part cost / coffer reward currency icon",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_12.png",
+   "size": [
+    264,
+    264
+   ],
+   "key": "capsule_pink",
+   "kind": "icon",
+   "설명": "핑크와 흰색 반반 가챠 캡슐(상단 투명 핑크에 잉크 튐)",
+   "색": "pink #EB5597/#EF9CC4, white #E0DFE1/#F2F1F2, dark outline #381E2A",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition coffer/collectible capsule / results reward item",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_13.png",
+   "size": [
+    1108,
+    288
+   ],
+   "key": "nameplate_silver_medal",
+   "kind": "frame",
+   "설명": "왼쪽에 은색 메달 뱃지가 붙은 가로형 은색 네임플레이트, 검은 내부 패널, 오른쪽 하프톤 점과 하단 뾰족 장식",
+   "색": "silver #ABB5C2, interior #282828, black outline #000001, halftone #333333",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    450,
+    0,
+    457,
+    0
+   ],
+   "inner": [
+    218,
+    62,
+    343,
+    61
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Interior panel is opaque #282828, the same as the sheet background. It works as a dark fill but is not transparent. The medal is fused to the left end, so the left border is large (min width about 909 px at source scale; use pixelsPerUnitMultiplier).",
+   "추천_용도": "Lobby TEAM A/B seat rows / results TEAM A/B score rows (player nameplate) / journal records rows",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_01.png",
+   "size": [
+    556,
+    152
+   ],
+   "key": "toggle_on",
+   "kind": "toggle",
+   "설명": "라임색 ON 토글(왼쪽 라임 트랙에 'ON', 오른쪽 회색 노브와 잉크 튐)",
+   "색": "lime #9BFE01, knob grey #464845, black outline #060606",
+   "글자": "ON",
+   "늘이기": "horizontal",
+   "border": [
+    255,
+    0,
+    260,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Check rows ON state (pair with toggle_off)",
+   "게임_사용_키": "toggle_on"
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_02.png",
+   "size": [
+    556,
+    152
+   ],
+   "key": "toggle_off",
+   "kind": "toggle",
+   "설명": "OFF 토글(왼쪽 회색 노브, 어두운 트랙에 회색 'OFF')",
+   "색": "dark track #1D1D1C, knob #353535/#454545, black outline, text grey",
+   "글자": "OFF",
+   "늘이기": "horizontal",
+   "border": [
+    255,
+    0,
+    251,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Check rows OFF state (pair with toggle_on)",
+   "게임_사용_키": "toggle_off"
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_03.png",
+   "size": [
+    556,
+    164
+   ],
+   "key": "toggle_split_on",
+   "kind": "toggle",
+   "설명": "ON|OFF 사선 분할 토글: 왼쪽 라임 ON 활성, 오른쪽 어두운 OFF",
+   "색": "lime #9BFD01/#AFFE2C, dark #1B1B1A, black outline",
+   "글자": "ON OFF",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Alternative Check-row ON indicator. Library only, because there is no OFF-active counterpart.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_04.png",
+   "size": [
+    556,
+    136
+   ],
+   "key": "segmented_normal_inverted",
+   "kind": "toggle",
+   "설명": "NORMAL|INVERTED 세그먼트 스위치, NORMAL(라임) 선택 상태",
+   "색": "lime #9AFE01, dark #1B1B1B, white text, black outline",
+   "글자": "NORMAL INVERTED",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Settings camera-invert Choice row (only the NORMAL-selected state exists); library only",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_05.png",
+   "size": [
+    544,
+    120
+   ],
+   "key": "slider_low",
+   "kind": "slider",
+   "설명": "잉크방울 노브 슬라이더: 노브 약 20% 위치, 트랙 비어 있음, 세로 눈금",
+   "색": "dark track #2B2B2A, black outline, grey ticks, lime knob #9DFB08",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Track segments are opaque #2B2B2A, the same as the background colour, used as a dark track fill",
+   "추천_용도": "Static settings volume/sensitivity display (knob position baked); library only",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_06.png",
+   "size": [
+    544,
+    120
+   ],
+   "key": "slider_half",
+   "kind": "slider",
+   "설명": "슬라이더: 50%까지 라임 채움과 잉크방울 노브, 눈금",
+   "색": "lime #9DFB08, dark track #10120F, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Unfilled track segments are opaque bg-coloured #2B2B2A",
+   "추천_용도": "Static 50% slider art; library only",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_07.png",
+   "size": [
+    560,
+    120
+   ],
+   "key": "slider_full",
+   "kind": "slider",
+   "설명": "슬라이더: 100% 라임 채움, 오른쪽 끝 잉크방울 노브",
+   "색": "lime #99F903/#A2FB11, black outline, grey ticks",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Static full slider art; library only",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_08.png",
+   "size": [
+    540,
+    140
+   ],
+   "key": "slider_scale_center",
+   "kind": "slider",
+   "설명": "-5부터 +5까지 눈금 스케일 슬라이더, 0 오른쪽에 '+5'가 적힌 라임 잉크방울 노브",
+   "색": "black line, grey ticks/labels #535651, lime knob #93BC50",
+   "글자": "-5 0 +5 +5",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Scale labels -5/0/+5 are merged into the sprite. The knob reads '+5' but sits about one tick right of 0 (art inconsistency).",
+   "추천_용도": "Library only (could be sensitivity slider art)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_09.png",
+   "size": [
+    160,
+    156
+   ],
+   "key": "checkbox_empty",
+   "kind": "checkbox",
+   "설명": "살짝 기울어진 사각 체크박스, 빈 상태(굵은 검은 테두리와 어두운 회색 내부)",
+   "색": "black #000000, interior #2A2A2A",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    30,
+    27,
+    27,
+    26
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Interior is opaque bg-grey #2A2A2A (leftover background), not transparent",
+   "추천_용도": "Check-row OFF box alternative / unchecked list item",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_10.png",
+   "size": [
+    180,
+    168
+   ],
+   "key": "checkbox_checked",
+   "kind": "checkbox",
+   "설명": "체크된 체크박스: 라임 채움, 흰 테두리의 검은 체크, 오른쪽 아래 라임 잉크 흘림",
+   "색": "lime #A1FE0A, white #FDFEF8, dark #202220, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Check-row ON box (pair with checkbox_empty)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_11.png",
+   "size": [
+    172,
+    172
+   ],
+   "key": "radio_off",
+   "kind": "checkbox",
+   "설명": "라디오 버튼 꺼짐(회색 링, 어두운 중앙)",
+   "색": "grey #4C4C4C/#373737, black outline, centre #292929",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Inner well is opaque bg-grey #292929 (leftover background)",
+   "추천_용도": "Choice list unselected option / lobby empty seat dot",
+   "게임_사용_키": "radio_off"
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_12.png",
+   "size": [
+    172,
+    172
+   ],
+   "key": "radio_on",
+   "kind": "checkbox",
+   "설명": "라디오 버튼 켜짐(회색 링 안에 라임 잉크 방울)",
+   "색": "grey #494A48, lime #9BE02C, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Gap ring around the lime dot is opaque bg-grey #292929",
+   "추천_용도": "Choice list selected option",
+   "게임_사용_키": "radio_on"
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_13.png",
+   "size": [
+    172,
+    168
+   ],
+   "key": "checkbox_checked_splat",
+   "kind": "checkbox",
+   "설명": "체크된 체크박스 변형(라임 채움, 큰 흰 테두리 체크, 아래로 흘러내린 라임 잉크)",
+   "색": "lime #9EE135/#C7FE6E, white, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Alternative Check-row ON box (pair with checkbox_empty_splat)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_14.png",
+   "size": [
+    192,
+    176
+   ],
+   "key": "checkbox_empty_splat",
+   "kind": "checkbox",
+   "설명": "빈 체크박스 변형(오른쪽 아래 검은 잉크 튀김)",
+   "색": "black #000000, interior #2B2B2A/#292929",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    30,
+    46,
+    59,
+    27
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Interior is opaque bg-grey #2B2B2A (leftover background)",
+   "추천_용도": "Alternative Check-row OFF box",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_15.png",
+   "size": [
+    788,
+    152
+   ],
+   "key": "dropdown_field",
+   "kind": "button",
+   "설명": "회색 드롭다운 필드, 오른쪽에 흰 ▼ 버튼 칸(잉크 튐), 굵은 검은 외곽선",
+   "색": "grey #4A4A4A, highlight #636363, black outline #171717, white arrow",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    45,
+    0,
+    157,
+    0
+   ],
+   "inner": [
+    40,
+    24,
+    158,
+    27
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Choice-row value box / on-screen keyboard text input field / message box input",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_16.png",
+   "size": [
+    664,
+    152
+   ],
+   "key": "stepper_option",
+   "kind": "stepper",
+   "설명": "좌우 흰 화살표 스테퍼, 가운데 검은 값 칸에 'OPTION'",
+   "색": "grey #4C4C4C, value box #181818, white arrows/text #A4A4A4-#FFFFFF, black outline",
+   "글자": "OPTION",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    150,
+    45,
+    151,
+    38
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Placeholder text 'OPTION' is baked into the value box, so it cannot be 9-sliced and the text must be covered",
+   "추천_용도": "Choice rows '‹ value ›'. Cover OPTION with a #1C1C1B rect over the inner box and draw the value text there.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_17.png",
+   "size": [
+    788,
+    152
+   ],
+   "key": "dropdown_stepper_option",
+   "kind": "stepper",
+   "설명": "‹ OPTION › 스테퍼와 오른쪽 ▼ 드롭다운 버튼이 합쳐진 형태",
+   "색": "grey #4B4B4B, value box #1C1C1B, white arrows, black outline",
+   "글자": "OPTION",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    152,
+    45,
+    273,
+    38
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Placeholder text 'OPTION' is baked into the value box",
+   "추천_용도": "Library only (combined stepper and dropdown); could serve Choice rows with a list popup",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_18.png",
+   "size": [
+    148,
+    148
+   ],
+   "key": "prompt_a",
+   "kind": "prompt_icon",
+   "설명": "A 버튼 프롬프트(검정 원형, 흰 A, 왼쪽 위와 오른쪽 아래 라임 강조 호)",
+   "색": "dark #323231, black outline, white #E0FCB2, lime accent arc",
+   "글자": "A",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Key-hint strip 'A Select'",
+   "게임_사용_키": "prompt_a"
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_19.png",
+   "size": [
+    148,
+    148
+   ],
+   "key": "prompt_b",
+   "kind": "prompt_icon",
+   "설명": "B 버튼 프롬프트(검정 원형, 흰 B)",
+   "색": "dark #333333, black outline, white letter",
+   "글자": "B",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Key-hint strip 'B Back'",
+   "게임_사용_키": "prompt_b"
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_20.png",
+   "size": [
+    148,
+    148
+   ],
+   "key": "prompt_x",
+   "kind": "prompt_icon",
+   "설명": "X 버튼 프롬프트(검정 원형, 흰 X)",
+   "색": "dark #323232, black outline, white letter",
+   "글자": "X",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Key hints for X actions (e.g. keyboard backspace, loadout swap)",
+   "게임_사용_키": "prompt_x"
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_21.png",
+   "size": [
+    148,
+    148
+   ],
+   "key": "prompt_y",
+   "kind": "prompt_icon",
+   "설명": "Y 버튼 프롬프트(검정 원형, 흰 Y)",
+   "색": "dark #323231, black outline, white letter",
+   "글자": "Y",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Key hints for Y actions (e.g. style page rotate/randomize)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_22.png",
+   "size": [
+    176,
+    112
+   ],
+   "key": "prompt_l",
+   "kind": "prompt_icon",
+   "설명": "L 숄더 버튼 프롬프트(왼쪽 위가 둥근 사다리꼴)",
+   "색": "dark #313131, black outline, white letter",
+   "글자": "L",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Hub bottom tab switch left / page switch hint",
+   "게임_사용_키": "prompt_l"
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_23.png",
+   "size": [
+    176,
+    112
+   ],
+   "key": "prompt_r",
+   "kind": "prompt_icon",
+   "설명": "R 숄더 버튼 프롬프트(오른쪽 위가 둥근 사다리꼴)",
+   "색": "dark #323131, black outline, white letter",
+   "글자": "R",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Hub bottom tab switch right / page switch hint",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_24.png",
+   "size": [
+    172,
+    132
+   ],
+   "key": "prompt_zl",
+   "kind": "prompt_icon",
+   "설명": "ZL 트리거 프롬프트",
+   "색": "dark #333332, black outline, white letters",
+   "글자": "ZL",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Tutorial/control hints (ZL)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_25.png",
+   "size": [
+    176,
+    132
+   ],
+   "key": "prompt_zr",
+   "kind": "prompt_icon",
+   "설명": "ZR 트리거 프롬프트",
+   "색": "dark #333332, black outline, white letters",
+   "글자": "ZR",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Tutorial/control hints (ZR fire)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_26.png",
+   "size": [
+    160,
+    156
+   ],
+   "key": "prompt_dpad",
+   "kind": "prompt_icon",
+   "설명": "십자키(D-PAD) 프롬프트, 오른쪽과 아래 방향 삼각 표시, 오른쪽 위 잉크 튐",
+   "색": "dark #313131, grey arrows #474747, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Key-hint strip 'D-PAD Move'",
+   "게임_사용_키": "prompt_dpad"
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_27.png",
+   "size": [
+    168,
+    88
+   ],
+   "key": "prompt_plus",
+   "kind": "prompt_icon",
+   "설명": "+ 버튼 프롬프트(가로 알약형)",
+   "색": "dark #323232, black outline, white symbol",
+   "글자": "+",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Pause menu hint (+)",
+   "게임_사용_키": "prompt_plus"
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_28.png",
+   "size": [
+    168,
+    88
+   ],
+   "key": "prompt_minus",
+   "kind": "prompt_icon",
+   "설명": "- 버튼 프롬프트(가로 알약형)",
+   "색": "dark #323232, black outline, white symbol",
+   "글자": "-",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Minimap/map toggle hint (-)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_01.png",
+   "size": [
+    1160,
+    300
+   ],
+   "key": "ribbon_victory_lime",
+   "kind": "banner",
+   "설명": "라임색으로 살짝 기울어진 리본 배너(양끝 접힌 꼬리, 위아래 잉크 튀김, 하프톤 음영), 빈 텍스트 영역",
+   "색": "lime #CAFC01, darker lime splats #C3EC0C, black outline #1F2505",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    279,
+    93,
+    271,
+    89
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Band is tilted about 2-4 degrees with jagged edges, so no column is uniform and it cannot be 9-sliced; scale uniformly",
+   "추천_용도": "Results screen Victory heading (lime team). Dynamic palettes need a greyscale copy.",
+   "게임_사용_키": "ribbon_win"
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_02.png",
+   "size": [
+    1160,
+    300
+   ],
+   "key": "ribbon_defeat_pink",
+   "kind": "banner",
+   "설명": "핑크색 기울어진 리본 배너(라임 버전과 같은 형태), 빈 텍스트 영역",
+   "색": "magenta pink #FF0079, shade #E90773, dark outline #210411",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    279,
+    92,
+    271,
+    88
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Tilted band; cannot be 9-sliced (scale uniformly)",
+   "추천_용도": "Results screen Defeat heading or pink-team heading",
+   "게임_사용_키": "ribbon_lose"
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_03.png",
+   "size": [
+    352,
+    384
+   ],
+   "key": "rank_s",
+   "kind": "badge",
+   "설명": "그래피티 S 랭크 엠블럼(골드 글자, 핑크 잉크 배경, 반짝이 별, 아래로 흘림)",
+   "색": "pink #E15176, gold #C9974A/#EAC869, navy outline #1C1431",
+   "글자": "S",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition results grade S",
+   "게임_사용_키": "rank_s"
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_04.png",
+   "size": [
+    396,
+    380
+   ],
+   "key": "rank_a",
+   "kind": "badge",
+   "설명": "그래피티 A 랭크 엠블럼(오렌지와 옐로, 스프레이 튐)",
+   "색": "orange #F78725/#D55C23, yellow #FBC738, navy outline #21162D",
+   "글자": "A",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition results grade A",
+   "게임_사용_키": "rank_a"
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_05.png",
+   "size": [
+    360,
+    372
+   ],
+   "key": "rank_b",
+   "kind": "badge",
+   "설명": "그래피티 B 랭크 엠블럼(시안 글자, 라임 잉크 흘림)",
+   "색": "cyan #1CD9CE/#2596A1, lime #BDF559, navy outline #181733",
+   "글자": "B",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The slicer dropped one tiny drip droplet (6x7 px) near the lower right, around sprite (341,306); negligible",
+   "추천_용도": "Expedition results grade B",
+   "게임_사용_키": "rank_b"
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_06.png",
+   "size": [
+    348,
+    380
+   ],
+   "key": "rank_c",
+   "kind": "badge",
+   "설명": "그래피티 C 랭크 엠블럼(보라와 마젠타 잉크)",
+   "색": "purple #A436E4/#9F2FD1, magenta #BE51E5, navy outline #1D1235",
+   "글자": "C",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Opaque leftover background patch #2A2A2A (about 45x48 px) inside the C's counter at x164-209, y159-206",
+   "추천_용도": "Expedition results grade C",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_07.png",
+   "size": [
+    608,
+    164
+   ],
+   "key": "xp_bar_frame_lime",
+   "kind": "bar_track",
+   "설명": "라임 외곽선의 빈 세그먼트 바 프레임(위아래 구분 홈 3개, 뾰족한 양끝, 아래쪽 핑크와 청록 하프톤)",
+   "색": "lime #AEC463/#CAFC01 outline, dark interior #2A2B2A, black #000101, pink/teal halftone",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    325,
+    0,
+    215,
+    0
+   ],
+   "inner": [
+    60,
+    52,
+    60,
+    50
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Interior track is opaque #2A2B2A (bg-coloured dark fill). When stretched, the 3 divider notches stay at fixed offsets (2 near left, 1 near right), so the segments become uneven.",
+   "추천_용도": "Ink tank / XP or paint bar track (put a fill Image inside the inner rect)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_08.png",
+   "size": [
+    588,
+    156
+   ],
+   "key": "xp_bar_neon_lime_filled",
+   "kind": "gauge",
+   "설명": "라임 네온 발광 경험치 바, 사선 줄무늬 세그먼트 채움 약 83%",
+   "색": "lime #A7F148/#D4FB65, dark green glow #333F27/#44582A",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    50,
+    45,
+    57,
+    42
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Outer neon glow (about 15 px) is baked opaque against the dark sheet background, giving a dark-tinted halo with a hard alpha cut",
+   "추천_용도": "Library only (fill level baked); could decorate the results XP gain",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_09.png",
+   "size": [
+    584,
+    152
+   ],
+   "key": "xp_bar_neon_pink_filled",
+   "kind": "gauge",
+   "설명": "핑크 네온 발광 경험치 바, 채움 약 83%",
+   "색": "pink #EF3B87/#F25596/#FC97C3, dark plum glow #482535",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    50,
+    44,
+    53,
+    39
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Outer neon glow is baked opaque against the dark sheet background (dark halo, hard alpha cut)",
+   "추천_용도": "Library only (fill level baked)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_10.png",
+   "size": [
+    532,
+    88
+   ],
+   "key": "progress_bar_cyan",
+   "kind": "gauge",
+   "설명": "은색 테두리의 얇은 진행 바, 청록 채움 약 45%와 어두운 빈 트랙",
+   "색": "silver frame #587477/#8ED6D0, cyan fill #35D8CA, dark track #333737, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    30,
+    25,
+    31,
+    24
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Library only, because the fill is baked at about 45% and track and fill are not separated (possible loading curtain progress art)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_11.png",
+   "size": [
+    240,
+    240
+   ],
+   "key": "reward_slot_square_silver",
+   "kind": "slot",
+   "설명": "은색 사각 보상 슬롯 프레임(모서리 깎임, 오른쪽 아래 청록 광택), 내부 어두운 회색",
+   "색": "silver #7A9397/#9EB7BA, interior #40403F, teal glint, dark outline #2B2F31",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    40,
+    40,
+    39,
+    40
+   ],
+   "inner": [
+    36,
+    35,
+    34,
+    35
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Results reward slot (common) / loadout or workshop item slot / minimap panel frame (9-slice). The teal glint gets tinted too.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_12.png",
+   "size": [
+    264,
+    260
+   ],
+   "key": "reward_slot_square_gold",
+   "kind": "slot",
+   "설명": "금색 사각 보상 슬롯 프레임(네 모서리에 4각 별 장식), 내부 어두운 회색",
+   "색": "gold #F3D465/#AD7E23, interior #404140, brown outline #453D33",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    86,
+    123,
+    118,
+    101
+   ],
+   "inner": [
+    46,
+    62,
+    47,
+    59
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Results reward slot (rare) / journal records highlight frame",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_13.png",
+   "size": [
+    308,
+    304
+   ],
+   "key": "reward_slot_square_holo",
+   "kind": "slot",
+   "설명": "핑크와 골드 홀로그램 사각 보상 슬롯(발광, 반짝이 별, 왕관 장식 2개)",
+   "색": "pink #DA5CB2, plum #7F2D60, gold/peach #F8C9AC, interior #44363F",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    146,
+    141,
+    146,
+    138
+   ],
+   "inner": [
+    92,
+    88,
+    90,
+    89
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Outer pink glow is baked opaque against the dark sheet background (dark-tinted halo, hard alpha cut)",
+   "추천_용도": "Results reward slot (legendary) / MVP portrait frame",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_14.png",
+   "size": [
+    240,
+    276
+   ],
+   "key": "reward_slot_hex_silver",
+   "kind": "slot",
+   "설명": "은색 육각 보상 슬롯 프레임(청록 광택), 내부 어두운 회색",
+   "색": "silver #9EB7BA/#596E74, interior #404342, dark outline #333637",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    40,
+    90,
+    39,
+    89
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Workshop upgrade part slot (common) / field guide entry / expedition island marker",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_15.png",
+   "size": [
+    268,
+    292
+   ],
+   "key": "reward_slot_hex_gold",
+   "kind": "slot",
+   "설명": "금색 톱니 육각 보상 슬롯 프레임, 내부 어두운 회색",
+   "색": "gold #EDCB62/#7D5C2A, interior #404240, brown outline #4A3A23",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    54,
+    98,
+    54,
+    98
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Workshop part slot (rare/max level) / expedition coffer marker",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_16.png",
+   "size": [
+    316,
+    312
+   ],
+   "key": "reward_slot_hex_holo",
+   "kind": "slot",
+   "설명": "핑크와 골드로 발광하는 육각 보상 슬롯 프레임",
+   "색": "pink #E79476/#8B2F53, gold #FBDC8F, interior #45363B",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    104,
+    116,
+    104,
+    116
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Outer glow is baked opaque against the dark sheet background (dark-tinted halo, hard alpha cut)",
+   "추천_용도": "Workshop part slot (legendary) / special collectible marker",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_17.png",
+   "size": [
+    416,
+    180
+   ],
+   "key": "ink_slash_lime",
+   "kind": "decal",
+   "설명": "라임 잉크 슬래시 붓자국(왼쪽 아래 스플랫에서 오른쪽 위로, 끝에 하프톤 점)",
+   "색": "lime #C9FD01, dark olive outline #5F7118",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Team-A decal behind results heading / notices / countdown. Dynamic palettes need a white or greyscale copy.",
+   "게임_사용_키": "slash_win"
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_18.png",
+   "size": [
+    412,
+    180
+   ],
+   "key": "ink_slash_pink",
+   "kind": "decal",
+   "설명": "핑크 잉크 슬래시 붓자국(하프톤 점 끝)",
+   "색": "magenta #FE0378, dark outline #881B4D",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Team-B decal behind results heading / notices",
+   "게임_사용_키": "slash_lose"
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_19.png",
+   "size": [
+    412,
+    176
+   ],
+   "key": "ink_slash_black",
+   "kind": "decal",
+   "설명": "검은 잉크 슬래시 붓자국(하프톤 점 끝)",
+   "색": "black #000000",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "TIME UP stamp backing / notice or countdown backdrop (pure black, so tint has no effect)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_20.png",
+   "size": [
+    232,
+    184
+   ],
+   "key": "tape_lime_zigzag",
+   "kind": "decal",
+   "설명": "대각선으로 붙은 은색 덕트 테이프(찢어진 양끝), 라임 지그재그와 하프톤",
+   "색": "silver grey #8F9693, lime #CAEC47, dark outline #2D2F2E",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Corner tape decal on briefing / notice / modal panel corners",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_21.png",
+   "size": [
+    236,
+    180
+   ],
+   "key": "tape_pink_grunge",
+   "kind": "decal",
+   "설명": "대각선 은색 테이프와 핑크 낙서 및 잉크 튐",
+   "색": "silver #929398/#AAADB1, pink #D45A8C, dark plum #511C31",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Corner tape decal (pink accent) for panels and results",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_22.png",
+   "size": [
+    248,
+    176
+   ],
+   "key": "tape_black_hash",
+   "kind": "decal",
+   "설명": "대각선 은색 테이프와 검은 X 붓질, 핑크와 라임 포인트",
+   "색": "silver #9AA38C/#82787F, black #030303, pink #692A45 accent, lime accent",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Corner tape decal / TIME UP stamp accent",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_23.png",
+   "size": [
+    172,
+    172
+   ],
+   "key": "splat_lime_star",
+   "kind": "decal",
+   "설명": "라임 잉크 스플랫과 오른쪽 아래 작은 올리브색 별 모양 스플랫",
+   "색": "lime #C7FA02/#B1D423, olive #647619",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Hit/notice splat decal, team-A ink accent (needs a greyscale copy for palette tint)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_24.png",
+   "size": [
+    172,
+    164
+   ],
+   "key": "splat_black",
+   "kind": "decal",
+   "설명": "검은 잉크 스플랫",
+   "색": "black #000000",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Low-ink warning / dead squid X backdrop / generic ink decal (pure black, so tint has no effect)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_01.png",
+   "size": [
+    572,
+    800
+   ],
+   "key": "card_frame_slate",
+   "kind": "card",
+   "설명": "잉크 얼룩 무늬가 있는 다크 슬레이트 둥근 사각 카드 프레임(노멀 등급), 안쪽은 어두운 회색으로 채워져 있음",
+   "색": "slate navy #3C3F5A, near-black outline #141428, interior fill #2A2A2A",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    84,
+    84,
+    83,
+    88
+   ],
+   "inner": [
+    72,
+    79,
+    70,
+    77
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Interior is opaque leftover sheet background #2A2A2A, not transparent. Faint lighter ink smudges at the top/bottom edge centres and drips on the left/right edges fall inside the 9-slice middle stripes (low contrast). For a strictly uniform stripe use border L350,B381,R112,T345.",
+   "추천_용도": "Hub game card / loadout weapon card / journal entry card, idle frame",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_02.png",
+   "size": [
+    572,
+    800
+   ],
+   "key": "card_frame_rare_cyan_silver",
+   "kind": "card",
+   "설명": "실버 테두리 네 모서리에 시안 크리스탈 브래킷이 달린 레어 카드 프레임, 안쪽은 어두운 회색",
+   "색": "silver gradient #82A0B0 to #EAF2F8, cyan #1EC8E6, dark teal outline #0C243C, interior #2A2A2A",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    164,
+    168,
+    166,
+    163
+   ],
+   "inner": [
+    82,
+    82,
+    82,
+    81
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Interior is opaque leftover background #2A2A2A. The silver edge bars have a smooth sheen gradient inside the stretch region: it stretches without hard artifacts but is not flat. Faint dark matte halo outside the outline.",
+   "추천_용도": "Focused or selected hub game card / loadout card, rare item card",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_03.png",
+   "size": [
+    584,
+    812
+   ],
+   "key": "card_frame_holo_gold",
+   "kind": "card",
+   "설명": "큰 금색 코너 장식과 홀로그램 무지개 테두리를 가진 최상급 카드 프레임, 안쪽은 어두운 회색",
+   "색": "gold #F0C040/#FCE484, holo mint #8CF0C0, lilac #B490F0, pink #E080DC, dark purple outline #2A1638, interior #2A2A2A",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    178,
+    180,
+    178,
+    180
+   ],
+   "inner": [
+    90,
+    90,
+    90,
+    90
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Interior is opaque leftover background #2A2A2A. The edge bars carry a holographic rainbow gradient along their length (gold at top, mint and lilac lower), so stretching smears the gradient. The corner pieces are large (about 175px).",
+   "추천_용도": "Results MVP card, Expedition S-grade result card, legendary unlock",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_04.png",
+   "size": [
+    572,
+    800
+   ],
+   "key": "card_back_emblem_slate",
+   "kind": "card",
+   "설명": "기하학 엠블럼, 잉크 스플래시, 하프톤 사선이 그려진 다크 슬레이트 카드 뒷면",
+   "색": "slate #54566C, dark navy #1C1B2B",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Loading curtain centrepiece; hidden or locked card in hub and journal",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_05.png",
+   "size": [
+    472,
+    468
+   ],
+   "key": "grid_board_8x8_blocks",
+   "kind": "panel",
+   "설명": "모서리 브래킷이 있는 8x8 타일 격자 보드, 노란 블록 모양과 주황 블록 1칸이 그려져 있음",
+   "색": "dark navy cells #0C0C24, slate frame #3C3C54, yellow #F0F000, orange #FF8A00",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    52,
+    50,
+    50,
+    47
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The yellow and orange block pattern is baked into the grid, so it cannot be used as an empty board.",
+   "추천_용도": "Library only (could decorate the Expedition field guide or act as a minimap placeholder)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_06.png",
+   "size": [
+    688,
+    168
+   ],
+   "key": "special_pip_gauge_8",
+   "kind": "gauge",
+   "설명": "왼쪽 큰 금색 다이아, 오른쪽 작은 주황 다이아, 가운데 8칸 핍(노랑3·주황3·빈칸2)이 있는 다크 게이지 바",
+   "색": "dark slate #3C3C54/#15152A, yellow #E8F000, orange #FF9A10, gold gem #FFC830",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Pip states are baked (6 lit, 2 empty), so the bar cannot show a live fill. It has only 8 pips, while the HUD uses 10. The empty pip interiors are opaque background grey.",
+   "추천_용도": "Special gauge style reference / static decoration (library); could serve as the Expedition workshop level display if the pips are masked",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_07.png",
+   "size": [
+    200,
+    200
+   ],
+   "key": "gem_plate_gold_cross",
+   "kind": "badge",
+   "설명": "다크 4방향 화살표 판 위의 빛나는 금색 다이아 보석 배지",
+   "색": "gold #FFD040, glow #FCFCB4, dark slate #3C3C54",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Special gauge READY icon / D-PAD prompt ornament / Expedition upgrade badge",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_08.png",
+   "size": [
+    200,
+    156
+   ],
+   "key": "crown_gold",
+   "kind": "icon",
+   "설명": "광택 있는 금색 왕관 아이콘",
+   "색": "gold #E4B424, highlight #FCE46C, bronze outline #6C540C",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Results MVP tag / Victory heading ornament",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_09.png",
+   "size": [
+    192,
+    152
+   ],
+   "key": "crown_outline_cyan",
+   "kind": "icon",
+   "설명": "네온 시안 외곽선 왕관 아이콘(속은 어두운 색으로 채워짐)",
+   "색": "neon cyan #3CFCCC/#0C84CC, interior #2A2A2A",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The crown interior is filled with opaque leftover background #2A2A2A instead of being hollow (transparent).",
+   "추천_용도": "Records best mark / alternate MVP outline marker",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_10.png",
+   "size": [
+    212,
+    212
+   ],
+   "key": "gem_diamond_cyan",
+   "kind": "icon",
+   "설명": "시안색 마름모 보석 아이콘",
+   "색": "cyan #24CCE4, dark teal outline #0C3C54",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition part cost / currency icon (cyan tier)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_11.png",
+   "size": [
+    140,
+    136
+   ],
+   "key": "star_gold",
+   "kind": "icon",
+   "설명": "금색 별 아이콘",
+   "색": "gold #FCCC3C, bronze outline #84540C",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition collectible star (collected) / grade star",
+   "게임_사용_키": "star"
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_12.png",
+   "size": [
+    136,
+    136
+   ],
+   "key": "star_cyan",
+   "kind": "icon",
+   "설명": "시안 별 아이콘",
+   "색": "cyan #24E4E4, teal outline #0C3C54",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition bonus star variant",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_13.png",
+   "size": [
+    212,
+    212
+   ],
+   "key": "gem_diamond_gold",
+   "kind": "icon",
+   "설명": "금색 마름모 보석 아이콘",
+   "색": "gold #E4B424/#FCE454, bronze outline #84540C",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition coffer / currency gem (gold tier), S or A rank accent",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_14.png",
+   "size": [
+    140,
+    136
+   ],
+   "key": "star_orange",
+   "kind": "icon",
+   "설명": "주황 별 아이콘",
+   "색": "orange #FC6C24, peach highlight #FCCC84, brown outline #843C0C",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition star variant / orange-team star",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_15.png",
+   "size": [
+    212,
+    212
+   ],
+   "key": "gem_diamond_purple",
+   "kind": "icon",
+   "설명": "보라색 마름모 보석 아이콘",
+   "색": "purple #9C54FC/#B46CFC, dark violet outline #3C0C84",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition rare part icon (purple tier)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_16.png",
+   "size": [
+    144,
+    144
+   ],
+   "key": "corner_bracket_cyan_tr",
+   "kind": "decal",
+   "설명": "시안 크리스탈 우상단 코너 브래킷",
+   "색": "cyan #24FCFC/#24CCE4, teal outline #0C3C54",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Focus corner accent on selected tiles and cards (flip for the other corners)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_17.png",
+   "size": [
+    164,
+    164
+   ],
+   "key": "corner_bracket_gold_tr",
+   "kind": "decal",
+   "설명": "금색 우상단 코너 브래킷",
+   "색": "gold #FCCC54/#FCE46C, bronze outline #84540C",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Gold focus corner accent (MVP / S-grade highlight)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_18.png",
+   "size": [
+    116,
+    68
+   ],
+   "key": "pip_pair_yellow",
+   "kind": "bar_fill",
+   "설명": "붙어 있는 노란 사각 핍 2개",
+   "색": "yellow #F0F00C, olive outline #545424",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Two pips are fused in one sprite, so they cannot be lit one at a time.",
+   "추천_용도": "Charge / special pip fill pieces (pair)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_19.png",
+   "size": [
+    112,
+    112
+   ],
+   "key": "gem_small_glow_gold",
+   "kind": "icon",
+   "설명": "작게 빛나는 금색 마름모 보석",
+   "색": "gold #FFC830, pale glow #FCFCB4",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Special READY sparkle / notice bullet / hit marker",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_20.png",
+   "size": [
+    248,
+    96
+   ],
+   "key": "pip_track_4slot_slate",
+   "kind": "bar_track",
+   "설명": "빈 사각 슬롯 4칸이 있는 다크 알약형 트랙",
+   "색": "dark navy #15162A, slate outline #54546C",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The four slot outlines are baked, so the track has a fixed slot count.",
+   "추천_용도": "4-slot pip track (Expedition collectible counter / charge pips), used with pip_pair_yellow / pip_triple_orange",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_21.png",
+   "size": [
+    144,
+    144
+   ],
+   "key": "corner_bracket_slate_tr",
+   "kind": "decal",
+   "설명": "다크 슬레이트 우상단 코너 브래킷",
+   "색": "slate #3C3C54/#54546C, dark navy outline #0C0C24",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Idle corner accent for tiles and cards",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_22.png",
+   "size": [
+    156,
+    56
+   ],
+   "key": "pip_triple_orange",
+   "kind": "bar_fill",
+   "설명": "붙어 있는 주황 사각 핍 3개",
+   "색": "orange #FC9C0C, yellow highlight #FCE46C",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Three pips are fused in one sprite, so they cannot be lit one at a time.",
+   "추천_용도": "Charge / special pip fill pieces (triple)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_23.png",
+   "size": [
+    160,
+    160
+   ],
+   "key": "corner_bracket_orange_neon_tr",
+   "kind": "decal",
+   "설명": "네온 주황·빨강 이중선 우상단 코너 브래킷",
+   "색": "neon orange-red #FC5424, yellow inner line #FCCC54",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Warning / low-ink / danger corner accent",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_01.png",
+   "size": [
+    752,
+    448
+   ],
+   "key": "scifi_modal_panel_white",
+   "kind": "panel",
+   "설명": "오프화이트 둥근 사각 대형 모달 패널, 우상단 핑크·좌하단 시안 코너 장식과 좌우 측면 홈",
+   "색": "off-white #F5F0EC, charcoal outline #333333, inner line #CCCCCC, pink #FF557C, cyan #00EED6, notch grey #808080",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    112,
+    166,
+    109,
+    184
+   ],
+   "inner": [
+    56,
+    56,
+    53,
+    56
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The side notch inserts are opaque #808080, the same as the sheet background (possibly leftover background). They sit in the vertical stretch stripe and get longer when stretched vertically; their straight part is uniform, so there are no artifacts.",
+   "추천_용도": "Modal panel / message box / pause menu (light sci-fi theme)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_02.png",
+   "size": [
+    452,
+    448
+   ],
+   "key": "folder_panel_tabs_white",
+   "kind": "panel",
+   "설명": "상단에 폴더 탭 3개가 있는 오프화이트 폴더형 패널",
+   "색": "off-white #F5F0EC, tab grey #E0DAD6, outline #333333, inner line #CCCCCC",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    34,
+    34,
+    293,
+    72
+   ],
+   "inner": [
+    36,
+    36,
+    35,
+    78
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "The tabs take up the top edge, so the horizontal stretch stripe is only inside the first tab (x34-158) and the right border is large (294).",
+   "추천_용도": "Journal / records page, settings or credits page",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_03.png",
+   "size": [
+    596,
+    216
+   ],
+   "key": "slot_strip_5_header_white",
+   "kind": "panel",
+   "설명": "상단 헤더 필 장식과 빈 사각 슬롯 5칸이 있는 가로형 오프화이트 패널",
+   "색": "off-white #F5F0EC, outline #333333, slot lines #CCCCCC, header pills #E0DAD6",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    20,
+    20,
+    19,
+    19
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "The five slot outlines and the header pills are baked in.",
+   "추천_용도": "Loadout / workshop parts row, lobby seat strip, inventory row",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_04.png",
+   "size": [
+    192,
+    192
+   ],
+   "key": "tile_square_pink_corners",
+   "kind": "slot",
+   "설명": "핑크 L자 코너·시안 점·회색 삼각 장식이 있는 정사각 타일",
+   "색": "off-white #F5F0EC, outline #333333, pink #FF557C, cyan dots #00EED6, grey #CCCCCC",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    67,
+    67,
+    65,
+    66
+   ],
+   "inner": [
+    28,
+    28,
+    26,
+    26
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "On-screen keyboard key / grid tile (focused)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_05.png",
+   "size": [
+    192,
+    192
+   ],
+   "key": "tile_chamfer_plain_white",
+   "kind": "slot",
+   "설명": "좌상·우하 모서리가 깎인 무채색 정사각 타일(회색 점 장식)",
+   "색": "off-white #F5F0EC, outline #333333, grey line and dots #CCCCCC",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    63,
+    64,
+    61,
+    63
+   ],
+   "inner": [
+    28,
+    28,
+    26,
+    26
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Keyboard key idle / grid tile idle (tintable)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_06.png",
+   "size": [
+    192,
+    192
+   ],
+   "key": "tile_square_tri_pink_cyan",
+   "kind": "slot",
+   "설명": "좌상 핑크·우하 시안 삼각 장식이 있는 정사각 타일",
+   "색": "off-white #F5F0EC, outline #333333, pink #FF557C, cyan #00EED6",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    56,
+    56,
+    53,
+    54
+   ],
+   "inner": [
+    28,
+    28,
+    26,
+    26
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Alternate tile / selected keyboard key",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_07.png",
+   "size": [
+    192,
+    192
+   ],
+   "key": "tile_chamfer_pink_corners",
+   "kind": "slot",
+   "설명": "모서리가 깎이고 핑크 코너·시안 점이 있는 정사각 타일",
+   "색": "off-white #F5F0EC, outline #333333, pink #FF557C, cyan #00EED6",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    67,
+    67,
+    65,
+    66
+   ],
+   "inner": [
+    28,
+    28,
+    26,
+    26
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Focused tile / hub tab icon tile",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_08.png",
+   "size": [
+    192,
+    192
+   ],
+   "key": "tile_square_pink_edge_bars",
+   "kind": "slot",
+   "설명": "네 변 중앙에 핑크 바가 있는 정사각 타일",
+   "색": "off-white #F5F0EC, outline #333333, pink bars #FF557C, grey #CCCCCC",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    72,
+    71,
+    69,
+    69
+   ],
+   "inner": [
+    28,
+    28,
+    26,
+    26
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The pink edge bars lie inside the stretch stripes, so stretching makes the bars longer (no artifacts).",
+   "추천_용도": "Active / selected tile, warning tile",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_09.png",
+   "size": [
+    192,
+    192
+   ],
+   "key": "slot_circle_dotted_white",
+   "kind": "slot",
+   "설명": "점선 안쪽 링이 있는 오프화이트 원형 슬롯",
+   "색": "off-white #F5F0EC, outline #333333, dotted ring #CCCCCC",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    54,
+    54,
+    52,
+    52
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Empty colour swatch / squid player-icon slot / ability slot (tintable)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_10.png",
+   "size": [
+    192,
+    192
+   ],
+   "key": "chip_circuit_pink",
+   "kind": "badge",
+   "설명": "회로 무늬가 있는 핑크 원형 칩",
+   "색": "pink #FF557C, dark pink lines #CC3C54, outline #333333",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Team palette swatch (pink) / customize colour chip",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_11.png",
+   "size": [
+    192,
+    192
+   ],
+   "key": "chip_circuit_cyan",
+   "kind": "badge",
+   "설명": "회로 무늬가 있는 시안 원형 칩",
+   "색": "cyan #00EED4, teal lines #0CB49C, outline #333333",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Team palette swatch (cyan/green) / customize colour chip",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_12.png",
+   "size": [
+    192,
+    192
+   ],
+   "key": "chip_circuit_yellow",
+   "kind": "badge",
+   "설명": "회로 무늬가 있는 노란 원형 칩",
+   "색": "yellow #FDE442, ochre lines #CC9C24, outline #333333",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Team palette swatch (yellow) / customize colour chip",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_13.png",
+   "size": [
+    192,
+    192
+   ],
+   "key": "chip_circuit_purple",
+   "kind": "badge",
+   "설명": "회로 무늬가 있는 보라 원형 칩",
+   "색": "purple #B463FF, dark violet lines #843CB4, outline #333333",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Team palette swatch (purple) / customize colour chip",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_14.png",
+   "size": [
+    188,
+    212
+   ],
+   "key": "hex_slot_empty_cyan_ticks",
+   "kind": "slot",
+   "설명": "시안 눈금 장식이 있는 빈 육각형 슬롯(속은 회색)",
+   "색": "grey interior #808080, white rim #F5F0EC, outline #333333, cyan ticks #00EED6",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    46,
+    50,
+    45,
+    49
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The hex interior is opaque #808080 leftover sheet background, not transparent.",
+   "추천_용도": "Expedition part / collectible slot (empty)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_15.png",
+   "size": [
+    836,
+    228
+   ],
+   "key": "hex_gems_row_merged",
+   "kind": "icon",
+   "설명": "핑크·시안·노랑·보라 육각 보석 배지 4개가 한 장에 붙어 있음",
+   "색": "pink #FF557C, cyan #00EED6, yellow #FDE454, purple #B46CFC, outline #333333",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Four separate hex gem badges are merged into one sprite because their glows touch; it needs re-slicing into 4 (about 208px each). The outer glows are contaminated with grey matte.",
+   "추천_용도": "Expedition collectibles / workshop part tiers (after re-slicing)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_16.png",
+   "size": [
+    328,
+    324
+   ],
+   "key": "palette_wheel_rainbow",
+   "kind": "other",
+   "설명": "3분할 다크 원판에 무지개 섹터가 있고 무지개 네온 호 3개가 둘러싼 팔레트 디스크",
+   "색": "charcoal #3C3C3C/#242424, white hub ring, rainbow gradient arcs",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The neon arc glows carry a grey matte fringe.",
+   "추천_용도": "Style / customize colour picker (eye colour, team palette)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_17.png",
+   "size": [
+    320,
+    320
+   ],
+   "key": "dial_gauge_ticks_grey",
+   "kind": "gauge",
+   "설명": "눈금·3갈래 바늘·세그먼트 진행 표시가 있는 회색 원형 다이얼",
+   "색": "grey face #808080, charcoal #3C3C3C, white ticks and segments #F5F0EC",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "The dial face is opaque #808080, the same as the sheet background colour (possibly leftover background).",
+   "추천_용도": "Match clock ornament / Expedition voyage timer",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_18.png",
+   "size": [
+    164,
+    160
+   ],
+   "key": "arc_quarter_segments_grey",
+   "kind": "gauge",
+   "설명": "회색 셀로 나뉜 1/4 원호 세그먼트(빈 상태)",
+   "색": "grey cells #808080, charcoal grid #3C3C3C",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "The cells are opaque #808080, the sheet background colour.",
+   "추천_용도": "Radial segmented special gauge, empty state (library)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_19.png",
+   "size": [
+    164,
+    160
+   ],
+   "key": "arc_quarter_segments_white",
+   "kind": "gauge",
+   "설명": "흰 셀로 나뉜 1/4 원호 세그먼트(채움 상태)",
+   "색": "off-white cells #F5F0EC, charcoal grid #3C3C3C",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Radial segmented special gauge, filled state (tintable)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_20.png",
+   "size": [
+    312,
+    312
+   ],
+   "key": "donut_gauge_c_white",
+   "kind": "gauge",
+   "설명": "흰색 굵은 C자 도넛 게이지와 회색 남은 구간",
+   "색": "off-white #F5F0EC, grey remainder #808080, outline #333333",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "The grey remainder segment is the #808080 background colour.",
+   "추천_용도": "Respawn timer / radial ink or special meter",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_21.png",
+   "size": [
+    308,
+    308
+   ],
+   "key": "ring_ticks_progress_outer",
+   "kind": "spinner",
+   "설명": "오른쪽 절반이 굵은 세그먼트인 점선 눈금 링",
+   "색": "off-white #F5F0EC",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "This is the outer ring of one concentric widget; its inner C-arc was split off into _22 (align the centres to recombine). Grey matte fringe on the edges.",
+   "추천_용도": "Loading spinner / reticle outer ring / respawn ring",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_22.png",
+   "size": [
+    220,
+    224
+   ],
+   "key": "ring_c_arc_inner",
+   "kind": "spinner",
+   "설명": "왼쪽 굵은 C자 호와 오른쪽 회색 점선 눈금",
+   "색": "off-white #F5F0EC, grey ticks #B4B4B4",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "This is the inner part of the _21 ring widget, split off. Grey matte fringe.",
+   "추천_용도": "Reticle inner ring / spinner",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_23.png",
+   "size": [
+    316,
+    316
+   ],
+   "key": "ring_segmented_double",
+   "kind": "spinner",
+   "설명": "바깥 세그먼트 링, 안쪽 눈금 링, 두 개의 호가 있는 흰색 HUD 링",
+   "색": "off-white #F5F0EC",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Grey matte fringe on the edges.",
+   "추천_용도": "Reticle / special READY ring / loading spinner",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_24.png",
+   "size": [
+    1032,
+    100
+   ],
+   "key": "floor_progress_track_boss",
+   "kind": "bar_track",
+   "설명": "원형·마름모 노드와 핑크 현재 노드, 끝에 해골 보스 아이콘이 있는 진행 트랙",
+   "색": "charcoal #3C3C3C, off-white nodes #F5F0EC, grey #9C9C9C, pink current node #FF557C",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition voyage / island route progress (boss at the end)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_25.png",
+   "size": [
+    320,
+    92
+   ],
+   "key": "button_chamfer_white",
+   "kind": "button",
+   "설명": "우상단이 깎인 오프화이트 버튼",
+   "색": "off-white #F5F0EC, outline #333333",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    24,
+    14,
+    48,
+    50
+   ],
+   "inner": [
+    20,
+    14,
+    44,
+    14
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Menu row idle (light theme, tintable)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_26.png",
+   "size": [
+    320,
+    76
+   ],
+   "key": "plate_white_screws",
+   "kind": "button",
+   "설명": "양 끝에 나사 점이 있는 오프화이트 플레이트 버튼",
+   "색": "off-white #F5F0EC, outline #333333, grey screws #B4B4B4",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    30,
+    36,
+    30,
+    29
+   ],
+   "inner": [
+    30,
+    14,
+    28,
+    13
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Key-hint strip plate / info row",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_27.png",
+   "size": [
+    320,
+    92
+   ],
+   "key": "button_chamfer_pink",
+   "kind": "button",
+   "설명": "하단 흰 줄이 있는 우상단 깎인 핑크 버튼",
+   "색": "pink #FF557C, white base stripe #F5F0EC, outline #333333",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    24,
+    22,
+    48,
+    50
+   ],
+   "inner": [
+    20,
+    24,
+    44,
+    14
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Menu row focused (pink accent)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_28.png",
+   "size": [
+    320,
+    76
+   ],
+   "key": "plate_pink_corner_ticks",
+   "kind": "button",
+   "설명": "좌상·우하에 흰 삼각 장식이 있는 핑크 플레이트 버튼",
+   "색": "pink #FF557C, white corner ticks, outline #333333",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    35,
+    35,
+    34,
+    35
+   ],
+   "inner": [
+    30,
+    14,
+    28,
+    13
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Selected Choice row / confirm button",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_29.png",
+   "size": [
+    320,
+    92
+   ],
+   "key": "button_chamfer_cyan",
+   "kind": "button",
+   "설명": "하단 흰 줄이 있는 우상단 깎인 시안 버튼",
+   "색": "cyan #00EED6, white base stripe #F5F0EC, outline #333333",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    24,
+    22,
+    48,
+    50
+   ],
+   "inner": [
+    20,
+    24,
+    44,
+    14
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Menu row focused (cyan accent)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_30.png",
+   "size": [
+    320,
+    76
+   ],
+   "key": "button_hex_cyan",
+   "kind": "button",
+   "설명": "우상단·좌하단이 깎인 시안 버튼",
+   "색": "cyan #00EED6, outline #333333",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    40,
+    38,
+    38,
+    37
+   ],
+   "inner": [
+    36,
+    14,
+    34,
+    13
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Action / confirm button",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_31.png",
+   "size": [
+    112,
+    444
+   ],
+   "key": "slider_vertical_nodes",
+   "kind": "slider",
+   "설명": "상단 포커스 브래킷, 원형·마름모 노드와 오른쪽 눈금이 붙은 세로 슬라이더",
+   "색": "charcoal #3C3C3C, off-white #F5F0EC, grey #9C9C9C",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "The focus-bracket icon at the top and the tick scale are fused with the slider in one sprite.",
+   "추천_용도": "Expedition depth / floor meter, vertical scroll indicator",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_32.png",
+   "size": [
+    496,
+    52
+   ],
+   "key": "tape_header_underline_white",
+   "kind": "divider",
+   "설명": "굵은 바, 하프톤 점, 사선 해치가 있는 흰색 테크 헤더 밑줄 스트립",
+   "색": "off-white #F5F0EC, light grey dots and hatch #B4B4B4/#CCCCCC",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    10,
+    0,
+    369,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Grey matte fringe on the edges. Only the thick left bar (x10-126) is uniform, so that is where it stretches.",
+   "추천_용도": "Heading accent bar (replaces the lime accent bar) / section divider",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_33.png",
+   "size": [
+    92,
+    92
+   ],
+   "key": "radio_ring_off",
+   "kind": "toggle",
+   "설명": "흰 링과 회색 중심의 라디오 버튼(꺼짐)",
+   "색": "charcoal #3C3C3C, white ring #F5F0EC, grey centre #808080",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "The centre is opaque #808080 leftover background.",
+   "추천_용도": "Check row OFF / empty lobby seat",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_34.png",
+   "size": [
+    492,
+    36
+   ],
+   "key": "divider_halftone_dots",
+   "kind": "divider",
+   "설명": "흰 하프톤 점이 줄지어 있는 가로 디바이더",
+   "색": "white #FCFCFC, grey edge #9C9C9C",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Grey matte fringe on the dots. It is a repeating pattern: use Tiled mode, not sliced.",
+   "추천_용도": "Divider / separator (tiled)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_35.png",
+   "size": [
+    92,
+    92
+   ],
+   "key": "radio_ring_on_pink",
+   "kind": "toggle",
+   "설명": "흰 링과 핑크 중심의 라디오 버튼(켜짐)",
+   "색": "charcoal #3C3C3C, white ring #F5F0EC, pink centre #FF557C",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Check row ON / ready lobby seat",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_36.png",
+   "size": [
+    96,
+    96
+   ],
+   "key": "diamond_node_white",
+   "kind": "marker",
+   "설명": "흰 테두리와 회색 중심의 마름모 노드",
+   "색": "charcoal #3C3C3C, white #F5F0EC, grey centre #808080",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "The centre is opaque #808080 leftover background.",
+   "추천_용도": "Island marker / map node / stepper bullet",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_37.png",
+   "size": [
+    92,
+    92
+   ],
+   "key": "reticle_focus_brackets",
+   "kind": "marker",
+   "설명": "네 모서리 브래킷으로 된 포커스 조준 마크",
+   "색": "charcoal #3C3C3C, white #FCFCFC",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Reticle / focus cursor",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_38.png",
+   "size": [
+    120,
+    120
+   ],
+   "key": "frame_corner_tl_line_white",
+   "kind": "frame",
+   "설명": "안쪽 가는 선이 있는 흰색 좌상단 코너 프레임 조각",
+   "색": "off-white #F5F0EC, grey inner line #B4B4B4",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Part of a 3-piece bracket frame (38 = TL, 45 = TR, 39 = BR; there is no BL piece). Grey matte fringe.",
+   "추천_용도": "Minimap frame corner (TL)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_39.png",
+   "size": [
+    276,
+    156
+   ],
+   "key": "frame_corner_br_line_white",
+   "kind": "frame",
+   "설명": "회색 안쪽 띠가 있는 흰색 우하단 코너 프레임 조각(워터마크 포함)",
+   "색": "off-white #F5F0EC, grey inner strips #808080",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "The Gemini sparkle watermark is merged at the bottom-right tip. The inner strips are opaque #808080 background colour. Part of the 3-piece frame (38/45/39).",
+   "추천_용도": "Minimap frame corner (BR), after the watermark is cleaned up",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_40.png",
+   "size": [
+    232,
+    108
+   ],
+   "key": "frame_corner_tr_stepped_white",
+   "kind": "frame",
+   "설명": "끊어진 사선 조각이 이어지는 흰색 우상단 테크 코너",
+   "색": "off-white #F5F0EC",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Grey matte fringe on the edges.",
+   "추천_용도": "Panel header corner ornament / HUD clock box accent",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_41.png",
+   "size": [
+    320,
+    92
+   ],
+   "key": "pill_white_outline",
+   "kind": "button",
+   "설명": "안쪽 진회색 테두리가 있는 흰색 알약 버튼",
+   "색": "off-white #F5F0EC, inner outline #545454",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    46,
+    44,
+    43,
+    42
+   ],
+   "inner": [
+    36,
+    18,
+    33,
+    16
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "pill_idle (tintable menu row / tab)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_42.png",
+   "size": [
+    324,
+    96
+   ],
+   "key": "pill_pink_notify_dot",
+   "kind": "button",
+   "설명": "우상단에 시안 알림 점이 있는 핑크 알약 버튼",
+   "색": "pink #FF557C, outline #333333, cyan dot #00EED6",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    46,
+    41,
+    46,
+    45
+   ],
+   "inner": [
+    34,
+    18,
+    40,
+    17
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The notification dot is baked into the top-right cap.",
+   "추천_용도": "pill_focus with a notification badge",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_43.png",
+   "size": [
+    324,
+    96
+   ],
+   "key": "pill_cyan_rim",
+   "kind": "button",
+   "설명": "밝은 시안 외곽 테두리가 있는 시안 알약 버튼",
+   "색": "cyan #00EED6, light cyan rim #54E4CC, outline #333333",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    48,
+    44,
+    46,
+    47
+   ],
+   "inner": [
+    38,
+    18,
+    38,
+    18
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "pill_focus alternative / ready state",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_44.png",
+   "size": [
+    496,
+    56
+   ],
+   "key": "divider_diamond_lattice",
+   "kind": "divider",
+   "설명": "흰 마름모 격자 패턴 가로 띠",
+   "색": "off-white #F5F0EC/#FCFCFC",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Grey matte fringe. It is a repeating pattern: use Tiled mode, not sliced.",
+   "추천_용도": "Divider / tape strip (tiled)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_45.png",
+   "size": [
+    68,
+    68
+   ],
+   "key": "frame_corner_tr_small_white",
+   "kind": "frame",
+   "설명": "작은 흰색 우상단 코너 조각",
+   "색": "off-white #F5F0EC",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "A split piece of the 3-piece frame with 38 and 39.",
+   "추천_용도": "Minimap frame corner (TR)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_01.png",
+   "size": [
+    1000,
+    656
+   ],
+   "key": "workshop_panel_blueprint_hazard",
+   "kind": "panel",
+   "설명": "볼트 박힌 금속 모서리와 노랑-검정 경고 줄무늬가 있는 청록 격자(블루프린트) 대형 패널",
+   "색": "slate grey frame, dark teal grid, yellow/black hazard",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    450,
+    243,
+    450,
+    248
+   ],
+   "inner": [
+    64,
+    62,
+    62,
+    62
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition island chart/map backdrop or workshop main panel; also minimap panel frame. Borders are large because the hazard stripes have to stay in the corner slices. The grid interior gets thick lines when stretched a lot, so keep it near native aspect or use a Tiled center.",
+   "게임_사용_키": "blueprint"
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_02.png",
+   "size": [
+    1456,
+    212
+   ],
+   "key": "workshop_gauge_segmented_orange_cyan",
+   "kind": "gauge",
+   "설명": "주황 세그먼트와 청록 세그먼트가 채워지고 경계에 주황 삼각 마커가 있는 긴 금속 세그먼트 게이지",
+   "색": "teal-slate frame, orange and cyan segments, orange markers",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    80,
+    74,
+    78,
+    73
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Reference or skin for the two-team paint percent bar (orange vs cyan are baked) or a workshop upgrade-level gauge. The fill is baked in, so do not 9-slice it.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_03.png",
+   "size": [
+    1072,
+    148
+   ],
+   "key": "workshop_progress_bar_green",
+   "kind": "gauge",
+   "설명": "눈금이 있는 금속 프레임 진행 바, 청록 트랙 위에 라임 그린 채움이 일부 차 있음",
+   "색": "grey metal frame, teal track, lime green fill",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    60,
+    42,
+    62,
+    38
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Loadout stat meter (Range/Rate/Paint) or ink bar look. Fill and ticks are baked; use as a reference or a fixed-size meter.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_04.png",
+   "size": [
+    908,
+    204
+   ],
+   "key": "workshop_header_bar_hazard",
+   "kind": "panel",
+   "설명": "네 모서리 볼트 브래킷과 좌상/우하 경고 줄무늬가 있는 어두운 가로형 헤더 바 패널",
+   "색": "slate grey frame, dark navy fill, yellow/black hazard",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    290,
+    100,
+    288,
+    97
+   ],
+   "inner": [
+    48,
+    48,
+    48,
+    45
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Notice banner, respawn timer box, lobby seat row or workshop item header. Verified clean at 1.8x width.",
+   "게임_사용_키": "hazard_panel"
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_05.png",
+   "size": [
+    280,
+    280
+   ],
+   "key": "workshop_slot_empty",
+   "kind": "slot",
+   "설명": "모서리가 깎이고 리벳 8개가 박힌 회색 금속 정사각 빈 슬롯",
+   "색": "slate grey frame, dark navy inner",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    96,
+    96,
+    93,
+    93
+   ],
+   "inner": [
+    40,
+    40,
+    37,
+    37
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Workshop upgrade part slot (idle) or loadout item slot.",
+   "게임_사용_키": "rivet_panel"
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_06.png",
+   "size": [
+    328,
+    332
+   ],
+   "key": "workshop_slot_selected_cyan",
+   "kind": "slot",
+   "설명": "청록 네온 테두리와 우상단 청록 구슬, 모서리 조명이 있는 선택된 슬롯",
+   "색": "cyan glow, grey metal, dark navy inner",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    130,
+    134,
+    128,
+    135
+   ],
+   "inner": [
+    78,
+    80,
+    77,
+    78
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Workshop slot in the selected/owned state; also a focused tile frame.",
+   "게임_사용_키": "rivet_glow"
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_07.png",
+   "size": [
+    288,
+    292
+   ],
+   "key": "workshop_slot_locked_red",
+   "kind": "slot",
+   "설명": "빨간 사선 줄무늬와 가운데 자물쇠 아이콘이 있는 잠긴 붉은 금속 슬롯",
+   "색": "rust red, dark red stripes",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    45,
+    45,
+    44,
+    45
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Workshop upgrade slot locked state (lock is baked, so do not stretch).",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_08.png",
+   "size": [
+    360,
+    340
+   ],
+   "key": "workshop_slot_focus_orange",
+   "kind": "slot",
+   "설명": "주황 네온 이중 테두리에 우상/좌하 주황 잉크 튐이 있는 포커스 슬롯",
+   "색": "orange glow, grey metal, dark navy inner",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    150,
+    135,
+    145,
+    135
+   ],
+   "inner": [
+    88,
+    72,
+    82,
+    71
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Workshop or loadout slot focused/hover state.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_09.png",
+   "size": [
+    704,
+    352
+   ],
+   "key": "workshop_button_orange_splat",
+   "kind": "button",
+   "설명": "청록 외곽선 금속 받침 위 육각형 주황 판과 주황 잉크 튐이 있는 강조 버튼",
+   "색": "orange, teal outline, slate metal",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    395,
+    0,
+    264,
+    0
+   ],
+   "inner": [
+    120,
+    110,
+    98,
+    95
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Primary CTA / focused button (Upgrade, Start voyage). Chevron ends allow horizontal stretch only.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_10.png",
+   "size": [
+    548,
+    200
+   ],
+   "key": "workshop_button_teal",
+   "kind": "button",
+   "설명": "네 모서리 볼트 브래킷이 있는 청록 금속 판 버튼",
+   "색": "teal, dark teal",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    185,
+    0,
+    148,
+    0
+   ],
+   "inner": [
+    80,
+    35,
+    78,
+    35
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Idle menu button or row (idle state); pairs with the orange focus button and the grey disabled button.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_11.png",
+   "size": [
+    536,
+    184
+   ],
+   "key": "workshop_button_grey_disabled",
+   "kind": "button",
+   "설명": "회색 금속 프레임 안에 사선 해칭 패널이 있는 비활성 버튼",
+   "색": "neutral grey, dark grey hatch",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    170,
+    0,
+    176,
+    0
+   ],
+   "inner": [
+    55,
+    45,
+    52,
+    44
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Disabled button/row state. Neutral grey, so it can be team-tinted. The diagonal hatch gets slightly flatter when stretched a lot.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_12.png",
+   "size": [
+    216,
+    216
+   ],
+   "key": "workshop_round_button_slate",
+   "kind": "button",
+   "설명": "리벳이 박힌 원형 슬레이트 금속 버튼",
+   "색": "blue-grey slate",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    50,
+    50,
+    50,
+    50
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Round icon button / button-prompt base / workshop level badge base.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_13.png",
+   "size": [
+    224,
+    204
+   ],
+   "key": "workshop_hex_button_slate",
+   "kind": "button",
+   "설명": "리벳 6개가 박힌 육각형 슬레이트 금속 버튼, 가운데 원형 판",
+   "색": "blue-grey slate",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    55,
+    45,
+    55,
+    42
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Hex icon button / part-cost icon base / workshop level badge.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_01.png",
+   "size": [
+    300,
+    300
+   ],
+   "key": "map_compass_rose",
+   "kind": "icon",
+   "설명": "금색 테두리와 청록 링이 있는 나침반 장미 아이콘",
+   "색": "gold, teal, cream",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition island chart decoration (corner compass).",
+   "게임_사용_키": "compass"
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_02.png",
+   "size": [
+    252,
+    256
+   ],
+   "key": "map_compass_needle",
+   "kind": "marker",
+   "설명": "빨강-주황/청록 양방향 나침반 바늘, 가운데 금색 허브",
+   "색": "red-orange, cyan, gold",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Voyage HUD heading indicator / chart orientation needle (rotate around the center).",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_03.png",
+   "size": [
+    228,
+    268
+   ],
+   "key": "map_pin_star_gold",
+   "kind": "marker",
+   "설명": "주황 광채가 있는 금색 별 지도 핀",
+   "색": "orange, gold",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Island marker: objective / cleared / selected island on the chart.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_04.png",
+   "size": [
+    212,
+    224
+   ],
+   "key": "map_cursor_arrow_cyan",
+   "kind": "marker",
+   "설명": "꼬리 잔상이 있는 청록 삼각 커서 화살표",
+   "색": "cyan, teal",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Player ship position/heading on the chart, or a menu pointer.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_05.png",
+   "size": [
+    260,
+    260
+   ],
+   "key": "map_marker_skull_danger",
+   "kind": "marker",
+   "설명": "가시 돋친 진홍색 원 안에 금 간 해골이 있는 위험 마커",
+   "색": "crimson, dark maroon",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Boss/danger island marker; could also be the results Defeat accent.",
+   "게임_사용_키": "danger"
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_06.png",
+   "size": [
+    196,
+    252
+   ],
+   "key": "map_pin_anchor_blue",
+   "kind": "marker",
+   "설명": "파란 지도 핀 안에 금색 닻",
+   "색": "royal blue, gold",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Home port / harbor island marker.",
+   "게임_사용_키": "pin_anchor"
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_07.png",
+   "size": [
+    268,
+    208
+   ],
+   "key": "map_icon_chest_gold",
+   "kind": "icon",
+   "설명": "개구리 얼굴 자물쇠가 달린 금색 보물상자",
+   "색": "gold",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Coffer collectible icon (Expedition collectibles, results).",
+   "게임_사용_키": "chest"
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_08.png",
+   "size": [
+    236,
+    220
+   ],
+   "key": "map_icon_gem_orange",
+   "kind": "icon",
+   "설명": "동심 사각 무늬가 새겨진 주황-분홍 보석 조각",
+   "색": "orange, pink",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Workshop part/currency icon or a collectible.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_09.png",
+   "size": [
+    276,
+    244
+   ],
+   "key": "map_icon_ruins_gate",
+   "kind": "icon",
+   "설명": "청록 빛 포털이 있는 돌 유적 관문",
+   "색": "stone beige-grey, cyan glow",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Dungeon/ruin island marker or stage-entry icon.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_10.png",
+   "size": [
+    224,
+    236
+   ],
+   "key": "map_icon_robot_drone",
+   "kind": "icon",
+   "설명": "위성 안테나가 달린 흰색 로봇 머리 (청록 눈)",
+   "색": "white-grey, gold, cyan",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Companion/navigator bot portrait, field guide entry or briefing speaker icon.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_11.png",
+   "size": [
+    248,
+    236
+   ],
+   "key": "map_icon_scroll",
+   "kind": "icon",
+   "설명": "빨간 리본으로 묶인 양피지 두루마리",
+   "색": "parchment beige, red",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Briefing / journal / records icon.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_12.png",
+   "size": [
+    232,
+    232
+   ],
+   "key": "map_icon_gear_wrench",
+   "kind": "icon",
+   "설명": "금색 톱니바퀴와 렌치",
+   "색": "gold, dark brown",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The dark gaps between the gear's inner spokes are opaque dark grey: sheet background kept, not transparent.",
+   "추천_용도": "Workshop entry icon / settings tab icon.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_13.png",
+   "size": [
+    432,
+    236
+   ],
+   "key": "map_icon_camp_and_ship_merged",
+   "kind": "icon",
+   "설명": "모닥불 캠프 텐트와 범선 두 아이콘이 붙어 있는 그림",
+   "색": "green, orange tent, brown ship, cream sails",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Two separate icons (campsite left, sailing ship right) merged into one sprite. Needs a manual split at about x 235.",
+   "추천_용도": "After the split: camp = rest/safe island, ship = voyage/sail icon.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_14.png",
+   "size": [
+    216,
+    228
+   ],
+   "key": "map_icon_question_badge",
+   "kind": "badge",
+   "설명": "보라색 원 위 금색 물음표 배지",
+   "색": "purple, gold",
+   "글자": "?",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Unexplored/unknown island marker or locked field-guide entry.",
+   "게임_사용_키": "mystery"
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_15.png",
+   "size": [
+    232,
+    156
+   ],
+   "key": "map_path_dashed",
+   "kind": "decal",
+   "설명": "베이지색 점선 곡선 경로 (끝점 없음)",
+   "색": "tan beige",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Chart route segment between islands (unvisited).",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_16.png",
+   "size": [
+    200,
+    184
+   ],
+   "key": "map_path_dashed_dots_a",
+   "kind": "decal",
+   "설명": "양 끝에 베이지 원점이 있는 점선 S자 경로",
+   "색": "tan beige",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Chart route between two islands.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_17.png",
+   "size": [
+    196,
+    188
+   ],
+   "key": "map_path_dashed_dots_b",
+   "kind": "decal",
+   "설명": "양 끝 원점이 있는 점선 경로 (변형 B, 대시가 더 촘촘)",
+   "색": "tan beige",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Chart route variant.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_18.png",
+   "size": [
+    212,
+    188
+   ],
+   "key": "map_path_solid_rings",
+   "kind": "decal",
+   "설명": "양 끝이 고리 모양인 베이지 실선 S자 경로",
+   "색": "tan beige, dark grey centers",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The two endpoint rings are filled with an opaque dark disc (sheet background kept). In the sheet they are hollow rings.",
+   "추천_용도": "Completed/unlocked chart route.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_19.png",
+   "size": [
+    232,
+    232
+   ],
+   "key": "map_radar_scope",
+   "kind": "icon",
+   "설명": "청록 동심원과 스윕 부채꼴, 십자 눈금이 있는 레이더 스코프",
+   "색": "teal, beige ticks, dark grey",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The center disc inside the rings is opaque dark grey: sheet background kept (about 20% of the opaque pixels). It should be see-through.",
+   "추천_용도": "Voyage HUD radar / minimap scanner overlay / loading spinner.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_01.png",
+   "size": [
+    780,
+    484
+   ],
+   "key": "coop_hud_panel_orange",
+   "kind": "panel",
+   "설명": "검은 브래킷 모서리의 주황 HUD 판: 긴 검은 표시창, 사각 슬롯, 톱니 원형 다이얼, 5칸 세그먼트",
+   "색": "orange, black/charcoal, yellow accents",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Composite HUD block: bottom-left ink tank / weapon panel (gear dial = weapon icon, 5 cells = ink/HP) or the voyage HUD status box. Content zones: long box about x90-495 y115-235, square slot about x525-700 y105-245, dial about x75-220 y255-405, cells about x225-690 y295-365.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_02.png",
+   "size": [
+    376,
+    376
+   ],
+   "key": "lifebuoy_ring_glow_full",
+   "kind": "gauge",
+   "설명": "주황 네온 원형 링이 완전히 빛나는 구명환 아이콘",
+   "색": "orange, white stripes, dark brown",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    135,
+    135,
+    133,
+    132
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The center hole is an opaque dark disc (enclosed sheet background kept).",
+   "추천_용도": "Special gauge READY state (full glowing ring) or self player icon highlight.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_03.png",
+   "size": [
+    368,
+    372
+   ],
+   "key": "lifebuoy_ring_glow_half",
+   "kind": "gauge",
+   "설명": "오른쪽 절반만 주황 네온이 켜진 구명환 링 (충전 중)",
+   "색": "orange, white, charcoal",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    128,
+    132,
+    129,
+    130
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The center hole is an opaque dark disc (enclosed background kept).",
+   "추천_용도": "Special gauge charging (50%) state or respawn-progress ring.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_04.png",
+   "size": [
+    360,
+    360
+   ],
+   "key": "lifebuoy_ring_dark_empty",
+   "kind": "gauge",
+   "설명": "불이 꺼진 어두운 회색 구명환 링 (비어있음)",
+   "색": "dark grey, dark brown",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    125,
+    125,
+    125,
+    125
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The center hole is an opaque dark disc (enclosed background kept).",
+   "추천_용도": "Special gauge empty state / dead player ring.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_05.png",
+   "size": [
+    1224,
+    268
+   ],
+   "key": "hazard_stripe_bar_panel",
+   "kind": "panel",
+   "설명": "노랑-검정 경고 줄무늬 테두리와 검은 브래킷 모서리의 긴 검정 패널",
+   "색": "yellow/black hazard, charcoal",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    108,
+    106,
+    106,
+    106
+   ],
+   "inner": [
+    62,
+    62,
+    60,
+    62
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Low-ink warning / TIME UP strip / notice banner / countdown box. The diagonal hazard stripes smear under heavy stretch, so use moderate stretch or a Tiled edge.",
+   "게임_사용_키": "warning_panel"
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_06.png",
+   "size": [
+    496,
+    236
+   ],
+   "key": "orb_label_bar_gold",
+   "kind": "panel",
+   "설명": "금색 톱니 원 안 노란 구슬과 오른쪽 금테 어두운 라벨 바",
+   "색": "gold, yellow orb, dark olive-brown",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    250,
+    0,
+    101,
+    0
+   ],
+   "inner": [
+    235,
+    70,
+    32,
+    67
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Collectible counter (stars/coffers) in the voyage HUD, or a score/egg counter with the number in the bar.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_07.png",
+   "size": [
+    184,
+    184
+   ],
+   "key": "lifebuoy_small_alive_a",
+   "kind": "icon",
+   "설명": "작은 주황-흰 구명환 아이콘 (정상)",
+   "색": "orange, white, dark grey",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    60,
+    60,
+    60,
+    60
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The center hole is an opaque dark disc. Near-duplicate of 10_08.",
+   "추천_용도": "Player status icon alive (4+4 HUD row).",
+   "게임_사용_키": "ring"
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_08.png",
+   "size": [
+    184,
+    184
+   ],
+   "key": "lifebuoy_small_alive_b",
+   "kind": "icon",
+   "설명": "작은 주황-흰 구명환 아이콘 (정상, 변형 B)",
+   "색": "orange, white, dark grey",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    60,
+    60,
+    60,
+    60
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The center hole is an opaque dark disc. Near-duplicate of 10_07 (about 5% of pixels differ).",
+   "추천_용도": "Player status icon alive (alternate).",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_09.png",
+   "size": [
+    184,
+    184
+   ],
+   "key": "lifebuoy_small_warning",
+   "kind": "icon",
+   "설명": "어둡게 덮인 구명환 가운데 경고 삼각형(!) 아이콘",
+   "색": "dark brown-orange, white",
+   "글자": "!",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Player in danger / low-ink warning icon.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_10.png",
+   "size": [
+    184,
+    184
+   ],
+   "key": "lifebuoy_small_down",
+   "kind": "icon",
+   "설명": "어두운 구명환 안에 쓰러진 사람 실루엣과 바닥 주황 잉크",
+   "색": "dark brown, orange",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Player dead/splatted icon (the dead X state in the 4+4 row).",
+   "게임_사용_키": "ring_down"
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_11.png",
+   "size": [
+    688,
+    880
+   ],
+   "key": "clipboard_panel_paper",
+   "kind": "panel",
+   "설명": "검은 브래킷 모서리 클립보드에 집게와 아이보리 종이, 뒤로 주황 종이가 비침",
+   "색": "charcoal board, cream paper, grey clip, orange sheet",
+   "글자": "",
+   "늘이기": "vertical",
+   "border": [
+    0,
+    453,
+    0,
+    307
+   ],
+   "inner": [
+    100,
+    90,
+    99,
+    197
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Journal/records page, briefing sheet or results detail panel (portrait, close to the 520x610 modal aspect). Stretch vertical only; the clip and corner grids block horizontal stretch.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_01.png",
+   "size": [
+    664,
+    256
+   ],
+   "key": "skill_banner_lime_splat",
+   "kind": "banner",
+   "설명": "왼쪽 청록 잉크 튐과 하프톤 점이 있는 라임→청록 그라데이션 배너 띠 (붓질 무늬 포함)",
+   "색": "lime yellow-green, aqua cyan",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    255,
+    0,
+    59,
+    0
+   ],
+   "inner": [
+    70,
+    60,
+    58,
+    69
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Lime accent header tape / focused menu row highlight (fits the game's lime focus color). The painted gradient and brush mark stretch smoothly.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_02.png",
+   "size": [
+    516,
+    132
+   ],
+   "key": "skill_tab_grey_a",
+   "kind": "tab",
+   "설명": "왼쪽 위가 깎인 회색 탭 판 (얼룩 왼쪽) - 내부가 대부분 투명",
+   "색": "mid grey outline, grey grime",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    40,
+    0,
+    53,
+    0
+   ],
+   "inner": [
+    30,
+    20,
+    37,
+    20
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Background removal knocked out the fill, which matched the bg grey. Only the outline and grime specks remain (about 13% opaque), so it is effectively unusable without re-extraction.",
+   "추천_용도": "Intended as an idle menu row/tab. Re-extract from the sheet before use.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_03.png",
+   "size": [
+    516,
+    132
+   ],
+   "key": "skill_tab_grey_b",
+   "kind": "tab",
+   "설명": "회색 탭 판 변형 B (얼룩 오른쪽) - 내부가 대부분 투명",
+   "색": "mid grey outline, grey grime",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    40,
+    0,
+    53,
+    0
+   ],
+   "inner": [
+    30,
+    20,
+    37,
+    20
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Fill knocked out by background removal; only the outline and grime specks remain.",
+   "추천_용도": "Intended as an idle menu row/tab. Re-extract before use.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_04.png",
+   "size": [
+    516,
+    132
+   ],
+   "key": "skill_tab_grey_c",
+   "kind": "tab",
+   "설명": "회색 탭 판 변형 C (얼룩 오른쪽 아래) - 내부가 대부분 투명",
+   "색": "mid grey outline",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    40,
+    0,
+    53,
+    0
+   ],
+   "inner": [
+    30,
+    20,
+    37,
+    20
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Fill knocked out by background removal (about 8% opaque); only the outline and grime remain.",
+   "추천_용도": "Intended as an idle menu row/tab. Re-extract before use.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_05.png",
+   "size": [
+    308,
+    304
+   ],
+   "key": "skill_node_ring_dark",
+   "kind": "frame",
+   "설명": "검은 잉크 튐 테두리의 어두운 회색 금속 링 소켓 (잠김)",
+   "색": "dark grey, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    60,
+    60,
+    60,
+    60
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The outer black ink rim is partly removed, with gaps and holes along the bottom-left. The dark interior disc is opaque.",
+   "추천_용도": "Skill/upgrade node locked state; weapon icon socket.",
+   "게임_사용_키": "count_ring"
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_06.png",
+   "size": [
+    300,
+    300
+   ],
+   "key": "skill_node_ring_silver",
+   "kind": "frame",
+   "설명": "청록 포인트가 있는 은색 금속 링 소켓 (해금 가능)",
+   "색": "silver white, cyan, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    55,
+    55,
+    54,
+    54
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The outer dark rim is broken into fragments by background removal.",
+   "추천_용도": "Skill node available state / player icon frame.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_07.png",
+   "size": [
+    324,
+    324
+   ],
+   "key": "skill_node_ring_glow",
+   "kind": "frame",
+   "설명": "라임-청록 네온으로 빛나는 원형 링 소켓과 잉크 방울",
+   "색": "cyan, lime glow, black interior",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    75,
+    75,
+    72,
+    73
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Skill node unlocked/active state; special gauge ready ring; reticle base.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_08.png",
+   "size": [
+    428,
+    428
+   ],
+   "key": "skill_node_hex_gold",
+   "kind": "frame",
+   "설명": "금색 번개형 장식과 청록 내부 테, 주변 청록/검정 잉크 튐이 있는 육각 소켓",
+   "색": "gold, cyan, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    100,
+    100,
+    99,
+    99
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Mastered/ultimate skill node, MVP portrait frame or results rank frame.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_09.png",
+   "size": [
+    288,
+    52
+   ],
+   "key": "skill_link_dash_cyan_h",
+   "kind": "divider",
+   "설명": "청록 네온 가로 점선 (활성 연결선)",
+   "색": "cyan glow",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Active node connector / glowing divider. Can be used as a horizontal Tiled image (about 47px dash period).",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_10.png",
+   "size": [
+    276,
+    28
+   ],
+   "key": "skill_link_dash_black_h",
+   "kind": "divider",
+   "설명": "검은 가로 점선 (비활성 연결선)",
+   "색": "black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Inactive node connector / divider (about 44px dash period, tileable).",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_11.png",
+   "size": [
+    188,
+    188
+   ],
+   "key": "skill_link_dash_cyan_diag",
+   "kind": "divider",
+   "설명": "청록 네온 대각선 점선",
+   "색": "cyan glow",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Active diagonal node connector.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_12.png",
+   "size": [
+    176,
+    176
+   ],
+   "key": "skill_link_dash_black_diag_long",
+   "kind": "divider",
+   "설명": "검은 대각선 점선 (긴 버전)",
+   "색": "black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Inactive diagonal connector (long).",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_13.png",
+   "size": [
+    76,
+    76
+   ],
+   "key": "skill_dot_grey",
+   "kind": "marker",
+   "설명": "어두운 테두리의 회색 원 점 (비활성 노드)",
+   "색": "grey, dark grey",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Inactive node dot / page indicator dot (off).",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_14.png",
+   "size": [
+    1084,
+    252
+   ],
+   "key": "skill_row_brush_ring",
+   "kind": "panel",
+   "설명": "왼쪽 금속 링 소켓과 잉크 튐, 오른쪽으로 뻗은 어두운 붓질 바",
+   "색": "charcoal black, grey metal ring",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    490,
+    0,
+    384,
+    0
+   ],
+   "inner": [
+    300,
+    62,
+    119,
+    61
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Roughly the right third of the brush bar is eroded into speckled holes (dark grunge matched the bg). The splatter edge is irregular.",
+   "추천_용도": "List row with an icon socket: lobby seat row, journal entry, loadout weapon row.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_15.png",
+   "size": [
+    176,
+    28
+   ],
+   "key": "skill_link_dash_black_h_short",
+   "kind": "divider",
+   "설명": "짧은 검은 가로 점선 (4칸)",
+   "색": "black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Short inactive connector.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_16.png",
+   "size": [
+    140,
+    140
+   ],
+   "key": "skill_link_dash_black_diag_short",
+   "kind": "divider",
+   "설명": "짧은 검은 대각선 점선",
+   "색": "black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Short inactive diagonal connector.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_17.png",
+   "size": [
+    76,
+    76
+   ],
+   "key": "skill_dot_cyan",
+   "kind": "marker",
+   "설명": "빛나는 청록 원 점 (활성 노드)",
+   "색": "cyan, white core",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Active node dot / page indicator dot (on).",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_18.png",
+   "size": [
+    1028,
+    228
+   ],
+   "key": "skill_row_brush_hex",
+   "kind": "panel",
+   "설명": "왼쪽 육각 금속 소켓과 오른쪽 어두운 붓질 바",
+   "색": "charcoal black, grey metal",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    410,
+    0,
+    188,
+    0
+   ],
+   "inner": [
+    250,
+    45,
+    177,
+    47
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The right end of the brush bar is eroded into a speckled, semi-transparent fringe.",
+   "추천_용도": "List row with a hex icon socket (journal/records or field-guide entry).",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_19.png",
+   "size": [
+    292,
+    284
+   ],
+   "key": "skill_ring_segmented_cyan_lime",
+   "kind": "spinner",
+   "설명": "청록/라임 붓질 조각과 검은 점선으로 된 분할 원형 링",
+   "색": "cyan, lime, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    70,
+    70,
+    70,
+    67
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Loading spinner (rotate), reticle ring or special gauge charging ring.",
+   "게임_사용_키": "spinner"
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_20.png",
+   "size": [
+    788,
+    156
+   ],
+   "key": "decal_ink_wave_black",
+   "kind": "decal",
+   "설명": "하프톤 점이 섞인 검은 잉크 파도 장식",
+   "색": "black, dark grey halftone",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Loading curtain footer / section divider decal.",
+   "게임_사용_키": "ink_wave"
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_01.png",
+   "size": [
+    1076,
+    272
+   ],
+   "key": "dialogue_panel_camo_black",
+   "kind": "panel",
+   "설명": "잉크 위장무늬가 있는 검은 대화창 패널, 좌상/우하에 노란 테이프",
+   "색": "black, dark grey camo, yellow tape",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    290,
+    0,
+    336,
+    0
+   ],
+   "inner": [
+    150,
+    45,
+    150,
+    40
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The silver corner tapes (top-right, bottom-left) were split off into 12_03/12_02. Camo splats near the bg colour were eroded, so the left and right edges have irregular holes; vertical stretching turns them into slots, so stretch horizontally only.",
+   "추천_용도": "Message box / dialogue box / briefing speech panel.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_02.png",
+   "size": [
+    84,
+    76
+   ],
+   "key": "dialogue_tape_silver_bl",
+   "kind": "decal",
+   "설명": "대각선 은색 테이프 조각 (대화창 왼쪽 아래 모서리용)",
+   "색": "silver white",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Stray fragment: the bottom-left silver tape of 12_01, separated from its parent.",
+   "추천_용도": "Overlay on the bottom-left corner of dialogue_panel_camo_black, or a generic tape corner decal.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_03.png",
+   "size": [
+    84,
+    76
+   ],
+   "key": "dialogue_tape_silver_tr",
+   "kind": "decal",
+   "설명": "대각선 은색 테이프 조각 (대화창 오른쪽 위 모서리용)",
+   "색": "silver white",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "Stray fragment: the top-right silver tape of 12_01, separated from its parent.",
+   "추천_용도": "Overlay on the top-right corner of dialogue_panel_camo_black, or a tape decal.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_04.png",
+   "size": [
+    440,
+    144
+   ],
+   "key": "tag_orange_slanted",
+   "kind": "badge",
+   "설명": "약간 기울어진 주황 라벨 태그, 안쪽 검은 선과 모서리 잉크 얼룩",
+   "색": "orange-yellow, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    60,
+    35,
+    60,
+    33
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The art is rotated about 3 degrees (not axis-aligned), so 9-slicing would kink the edges.",
+   "추천_용도": "MVP tag, speaker name tag or NEW/notice label.",
+   "게임_사용_키": "nameplate"
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_05.png",
+   "size": [
+    396,
+    120
+   ],
+   "key": "tab_dark_slanted",
+   "kind": "tab",
+   "설명": "기울어진 어두운 탭 판, 오른쪽 끝에 기계 문양",
+   "색": "charcoal black, grey",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    30,
+    25,
+    40,
+    28
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Rotated about 3 degrees. A thin sliver hangs off the lower-left edge.",
+   "추천_용도": "Speaker name plate behind the dialogue box, or a notice tab.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_06.png",
+   "size": [
+    84,
+    108
+   ],
+   "key": "icon_play_white",
+   "kind": "prompt_icon",
+   "설명": "검은 외곽선의 흰색 재생(다음) 삼각형 아이콘",
+   "색": "white, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Dialogue advance/next indicator, or the A Select hint glyph.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_07.png",
+   "size": [
+    88,
+    84
+   ],
+   "key": "icon_retry_white",
+   "kind": "prompt_icon",
+   "설명": "검은 외곽선의 흰색 회전 화살표(다시하기) 아이콘",
+   "색": "white, black, dark grey center",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "The inner disc of the arrow circle is opaque dark grey (sheet background kept).",
+   "추천_용도": "Retry/rematch or rotate (style page rotate) icon.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_08.png",
+   "size": [
+    104,
+    72
+   ],
+   "key": "icon_fastforward_white",
+   "kind": "prompt_icon",
+   "설명": "검은 외곽선의 흰색 빨리감기(스킵) 아이콘",
+   "색": "white, black outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Skip dialogue / fast-forward prompt.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_09.png",
+   "size": [
+    1080,
+    276
+   ],
+   "key": "nameplate_silver_avatar",
+   "kind": "panel",
+   "설명": "왼쪽 큰 원형 아바타 프레임과 오른쪽으로 뻗은 은색 사선 명판, 가운데 검은 띠",
+   "색": "silver white, charcoal band, black outline",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    350,
+    0,
+    620,
+    0
+   ],
+   "inner": [
+    270,
+    95,
+    130,
+    85
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Player nameplate with avatar circle: lobby TEAM A/B seat rows, results score rows, dialogue speaker plate. Silver, so it can be team-tinted.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_10.png",
+   "size": [
+    416,
+    368
+   ],
+   "key": "badge_splat_outline",
+   "kind": "badge",
+   "설명": "흰 외곽선이 있는 검은 잉크 스플랫 배지와 하프톤 점",
+   "색": "black, white outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    110,
+    90,
+    110,
+    99
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "Countdown number backdrop, notice burst or splat callout (white outline takes the team tint).",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_11.png",
+   "size": [
+    292,
+    352
+   ],
+   "key": "badge_rosette_ribbon",
+   "kind": "badge",
+   "설명": "톱니 테두리 흰 원과 아래 리본 두 갈래가 있는 상장 로제트 배지",
+   "색": "white, black",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    60,
+    125,
+    57,
+    49
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "MVP award badge or rank (S/A/B/C) backdrop on results.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_12.png",
+   "size": [
+    336,
+    336
+   ],
+   "key": "badge_starburst",
+   "kind": "badge",
+   "설명": "흰 외곽선이 있는 검은 별폭발(스타버스트) 배지",
+   "색": "black, white outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    80,
+    80,
+    78,
+    79
+   ],
+   "팀색_곱하기_가능": true,
+   "문제": "",
+   "추천_용도": "NEW!/notice burst, TIME UP stamp backdrop or countdown backdrop.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_13.png",
+   "size": [
+    1092,
+    704
+   ],
+   "key": "tv_frame_screen",
+   "kind": "frame",
+   "설명": "스피커 그릴과 나사, 다이얼 노브, 초록 LED가 있는 레트로 TV 브라운관 프레임",
+   "색": "dark taupe grey, charcoal screen, green LED",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    470,
+    263,
+    464,
+    287
+   ],
+   "inner": [
+    200,
+    175,
+    195,
+    167
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Expedition briefing screen, news/announcement window or minimap monitor. The screen interior is an opaque dark fill.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_14.png",
+   "size": [
+    432,
+    656
+   ],
+   "key": "vote_card_lime",
+   "kind": "card",
+   "설명": "위쪽에 라임 잉크가 흘러내리는 세로형 카드 프레임, 안쪽 검정",
+   "색": "lime yellow-green, charcoal",
+   "글자": "",
+   "늘이기": "vertical",
+   "border": [
+    0,
+    98,
+    0,
+    298
+   ],
+   "inner": [
+    40,
+    50,
+    38,
+    168
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Team choice/vote card or the lobby TEAM A seat-list column backdrop (lime variant). The drips block horizontal stretch.",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_15.png",
+   "size": [
+    432,
+    656
+   ],
+   "key": "vote_card_orange",
+   "kind": "card",
+   "설명": "위쪽에 주황-빨강 잉크가 흘러내리는 세로형 카드 프레임",
+   "색": "red-orange, charcoal",
+   "글자": "",
+   "늘이기": "vertical",
+   "border": [
+    0,
+    98,
+    0,
+    298
+   ],
+   "inner": [
+    40,
+    50,
+    39,
+    168
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Team vote card / TEAM column backdrop (orange variant, matches the orange team palette).",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_16.png",
+   "size": [
+    432,
+    656
+   ],
+   "key": "vote_card_purple",
+   "kind": "card",
+   "설명": "위쪽에 보라-파랑 잉크가 흘러내리는 세로형 카드 프레임",
+   "색": "blue-violet, charcoal",
+   "글자": "",
+   "늘이기": "vertical",
+   "border": [
+    0,
+    98,
+    0,
+    298
+   ],
+   "inner": [
+    40,
+    50,
+    39,
+    168
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "The Gemini sparkle watermark is baked into the bottom-right corner of the frame (about x370-405, y585-625). Retouch it before use.",
+   "추천_용도": "Team vote card / TEAM column backdrop (blue-violet variant).",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_01.png",
+   "size": [
+    1240,
+    240
+   ],
+   "key": "header_plank_teal",
+   "kind": "banner",
+   "설명": "모서리가 깎인 짙은 청록 붓질 질감 헤더 판자",
+   "색": "#184239 dark teal, #3C8C78 rim highlight, #0A2A22 outline",
+   "글자": "",
+   "늘이기": "horizontal",
+   "border": [
+    296,
+    0,
+    119,
+    0
+   ],
+   "inner": [
+    60,
+    20,
+    59,
+    19
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Style/customize page title bar or Expedition briefing header. The top-left notch (x255-290) is inside the left border. Faint diagonal brush streaks stretch acceptably",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_02.png",
+   "size": [
+    1196,
+    176
+   ],
+   "key": "swatch_selected_row_merged",
+   "kind": "button",
+   "설명": "라임 글로우 테두리로 선택된 색 견본 6개(청록·마젠타·노랑·주황·파랑·보라)가 한 줄로 합쳐짐",
+   "색": "#E8FF3C lime glow, white ring, swatch colours",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "Six selected swatches are merged into one sprite. Sub-rects (y6-170): teal x6-195, magenta x203-394, yellow x402-593, orange x601-791, blue x800-991, purple x999-1190. The glow halos nearly touch.",
+   "추천_용도": "Selected-state colour chips for eye colour or team palette, after splitting. Alternatively draw the lime glow ring yourself over swatch_* chips",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_03.png",
+   "size": [
+    144,
+    116
+   ],
+   "key": "swatch_teal",
+   "kind": "button",
+   "설명": "청록색 잉크 방울 모양 색 견본(좌상단 검은 음영)",
+   "색": "#1ED394 teal, black shade",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Eye colour / team palette chip (teal), unselected",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_04.png",
+   "size": [
+    144,
+    116
+   ],
+   "key": "swatch_magenta",
+   "kind": "button",
+   "설명": "마젠타 잉크 방울 색 견본",
+   "색": "#D6006E magenta, black shade",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Eye colour / team palette chip (magenta/pink)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_05.png",
+   "size": [
+    144,
+    116
+   ],
+   "key": "swatch_yellow",
+   "kind": "button",
+   "설명": "노란 잉크 방울 색 견본",
+   "색": "#E6E600 yellow, black shade",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Eye colour / team palette chip (yellow)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_06.png",
+   "size": [
+    144,
+    116
+   ],
+   "key": "swatch_orange",
+   "kind": "button",
+   "설명": "주황 잉크 방울 색 견본",
+   "색": "#F06000 orange, black shade",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Eye colour / team palette chip (orange)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_07.png",
+   "size": [
+    144,
+    116
+   ],
+   "key": "swatch_blue",
+   "kind": "button",
+   "설명": "파란 잉크 방울 색 견본",
+   "색": "#0000F0 blue, black shade",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Eye colour / team palette chip (blue)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_08.png",
+   "size": [
+    144,
+    116
+   ],
+   "key": "swatch_purple",
+   "kind": "button",
+   "설명": "보라 잉크 방울 색 견본",
+   "색": "#A020E6 purple, black shade",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Eye colour / team palette chip (purple)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_09.png",
+   "size": [
+    1228,
+    656
+   ],
+   "key": "panel_sea_teal_large",
+   "kind": "panel",
+   "설명": "해초·불가사리·그물 무늬가 들어간 큰 짙은 녹색 패널(가장자리 약간 비뚤어짐)",
+   "색": "#01412C deep green, #0F5A40 pattern, #5AB49A rim, #032018 outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    30,
+    58,
+    28,
+    33
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Style/customize page background panel or the Expedition chart/field-guide page. Edges are skewed: the top edge has a step at x≈620 and the edges slope by up to 15 px. With the illustrated interior, it is not 9-sliceable, so scale it uniformly (aspect about 1.87)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_10.png",
+   "size": [
+    188,
+    180
+   ],
+   "key": "decal_splat_lime",
+   "kind": "decal",
+   "설명": "라임색 잉크 스플랫 데칼(작은 방울 포함)",
+   "색": "#CDE939 lime, thin dark outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Decorative ink splat for the selection highlight, focus burst or behind a heading. Lime is fixed, so desaturate it at import for team tint",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_11.png",
+   "size": [
+    100,
+    120
+   ],
+   "key": "cursor_arrow_lime",
+   "kind": "marker",
+   "설명": "라임색 화살표 커서",
+   "색": "#D7EB6E lime, #8CA020 olive outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Menu pointer or focus cursor (the hotspot is the arrow tip at the top-left, about (10,8))",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_12.png",
+   "size": [
+    208,
+    208
+   ],
+   "key": "round_button_teal_active",
+   "kind": "button",
+   "설명": "밝은 청록 원형 버튼(활성/선택)",
+   "색": "#1FB1A3 teal, #5AE6D2 rim, #145A54 outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    37,
+    36,
+    36,
+    33
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Style page round option button, selected/focused state (for example body or hair choice, or a rotate button base)",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_13.png",
+   "size": [
+    208,
+    208
+   ],
+   "key": "round_button_slate_idle",
+   "kind": "button",
+   "설명": "어두운 청회색 원형 버튼(기본)",
+   "색": "#2D5755 slate teal, #4A8482 rim, #143232 outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    36,
+    36,
+    36,
+    36
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Style page round option button, idle state",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_14.png",
+   "size": [
+    204,
+    204
+   ],
+   "key": "square_button_teal_active",
+   "kind": "button",
+   "설명": "모서리가 깎인 밝은 청록 사각 버튼(활성)",
+   "색": "#20B1A3 teal, #46E0C8 bevel, #145A54 outline",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    56,
+    56,
+    54,
+    54
+   ],
+   "inner": [
+    40,
+    40,
+    38,
+    38
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Square tile/button, focused or selected state: customize option tiles or on-screen keyboard keys (60x49). The gloss streak on the right edge stretches a little",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_15.png",
+   "size": [
+    204,
+    204
+   ],
+   "key": "square_button_slate_idle",
+   "kind": "button",
+   "설명": "모서리가 깎인 어두운 청회색 사각 버튼(기본)",
+   "색": "#2C5858 slate teal, #4A8482 bevel, #143232 outline",
+   "글자": "",
+   "늘이기": "both",
+   "border": [
+    56,
+    56,
+    56,
+    56
+   ],
+   "inner": [
+    40,
+    40,
+    40,
+    40
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Square tile/button, idle state (pair with square_button_teal_active), e.g. keyboard keys or option tiles",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_16.png",
+   "size": [
+    196,
+    192
+   ],
+   "key": "icon_button_undo",
+   "kind": "button",
+   "설명": "반시계 화살표(되돌리기) 원형 아이콘 버튼",
+   "색": "#3C8282 teal, #143C3C dark icon",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Style page rotate-left / undo button",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_17.png",
+   "size": [
+    196,
+    192
+   ],
+   "key": "icon_button_redo",
+   "kind": "button",
+   "설명": "시계 방향 화살표(다시하기) 원형 아이콘 버튼",
+   "색": "#3C8282 teal, #143C3C dark icon",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Style page rotate-right / redo button",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_18.png",
+   "size": [
+    196,
+    192
+   ],
+   "key": "icon_button_zoom_in",
+   "kind": "button",
+   "설명": "돋보기 + (확대) 원형 아이콘 버튼",
+   "색": "#3C8282 teal, #143C3C dark icon",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Style page or map zoom-in button",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_19.png",
+   "size": [
+    196,
+    192
+   ],
+   "key": "icon_button_zoom_out",
+   "kind": "button",
+   "설명": "돋보기 − (축소) 원형 아이콘 버튼",
+   "색": "#3C8282 teal, #143C3C dark icon",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Style page or map zoom-out button",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_20.png",
+   "size": [
+    192,
+    192
+   ],
+   "key": "icon_button_random_dice",
+   "kind": "button",
+   "설명": "주사위(랜덤) 원형 아이콘 버튼",
+   "색": "#3C8282 teal, #143C3C dark icon",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Style page randomize-appearance button",
+   "게임_사용_키": ""
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_21.png",
+   "size": [
+    392,
+    164
+   ],
+   "key": "button_confirm_check",
+   "kind": "button",
+   "설명": "흰 체크 표시가 있는 모서리 깎인 초록 확인 버튼",
+   "색": "#30B253 green, #5ADC78 bevel, white check, #145A28 outline",
+   "글자": "",
+   "늘이기": "none",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inner": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "팀색_곱하기_가능": false,
+   "문제": "",
+   "추천_용도": "Style/customize confirm (save) button, or a generic OK/confirm. The check icon is baked in the centre, so it cannot be stretched",
+   "게임_사용_키": ""
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+# KIT_Pulse_A
+
+- 제작 도구: Blender 4.2.16 LTS (헤드리스, bpy 스크립트)
+- 소스: 외부 에셋 없음. 전부 새로 모델링한 오리지널. 기존 게임 캐릭터/마크/무기/지도 및 추출 파일 미사용.
+- 생성 스크립트: source/hq4_build.py + source/hq4_lib.py (HQ4 생성기, rigpass 2026-12-17 반영). source/batch3_c.py·hq3_c.py는 구버전 기록용이며 현 .blend를 만들지 않는다.
+- 지정 치수(W x D x H): 0.54 x 0.48 x 0.56 m
+- 실측 치수(W x D x H): 0.540 x 0.494 x 0.560 m (허용 0.513~0.567 / 0.456~0.504 / 0.532~0.588 이내, 상한 여유 W 27mm / D 10mm / H 28mm)
+- 삼각형 LOD0: 10668 (목표 약 10000, 상한 폐기·고퀄 재설계), LOD1: 없음
+- 메시 수: 18 (Body, Drum, VentRingRear, VentRingFront, Rotor, Nozzle, Core, GripL, GripR, VentL_0, VentL_1, VentL_2, VentR_0, VentR_1, VentR_2, HandleBar, FootL, FootR) + Empty Muzzle 1개. Ground 평면은 미리보기 전용으로 .blend·FBX에 없음.
+- 컬렉션: Body (Body, Drum, VentRingRear, VentRingFront, Nozzle, Core, GripL, GripR, VentL_0~2, VentR_0~2, HandleBar, FootL, FootR), Moving_Rotor (Rotor), Sockets (Muzzle)
+- 재질: PBR 텍스처 (shell, rubber, metal_teal, metal_dark, signal, gold, team_orange, team_blue 중 사용). 스무스 셰이딩 + 서브디비전/베벨.
+- 텍스처: textures/ (gold_basecolor.png, gold_metallic.png, gold_roughness.png, metal_dark_basecolor.png, metal_dark_metallic.png, metal_dark_roughness.png, metal_teal_basecolor.png, metal_teal_metallic.png, metal_teal_roughness.png, rubber_basecolor.png, rubber_metallic.png, rubber_roughness.png, shell_basecolor.png, shell_metallic.png, shell_roughness.png, signal_basecolor.png, signal_metallic.png, signal_roughness.png, team_blue_basecolor.png, team_blue_metallic.png, team_blue_roughness.png, team_orange_basecolor.png, team_orange_metallic.png, team_orange_roughness.png)
+- 소켓 (Unity 기준 위치 x, y, z): {"Muzzle": [0.0, 0.0, 0.45]}
+- 움직이는 부품: Rotor (허브 + 6날 + RotorRing 결합) — 원점 Blender (0, -0.37, 0) 드럼 축 위, 회전축 Blender Y (= Unity Z, 정면). 중립 자세에서 날개 뿌리가 Drum 앞면·Nozzle 벽·Core와 교차하나 세 부품 모두 회전축에 대해 축대칭이라 회전해도 간섭 양상이 변하지 않음 (+35° 미리보기에서 클리핑 없음 확인). 날개를 노즐 앞까지 통째로 빼려면 깊이 상한(0.504)을 넘기므로 현 구조 유지.
+- 가동 포즈 미리보기: preview/KIT_Pulse_A_rotor_max.png (Rotor +35deg)
+- 가동 각도/간섭 주의: Rotor는 정면 Z(Unity)=Y(Blender) 축 회전. Muzzle은 드럼 끝. 동심원 립이 있는 곡면 드럼, 6날 로터 + 노즐. 전면 재설계(HQ4).
+- 원점: 뒤판 중앙 (정면 -Y 방향으로 돌출)
+- 뒤판 기준 뻗음(Unity 기준): 정면 +Z 0.463 m(Nozzle/Core 끝) / 후방 -Z 0.031 m(HandleBar 끝), 뒤판(Body) Z -0.020~+0.040 m. 수직(Unity Y) ±0.280 m. 원점을 지면에 두면 하단이 0.280 m 박히므로, 배치 시 원점 높이를 0.280 m로 하면 하단(Foot)이 지면에 닿고 그보다 높이면 뒤판이 땅에서 뜸. minY<0은 원점이 뒤판 중앙이라 설계상 정상(지면 침하 아님).
+- 정리 내역 (rigpass 2026-12-17): 부유물 수정 — FootL/FootR이 드럼에서 약 20mm 떠 있었고 측면 미리보기에서 틈이 보였음. 발을 안쪽·위쪽으로 옮기고 키움(x ±0.15→±0.125, z -0.25→-0.23, 0.07x0.06→0.09x0.10)해 드럼에 박히게 했고(BVH 교차 Drum 22쌍씩 확인), 바닥은 여전히 z -0.28(Body 하단과 동일). 치수 여유 확보 — Nozzle 프로파일 +0.007, Core z -0.42→-0.413 (깊이 0.501→0.494, Core 앞면은 노즐 앞면과 동일선 유지). Vent 슬랫을 그립 쪽으로 2mm 넣어 박힘 1mm→3mm로 보강. 이름 정리 — Grip0/1→GripL/R, Vent0_*/1_*→VentL_*/R_*, VentRing0/1→VentRingRear/Front, Foot0/1→FootL/R. 전 메시가 최소 1개 타 메시와 교차(BVH 실측)하며, 비매니폴드 엣지 0, 0면적 삼각형 0. 소켓·Rotor 원점 미변경. 수정 전 .blend/.fbx는 source/backup_pre_rigpass/에 보관.
+- 검증 2026-12-17: FBX를 새 빈 씬에 다시 가져와 실측 0.540 x 0.494 x 0.560 m, 삼각형 10668, 비매니폴드 엣지 0, 0면적 삼각형 0, 전 재질 PBR 텍스처 연결. Muzzle 소켓 Unity (0, 0, 0.45) 확인, Rotor 정면 Z(Unity) 축·원점 (0, -0.37, 0) 유지. FBX 내 메시 18개 + Empty 1개, 이름 중복 없음.
+- 미리보기: Eevee (조명·그림자), 1200x800 시트 + 정면/측면/뒤 3/4/96px 축소.

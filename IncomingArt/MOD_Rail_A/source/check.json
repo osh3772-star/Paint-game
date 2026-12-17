@@ -1,0 +1,3710 @@
+{
+  "id": "MOD_Rail_A",
+  "checks": [
+    {
+      "name": "no duplicate names",
+      "ok": true,
+      "detail": "['Handrail', 'EndBallL', 'EndBallR', 'RailBar0', 'RailBar1', 'Post0', 'Foot0', 'FootBolt0_0', 'FootBolt0_1', 'FootBolt0_2', 'FootBolt0_3', 'Cap0', 'Gusset0', 'JointRing0', 'JointRingLow0', 'Collar0', 'Post1', 'Foot1', 'FootBolt1_0', 'FootBolt1_1', 'FootBolt1_2', 'FootBolt1_3', 'Cap1', 'Gusset1', 'JointRing1', 'JointRingLow1', 'Collar1', 'Post2', 'Foot2', 'FootBolt2_0', 'FootBolt2_1', 'FootBolt2_2', 'FootBolt2_3', 'Cap2', 'Gusset2', 'JointRing2', 'JointRingLow2', 'Collar2', 'Post3', 'Foot3', 'FootBolt3_0', 'FootBolt3_1', 'FootBolt3_2', 'FootBolt3_3', 'Cap3', 'Gusset3', 'JointRing3', 'JointRingLow3', 'Collar3', 'Brace0', 'Brace1', 'Brace2', 'MOD_Rail_A']"
+    },
+    {
+      "name": "object types only MESH/EMPTY",
+      "ok": true,
+      "detail": "['MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'EMPTY']"
+    },
+    {
+      "name": "no Body / default names",
+      "ok": true,
+      "detail": "['Handrail', 'EndBallL', 'EndBallR', 'RailBar0', 'RailBar1', 'Post0', 'Foot0', 'FootBolt0_0', 'FootBolt0_1', 'FootBolt0_2', 'FootBolt0_3', 'Cap0', 'Gusset0', 'JointRing0', 'JointRingLow0', 'Collar0', 'Post1', 'Foot1', 'FootBolt1_0', 'FootBolt1_1', 'FootBolt1_2', 'FootBolt1_3', 'Cap1', 'Gusset1', 'JointRing1', 'JointRingLow1', 'Collar1', 'Post2', 'Foot2', 'FootBolt2_0', 'FootBolt2_1', 'FootBolt2_2', 'FootBolt2_3', 'Cap2', 'Gusset2', 'JointRing2', 'JointRingLow2', 'Collar2', 'Post3', 'Foot3', 'FootBolt3_0', 'FootBolt3_1', 'FootBolt3_2', 'FootBolt3_3', 'Cap3', 'Gusset3', 'JointRing3', 'JointRingLow3', 'Collar3', 'Brace0', 'Brace1', 'Brace2', 'MOD_Rail_A']"
+    },
+    {
+      "name": "single root empty named ID at world origin",
+      "ok": true,
+      "detail": "['MOD_Rail_A']"
+    },
+    {
+      "name": "part Handrail parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Handrail scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part EndBallL parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part EndBallL scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part EndBallR parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part EndBallR scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RailBar0 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part RailBar0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RailBar1 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part RailBar1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Post0 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Post0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Foot0 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Foot0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt0_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt0_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt0_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt0_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt0_2 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt0_2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt0_3 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt0_3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Cap0 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Cap0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Gusset0 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Gusset0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointRing0 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part JointRing0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointRingLow0 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part JointRingLow0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Collar0 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Collar0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Post1 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Post1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Foot1 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Foot1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt1_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt1_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt1_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt1_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt1_2 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt1_2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt1_3 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt1_3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Cap1 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Cap1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Gusset1 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Gusset1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointRing1 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part JointRing1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointRingLow1 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part JointRingLow1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Collar1 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Collar1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Post2 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Post2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Foot2 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Foot2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt2_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt2_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt2_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt2_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt2_2 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt2_2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt2_3 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt2_3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Cap2 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Cap2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Gusset2 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Gusset2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointRing2 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part JointRing2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointRingLow2 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part JointRingLow2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Collar2 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Collar2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Post3 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Post3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Foot3 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Foot3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt3_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt3_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt3_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt3_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt3_2 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt3_2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FootBolt3_3 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part FootBolt3_3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Cap3 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Cap3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Gusset3 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Gusset3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointRing3 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part JointRing3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointRingLow3 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part JointRingLow3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Collar3 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Collar3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Brace0 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Brace0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Brace1 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Brace1 scale positive",
+      "ok": true,
+      "detail": "[0.9999999403953552, 0.9999999403953552, 1.0]"
+    },
+    {
+      "name": "part Brace2 parent is root",
+      "ok": true,
+      "detail": "MOD_Rail_A"
+    },
+    {
+      "name": "part Brace2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part set matches measurements.json",
+      "ok": true,
+      "detail": "['Brace0', 'Brace1', 'Brace2', 'Cap0', 'Cap1', 'Cap2', 'Cap3', 'Collar0', 'Collar1', 'Collar2', 'Collar3', 'EndBallL', 'EndBallR', 'Foot0', 'Foot1', 'Foot2', 'Foot3', 'FootBolt0_0', 'FootBolt0_1', 'FootBolt0_2', 'FootBolt0_3', 'FootBolt1_0', 'FootBolt1_1', 'FootBolt1_2', 'FootBolt1_3', 'FootBolt2_0', 'FootBolt2_1', 'FootBolt2_2', 'FootBolt2_3', 'FootBolt3_0', 'FootBolt3_1', 'FootBolt3_2', 'FootBolt3_3', 'Gusset0', 'Gusset1', 'Gusset2', 'Gusset3', 'Handrail', 'JointRing0', 'JointRing1', 'JointRing2', 'JointRing3', 'JointRingLow0', 'JointRingLow1', 'JointRingLow2', 'JointRingLow3', 'Post0', 'Post1', 'Post2', 'Post3', 'RailBar0', 'RailBar1']"
+    },
+    {
+      "name": "pivot Handrail",
+      "ok": true,
+      "detail": "[0.0, 0.0, 0.95]"
+    },
+    {
+      "name": "pivot EndBallL",
+      "ok": true,
+      "detail": "[-1.95, 0.0, 0.95]"
+    },
+    {
+      "name": "pivot EndBallR",
+      "ok": true,
+      "detail": "[1.95, 0.0, 0.95]"
+    },
+    {
+      "name": "pivot RailBar0",
+      "ok": true,
+      "detail": "[0.0, 0.0, 0.55]"
+    },
+    {
+      "name": "pivot RailBar1",
+      "ok": true,
+      "detail": "[0.0, 0.0, 0.15]"
+    },
+    {
+      "name": "pivot Post0",
+      "ok": true,
+      "detail": "[-1.5, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot Foot0",
+      "ok": true,
+      "detail": "[-1.5, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot FootBolt0_0",
+      "ok": true,
+      "detail": "[-1.43, 0.045, 0.052]"
+    },
+    {
+      "name": "pivot FootBolt0_1",
+      "ok": true,
+      "detail": "[-1.57, 0.045, 0.052]"
+    },
+    {
+      "name": "pivot FootBolt0_2",
+      "ok": true,
+      "detail": "[-1.43, -0.045, 0.052]"
+    },
+    {
+      "name": "pivot FootBolt0_3",
+      "ok": true,
+      "detail": "[-1.57, -0.045, 0.052]"
+    },
+    {
+      "name": "pivot Cap0",
+      "ok": true,
+      "detail": "[-1.5, 0.0, 0.985]"
+    },
+    {
+      "name": "pivot Gusset0",
+      "ok": true,
+      "detail": "[-1.5, 0.0, 0.87]"
+    },
+    {
+      "name": "pivot JointRing0",
+      "ok": true,
+      "detail": "[-1.5, 0.0, 0.55]"
+    },
+    {
+      "name": "pivot JointRingLow0",
+      "ok": true,
+      "detail": "[-1.5, 0.0, 0.15]"
+    },
+    {
+      "name": "pivot Collar0",
+      "ok": true,
+      "detail": "[-1.5, 0.0, 0.9]"
+    },
+    {
+      "name": "pivot Post1",
+      "ok": true,
+      "detail": "[-0.5, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot Foot1",
+      "ok": true,
+      "detail": "[-0.5, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot FootBolt1_0",
+      "ok": true,
+      "detail": "[-0.43, 0.045, 0.052]"
+    },
+    {
+      "name": "pivot FootBolt1_1",
+      "ok": true,
+      "detail": "[-0.57, 0.045, 0.052]"
+    },
+    {
+      "name": "pivot FootBolt1_2",
+      "ok": true,
+      "detail": "[-0.43, -0.045, 0.052]"
+    },
+    {
+      "name": "pivot FootBolt1_3",
+      "ok": true,
+      "detail": "[-0.57, -0.045, 0.052]"
+    },
+    {
+      "name": "pivot Cap1",
+      "ok": true,
+      "detail": "[-0.5, 0.0, 0.985]"
+    },
+    {
+      "name": "pivot Gusset1",
+      "ok": true,
+      "detail": "[-0.5, 0.0, 0.87]"
+    },
+    {
+      "name": "pivot JointRing1",
+      "ok": true,
+      "detail": "[-0.5, 0.0, 0.55]"
+    },
+    {
+      "name": "pivot JointRingLow1",
+      "ok": true,
+      "detail": "[-0.5, 0.0, 0.15]"
+    },
+    {
+      "name": "pivot Collar1",
+      "ok": true,
+      "detail": "[-0.5, 0.0, 0.9]"
+    },
+    {
+      "name": "pivot Post2",
+      "ok": true,
+      "detail": "[0.5, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot Foot2",
+      "ok": true,
+      "detail": "[0.5, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot FootBolt2_0",
+      "ok": true,
+      "detail": "[0.57, 0.045, 0.052]"
+    },
+    {
+      "name": "pivot FootBolt2_1",
+      "ok": true,
+      "detail": "[0.43, 0.045, 0.052]"
+    },
+    {
+      "name": "pivot FootBolt2_2",
+      "ok": true,
+      "detail": "[0.57, -0.045, 0.052]"
+    },
+    {
+      "name": "pivot FootBolt2_3",
+      "ok": true,
+      "detail": "[0.43, -0.045, 0.052]"
+    },
+    {
+      "name": "pivot Cap2",
+      "ok": true,
+      "detail": "[0.5, 0.0, 0.985]"
+    },
+    {
+      "name": "pivot Gusset2",
+      "ok": true,
+      "detail": "[0.5, 0.0, 0.87]"
+    },
+    {
+      "name": "pivot JointRing2",
+      "ok": true,
+      "detail": "[0.5, 0.0, 0.55]"
+    },
+    {
+      "name": "pivot JointRingLow2",
+      "ok": true,
+      "detail": "[0.5, 0.0, 0.15]"
+    },
+    {
+      "name": "pivot Collar2",
+      "ok": true,
+      "detail": "[0.5, 0.0, 0.9]"
+    },
+    {
+      "name": "pivot Post3",
+      "ok": true,
+      "detail": "[1.5, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot Foot3",
+      "ok": true,
+      "detail": "[1.5, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot FootBolt3_0",
+      "ok": true,
+      "detail": "[1.57, 0.045, 0.052]"
+    },
+    {
+      "name": "pivot FootBolt3_1",
+      "ok": true,
+      "detail": "[1.43, 0.045, 0.052]"
+    },
+    {
+      "name": "pivot FootBolt3_2",
+      "ok": true,
+      "detail": "[1.57, -0.045, 0.052]"
+    },
+    {
+      "name": "pivot FootBolt3_3",
+      "ok": true,
+      "detail": "[1.43, -0.045, 0.052]"
+    },
+    {
+      "name": "pivot Cap3",
+      "ok": true,
+      "detail": "[1.5, 0.0, 0.985]"
+    },
+    {
+      "name": "pivot Gusset3",
+      "ok": true,
+      "detail": "[1.5, 0.0, 0.87]"
+    },
+    {
+      "name": "pivot JointRing3",
+      "ok": true,
+      "detail": "[1.5, 0.0, 0.55]"
+    },
+    {
+      "name": "pivot JointRingLow3",
+      "ok": true,
+      "detail": "[1.5, 0.0, 0.15]"
+    },
+    {
+      "name": "pivot Collar3",
+      "ok": true,
+      "detail": "[1.5, 0.0, 0.9]"
+    },
+    {
+      "name": "pivot Brace0",
+      "ok": true,
+      "detail": "[-1.0, 0.0, 0.35]"
+    },
+    {
+      "name": "pivot Brace1",
+      "ok": true,
+      "detail": "[0.0, 0.0, 0.35]"
+    },
+    {
+      "name": "pivot Brace2",
+      "ok": true,
+      "detail": "[1.0, 0.0, 0.35]"
+    },
+    {
+      "name": "dims within +-5% of (4.0, 0.14, 1.0)",
+      "ok": true,
+      "detail": "[4.0, 0.14, 1.005]"
+    },
+    {
+      "name": "ground contact min_z ~ 0",
+      "ok": true,
+      "detail": "-0.0"
+    },
+    {
+      "name": "Handrail tris 76",
+      "ok": true,
+      "detail": "76"
+    },
+    {
+      "name": "Handrail zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Handrail non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Handrail loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Handrail duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Handrail has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Handrail materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Handrail single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndBallL tris 80",
+      "ok": true,
+      "detail": "80"
+    },
+    {
+      "name": "EndBallL zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBallL non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBallL loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBallL duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBallL has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndBallL materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Accent']"
+    },
+    {
+      "name": "EndBallL single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndBallR tris 80",
+      "ok": true,
+      "detail": "80"
+    },
+    {
+      "name": "EndBallR zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBallR non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBallR loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBallR duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBallR has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndBallR materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Accent']"
+    },
+    {
+      "name": "EndBallR single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RailBar0 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "RailBar0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RailBar0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RailBar0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RailBar0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RailBar0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RailBar0 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "RailBar0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RailBar1 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "RailBar1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RailBar1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RailBar1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RailBar1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RailBar1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RailBar1 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "RailBar1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Post0 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Post0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Post0 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Post0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Foot0 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Foot0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Foot0 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "Foot0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt0_0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt0_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt0_0 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt0_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt0_1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt0_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt0_1 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt0_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt0_2 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt0_2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt0_2 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt0_2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt0_3 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt0_3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt0_3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt0_3 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt0_3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Cap0 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "Cap0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Cap0 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Accent']"
+    },
+    {
+      "name": "Cap0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Gusset0 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Gusset0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Gusset0 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Gusset0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRing0 tris 168",
+      "ok": true,
+      "detail": "168"
+    },
+    {
+      "name": "JointRing0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRing0 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "JointRing0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRingLow0 tris 168",
+      "ok": true,
+      "detail": "168"
+    },
+    {
+      "name": "JointRingLow0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRingLow0 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "JointRingLow0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Collar0 tris 168",
+      "ok": true,
+      "detail": "168"
+    },
+    {
+      "name": "Collar0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Collar0 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Collar0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Post1 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Post1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Post1 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Post1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Foot1 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Foot1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Foot1 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "Foot1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt1_0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt1_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt1_0 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt1_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt1_1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt1_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt1_1 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt1_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt1_2 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt1_2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt1_2 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt1_2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt1_3 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt1_3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt1_3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt1_3 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt1_3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Cap1 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "Cap1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Cap1 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Accent']"
+    },
+    {
+      "name": "Cap1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Gusset1 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Gusset1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Gusset1 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Gusset1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRing1 tris 168",
+      "ok": true,
+      "detail": "168"
+    },
+    {
+      "name": "JointRing1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRing1 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "JointRing1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRingLow1 tris 168",
+      "ok": true,
+      "detail": "168"
+    },
+    {
+      "name": "JointRingLow1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRingLow1 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "JointRingLow1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Collar1 tris 168",
+      "ok": true,
+      "detail": "168"
+    },
+    {
+      "name": "Collar1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Collar1 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Collar1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Post2 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Post2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Post2 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Post2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Foot2 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Foot2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Foot2 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "Foot2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt2_0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt2_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt2_0 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt2_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt2_1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt2_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt2_1 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt2_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt2_2 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt2_2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt2_2 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt2_2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt2_3 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt2_3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt2_3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt2_3 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt2_3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Cap2 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "Cap2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Cap2 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Accent']"
+    },
+    {
+      "name": "Cap2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Gusset2 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Gusset2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Gusset2 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Gusset2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRing2 tris 168",
+      "ok": true,
+      "detail": "168"
+    },
+    {
+      "name": "JointRing2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRing2 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "JointRing2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRingLow2 tris 168",
+      "ok": true,
+      "detail": "168"
+    },
+    {
+      "name": "JointRingLow2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRingLow2 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "JointRingLow2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Collar2 tris 168",
+      "ok": true,
+      "detail": "168"
+    },
+    {
+      "name": "Collar2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Collar2 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Collar2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Post3 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Post3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Post3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Post3 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Post3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Foot3 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Foot3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Foot3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Foot3 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "Foot3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt3_0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt3_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt3_0 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt3_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt3_1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt3_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt3_1 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt3_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt3_2 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt3_2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt3_2 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt3_2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt3_3 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "FootBolt3_3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FootBolt3_3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FootBolt3_3 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "FootBolt3_3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Cap3 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "Cap3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Cap3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Cap3 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Accent']"
+    },
+    {
+      "name": "Cap3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Gusset3 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Gusset3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Gusset3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Gusset3 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Gusset3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRing3 tris 168",
+      "ok": true,
+      "detail": "168"
+    },
+    {
+      "name": "JointRing3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRing3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRing3 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "JointRing3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRingLow3 tris 168",
+      "ok": true,
+      "detail": "168"
+    },
+    {
+      "name": "JointRingLow3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointRingLow3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointRingLow3 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "JointRingLow3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Collar3 tris 168",
+      "ok": true,
+      "detail": "168"
+    },
+    {
+      "name": "Collar3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Collar3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Collar3 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Collar3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Brace0 tris 36",
+      "ok": true,
+      "detail": "36"
+    },
+    {
+      "name": "Brace0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Brace0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Brace0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Brace0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Brace0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Brace0 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Brace0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Brace1 tris 36",
+      "ok": true,
+      "detail": "36"
+    },
+    {
+      "name": "Brace1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Brace1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Brace1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Brace1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Brace1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Brace1 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Brace1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Brace2 tris 36",
+      "ok": true,
+      "detail": "36"
+    },
+    {
+      "name": "Brace2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Brace2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Brace2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Brace2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Brace2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Brace2 materials subset of ['Accent', 'Dark', 'Rail']",
+      "ok": true,
+      "detail": "['Rail']"
+    },
+    {
+      "name": "Brace2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "total tris 4368 <= 6000",
+      "ok": true,
+      "detail": "4368"
+    },
+    {
+      "name": "part Handrail attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part EndBallL attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part EndBallR attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RailBar0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RailBar1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Post0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Foot0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt0_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt0_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt0_2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt0_3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Cap0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Gusset0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointRing0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointRingLow0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Collar0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Post1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Foot1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt1_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt1_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt1_2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt1_3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Cap1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Gusset1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointRing1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointRingLow1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Collar1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Post2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Foot2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt2_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt2_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt2_2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt2_3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Cap2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Gusset2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointRing2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointRingLow2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Collar2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Post3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Foot3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt3_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt3_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt3_2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FootBolt3_3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Cap3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Gusset3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointRing3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointRingLow3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Collar3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Brace0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Brace1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Brace2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "textures present",
+      "ok": true,
+      "detail": "['accent_albedo.png', 'accent_metal.png', 'accent_normal.png', 'accent_rough.png', 'dark_albedo.png', 'dark_metal.png', 'dark_normal.png', 'dark_rough.png', 'rail_albedo.png', 'rail_metal.png', 'rail_normal.png', 'rail_rough.png']"
+    },
+    {
+      "name": "repeat3 joint gaps 0.00, total_x 12.00",
+      "ok": true,
+      "detail": "[0.0, 0.0, 12.0]"
+    },
+    {
+      "name": "source .blend has collection MOD_Rail_A",
+      "ok": true,
+      "detail": "['MOD_Rail_A']"
+    },
+    {
+      "name": "source root MOD_Rail_A loc/rot/scale identity",
+      "ok": true,
+      "detail": "((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), (1.0, 1.0, 1.0))"
+    },
+    {
+      "name": "source Handrail modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Handrail UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source EndBallL modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source EndBallL UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source EndBallR modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source EndBallR UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RailBar0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RailBar0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RailBar1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RailBar1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Post0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Post0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Foot0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Foot0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt0_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt0_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt0_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt0_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt0_2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt0_2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt0_3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt0_3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Cap0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Cap0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Gusset0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Gusset0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointRing0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointRing0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointRingLow0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointRingLow0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Collar0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Collar0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Post1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Post1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Foot1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Foot1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt1_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt1_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt1_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt1_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt1_2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt1_2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt1_3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt1_3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Cap1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Cap1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Gusset1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Gusset1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointRing1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointRing1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointRingLow1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointRingLow1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Collar1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Collar1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Post2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Post2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Foot2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Foot2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt2_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt2_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt2_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt2_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt2_2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt2_2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt2_3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt2_3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Cap2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Cap2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Gusset2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Gusset2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointRing2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointRing2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointRingLow2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointRingLow2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Collar2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Collar2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Post3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Post3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Foot3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Foot3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt3_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt3_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt3_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt3_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt3_2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt3_2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FootBolt3_3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FootBolt3_3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Cap3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Cap3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Gusset3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Gusset3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointRing3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointRing3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointRingLow3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointRingLow3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Collar3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Collar3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Brace0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Brace0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Brace1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Brace1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Brace2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Brace2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source .blend texture references all exist",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

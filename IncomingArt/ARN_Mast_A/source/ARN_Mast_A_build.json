@@ -1,0 +1,36 @@
+{
+ "id": "ARN_Mast_A",
+ "tris": 9908,
+ "per_object": {
+  "Body": 188,
+  "BaseStep": 188,
+  "BaseDome": 400,
+  "Pole": 1748,
+  "CollarLow": 512,
+  "CollarMid": 512,
+  "CollarHigh": 512,
+  "HeadBar": 656,
+  "Head0": 728,
+  "Lens0": 336,
+  "HeadRim0": 336,
+  "HeadArm0": 108,
+  "Head1": 728,
+  "Lens1": 336,
+  "HeadRim1": 336,
+  "HeadArm1": 108,
+  "Head2": 728,
+  "Lens2": 336,
+  "HeadRim2": 336,
+  "HeadArm2": 108,
+  "Cable": 396,
+  "BaseBolt0": 68,
+  "BaseBolt1": 68,
+  "BaseBolt2": 68,
+  "BaseBolt3": 68
+ },
+ "dims": [
+  1.4,
+  1.039,
+  5.095
+ ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "SEA_Wreck_A",
+  "target_dims": [
+    6.6,
+    3.8,
+    3.2
+  ],
+  "tri_target": 21000,
+  "lod0": {
+    "tris": 17176,
+    "dims": [
+      6.785,
+      3.88,
+      3.246
+    ],
+    "z_range": [
+      -0.696,
+      2.55
+    ],
+    "fbx": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/SEA_Wreck_A.fbx",
+    "per_part": {
+      "Body": 17176,
+      "textures": {
+        "Body": {
+          "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_albedo.png",
+          "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_rough.png",
+          "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_normal.png",
+          "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_metal.png",
+          "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_emit.png"
+        }
+      }
+    }
+  },
+  "lod1": {
+    "tris": 6010,
+    "dims": [
+      6.785,
+      3.856,
+      3.228
+    ],
+    "fbx": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/SEA_Wreck_A_LOD1.fbx"
+  },
+  "sockets_blender": {},
+  "sockets_unity": {},
+  "materials": [
+    "PBR_SEA_Wreck_A_Body",
+    "Team"
+  ],
+  "textures": {
+    "Body": {
+      "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_albedo.png",
+      "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_rough.png",
+      "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_normal.png",
+      "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_metal.png",
+      "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_emit.png"
+    }
+  },
+  "parts": [
+    "Body"
+  ],
+  "preview_views": {
+    "front": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/preview/SEA_Wreck_A_front.png",
+    "side": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/preview/SEA_Wreck_A_side.png",
+    "rear34": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/preview/SEA_Wreck_A_rear34.png",
+    "thumb": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/preview/SEA_Wreck_A_thumb.png"
+  },
+  "tool": "Blender 4.2.16 LTS (headless, bpy) + Cycles bake + Eevee"
+}

@@ -1,0 +1,24 @@
+{
+ "id": "ARN_Zone_A",
+ "tris": 4538,
+ "per_object": {
+  "Body": 188,
+  "BaseStep": 188,
+  "BaseCollar": 256,
+  "Pole": 320,
+  "PoleCollarLow": 256,
+  "PoleCollarMid": 256,
+  "Flag": 1556,
+  "FlagBorderTop": 380,
+  "FlagBorderBot": 380,
+  "FlagRib0": 220,
+  "FlagRib1": 220,
+  "Finial": 288,
+  "FinialTip": 30
+ },
+ "dims": [
+  0.46,
+  0.46,
+  0.925
+ ]
+}

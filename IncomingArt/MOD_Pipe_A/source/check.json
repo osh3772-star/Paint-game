@@ -1,0 +1,1465 @@
+{
+  "id": "MOD_Pipe_A",
+  "checks": [
+    {
+      "name": "no duplicate names",
+      "ok": true,
+      "detail": "['Tube', 'FlangeL', 'EndLipL', 'FlangeRingL', 'FlangeR', 'EndLipR', 'FlangeRingR', 'Clamp0', 'Clamp1', 'Clamp2', 'WeldSeam', 'WeldRing0', 'WeldRing1', 'DataPlate', 'ValveBody', 'ValveStem', 'ValveHandle', 'ValveSpoke0', 'ValveSpoke1', 'ValveHub', 'MOD_Pipe_A']"
+    },
+    {
+      "name": "object types only MESH/EMPTY",
+      "ok": true,
+      "detail": "['MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'EMPTY']"
+    },
+    {
+      "name": "no Body / default names",
+      "ok": true,
+      "detail": "['Tube', 'FlangeL', 'EndLipL', 'FlangeRingL', 'FlangeR', 'EndLipR', 'FlangeRingR', 'Clamp0', 'Clamp1', 'Clamp2', 'WeldSeam', 'WeldRing0', 'WeldRing1', 'DataPlate', 'ValveBody', 'ValveStem', 'ValveHandle', 'ValveSpoke0', 'ValveSpoke1', 'ValveHub', 'MOD_Pipe_A']"
+    },
+    {
+      "name": "single root empty named ID at world origin",
+      "ok": true,
+      "detail": "['MOD_Pipe_A']"
+    },
+    {
+      "name": "part Tube parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part Tube scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FlangeL parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part FlangeL scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part EndLipL parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part EndLipL scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FlangeRingL parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part FlangeRingL scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FlangeR parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part FlangeR scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part EndLipR parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part EndLipR scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part FlangeRingR parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part FlangeRingR scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Clamp0 parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part Clamp0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Clamp1 parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part Clamp1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Clamp2 parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part Clamp2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part WeldSeam parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part WeldSeam scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part WeldRing0 parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part WeldRing0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part WeldRing1 parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part WeldRing1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part DataPlate parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part DataPlate scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part ValveBody parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part ValveBody scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part ValveStem parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part ValveStem scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part ValveHandle parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part ValveHandle scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part ValveSpoke0 parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part ValveSpoke0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part ValveSpoke1 parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part ValveSpoke1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part ValveHub parent is root",
+      "ok": true,
+      "detail": "MOD_Pipe_A"
+    },
+    {
+      "name": "part ValveHub scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part set matches measurements.json",
+      "ok": true,
+      "detail": "['Clamp0', 'Clamp1', 'Clamp2', 'DataPlate', 'EndLipL', 'EndLipR', 'FlangeL', 'FlangeR', 'FlangeRingL', 'FlangeRingR', 'Tube', 'ValveBody', 'ValveHandle', 'ValveHub', 'ValveSpoke0', 'ValveSpoke1', 'ValveStem', 'WeldRing0', 'WeldRing1', 'WeldSeam']"
+    },
+    {
+      "name": "pivot Tube",
+      "ok": true,
+      "detail": "[0.0, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot FlangeL",
+      "ok": true,
+      "detail": "[-1.85, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot EndLipL",
+      "ok": true,
+      "detail": "[-1.98, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot FlangeRingL",
+      "ok": true,
+      "detail": "[-1.895, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot FlangeR",
+      "ok": true,
+      "detail": "[1.85, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot EndLipR",
+      "ok": true,
+      "detail": "[1.98, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot FlangeRingR",
+      "ok": true,
+      "detail": "[1.895, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot Clamp0",
+      "ok": true,
+      "detail": "[-1.0, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot Clamp1",
+      "ok": true,
+      "detail": "[0.0, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot Clamp2",
+      "ok": true,
+      "detail": "[1.0, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot WeldSeam",
+      "ok": true,
+      "detail": "[0.0, 0.0, 0.282]"
+    },
+    {
+      "name": "pivot WeldRing0",
+      "ok": true,
+      "detail": "[-0.6, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot WeldRing1",
+      "ok": true,
+      "detail": "[0.6, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot DataPlate",
+      "ok": true,
+      "detail": "[0.8, 0.0, 0.283]"
+    },
+    {
+      "name": "pivot ValveBody",
+      "ok": true,
+      "detail": "[2.02, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot ValveStem",
+      "ok": true,
+      "detail": "[2.06, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot ValveHandle",
+      "ok": true,
+      "detail": "[2.1, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot ValveSpoke0",
+      "ok": true,
+      "detail": "[2.1, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot ValveSpoke1",
+      "ok": true,
+      "detail": "[2.1, 0.0, 0.0]"
+    },
+    {
+      "name": "pivot ValveHub",
+      "ok": true,
+      "detail": "[2.1, 0.0, 0.0]"
+    },
+    {
+      "name": "dims within +-5% of (4.0, 0.64, 0.64)",
+      "ok": true,
+      "detail": "[4.13, 0.64, 0.64]"
+    },
+    {
+      "name": "pipe centre ~ origin (valve shifts bbox +0.055 by design)",
+      "ok": true,
+      "detail": "[0.055, 0.0, 0.0, 'tube', [-0.004999995231628418, -0.00020825862884521484, 0.00016376376152038574]]"
+    },
+    {
+      "name": "Tube tris 1512",
+      "ok": true,
+      "detail": "1512"
+    },
+    {
+      "name": "Tube zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Tube non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Tube loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Tube duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Tube has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Tube materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Pipe']"
+    },
+    {
+      "name": "Tube single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FlangeL tris 92",
+      "ok": true,
+      "detail": "92"
+    },
+    {
+      "name": "FlangeL zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeL non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeL loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeL duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeL has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FlangeL materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Flange']"
+    },
+    {
+      "name": "FlangeL single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndLipL tris 240",
+      "ok": true,
+      "detail": "240"
+    },
+    {
+      "name": "EndLipL zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndLipL non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndLipL loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndLipL duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndLipL has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndLipL materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Flange']"
+    },
+    {
+      "name": "EndLipL single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FlangeRingL tris 240",
+      "ok": true,
+      "detail": "240"
+    },
+    {
+      "name": "FlangeRingL zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeRingL non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeRingL loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeRingL duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeRingL has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FlangeRingL materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Flange']"
+    },
+    {
+      "name": "FlangeRingL single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FlangeR tris 92",
+      "ok": true,
+      "detail": "92"
+    },
+    {
+      "name": "FlangeR zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeR non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeR loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeR duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeR has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FlangeR materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Flange']"
+    },
+    {
+      "name": "FlangeR single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndLipR tris 240",
+      "ok": true,
+      "detail": "240"
+    },
+    {
+      "name": "EndLipR zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndLipR non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndLipR loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndLipR duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndLipR has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndLipR materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Flange']"
+    },
+    {
+      "name": "EndLipR single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FlangeRingR tris 240",
+      "ok": true,
+      "detail": "240"
+    },
+    {
+      "name": "FlangeRingR zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeRingR non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeRingR loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeRingR duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FlangeRingR has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "FlangeRingR materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Flange']"
+    },
+    {
+      "name": "FlangeRingR single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Clamp0 tris 288",
+      "ok": true,
+      "detail": "288"
+    },
+    {
+      "name": "Clamp0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Clamp0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Clamp0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Clamp0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Clamp0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Clamp0 materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Flange']"
+    },
+    {
+      "name": "Clamp0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Clamp1 tris 288",
+      "ok": true,
+      "detail": "288"
+    },
+    {
+      "name": "Clamp1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Clamp1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Clamp1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Clamp1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Clamp1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Clamp1 materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Flange']"
+    },
+    {
+      "name": "Clamp1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Clamp2 tris 288",
+      "ok": true,
+      "detail": "288"
+    },
+    {
+      "name": "Clamp2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Clamp2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Clamp2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Clamp2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Clamp2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Clamp2 materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Flange']"
+    },
+    {
+      "name": "Clamp2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "WeldSeam tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "WeldSeam zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "WeldSeam non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "WeldSeam loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "WeldSeam duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "WeldSeam has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "WeldSeam materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Pipe']"
+    },
+    {
+      "name": "WeldSeam single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "WeldRing0 tris 280",
+      "ok": true,
+      "detail": "280"
+    },
+    {
+      "name": "WeldRing0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "WeldRing0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "WeldRing0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "WeldRing0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "WeldRing0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "WeldRing0 materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Pipe']"
+    },
+    {
+      "name": "WeldRing0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "WeldRing1 tris 280",
+      "ok": true,
+      "detail": "280"
+    },
+    {
+      "name": "WeldRing1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "WeldRing1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "WeldRing1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "WeldRing1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "WeldRing1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "WeldRing1 materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Pipe']"
+    },
+    {
+      "name": "WeldRing1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "DataPlate tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "DataPlate zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "DataPlate non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "DataPlate loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "DataPlate duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "DataPlate has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "DataPlate materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Flange']"
+    },
+    {
+      "name": "DataPlate single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "ValveBody tris 60",
+      "ok": true,
+      "detail": "60"
+    },
+    {
+      "name": "ValveBody zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveBody non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveBody loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveBody duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveBody has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "ValveBody materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Flange']"
+    },
+    {
+      "name": "ValveBody single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "ValveStem tris 36",
+      "ok": true,
+      "detail": "36"
+    },
+    {
+      "name": "ValveStem zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveStem non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveStem loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveStem duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveStem has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "ValveStem materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Flange']"
+    },
+    {
+      "name": "ValveStem single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "ValveHandle tris 240",
+      "ok": true,
+      "detail": "240"
+    },
+    {
+      "name": "ValveHandle zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveHandle non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveHandle loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveHandle duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveHandle has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "ValveHandle materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Accent']"
+    },
+    {
+      "name": "ValveHandle single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "ValveSpoke0 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "ValveSpoke0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveSpoke0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveSpoke0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveSpoke0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveSpoke0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "ValveSpoke0 materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Accent']"
+    },
+    {
+      "name": "ValveSpoke0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "ValveSpoke1 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "ValveSpoke1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveSpoke1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveSpoke1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveSpoke1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveSpoke1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "ValveSpoke1 materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Accent']"
+    },
+    {
+      "name": "ValveSpoke1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "ValveHub tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "ValveHub zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveHub non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveHub loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveHub duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ValveHub has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "ValveHub materials subset of ['Accent', 'Flange', 'Pipe']",
+      "ok": true,
+      "detail": "['Flange']"
+    },
+    {
+      "name": "ValveHub single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "total tris 4700 <= 6000",
+      "ok": true,
+      "detail": "4700"
+    },
+    {
+      "name": "part Tube attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FlangeL attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part EndLipL attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FlangeRingL attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FlangeR attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part EndLipR attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part FlangeRingR attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Clamp0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Clamp1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Clamp2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part WeldSeam attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part WeldRing0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part WeldRing1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part DataPlate attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part ValveBody attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part ValveStem attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part ValveHandle attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part ValveSpoke0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part ValveSpoke1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part ValveHub attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "textures present",
+      "ok": true,
+      "detail": "['accent_albedo.png', 'accent_metal.png', 'accent_normal.png', 'accent_rough.png', 'dark_albedo.png', 'dark_metal.png', 'dark_normal.png', 'dark_rough.png', 'flange_albedo.png', 'flange_metal.png', 'flange_normal.png', 'flange_rough.png', 'pipe_albedo.png', 'pipe_metal.png', 'pipe_normal.png', 'pipe_rough.png']"
+    },
+    {
+      "name": "source .blend has collection MOD_Pipe_A",
+      "ok": true,
+      "detail": "['MOD_Pipe_A']"
+    },
+    {
+      "name": "source root MOD_Pipe_A loc/rot/scale identity",
+      "ok": true,
+      "detail": "((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), (1.0, 1.0, 1.0))"
+    },
+    {
+      "name": "source Tube modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Tube UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FlangeL modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FlangeL UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source EndLipL modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source EndLipL UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FlangeRingL modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FlangeRingL UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FlangeR modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FlangeR UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source EndLipR modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source EndLipR UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source FlangeRingR modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source FlangeRingR UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Clamp0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Clamp0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Clamp1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Clamp1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Clamp2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Clamp2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source WeldSeam modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source WeldSeam UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source WeldRing0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source WeldRing0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source WeldRing1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source WeldRing1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source DataPlate modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source DataPlate UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source ValveBody modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source ValveBody UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source ValveStem modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source ValveStem UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source ValveHandle modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source ValveHandle UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source ValveSpoke0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source ValveSpoke0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source ValveSpoke1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source ValveSpoke1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source ValveHub modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source ValveHub UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source .blend texture references all exist",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

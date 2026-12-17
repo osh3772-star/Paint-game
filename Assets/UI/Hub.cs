@@ -11,7 +11,9 @@ public partial class Drift {
         return artCards[i];
     }
     void Backdrop(Color accentColor) {
+        float fade=ui.fade;ui.fade=1;
         ui.Rect(-2600,-1600,6500,3900,Ink);
+        ui.fade=fade;
         ui.Circle(1085,-79,386,Navy);
         ui.Circle(1085,-79,366,Ink);
         ui.Circle(203,804,364,Navy);
@@ -20,14 +22,16 @@ public partial class Drift {
         ui.Rect(0,0,1280,7,accentColor);
     }
     void Headline(string label,string kicker,Color tint) {
-        ui.Rect(68,47,7,59,tint);
-        ui.Label(93,35,810,56,label,34,Paper,MiddleLeft);
+        if(!Tape(64,32,62,label,32,tint,840)) {
+            ui.Rect(68,47,7,59,tint);
+            ui.Label(93,35,810,56,label,34,Paper,MiddleLeft);
+        }
         ui.Label(95,85,743,25,kicker,15,tint,MiddleLeft);
     }
     void Footer(string msg=null) {
         bool pad=Gamepad.current!=null;
         ui.Rect(68,647,1144,2,Slate);
-        ui.Label(68,654,786,47,msg??(pad?L("십자키   이동       A   선택       B   뒤로","D-PAD   Move       A   Select       B   Back"):
+        if(msg!=null || !PadHints(70,661,33,17,Soft)) ui.Label(68,654,786,47,msg??(pad?L("십자키   이동       A   선택       B   뒤로","D-PAD   Move       A   Select       B   Back"):
             L("방향키   이동       ENTER   선택       ESC   뒤로","ARROWS   Move       ENTER   Select       ESC   Back")),17,Soft,MiddleLeft);
         ui.Label(869,654,343,47,L("비공식 팬 프로젝트","UNOFFICIAL FAN PROJECT")+"    /    "+Application.version,15,Soft,MiddleRight);
     }
@@ -40,7 +44,7 @@ public partial class Drift {
         optionsLast=8;
         Backdrop(Lime);
         Headline(L("게임 선택","Choose a game"),"SPLATOON    /    4 + RAIDERS",Lime);
-        ui.Circle(942,77,19,Tint(1));ui.Circle(954,69,6,Paper);
+        if(!ui.Art("squid",919,56,46,43,null,Tint(1))) {ui.Circle(942,77,19,Tint(1));ui.Circle(954,69,6,Paper);}
         ui.Label(977,49,220,51,nick,24,Paper,MiddleLeft);
         for(int i=0;i<2;i++) {
             float x=68+i*590;
@@ -54,7 +58,7 @@ public partial class Drift {
             ui.Box(x,y,554,389,Navy);
             var art=ui.Picture(x+9,y+10,536,237,CardArt(i));
             art.uvRect=expedition?new Rect(.122f,.302f,.76f,.638f):new Rect(.02f,.432f,.851f,.565f);
-            if(!hot) art.color=new Color(.79f,.84f,.9f);
+            if(!hot) art.color=new Color(.79f,.84f,.9f,ui.fade);
             ui.Rect(x+9,y+242,536,5,pop);
             ui.Box(x+21,y+26,138,37,Glass);
             ui.Label(x+21,y+25,138,37,expedition?"01   /   SOLO":"4 vs 4   /   TEAM",15,pop);
@@ -85,11 +89,11 @@ public partial class Drift {
     void Credits() {
         Backdrop(Orchid);
         Headline(L("제작 정보","Credits"),"SPLATOON    /    4 + RAIDERS    /    "+Application.version,Orchid);
-        ui.Box(68,143,1144,399,Navy);
+        Sheet(68,143,1144,399,Navy);
         string[] headings={L("프로젝트","Project"),L("제작 도구","Production"),L("제공 자료","Supplied art"),L("동작 환경","Runtime")};
         string[] details={
-            L("비공식 개인용 팬 프로젝트 · 벨라와 피코의 항구 리그, 사라진 항로","Private fan project · Vela and Pico, Harbor League and The Lost Passage"),
-            "Unity "+Application.unityVersion+"    /    Blender    /    SDL 3    /    Netcode for GameObjects",
+            L("비공식 개인용 팬 프로젝트 · 항구 리그, 사라진 항로","Private fan project · Harbor League and The Lost Passage"),
+            "Unity "+Application.unityVersion+"    /    Blender    /    SDL 3    /    Netcode for GameObjects    /    Google Flow Music",
             L("모드 선택 그림은 작업 폴더의 Nintendo 참고 자료를 사용했습니다.","Mode art uses Nintendo reference images supplied in the project folder."),
             SystemInfo.graphicsDeviceName+"    /    "+SystemInfo.graphicsDeviceType+"    /    "+Screen.width+" × "+Screen.height};
         for(int i=0;i<4;i++) {

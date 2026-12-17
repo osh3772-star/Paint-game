@@ -7,19 +7,22 @@ internal static partial class IslandArt {
     const int dark=0x192842,steel=0x357784,ivory=0xfff7df,ice=0xb0e4ef,red=0xff463b,
         sun=0xffc445,neon=0xd1ff48,teal=0x36edc9,blue=0x3851ac,black=0x0d1531;
     static readonly Dictionary<string,GameObject> installed=new();
-    public static void Release()=>installed.Clear();
+    public static void Release() {installed.Clear();Dock.Release();}
     static GameObject Asset(string id) {
         if(!installed.TryGetValue(id,out var value)) installed.Add(id,value=Resources.Load<GameObject>("Studio/Incoming/"+id));
         return value;
     }
     public static bool Installed(string id)=>Asset(id);
     public static Transform Use(string id,Transform parent,Vector3 at,Color tint,float yaw=0) {
-        if(!Asset(id)) return null;
-        var t=Pico.Model("Incoming/"+id,parent,tint);
+        var model=Asset(id);
+        if(!model) return null;
+        var finish=Dock.Finish(id,tint);
+        var t=finish?Dock.Place(model,parent,finish):Pico.Model("Incoming/"+id,parent,tint);
         t.localPosition=at;t.localRotation=Quaternion.Euler(0,yaw,0);
-        if(Asset(id+"_LOD1")) {
+        var small=Asset(id+"_LOD1");
+        if(small) {
             var near=t.GetComponentsInChildren<MeshRenderer>(true);
-            var low=Pico.Model("Incoming/"+id+"_LOD1",t,tint);
+            var low=finish?Dock.Place(small,t,finish):Pico.Model("Incoming/"+id+"_LOD1",t,tint);
             var distant=low.GetComponentsInChildren<MeshRenderer>(true);
             foreach(var child in distant) {
                 if(child.transform==low) continue;
@@ -27,11 +30,24 @@ internal static partial class IslandArt {
                 if(!joint) continue;
                 child.transform.SetParent(joint,false);
                 child.transform.localPosition=Vector3.zero;child.transform.localRotation=Quaternion.identity;
+                child.name+="_LOD1";
             }
             var lod=t.gameObject.AddComponent<LODGroup>();
-            lod.SetLODs(new[]{new LOD(.15f,near),new LOD(.0025f,distant)});
+            float threshold=id switch {
+                "ARN_Tram_A"=>.39f, "BOS_Carillon_A"=>.24f,
+                _ when id.StartsWith("SEA_")||id.StartsWith("ARN_")=>.27f,
+                _ when id.StartsWith("ENM_")=>.16f,
+                _=>.115f
+            };
+            lod.SetLODs(new[]{new LOD(threshold,near),new LOD(.005f,distant)});
             lod.RecalculateBounds();
+            // Socket transforms of the simplified copy must never drive gameplay.
+            if(low.childCount==0 || low.GetComponentInChildren<MeshRenderer>(true)==null) {
+                low.gameObject.SetActive(false);
+                if(Application.isPlaying) Object.Destroy(low.gameObject);
+            }
         }
+        if(finish) Dock.Rig(id,t);
         return t;
     }
     static Transform Holder(string name,Transform parent,Vector3 at=default) {

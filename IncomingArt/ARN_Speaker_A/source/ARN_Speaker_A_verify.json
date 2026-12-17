@@ -1,0 +1,104 @@
+{
+ "id": "ARN_Speaker_A",
+ "checks": [
+  {
+   "name": "dup_names",
+   "ok": true,
+   "detail": "['Body', 'BasePlinth', 'Baffle', 'RearPanel', 'Cone0', 'DustCap0', 'Surround0', 'BaffleRing0', 'GrillRing0', 'Cone1', 'DustCap1', 'Surround1', 'BaffleRing1', 'GrillRing1', 'Badge', 'Bracket', 'Arm0', 'Arm1', 'Bolt0', 'Bolt1', 'Bolt2', 'Bolt3', 'Vent0', 'Vent1', 'Vent2', 'Cable']"
+  },
+  {
+   "name": "has_Body",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dims",
+   "ok": true,
+   "detail": "measured [1.34, 0.833, 1.764] target [1.4, 0.8, 1.8]"
+  },
+  {
+   "name": "center_xy",
+   "ok": true,
+   "detail": "Body centre 0.000 0.000 (origin = ground centre)"
+  },
+  {
+   "name": "ground_contact",
+   "ok": true,
+   "detail": "min_z -0.0000"
+  },
+  {
+   "name": "no_negative_scale",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "root_flat",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "tri_count",
+   "ok": true,
+   "detail": "8044"
+  },
+  {
+   "name": "non_manifold_edges",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "zero_area_tris",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "uvs",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "pbr_textures",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "sockets_none_expected",
+   "ok": true,
+   "detail": "empties: []"
+  }
+ ],
+ "tris": 8044,
+ "dims": [
+  1.34,
+  0.833,
+  1.764
+ ],
+ "objects": [
+  "Body",
+  "BasePlinth",
+  "Baffle",
+  "RearPanel",
+  "Cone0",
+  "DustCap0",
+  "Surround0",
+  "BaffleRing0",
+  "GrillRing0",
+  "Cone1",
+  "DustCap1",
+  "Surround1",
+  "BaffleRing1",
+  "GrillRing1",
+  "Badge",
+  "Bracket",
+  "Arm0",
+  "Arm1",
+  "Bolt0",
+  "Bolt1",
+  "Bolt2",
+  "Bolt3",
+  "Vent0",
+  "Vent1",
+  "Vent2",
+  "Cable"
+ ]
+}

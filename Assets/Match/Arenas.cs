@@ -54,7 +54,10 @@ internal static partial class IslandArt {
         for(int side=-1;side<=1;side+=2) {
             var c=side<0?first:second;
             Use("ARN_Spawn_A",hub,new(0,.02f,23.4f*side),c,side<0?0:180);
-            Use("ARN_Speaker_A",hub,new(11*side,1.5f,29*side),c,side<0?0:180);
+            if(Use("ARN_Speaker_A",hub,new(11*side,1.5f,29*side),c,side<0?0:180)) {
+                m.Brick(new(11*side,.51f,29*side),new(1.59f,1.98f,1.21f),dark);
+                m.Brick(new(11*side,1.39f,29*side),new(1.61f,.09f,1.23f),sun);
+            }
             Use("ARN_Flag_A",hub,new(-10*side,0,29*side),c,side<0?0:180);
             if(scene==1) Use("ARN_Garden_A",hub,new(24*side,-.5f,-15*side),c,-90*side);
             if(scene==0) Use("ARN_Hangar_A",hub,new(25*side,-.8f,15*side),c,-90*side);
@@ -96,6 +99,11 @@ internal static partial class IslandArt {
             }
             var end=forward*(34*side);
             if(rail) {
+                if(Installed("ARN_Tram_A")) {
+                    m.Brick(end+up*1.98f,new(50,.37f,4.34f),steel);
+                    for(int r=-1;r<=1;r+=2) m.Brick(end+up*2.22f+forward*r*1.32f,new(50,.12f,.16f),ice);
+                    for(int k=-3;k<=3;k++) m.Brick(end+right*k*7+up*.93f,new(1.25f,1.8f,3.5f),dark);
+                }
                 for(int j=-2;j<=2;j++) {
                     var wagon=end+right*(j*8.51f)+up*2.28f;
                     if(Use("ARN_Tram_A",hub,wagon,c,90*side)) continue;
@@ -125,7 +133,7 @@ internal static partial class IslandArt {
                 for(int n=1;n<=3;n++) m.Brick(pos+up*(h*.5f-n*1.6f),new(10.22f,.53f,11.33f),ice);
             }
         }
-        if(scene>1) m.Build(hub,rail?"Tide Line":"Lantern yard");
+        if(scene>1 || Installed("ARN_Speaker_A")) m.Build(hub,rail?"Tide Line":"Lantern yard");
         return hub;
     }
 }

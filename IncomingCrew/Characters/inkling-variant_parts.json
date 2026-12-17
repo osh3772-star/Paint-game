@@ -1,0 +1,65 @@
+{
+  "character": "inkling-variant",
+  "parts": {
+    "Slosher": {
+      "verts": 7647,
+      "faces": 15799,
+      "nonmanifold": 2685,
+      "zeroarea": 0
+    },
+    "Head": {
+      "verts": 6581,
+      "faces": 14980,
+      "nonmanifold": 1809,
+      "zeroarea": 0
+    },
+    "Arm_L": {
+      "verts": 5537,
+      "faces": 12231,
+      "nonmanifold": 2015,
+      "zeroarea": 0
+    },
+    "Leg_R": {
+      "verts": 6310,
+      "faces": 13608,
+      "nonmanifold": 2064,
+      "zeroarea": 0
+    },
+    "Leg_L": {
+      "verts": 3666,
+      "faces": 7959,
+      "nonmanifold": 1333,
+      "zeroarea": 0
+    },
+    "Torso": {
+      "verts": 4119,
+      "faces": 6173,
+      "nonmanifold": 1692,
+      "zeroarea": 0
+    }
+  },
+  "accessory": {
+    "name": "Slosher",
+    "verts": 7647,
+    "faces": 15799,
+    "nonmanifold": 2685,
+    "zeroarea": 0
+  },
+  "height_target": 1.6,
+  "body_bbox": {
+    "min": [
+      -0.9837,
+      -0.7659,
+      -0.0
+    ],
+    "max": [
+      1.0247,
+      0.7659,
+      1.6
+    ],
+    "height": 1.6,
+    "feet_z": -0.0
+  },
+  "body_faces": 54951,
+  "body_verts": 26213
+}

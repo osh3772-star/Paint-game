@@ -1,0 +1,103 @@
+{
+ "id": "ARN_Mast_A",
+ "checks": [
+  {
+   "name": "dup_names",
+   "ok": true,
+   "detail": "['Body', 'BaseStep', 'BaseDome', 'Pole', 'CollarLow', 'CollarMid', 'CollarHigh', 'HeadBar', 'Head0', 'Lens0', 'HeadRim0', 'HeadArm0', 'Head1', 'Lens1', 'HeadRim1', 'HeadArm1', 'Head2', 'Lens2', 'HeadRim2', 'HeadArm2', 'Cable', 'BaseBolt0', 'BaseBolt1', 'BaseBolt2', 'BaseBolt3']"
+  },
+  {
+   "name": "has_Body",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dims",
+   "ok": true,
+   "detail": "measured [1.4, 1.039, 5.095] target [1.4, 1.0, 5.2]"
+  },
+  {
+   "name": "center_xy",
+   "ok": true,
+   "detail": "Body centre 0.000 0.000 (origin = ground centre)"
+  },
+  {
+   "name": "ground_contact",
+   "ok": true,
+   "detail": "min_z -0.0000"
+  },
+  {
+   "name": "no_negative_scale",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "root_flat",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "tri_count",
+   "ok": true,
+   "detail": "9908"
+  },
+  {
+   "name": "non_manifold_edges",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "zero_area_tris",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "uvs",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "pbr_textures",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "sockets_none_expected",
+   "ok": true,
+   "detail": "empties: []"
+  }
+ ],
+ "tris": 9908,
+ "dims": [
+  1.4,
+  1.039,
+  5.095
+ ],
+ "objects": [
+  "Body",
+  "BaseStep",
+  "BaseDome",
+  "Pole",
+  "CollarLow",
+  "CollarMid",
+  "CollarHigh",
+  "HeadBar",
+  "Head0",
+  "Lens0",
+  "HeadRim0",
+  "HeadArm0",
+  "Head1",
+  "Lens1",
+  "HeadRim1",
+  "HeadArm1",
+  "Head2",
+  "Lens2",
+  "HeadRim2",
+  "HeadArm2",
+  "Cable",
+  "BaseBolt0",
+  "BaseBolt1",
+  "BaseBolt2",
+  "BaseBolt3"
+ ]
+}

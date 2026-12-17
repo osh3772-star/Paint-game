@@ -182,7 +182,7 @@ public partial class Drift {
             p.hit=hit;p.flash=flash;p.killer=r.ReadInt32();
             p.points=r.ReadInt32();p.outs=r.ReadInt32();p.assists=r.ReadInt32();p.downs=r.ReadInt32();p.uses=r.ReadInt32();
             float oldMeter=p.meter;
-            p.meter=r.ReadSingle();if(p==me && oldMeter<1 && p.meter>=1 && !needsField) audioBank.Play(Cue.Alert);
+            p.meter=r.ReadSingle();if(p==me && oldMeter<1 && p.meter>=1 && !needsField) audioBank.Play(Cue.Ready);
             p.charge=r.ReadSingle();p.signal=r.ReadInt32();p.signalTime=r.ReadSingle();
             float oldFlight=p.flight;
             p.flight=r.ReadSingle();if(p.flight>0) p.to=Vec(r);

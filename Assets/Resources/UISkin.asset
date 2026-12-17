@@ -1,0 +1,325 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2073fa7fbb3e39b48961f83e820172ce, type: 3}
+  m_Name: UISkin
+  m_EditorClassIdentifier: Assembly-CSharp::UISkin
+  entries:
+  - key: button
+    sprite: {fileID: 21300000, guid: 3dc32aa2be3a35941a0d56c92fcd9c48, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 6, y: 6, z: 6, w: 6}
+  - key: button_focus
+    sprite: {fileID: 21300000, guid: 721b557ff0dca2d448dc41b71d7ac981, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 24, y: 24, z: 20, w: 24}
+  - key: panel
+    sprite: {fileID: 21300000, guid: f0507f027a6c08e4f82e00fb4df262e8, type: 3}
+    scale: 2.2
+    team: 0
+    outset: {x: 6, y: 6, z: 6, w: 5}
+  - key: panel_soft
+    sprite: {fileID: 21300000, guid: cb1d8f91d5bb63d4082065736b497a34, type: 3}
+    scale: 3
+    team: 0
+    outset: {x: 6, y: 7, z: 4, w: 6}
+  - key: tape_lime
+    sprite: {fileID: 21300000, guid: 42ce3605e79bc794fa0e0c141ae7cca1, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 6, y: 6, z: 4, w: 3}
+  - key: tape_pink
+    sprite: {fileID: 21300000, guid: a5aa6ccd180d6f94282d71faa382aa89, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 7, y: 6, z: 5, w: 4}
+  - key: tape_cyan
+    sprite: {fileID: 21300000, guid: 107c34cc58aa086428d7217bc39bfd46, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 6, y: 7, z: 4, w: 4}
+  - key: tape_dark
+    sprite: {fileID: 21300000, guid: 0e8031bc75c601c488ebf893479c1539, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 6, y: 7, z: 3, w: 6}
+  - key: toggle_on
+    sprite: {fileID: 21300000, guid: 1c70ff4adde36694689bdf79d2b7c91a, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 6, y: 6, z: 4, w: 5}
+  - key: toggle_off
+    sprite: {fileID: 21300000, guid: 14bb70ea5f8bde84f9789f89aaf7222f, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 6, y: 6, z: 5, w: 5}
+  - key: stepper
+    sprite: {fileID: 21300000, guid: c3d6fbe3b1c3a6e448c6c3e0874b8a66, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 6, y: 6, z: 6, w: 3}
+  - key: prompt_a
+    sprite: {fileID: 21300000, guid: 4c9474a0c772ced4d9b2571d5a6a92bc, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: prompt_b
+    sprite: {fileID: 21300000, guid: 91d9d50fe3309a641a348538510889af, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: prompt_dpad
+    sprite: {fileID: 21300000, guid: 8f686c2e2c774fe4493f69198806f9b8, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: bar_track
+    sprite: {fileID: 21300000, guid: 1d7628daf24231b43b22041015959530, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 6, y: 6, z: 6, w: 4}
+  - key: bar_fill
+    sprite: {fileID: 21300000, guid: a9f983301f589af499c8922cea33225f, type: 3}
+    scale: 0
+    team: 1
+    outset: {x: 9, y: 3, z: 11, w: 4}
+  - key: team_bar
+    sprite: {fileID: 21300000, guid: 65adccb0d66c4ff4fbf81c18d7c54c46, type: 3}
+    scale: 0
+    team: 1
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: squid
+    sprite: {fileID: 21300000, guid: a6ac2a25ea0b980498996b45e3869376, type: 3}
+    scale: 0
+    team: 1
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: squid_out
+    sprite: {fileID: 21300000, guid: bc641d1ee48080f49ab76c80e077848f, type: 3}
+    scale: 0
+    team: 1
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: special_base
+    sprite: {fileID: 21300000, guid: d7769c492656962419d500532151d870, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: special_fill
+    sprite: {fileID: 21300000, guid: ab1eeb620c594c941a68d7593fbeed09, type: 3}
+    scale: 0
+    team: 1
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: special_ready
+    sprite: {fileID: 21300000, guid: ea871428bfd0480468de796bc6d28608, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: minimap_frame
+    sprite: {fileID: 21300000, guid: 7a78d0a03ff5b4940a8e2a9f66a55328, type: 3}
+    scale: 1.4
+    team: 1
+    outset: {x: 6, y: 6, z: 7, w: 4}
+  - key: ribbon_win
+    sprite: {fileID: 21300000, guid: 8f877c14b8eaa254ba0006be2564ec43, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 279, y: 93, z: 271, w: 89}
+  - key: ribbon_lose
+    sprite: {fileID: 21300000, guid: e20c6a30c00983945a5abb2fb4f67329, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 279, y: 92, z: 271, w: 88}
+  - key: rank_s
+    sprite: {fileID: 21300000, guid: 3a0739fc642f1904f8825fd91b488efc, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: rank_a
+    sprite: {fileID: 21300000, guid: a495a20a2ba156a449271a479b937462, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: rank_b
+    sprite: {fileID: 21300000, guid: 5f6173ce01f69a44dbbaf06f896c3b05, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: crown
+    sprite: {fileID: 21300000, guid: 7efc6e1cd0fbbde448fc70e5284747d3, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: blueprint
+    sprite: {fileID: 21300000, guid: b3a4d542f49f1c84da0f45d05a2a9906, type: 3}
+    scale: 1.45
+    team: 0
+    outset: {x: 6, y: 7, z: 6, w: 4}
+  - key: hazard_panel
+    sprite: {fileID: 21300000, guid: e4f437948485ae140ae70cf61ec97456, type: 3}
+    scale: 2.2
+    team: 0
+    outset: {x: 6, y: 6, z: 7, w: 4}
+  - key: rivet_panel
+    sprite: {fileID: 21300000, guid: 291763f954df5044fa6d9af67741f2a7, type: 3}
+    scale: 2.4
+    team: 0
+    outset: {x: 6, y: 6, z: 4, w: 3}
+  - key: rivet_glow
+    sprite: {fileID: 21300000, guid: 0c26944a990356e40b8274083cbff0a8, type: 3}
+    scale: 2.4
+    team: 0
+    outset: {x: 8, y: 7, z: 4, w: 5}
+  - key: warning_panel
+    sprite: {fileID: 21300000, guid: 53b4c6c0c66bfe6408f05576df7f8045, type: 3}
+    scale: 3.4
+    team: 0
+    outset: {x: 6, y: 6, z: 4, w: 6}
+  - key: ring
+    sprite: {fileID: 21300000, guid: e8da862f5794d8b4f83a58a4632a1022, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: ring_down
+    sprite: {fileID: 21300000, guid: 79aa8a87c42269841a62d2e89e14f21c, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: nameplate
+    sprite: {fileID: 21300000, guid: a03b580bd608d4a4d96b994889447533, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 60, y: 35, z: 60, w: 33}
+  - key: spinner
+    sprite: {fileID: 21300000, guid: eaf48d32eed89ab45a675c60a556ed58, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: compass
+    sprite: {fileID: 21300000, guid: 739acf147e373814fbe9a625dcca5764, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: pin_anchor
+    sprite: {fileID: 21300000, guid: 791c19411f2267543933b380f7a28bce, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: mystery
+    sprite: {fileID: 21300000, guid: a52627b5bc679714ab29e2f55fa267aa, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: slider_track
+    sprite: {fileID: 21300000, guid: d23aece423a98834c89a50a1a3ac11cd, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 18, y: 0, z: 16, w: 0}
+  - key: slider_fill
+    sprite: {fileID: 21300000, guid: c3c553b430a671449b13769b33830dea, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 18, y: 0, z: 16, w: 0}
+  - key: slider_knob
+    sprite: {fileID: 21300000, guid: e7d6461be626f1248ba4e8e6c086ea06, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 16, y: 8, z: 4, w: 7}
+  - key: radio_on
+    sprite: {fileID: 21300000, guid: 4a1f4dfc25dc4054abde138cbb44da39, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: radio_off
+    sprite: {fileID: 21300000, guid: a9d5da74e643c354d8e5af0145d56cd9, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: prompt_x
+    sprite: {fileID: 21300000, guid: b6d62359661587343bd9dee1d4bc8270, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: prompt_l
+    sprite: {fileID: 21300000, guid: 5b890095f22099345960004bfae02e29, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: prompt_plus
+    sprite: {fileID: 21300000, guid: f6f5f3fb850767a4d82a6bfa9350ca58, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: field
+    sprite: {fileID: 21300000, guid: 49323f374937a824c918abbe019a320a, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 6, y: 7, z: 5, w: 4}
+  - key: button_off
+    sprite: {fileID: 21300000, guid: 882b12469e21e5f47af790512533337a, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 6, y: 6, z: 4, w: 4}
+  - key: swatch
+    sprite: {fileID: 21300000, guid: 7a5436ab24eb60e49bdb77e475af7b76, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: star
+    sprite: {fileID: 21300000, guid: 8eaf55437f0f8a541962bbf7f088afc7, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: chest
+    sprite: {fileID: 21300000, guid: fbf827c54710bce4b8c3b596b5f416c3, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: danger
+    sprite: {fileID: 21300000, guid: 3806e8909c64ca74393845a8aaa03996, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: buoy_base
+    sprite: {fileID: 21300000, guid: edcc346230538c241b285d556568ca2f, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: buoy_fill
+    sprite: {fileID: 21300000, guid: ab22bddd1d5129e439171fa68f27a0c6, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: count_ring
+    sprite: {fileID: 21300000, guid: 29f488e8163504d4e955b55edc5df96a, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 6, y: 10, z: 7, w: 7}
+  - key: ink_wave
+    sprite: {fileID: 21300000, guid: 59514a9182e7cfe4d9125b62176ea748, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: slash_win
+    sprite: {fileID: 21300000, guid: 0fbb221557de69c43b592c80fd1645e4, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: slash_lose
+    sprite: {fileID: 21300000, guid: d6c1f0243ef23fc4587101505b7b7998, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: medal
+    sprite: {fileID: 21300000, guid: a476792f92fe9d54e9767530b55a3724, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}

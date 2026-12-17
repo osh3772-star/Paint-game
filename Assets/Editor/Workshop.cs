@@ -81,8 +81,10 @@ public static class Workshop {
         EditorSceneManager.OpenScene(Main);
         EditorApplication.EnterPlaymode();
     }
+    public static void Skin()=>SkinImport.Build();
     [MenuItem("Drift/Build Windows")]
     public static void Build() {
+        SkinImport.Build();
         var r=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
             scenes=new[]{Main,Trial},locationPathName=(System.Environment.GetEnvironmentVariable("JD_OUT")??"Builds/Windows")+"/JellyDrift.exe",
             target=BuildTarget.StandaloneWindows64,options=BuildOptions.CompressWithLz4});

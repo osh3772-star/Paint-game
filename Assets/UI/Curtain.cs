@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public sealed class Curtain {
     readonly CanvasGroup group;
+    readonly Image spinner;
     float progress;
     System.Action next;
     public static bool Back => Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
@@ -33,12 +34,29 @@ public sealed class Curtain {
         label.color=new Color32(209,255,72,255);
         label.alignment=TextAnchor.MiddleCenter;
         label.text="SPLATOON   4   +   RAIDERS      /      LOADING";
+        var skin=Resources.Load<UISkin>("UISkin");
+        if(skin) foreach(var e in skin.entries) if(e.key=="ink_wave" && e.sprite) {
+            var wave=new GameObject("Wave",typeof(Image)).GetComponent<Image>();
+            wave.transform.SetParent(bg.transform,false);
+            wave.sprite=e.sprite;wave.raycastTarget=false;wave.color=new Color(0,0,0,.55f);
+            var r=wave.rectTransform;
+            r.anchorMin=new Vector2(0,0);r.anchorMax=new Vector2(1,0);r.pivot=new Vector2(.5f,0);
+            r.sizeDelta=new Vector2(0,Screen.height*.22f);r.anchoredPosition=Vector2.zero;
+        }
+        if(skin) foreach(var e in skin.entries) if(e.key=="spinner" && e.sprite) {
+            spinner=new GameObject("Spinner",typeof(Image)).GetComponent<Image>();
+            spinner.transform.SetParent(bg.transform,false);
+            spinner.sprite=e.sprite;spinner.preserveAspect=true;spinner.raycastTarget=false;
+            spinner.rectTransform.sizeDelta=new Vector2(88,88);
+            spinner.rectTransform.anchoredPosition=new Vector2(0,-96);
+        }
     }
     public void Go(System.Action action) {next=action;progress=.01f;}
     public void Tick() {
         if(!Busy) return;
         progress=Mathf.MoveTowards(progress,next!=null?1:0,Time.unscaledDeltaTime*6);
         group.alpha=progress;
+        if(spinner) spinner.rectTransform.localRotation=Quaternion.Euler(0,0,-Time.unscaledTime*300);
         if(progress==1 && next!=null) {
             var callback=next;
             next=null;

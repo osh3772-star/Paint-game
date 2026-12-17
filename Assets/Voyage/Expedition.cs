@@ -152,7 +152,7 @@ public partial class Drift {
         elapsed+=dt;remaining-=dt;support=Mathf.Max(0,support-dt);
         if(!me.Alive) {
             me.dead-=dt;
-            if(me.dead<=0) {Rescue();Announce(L("피코가 구조했습니다","Rescued by Pico"));}
+            if(me.dead<=0) {Rescue();audioBank.Play(Cue.Heal);Announce(L("피코가 구조했습니다","Rescued by Pico"));}
         } else {
             var input=Local();
             if(input.ping==1 && support<=0) TriggerGadget();
@@ -212,7 +212,7 @@ public partial class Drift {
         s.taken=true;
         if(s.art && s.kind is SiteType.Star or SiteType.Health) s.art.gameObject.SetActive(false);
         if(s.ring) {s.ring.gameObject.SetActive(false);s.tick.gameObject.SetActive(true);}
-        audioBank.Play(Cue.Alert);Announce(msg);
+        audioBank.Play(s.kind==SiteType.Health?Cue.Heal:s.kind==SiteType.Vault?Cue.Vault:Cue.Pickup);Announce(msg);
         splashes?.Splash(s.pos+up*.46f,1,14,2.5f);
     }
     void AnimateSites(float dt) {
@@ -224,7 +224,7 @@ public partial class Drift {
             }
             if(s.arm) {
                 if(s.kind==SiteType.Vault) {
-                    if(s.taken) s.arm.localRotation=Quaternion.RotateTowards(s.arm.localRotation,Quaternion.Euler(105,0,0),dt*158);
+                    if(s.taken) s.arm.localRotation=Quaternion.RotateTowards(s.arm.localRotation,Quaternion.Euler(s.arm.localPosition.z<0?-105:105,0,0),dt*158);
                 } else s.arm.Rotate(up*(dt*(s.taken?24:117)),Space.Self);
             }
             if(s.ring && s.ring.gameObject.activeSelf) s.ring.Rotate(up*dt*23);
@@ -246,7 +246,7 @@ public partial class Drift {
         complete=true;
         if(escape.ring) escape.ring.gameObject.SetActive(true);
         Announce(L("탈출 발판으로 이동하세요","Reach the exit pad"),3);
-        audioBank.Play(Cue.Alert);
+        audioBank.Play(Cue.Exit);
     }
     int Threats() {int count=0;foreach(var s in sentries) if(s.p.Alive) count++;return count;}
 }

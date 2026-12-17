@@ -1,0 +1,614 @@
+{
+  "entries": [
+    {
+      "id": "ARN_Baffle_A",
+      "grid": 3,
+      "margin": 5,
+      "pixels": 170,
+      "main": 5580,
+      "low": 1728,
+      "parts": [
+        "Body"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "0c29e792ad45b7a7a67789a1d2c7a9725211acbe626c633426e95d7f58c459f9"
+    },
+    {
+      "id": "ARN_Flag_A",
+      "grid": 3,
+      "margin": 5,
+      "pixels": 170,
+      "main": 4810,
+      "low": 1490,
+      "parts": [
+        "Body",
+        "Vane"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "194e0117f3f472d85d163e12221cd98cb4db60347f9e6fa2998fa2594e5f549c"
+    },
+    {
+      "id": "ARN_Garden_A",
+      "grid": 4,
+      "margin": 8,
+      "pixels": 256,
+      "main": 31206,
+      "low": 7866,
+      "parts": [
+        "Body",
+        "DoorLeaf_L",
+        "DoorLeaf_R"
+      ],
+      "sockets": [],
+      "suppliedLow": true,
+      "sha256": "7e3749d15929653861eee377b05f88475e21d1af72751395ab4c64122b2e2419"
+    },
+    {
+      "id": "ARN_Hangar_A",
+      "grid": 3,
+      "margin": 10,
+      "pixels": 341,
+      "main": 23294,
+      "low": 7450,
+      "parts": [
+        "Body",
+        "DoorMain",
+        "HoseReel",
+        "PersonDoor"
+      ],
+      "sockets": [],
+      "suppliedLow": true,
+      "sha256": "55d081de778b09626d4133b231f000191fabeb29f270a4f257a867e23cb21753"
+    },
+    {
+      "id": "ARN_Mast_A",
+      "grid": 3,
+      "margin": 5,
+      "pixels": 170,
+      "main": 9908,
+      "low": 3066,
+      "parts": [
+        "Body",
+        "Head0",
+        "Head1",
+        "Head2"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "17a47fbfab03a8b0e6e6c44f1f82fba1cc03507198cd9c6010e81490c2179f3a"
+    },
+    {
+      "id": "ARN_Spawn_A",
+      "grid": 3,
+      "margin": 5,
+      "pixels": 170,
+      "main": 5940,
+      "low": 1840,
+      "parts": [
+        "Body"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "fa7a2e385ba7392900975699293e5be455830c66a3c8cfd22607639ee67b5d3f"
+    },
+    {
+      "id": "ARN_Speaker_A",
+      "grid": 2,
+      "margin": 8,
+      "pixels": 256,
+      "main": 8044,
+      "low": 2492,
+      "parts": [
+        "Body",
+        "Cone0",
+        "Cone1"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "788804a47725120c6ed19d53ffe8989e48d74aaf5fbc8900e58e18b98e7e7bec"
+    },
+    {
+      "id": "ARN_Tram_A",
+      "grid": 4,
+      "margin": 8,
+      "pixels": 256,
+      "main": 25024,
+      "low": 6966,
+      "parts": [
+        "Body",
+        "Door_L_F",
+        "Door_L_B",
+        "Mirror_L",
+        "Door_R_F",
+        "Door_R_B",
+        "Mirror_R",
+        "FanRotor_F",
+        "FanRotor_B",
+        "Bogie_F",
+        "Axle_F0",
+        "Wheel_F0_L",
+        "Wheel_F0_R",
+        "Suspension_F0_L",
+        "Suspension_F0_R",
+        "Axle_F1",
+        "Wheel_F1_L",
+        "Wheel_F1_R",
+        "Suspension_F1_L",
+        "Suspension_F1_R",
+        "Bogie_B",
+        "Axle_B0",
+        "Wheel_B0_L",
+        "Wheel_B0_R",
+        "Suspension_B0_L",
+        "Suspension_B0_R",
+        "Axle_B1",
+        "Wheel_B1_L",
+        "Wheel_B1_R",
+        "Suspension_B1_L",
+        "Suspension_B1_R"
+      ],
+      "sockets": [],
+      "suppliedLow": true,
+      "sha256": "71ec4393f9db0aff2ba96ad99bc0918f73d50bc113eb73597e6c657ae1c29ad4"
+    },
+    {
+      "id": "ARN_Zone_A",
+      "grid": 3,
+      "margin": 5,
+      "pixels": 170,
+      "main": 4538,
+      "low": 1438,
+      "parts": [
+        "Body",
+        "Flag"
+      ],
+      "sockets": [
+        "Signal"
+      ],
+      "suppliedLow": false,
+      "sha256": "4079f45a676c38eb8bc7a648c7cec22d36db8c02c73522e99144b6dc9cd2d2b0"
+    },
+    {
+      "id": "BOS_Carillon_A",
+      "grid": 3,
+      "margin": 10,
+      "pixels": 341,
+      "main": 95906,
+      "low": 29826,
+      "parts": [
+        "Body",
+        "ArmL",
+        "ArmR",
+        "Bell"
+      ],
+      "sockets": [
+        "Core",
+        "Muzzle"
+      ],
+      "suppliedLow": false,
+      "sha256": "19a6fe9ece805fcdb902662069ee44ad6500a089f2e53aa1c43b2930fce469f3"
+    },
+    {
+      "id": "COL_Star_A",
+      "grid": 2,
+      "margin": 8,
+      "pixels": 256,
+      "main": 5496,
+      "low": 1702,
+      "parts": [
+        "Body"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "0c13f245b8e77ea355ba1e9090246beb5370334f287ab4f039c1934a7e06d8cf"
+    },
+    {
+      "id": "ENM_Puffer_A",
+      "grid": 3,
+      "margin": 10,
+      "pixels": 341,
+      "main": 42672,
+      "low": 13962,
+      "parts": [
+        "Body",
+        "Turret"
+      ],
+      "sockets": [
+        "Muzzle"
+      ],
+      "suppliedLow": false,
+      "sha256": "822ef11292ae3481a4e32d6b0b8e7fe5f6417c04c56c6b9bfdcb34d9f2ba1452"
+    },
+    {
+      "id": "ENM_Ray_A",
+      "grid": 3,
+      "margin": 10,
+      "pixels": 341,
+      "main": 30208,
+      "low": 9382,
+      "parts": [
+        "Body",
+        "WingL",
+        "WingR"
+      ],
+      "sockets": [
+        "Muzzle"
+      ],
+      "suppliedLow": false,
+      "sha256": "70e69bde837be1dfbc0f838574bdf08e0772a2b6f442c67afac4109cb16be348"
+    },
+    {
+      "id": "ENM_Skater_A",
+      "grid": 3,
+      "margin": 10,
+      "pixels": 341,
+      "main": 31188,
+      "low": 9663,
+      "parts": [
+        "Body",
+        "WheelL",
+        "WheelR"
+      ],
+      "sockets": [
+        "Muzzle"
+      ],
+      "suppliedLow": false,
+      "sha256": "f5f15663e691fce9278723af6de51c1bf16ed38b43de3c1724976b37c3e5db67"
+    },
+    {
+      "id": "KIT_Pulse_A",
+      "grid": 3,
+      "margin": 5,
+      "pixels": 170,
+      "main": 10668,
+      "low": 3304,
+      "parts": [
+        "Body",
+        "Rotor"
+      ],
+      "sockets": [
+        "Muzzle"
+      ],
+      "suppliedLow": false,
+      "sha256": "074b16a1e3556b343d578de1668df0b0535e14e76a09f53aa573b04ca5ff7433"
+    },
+    {
+      "id": "KIT_Shield_A",
+      "grid": 3,
+      "margin": 5,
+      "pixels": 170,
+      "main": 11144,
+      "low": 3454,
+      "parts": [
+        "Body"
+      ],
+      "sockets": [
+        "Signal"
+      ],
+      "suppliedLow": false,
+      "sha256": "764463dee178bdbe53649f1e35c861662672d3891a76ed783092877356893dff"
+    },
+    {
+      "id": "KIT_Sonar_A",
+      "grid": 3,
+      "margin": 5,
+      "pixels": 170,
+      "main": 10748,
+      "low": 3330,
+      "parts": [
+        "Body",
+        "Dish"
+      ],
+      "sockets": [
+        "Signal"
+      ],
+      "suppliedLow": false,
+      "sha256": "88ccfb508b6349008822e31a8dd23e76ea65c085379afc521fac82d01b27eba6"
+    },
+    {
+      "id": "MOD_Fascia_A",
+      "grid": 2,
+      "margin": 8,
+      "pixels": 256,
+      "main": 4184,
+      "low": 1296,
+      "parts": [
+        "Body"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "eb5efcc3039b02594783f6dbe6a35130a8ad7732c8e7fa3a7d34413702bcc83b"
+    },
+    {
+      "id": "MOD_Pipe_A",
+      "grid": 2,
+      "margin": 8,
+      "pixels": 256,
+      "main": 4700,
+      "low": 1454,
+      "parts": [
+        "Body",
+        "ValveHandle"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "28957b5e388c49f0f1f73ad83e5fbe8c7f85adb658d265dc59a71540c13c9ffe"
+    },
+    {
+      "id": "MOD_Pylon_A",
+      "grid": 2,
+      "margin": 8,
+      "pixels": 256,
+      "main": 3124,
+      "low": 968,
+      "parts": [
+        "Body"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "c9361356531f8dc22f24bb0be670d74cf76a388cb1c744bebab04c541fcd3a65"
+    },
+    {
+      "id": "MOD_Rail_A",
+      "grid": 2,
+      "margin": 8,
+      "pixels": 256,
+      "main": 4368,
+      "low": 1354,
+      "parts": [
+        "Body"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "43d90b33aea3aaaba3a8ca900f4749014bba925f73cfa65b690197f888880170"
+    },
+    {
+      "id": "OBJ_Cell_A",
+      "grid": 3,
+      "margin": 10,
+      "pixels": 341,
+      "main": 8432,
+      "low": 2612,
+      "parts": [
+        "Body"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "cd0afb0f18c814a7b5d6b89f881d36dc2f62d513865af75f5c4254efd075750f"
+    },
+    {
+      "id": "OBJ_Coffer_A",
+      "grid": 2,
+      "margin": 16,
+      "pixels": 512,
+      "main": 17490,
+      "low": 5420,
+      "parts": [
+        "Body",
+        "Lid"
+      ],
+      "sockets": [
+        "Dock"
+      ],
+      "suppliedLow": false,
+      "sha256": "c2bde5c86de1bb0e2edea470112e460c5972852f67249278bd6fc6e480261771"
+    },
+    {
+      "id": "OBJ_Exit_A",
+      "grid": 3,
+      "margin": 10,
+      "pixels": 341,
+      "main": 12634,
+      "low": 4042,
+      "parts": [
+        "Body",
+        "Rotor"
+      ],
+      "sockets": [
+        "Signal"
+      ],
+      "suppliedLow": false,
+      "sha256": "abf32120b2b847533802cd7b5d38b5341b377bce45c793dfc9feb79ea0950d36"
+    },
+    {
+      "id": "OBJ_Relay_A",
+      "grid": 3,
+      "margin": 10,
+      "pixels": 341,
+      "main": 22156,
+      "low": 6910,
+      "parts": [
+        "Body",
+        "Rotor"
+      ],
+      "sockets": [
+        "Signal"
+      ],
+      "suppliedLow": false,
+      "sha256": "933b786be74889d04e942614a05e6b4c1ff27f85100cd43ac78eff578d9fec58"
+    },
+    {
+      "id": "PRP_Barrel_A",
+      "grid": 2,
+      "margin": 8,
+      "pixels": 256,
+      "main": 4808,
+      "low": 1489,
+      "parts": [
+        "Barrel_Lid",
+        "Barrel_Handle",
+        "Body"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "1e08f055b04c50229a77bb3300f89ad1e87435fbbba5f2f8d55b6061dadc8949"
+    },
+    {
+      "id": "PRP_Float_A",
+      "grid": 3,
+      "margin": 5,
+      "pixels": 170,
+      "main": 6920,
+      "low": 2144,
+      "parts": [
+        "Float_Mast",
+        "Float_Beacon",
+        "Float_ReflX",
+        "Float_ReflY",
+        "Body"
+      ],
+      "sockets": [
+        "Signal"
+      ],
+      "suppliedLow": false,
+      "sha256": "cb52ad34333cdf23a3df2707a713547867fdef7a03fb8a08b0682d1a128d66c3"
+    },
+    {
+      "id": "PRP_Net_A",
+      "grid": 3,
+      "margin": 5,
+      "pixels": 170,
+      "main": 8284,
+      "low": 2567,
+      "parts": [
+        "Net_TrapA_Body",
+        "Net_TrapB_Body",
+        "Net_RopeA",
+        "Net_RopeB",
+        "Net_RopeC",
+        "Net_BallA",
+        "Net_BallB",
+        "Net_BallC",
+        "Net_BallD",
+        "Body"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "da416ad03d9c64d5dc543c47b0bff6e53c80c30feaa8193ce5476fbf3b00c5ab"
+    },
+    {
+      "id": "PRP_Toolbox_A",
+      "grid": 3,
+      "margin": 5,
+      "pixels": 170,
+      "main": 4860,
+      "low": 1506,
+      "parts": [
+        "Body"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "05716d8b26bfb751932bbf503f38d4b2ef744a15a49e0211c01c0975494f32ab"
+    },
+    {
+      "id": "SEA_Beacon_A",
+      "grid": 2,
+      "margin": 16,
+      "pixels": 512,
+      "main": 47096,
+      "low": 16483,
+      "parts": [
+        "Body",
+        "Rotor"
+      ],
+      "sockets": [
+        "Signal"
+      ],
+      "suppliedLow": true,
+      "sha256": "76b3bba55dbc53641e59b95dac1b19555e50783f31a28b717552fb9230a45abb"
+    },
+    {
+      "id": "SEA_Coral_A",
+      "grid": 2,
+      "margin": 8,
+      "pixels": 256,
+      "main": 11012,
+      "low": 3412,
+      "parts": [
+        "Body"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "057d3b77eec5491ce659295950cc2bd99859df00e86f374419b7768edc716af2"
+    },
+    {
+      "id": "SEA_Crane_A",
+      "grid": 2,
+      "margin": 16,
+      "pixels": 512,
+      "main": 29048,
+      "low": 6438,
+      "parts": [
+        "Body",
+        "Turn"
+      ],
+      "sockets": [
+        "Dock"
+      ],
+      "suppliedLow": true,
+      "sha256": "9b4a968234f973fbace4f726bb562803f7638015e7a520d3b24b0d9df4defce4"
+    },
+    {
+      "id": "SEA_Ferry_A",
+      "grid": 2,
+      "margin": 16,
+      "pixels": 512,
+      "main": 49232,
+      "low": 17230,
+      "parts": [
+        "Body",
+        "Radar"
+      ],
+      "sockets": [
+        "Dock",
+        "Signal"
+      ],
+      "suppliedLow": true,
+      "sha256": "74092cc96f85707512a43c8f1875276ff01be48eed97d0a5e154341ea3b62940"
+    },
+    {
+      "id": "SEA_Palm_A",
+      "grid": 2,
+      "margin": 8,
+      "pixels": 256,
+      "main": 22416,
+      "low": 7844,
+      "parts": [
+        "Body"
+      ],
+      "sockets": [],
+      "suppliedLow": true,
+      "sha256": "1a1185b831dfe771647be06e45828ef257d825dac4cedd961d7fcb5eb2b159df"
+    },
+    {
+      "id": "SEA_Rock_A",
+      "grid": 1,
+      "margin": 16,
+      "pixels": 512,
+      "main": 3728,
+      "low": 1154,
+      "parts": [
+        "Body"
+      ],
+      "sockets": [],
+      "suppliedLow": false,
+      "sha256": "8131c364d8fe330e3512add052a172436a0d5483be0c1fe70ba5f8c31f8e256c"
+    },
+    {
+      "id": "SEA_Wreck_A",
+      "grid": 2,
+      "margin": 16,
+      "pixels": 512,
+      "main": 23284,
+      "low": 8180,
+      "parts": [
+        "Body"
+      ],
+      "sockets": [],
+      "suppliedLow": true,
+      "sha256": "37694314afd397b9c204d2aa16b5ef3ce07a0f786db50545e3dfd04d14329769"
+    }
+  ]
+}

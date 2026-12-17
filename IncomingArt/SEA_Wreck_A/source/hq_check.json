@@ -1,0 +1,38 @@
+{
+  "id": "SEA_Wreck_A",
+  "checks": [
+    {
+      "name": "no live modifiers",
+      "ok": true,
+      "detail": "all applied"
+    },
+    {
+      "name": "collection SEA_Wreck_A holds all objects",
+      "ok": true,
+      "detail": "['Body']"
+    },
+    {
+      "name": "Body hq_pass stamp",
+      "ok": true,
+      "detail": "2A"
+    },
+    {
+      "name": "floating islands in Body",
+      "ok": true,
+      "detail": "122 islands, 0 floating"
+    },
+    {
+      "name": "exact dims",
+      "ok": true,
+      "detail": "[6.779, 3.9, 3.238] vs spec [6.779, 3.9, 3.238]"
+    },
+    {
+      "name": "exact min z",
+      "ok": true,
+      "detail": "-0.696 vs spec -0.696"
+    }
+  ],
+  "floating": [],
+  "passed": 6,
+  "failed": 0
+}

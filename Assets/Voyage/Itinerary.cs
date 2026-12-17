@@ -37,12 +37,18 @@ public partial class Drift {
         Backdrop(Lagoon);
         Headline(L("사라진 항로","The Lost Passage"),"SPLATOON RAIDERS    /    "+L("항해 지도","SEA CHART"),Lagoon);
         ui.Label(771,52,426,47,L("조각  ","Stars  ")+logbook.Stars+"/18       "+L("부품  ","Parts  ")+logbook.parts,20,Amber,MiddleRight);
-        ui.Box(68,137,698,389,new Color32(17,62,79,255));
         Color grid=new Color32(43,93,107,120);
-        for(int j=1;j<13;j++) ui.Rect(69+j*53,138,1,387,grid);
-        for(int j=1;j<8;j++) ui.Rect(69,137+j*48,696,1,grid);
-        ui.Label(85,146,245,34,"N  ↑      34°  16′   /   129°  48′",15,Soft,MiddleLeft);
+        bool sheet=ui.Art("blueprint",68,137,698,389);
+        if(!sheet) {
+            ui.Box(68,137,698,389,new Color32(17,62,79,255));
+            for(int j=1;j<13;j++) ui.Rect(69+j*53,138,1,387,grid);
+            for(int j=1;j<8;j++) ui.Rect(69,137+j*48,696,1,grid);
+        }
+        var rose=ui.Art("compass",700,152,54,54);
+        if(rose) rose.rectTransform.localRotation=Quaternion.Euler(0,0,9*Mathf.Sin(Now*.8f));
+        if(!sheet) ui.Label(85,146,245,34,"N  ↑      34°  16′   /   129°  48′",15,Soft,MiddleLeft);
         if(dir!=0) {chosen=Wrap(chosen+dir,6);focus=0;}
+        if(chosen!=pinIsland) {pinIsland=chosen;pinAt=Now;}
         for(int i=1;i<6;i++) {
             Vector2 d=islands[i]-islands[i-1];
             int dots=Mathf.CeilToInt(d.magnitude/17);
@@ -64,11 +70,19 @@ public partial class Drift {
             ui.Circle(p.x,p.y,26,Ink);
             ui.Stamp(p.x-35,p.y-21,70,40,(i+1).ToString("00"),26,current?Amber:open?Paper:Soft);
             if(i<logbook.cleared) {
-                for(int j=0;j<3;j++) ui.Circle(p.x+13*j-13,p.y+32,5.1f,logbook.stars[i]>j?Amber:Navy);
+                if(!Icons("star",p.x-25,p.y+24,16,logbook.stars[i],3,1))
+                    for(int j=0;j<3;j++) ui.Circle(p.x+13*j-13,p.y+32,5.1f,logbook.stars[i]>j?Amber:Navy);
+            }
+            var locked=open?null:ui.Art("mystery",p.x+14,p.y-46,26,28);
+            if(locked) locked.rectTransform.localRotation=Quaternion.Euler(0,0,7*Mathf.Sin(Now*2.2f+i));
+            // The pin hops onto a newly chosen island, then bobs.
+            if(current) {
+                float hop=Drop(Now-pinAt,40),bob=3.5f*Mathf.Sin(Now*3.1f);
+                ui.Art("pin_anchor",p.x-17,p.y-96-hop+bob,34,44);
             }
         }
         bool allowed=chosen<=logbook.cleared;
-        ui.Box(790,137,422,389,Navy);
+        Sheet(790,137,422,389,Navy,"rivet_panel");
         ui.Label(819,150,375,41,"ISLAND   "+(chosen+1).ToString("00")+"    /    "+(chosen<logbook.cleared?"CLEAR":allowed?"OPEN":"LOCKED"),17,allowed?Lagoon:Soft,MiddleLeft);
         ui.Label(818,187,374,53,IslandName(chosen),29,Paper,MiddleLeft);
         ui.Label(818,242,375,52,AimText(chosen),17,Soft,MiddleLeft);
@@ -77,7 +91,7 @@ public partial class Drift {
         ui.Label(818,354,375,42,L("최고 기록    ","Best    ")+(logbook.grade[chosen]==0?"—":Rank(logbook.grade[chosen])+"   "+ClockText(logbook.times[chosen])),18,Paper,MiddleLeft);
         bool loot=(logbook.loot&(1<<chosen))!=0;
         ui.Label(818,394,374,39,L("조각    ","Stars    ")+logbook.stars[chosen]+" / 3      "+(loot?L("금고 회수","Vault cleared"):L("금고 미회수","Vault hidden")),17,Amber,MiddleLeft);
-        if(Tile(0,810,448,382,58,allowed?L("출항 준비","Prepare to sail"):L("이전 섬을 먼저 완료하세요","Clear the previous island"),19))
+        if(Tile(0,810,448,382,58,allowed?L("출항 준비","Prepare to sail"):L("이전 섬을 먼저 완료하세요","Clear the previous island"),19,false,!allowed))
             action=()=>{if(allowed) Go(Page.Brief);};
         if(Tile(1,68,548,342,70,L("피코의 작업대","Pico's workshop"),20)) action=()=>{gearCursor=logbook.gadget;Go(Page.Workshop);};
         if(Tile(2,424,548,342,70,L("장비 선택","Loadout"),20)) action=()=>Choose(Page.Kit);
@@ -89,11 +103,11 @@ public partial class Drift {
         optionsLast=4;
         Backdrop(Lagoon);
         Headline(IslandName(chosen),"ISLAND    0"+(chosen+1)+"   /   06",Lagoon);
-        ui.Box(68,142,653,476,Navy);
+        Sheet(68,142,653,476,Navy,"rivet_panel");
         var pic=ui.Picture(80,154,629,279,CardArt(2));pic.uvRect=new Rect(.01f,.24f,.98f,.697f);
-        ui.Label(98,444,580,42,L("피코의 통신","Message from Pico"),19,Lagoon,MiddleLeft);
+        if(!Plate(98,446,38,L("피코의 통신","Message from Pico"),19)) ui.Label(98,444,580,42,L("피코의 통신","Message from Pico"),19,Lagoon,MiddleLeft);
         ui.Label(98,493,596,91,MissionStory(chosen),20,Paper,UpperLeft).lineSpacing=1.32f;
-        ui.Box(744,142,468,476,Navy);
+        Sheet(744,142,468,476,Navy,"rivet_panel");
         ui.Label(771,171,404,52,AimText(chosen),21,Paper,MiddleLeft);
         ui.Label(771,228,413,46,L("동료 장비    ","Pico    ")+Gadget(logbook.gadget),18,Lagoon,MiddleLeft);
         var kit=cfg.kits[prefs.kit];
@@ -104,6 +118,7 @@ public partial class Drift {
         if(Tile(3,771,532,414,53,L("돌아가기","Back"),19)) action=Back;
         Footer(easy?L("느긋하게    받는 피해 절반 · 무제한 구조","Relaxed    Half damage · Unlimited rescue"):L("보통    피코가 두 번까지 구조할 수 있습니다.","Normal    Pico can rescue you twice."));
     }
+    readonly Texture2D[] gearArt=new Texture2D[3];
     void WorkshopMenu() {
         Backdrop(Amber);
         Headline(L("피코의 작업대","Pico's workshop"),"WORKSHOP   /   "+L("보유 부품   ","PARTS   ")+logbook.parts,Amber);
@@ -112,9 +127,14 @@ public partial class Drift {
         if(dir!=0) focus=gearCursor=Wrap(gearCursor+dir,3);
         for(int i=0;i<3;i++) {
             int id=i;float x=68+i*389;
-            ui.Box(x,140,366,300,Navy);
+            Sheet(x,140,366,300,Navy,logbook.gadget==i?"rivet_glow":"rivet_panel");
             ui.Label(x+22,160,322,46,"0"+(i+1)+"  /  Lv."+(1+logbook.tuning[i]),22,Lagoon,MiddleLeft);
-            ui.Label(x+22,221,322,54,Gadget(i),29,Paper,MiddleLeft);
+            ui.Label(x+22,221,194,54,Gadget(i),27,Paper,MiddleLeft);
+            if(!gearArt[i]) gearArt[i]=Resources.Load<Texture2D>("Covers/Gear"+i);
+            if(gearArt[i]) {
+                ui.Box(x+216,154,132,132,Slate);
+                ui.Picture(x+220,158,124,124,gearArt[i]);
+            }
             for(int k=0;k<4;k++) ui.Box(x+22+k*81,296,74,10,k<=logbook.tuning[i]?Amber:Slate);
             if(Tile(i,x+20,343,326,65,logbook.gadget==i?L("장착 중","Equipped"):L("장착","Equip"),20)) action=()=>{logbook.gadget=gearCursor=id;StoreJournal();};
         }
@@ -122,7 +142,7 @@ public partial class Drift {
         ui.Label(75,454,1132,48,Gadget(g)+"    /    "+Benefit(g),20,Paper,MiddleLeft);
         ui.Label(75,492,1132,38,L("사용 대기시간   ","Cooldown   ")+GadgetDelay(g).ToString("0.0")+" s"+(cost==0?"":"       →       "+(GadgetDelay(g)-1).ToString("0.0")+" s"),17,Soft,MiddleLeft);
         string pay=cost==0?L("최대 레벨","Maximum level"):L("강화    부품 ","Upgrade    Parts ")+cost+(cost>logbook.parts?L("   부족","   needed"):"");
-        if(Tile(3,68,555,475,61,pay,19)) action=()=>{if(logbook.Upgrade(g)) {StoreJournal();audioBank.Play(Cue.Alert);}};
+        if(Tile(3,68,555,475,61,pay,19,false,cost==0 || cost>logbook.parts)) action=()=>{if(logbook.Upgrade(g)) {StoreJournal();audioBank.Play(Cue.Upgrade);}};
         if(Tile(4,562,555,315,61,L("조작 안내","Field guide"),19)) action=OpenGuide;
         if(Tile(5,896,555,316,61,L("돌아가기","Back"),19)) action=Back;
         Footer(saveHealth!=""?SaveMessage():L("섬 최초 완료 +3     새 항로 조각 +1     금고 최초 회수 +2","First clear +3     New star +1     First vault +2"));
@@ -144,7 +164,7 @@ public partial class Drift {
             keys[4]+" · LB    "+L("길게 눌러 내 위치와 남은 목표를 확인합니다.","Hold to show the route and remaining objectives."),
             L("목표를 달성한 뒤 반대편의 빛나는 발판으로 이동하세요.","After completing the mission, reach the glowing pad at the far end.")
         };
-        ui.Box(68,142,1144,412,Navy);
+        Sheet(68,142,1144,412,Navy,"rivet_panel");
         for(int i=0;i<h.Length;i++) {
             ui.Label(91,156+i*54,186,46,h[i],20,Lagoon,MiddleLeft);
             ui.Label(278,156+i*54,905,46,lines[i],18,Paper,MiddleLeft);

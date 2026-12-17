@@ -1,0 +1,128 @@
+[
+  {
+    "id": "Foam",
+    "title": "파도 위의 첫 음",
+    "name": "Breakwater Radio",
+    "scene": "타이틀 · 게임 선택",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Breakwater Radio\". title and two-mode menu, 112 BPM D major, syncopated palm-muted guitar, bubbling FM marimba, short brass answers and buoyant bass. Make a memorable four-note hook D F# A E, sunshine at a seaside radio station. About 105 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Jetty",
+    "title": "작전 부두",
+    "name": "Dockside Dial",
+    "scene": "온라인 대기실",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Dockside Dial\". multiplayer waiting room, 100 BPM D minor, relaxed broken beat, rubber bass, brushed rim shots, filtered synth chatter, light jazzy electric piano, airy negative space for chat. About 105 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Practice",
+    "title": "도색 연습장",
+    "name": "Paint Lab",
+    "scene": "장비 · 꾸미기 · 연습장",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Paint Lab\". loadout and practice room, 108 BPM A Dorian, playful lo-fi instrumental hip hop, dry kick, tapping pencils as percussion, short muted trumpet licks, unhurried bass, no fades. About 105 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "SunPier",
+    "title": "햇살 질주",
+    "name": "Pier Pressure",
+    "scene": "해빛 부두",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Pier Pressure\". daytime pier arena, 164 BPM D major, surf punk, two clipped electric guitars, agile live drums, brass stabs trading fours with a bubbly monosynth. Sunlit sprint, no breakdowns. About 105 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Atrium",
+    "title": "한밤의 온실",
+    "name": "Midnight Bloom",
+    "scene": "자정 온실",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Midnight Bloom\". neon glasshouse arena, 156 BPM E minor, liquid drum and bass, iridescent arps, live slap bass and jungle breaks. Bright climbing hook, quick syncopated dropouts. About 105 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Station",
+    "title": "급행선",
+    "name": "Tide Express",
+    "scene": "물결 전차역",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Tide Express\". tram station battle, 152 BPM B minor, breakbeat ska with mechanical hi hats, offbeat guitar chops, train-like organ ostinato, tight horns. Rush-hour urgency, no train samples. About 105 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Works",
+    "title": "불꽃 정비창",
+    "name": "Lantern Shift",
+    "scene": "등불 정비창",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Lantern Shift\". shipyard battle, 144 BPM F minor, industrial funk rock. Tuned metal percussion, octave fuzz bass, toms, angular guitar riff, playful synth counterline. Heavy but bright. About 105 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Surge",
+    "title": "마지막 60초",
+    "name": "Redline Tide",
+    "scene": "대전 마지막 60초",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Redline Tide\". final minute of a team battle, 180 BPM D minor. Explosive first downbeat, arcade drum and bass with rapid snare, gated guitar, ascending chiptune hook. Sustain full intensity, no pauses. About 65 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Chart",
+    "title": "항해 수첩",
+    "name": "Saltwater Atlas",
+    "scene": "항해 지도 · 작업대",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Saltwater Atlas\". ocean adventure chart and workshop, 94 BPM G major, fingerstyle nylon guitar, warm accordion, gentle shakers and vibraphone, open horizon. Mellow curious lilting melody. About 105 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Shoal",
+    "title": "여울의 바람",
+    "name": "Pinwheel Shoal",
+    "scene": "바람개비 여울",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Pinwheel Shoal\". first island discovery, 126 BPM D major, calypso adventure, steel pans and muted guitar, walking bass, syncopated hand drums, bright and welcoming. About 105 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Wharf",
+    "title": "철새의 발자국",
+    "name": "Tern Patrol",
+    "scene": "철새 부두",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Tern Patrol\". wharf patrol mission, 132 BPM E Dorian, stealthy spy surf groove with low baritone guitar, bass clarinet, hand claps, darting brass accents and agile breakbeats. About 105 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Reef",
+    "title": "진주빛 물길",
+    "name": "Pearl Current",
+    "scene": "진주 산호초",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Pearl Current\". coral reef mission, 120 BPM G Lydian, dreamy underwater electro, rippling harp runs, glass bells, round sub bass and quick shuffled drum groove. Keep pulse strong. About 105 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Signal",
+    "title": "전파를 지켜라",
+    "name": "Signal Watch",
+    "scene": "파도 관측소",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Signal Watch\". night island defend-the-receiver mission, 150 BPM C minor. Pulsing 16th note synth, syncopated tom rolls, suspenseful electric strings and a heroic horn motif, constant forward motion. About 105 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Wreck",
+    "title": "잠든 조선소",
+    "name": "Sunken Ledger",
+    "scene": "잠든 조선소",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Sunken Ledger\". salvage hunt at sunset, 128 BPM A minor. Vintage dub bass, muted trumpet, tuned scrapyard percussion, melodica replies, unexpected harmonic turns. Mystery and danger. About 105 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Boss",
+    "title": "종소리 수호자",
+    "name": "Carillon Breaker",
+    "scene": "종소리 등대 · 수호자전",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Carillon Breaker\". lighthouse guardian boss, 168 BPM D minor, huge struck bronze bell motif, orchestral brass and odd accent prog-rock guitars with double-time breaks. Dramatic second phase at halfway, fierce through end. About 105 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Victory",
+    "title": "승리의 파도",
+    "name": "Clear Skies",
+    "scene": "승리 · 탐사 완료",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Clear Skies\". victory and rewards screen, 120 BPM D major. Crisp brass fanfare on beat one then a joyful jazzy funk groove, melodic high bass and warm keys, compact and celebratory. About 40 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Retry",
+    "title": "다시 출항",
+    "name": "One More Tide",
+    "scene": "패배 · 재도전",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"One More Tide\". defeat and retry screen, 88 BPM B minor to D major, descending muted trombone answer into a hopeful soft electric piano groove with brushed snare and mallets, encouraging. About 40 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds. Loop-friendly steady 4/4, start immediately, end on a clean bar line, no silence. Create an actual downloadable music track, not a description."
+  },
+  {
+    "id": "Finale",
+    "title": "여섯 불빛",
+    "name": "Six Lights Home",
+    "scene": "마지막 섬 귀환 · 크레딧",
+    "prompt": "Generate one new original instrumental game soundtrack now, titled \"Six Lights Home\". campaign ending and credits, 112 BPM D major, warm melodic orchestral pop, acoustic guitar, strings, steel pans, distant bronze bell and soaring trumpet motif D F# A E. Emerge into a joyful homecoming with a resolved ending. About 135 seconds. No vocals, speech or lyrics. Clear stereo mix with headroom for gameplay sounds.  Create an actual downloadable music track, not a description."
+  }
+]

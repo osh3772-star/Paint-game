@@ -1,0 +1,131 @@
+{
+  "id": "SEA_Beacon_A",
+  "target_dims": [
+    5.0,
+    5.0,
+    12.0
+  ],
+  "tri_target": 46000,
+  "lod0": {
+    "tris": 47096,
+    "dims": [
+      4.81,
+      5.073,
+      11.93
+    ],
+    "z_range": [
+      0.0,
+      11.93
+    ],
+    "fbx": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/SEA_Beacon_A.fbx",
+    "per_part": {
+      "Body": 41684,
+      "Rotor": 5412,
+      "textures": {
+        "Body": {
+          "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Body_albedo.png",
+          "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Body_rough.png",
+          "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Body_normal.png",
+          "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Body_metal.png",
+          "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Body_emit.png"
+        },
+        "Rotor": {
+          "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Rotor_albedo.png",
+          "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Rotor_rough.png",
+          "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Rotor_normal.png",
+          "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Rotor_metal.png",
+          "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Rotor_emit.png"
+        }
+      }
+    }
+  },
+  "lod1": {
+    "tris": 16483,
+    "dims": [
+      4.811,
+      5.073,
+      11.932
+    ],
+    "fbx": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/SEA_Beacon_A_LOD1.fbx"
+  },
+  "sockets_blender": {
+    "Signal": [
+      0.0,
+      0.0,
+      10.65
+    ],
+    "Rotor_axis": [
+      0.0,
+      0.0,
+      10.65
+    ]
+  },
+  "sockets_unity": {
+    "Signal": [
+      0.0,
+      10.65,
+      -0.0
+    ],
+    "Rotor_axis": [
+      0.0,
+      10.65,
+      -0.0
+    ]
+  },
+  "materials": [
+    "PBR_SEA_Beacon_A_Body",
+    "PBR_SEA_Beacon_A_Rotor",
+    "Team"
+  ],
+  "textures": {
+    "Body": {
+      "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Body_albedo.png",
+      "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Body_rough.png",
+      "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Body_normal.png",
+      "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Body_metal.png",
+      "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Body_emit.png"
+    },
+    "Rotor": {
+      "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Rotor_albedo.png",
+      "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Rotor_rough.png",
+      "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Rotor_normal.png",
+      "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Rotor_metal.png",
+      "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/export/textures/SEA_Beacon_A_Rotor_emit.png"
+    }
+  },
+  "parts": [
+    "Body",
+    "Rotor",
+    "Signal"
+  ],
+  "hq_pass": "2A",
+  "rig": {
+    "moving_parts": [
+      {
+        "part": "Rotor",
+        "pivot_blender": [
+          0.0,
+          0.0,
+          10.65
+        ],
+        "pivot_unity": [
+          0.0,
+          10.65,
+          0.0
+        ],
+        "axis_unity": "Y",
+        "range_deg": 360.0,
+        "clearance_m": 1.12,
+        "note": "lens room + roof rotate together; gallery railing radius 1.45 m stays clear"
+      }
+    ],
+    "note": "Body is static; Rotor rotates about Unity +Y"
+  },
+  "preview_views": {
+    "front": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/preview/SEA_Beacon_A_front.png",
+    "side": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/preview/SEA_Beacon_A_side.png",
+    "rear34": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/preview/SEA_Beacon_A_rear34.png",
+    "thumb": "/home/hatch/jellydrift/IncomingArt/SEA_Beacon_A/preview/SEA_Beacon_A_thumb.png"
+  },
+  "tool": "Blender 4.2.16 LTS (headless, bpy) + Cycles bake + Eevee"
+}

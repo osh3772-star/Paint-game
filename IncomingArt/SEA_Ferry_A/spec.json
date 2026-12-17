@@ -1,0 +1,142 @@
+{
+  "id": "SEA_Ferry_A",
+  "target_dims": [
+    5.4,
+    10.0,
+    4.2
+  ],
+  "tri_target": 54000,
+  "lod0": {
+    "tris": 49232,
+    "dims": [
+      5.6,
+      10.395,
+      4.232
+    ],
+    "z_range": [
+      -0.616,
+      3.615
+    ],
+    "fbx": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/SEA_Ferry_A.fbx",
+    "per_part": {
+      "Body": 45848,
+      "Radar": 3384,
+      "textures": {
+        "Body": {
+          "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_albedo.png",
+          "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_rough.png",
+          "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_normal.png",
+          "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_metal.png",
+          "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_emit.png"
+        },
+        "Radar": {
+          "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_albedo.png",
+          "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_rough.png",
+          "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_normal.png",
+          "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_metal.png",
+          "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_emit.png"
+        }
+      }
+    }
+  },
+  "lod1": {
+    "tris": 17230,
+    "dims": [
+      5.6,
+      10.392,
+      4.224
+    ],
+    "fbx": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/SEA_Ferry_A_LOD1.fbx"
+  },
+  "sockets_blender": {
+    "Dock": [
+      0.0,
+      4.0,
+      2.05
+    ],
+    "Signal": [
+      0.0,
+      -4.85,
+      2.45
+    ],
+    "Radar_axis": [
+      0.0,
+      -3.6,
+      3.42
+    ]
+  },
+  "sockets_unity": {
+    "Dock": [
+      0.0,
+      2.05,
+      -4.0
+    ],
+    "Signal": [
+      0.0,
+      2.45,
+      4.85
+    ],
+    "Radar_axis": [
+      0.0,
+      3.42,
+      3.6
+    ]
+  },
+  "materials": [
+    "PBR_SEA_Ferry_A_Body",
+    "PBR_SEA_Ferry_A_Radar",
+    "Team"
+  ],
+  "textures": {
+    "Body": {
+      "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_albedo.png",
+      "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_rough.png",
+      "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_normal.png",
+      "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_metal.png",
+      "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Body_emit.png"
+    },
+    "Radar": {
+      "albedo": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_albedo.png",
+      "rough": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_rough.png",
+      "normal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_normal.png",
+      "metal": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_metal.png",
+      "emit": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/export/textures/SEA_Ferry_A_Radar_emit.png"
+    }
+  },
+  "parts": [
+    "Body",
+    "Radar",
+    "Dock",
+    "Signal"
+  ],
+  "hq_pass": "2A",
+  "rig": {
+    "moving_parts": [
+      {
+        "part": "Radar",
+        "pivot_blender": [
+          0.0,
+          -3.6,
+          3.42
+        ],
+        "pivot_unity": [
+          0.0,
+          3.42,
+          3.6
+        ],
+        "axis_unity": "Y",
+        "range_deg": 360.0,
+        "clearance_m": 0.85,
+        "note": "bar + hub rotate about the mast top; keep 0.85 m clear around the axis"
+      }
+    ],
+    "note": "Body is static; Radar rotates about Unity +Y"
+  },
+  "preview_views": {
+    "front": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/preview/SEA_Ferry_A_front.png",
+    "side": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/preview/SEA_Ferry_A_side.png",
+    "rear34": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/preview/SEA_Ferry_A_rear34.png",
+    "thumb": "/home/hatch/jellydrift/IncomingArt/SEA_Ferry_A/preview/SEA_Ferry_A_thumb.png"
+  },
+  "tool": "Blender 4.2.16 LTS (headless, bpy) + Cycles bake + Eevee"
+}

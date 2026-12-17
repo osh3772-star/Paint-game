@@ -1,0 +1,3570 @@
+{
+  "id": "MOD_Fascia_A",
+  "checks": [
+    {
+      "name": "no duplicate names",
+      "ok": true,
+      "detail": "['Panel0', 'Panel1', 'Panel2', 'Panel3', 'JointStrip0_0', 'JointStrip0_1', 'JointStrip1_0', 'JointStrip1_1', 'JointStrip2_0', 'JointStrip2_1', 'JointStrip3_0', 'JointStrip3_1', 'Nosing', 'TopCap', 'DripEdge', 'RubStrip', 'Rib0', 'RibBolt0_0', 'RibBolt0_1', 'Rib1', 'RibBolt1_0', 'RibBolt1_1', 'Rib2', 'RibBolt2_0', 'RibBolt2_1', 'Rib3', 'RibBolt3_0', 'RibBolt3_1', 'Rib4', 'RibBolt4_0', 'RibBolt4_1', 'Rib5', 'RibBolt5_0', 'RibBolt5_1', 'Rib6', 'RibBolt6_0', 'RibBolt6_1', 'Rib7', 'RibBolt7_0', 'RibBolt7_1', 'Groove0', 'Groove1', 'Groove2', 'BackRail', 'EndCapL', 'EndBoltL_0', 'EndBoltL_1', 'EndCapR', 'EndBoltR_0', 'EndBoltR_1', 'MOD_Fascia_A']"
+    },
+    {
+      "name": "object types only MESH/EMPTY",
+      "ok": true,
+      "detail": "['MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'MESH', 'EMPTY']"
+    },
+    {
+      "name": "no Body / default names",
+      "ok": true,
+      "detail": "['Panel0', 'Panel1', 'Panel2', 'Panel3', 'JointStrip0_0', 'JointStrip0_1', 'JointStrip1_0', 'JointStrip1_1', 'JointStrip2_0', 'JointStrip2_1', 'JointStrip3_0', 'JointStrip3_1', 'Nosing', 'TopCap', 'DripEdge', 'RubStrip', 'Rib0', 'RibBolt0_0', 'RibBolt0_1', 'Rib1', 'RibBolt1_0', 'RibBolt1_1', 'Rib2', 'RibBolt2_0', 'RibBolt2_1', 'Rib3', 'RibBolt3_0', 'RibBolt3_1', 'Rib4', 'RibBolt4_0', 'RibBolt4_1', 'Rib5', 'RibBolt5_0', 'RibBolt5_1', 'Rib6', 'RibBolt6_0', 'RibBolt6_1', 'Rib7', 'RibBolt7_0', 'RibBolt7_1', 'Groove0', 'Groove1', 'Groove2', 'BackRail', 'EndCapL', 'EndBoltL_0', 'EndBoltL_1', 'EndCapR', 'EndBoltR_0', 'EndBoltR_1', 'MOD_Fascia_A']"
+    },
+    {
+      "name": "single root empty named ID at world origin",
+      "ok": true,
+      "detail": "['MOD_Fascia_A']"
+    },
+    {
+      "name": "part Panel0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Panel0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Panel1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Panel1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Panel2 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Panel2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Panel3 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Panel3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointStrip0_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part JointStrip0_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointStrip0_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part JointStrip0_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointStrip1_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part JointStrip1_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointStrip1_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part JointStrip1_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointStrip2_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part JointStrip2_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointStrip2_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part JointStrip2_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointStrip3_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part JointStrip3_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part JointStrip3_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part JointStrip3_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Nosing parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Nosing scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part TopCap parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part TopCap scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part DripEdge parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part DripEdge scale positive",
+      "ok": true,
+      "detail": "[1.0, 0.9999999403953552, 0.9999999403953552]"
+    },
+    {
+      "name": "part RubStrip parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RubStrip scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Rib0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Rib0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt0_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt0_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt0_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt0_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Rib1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Rib1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt1_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt1_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt1_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt1_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Rib2 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Rib2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt2_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt2_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt2_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt2_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Rib3 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Rib3 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt3_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt3_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt3_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt3_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Rib4 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Rib4 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt4_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt4_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt4_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt4_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Rib5 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Rib5 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt5_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt5_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt5_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt5_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Rib6 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Rib6 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt6_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt6_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt6_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt6_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Rib7 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Rib7 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt7_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt7_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part RibBolt7_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part RibBolt7_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Groove0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Groove0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Groove1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Groove1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part Groove2 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part Groove2 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part BackRail parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part BackRail scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part EndCapL parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part EndCapL scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part EndBoltL_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part EndBoltL_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part EndBoltL_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part EndBoltL_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part EndCapR parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part EndCapR scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part EndBoltR_0 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part EndBoltR_0 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part EndBoltR_1 parent is root",
+      "ok": true,
+      "detail": "MOD_Fascia_A"
+    },
+    {
+      "name": "part EndBoltR_1 scale positive",
+      "ok": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "name": "part set matches measurements.json",
+      "ok": true,
+      "detail": "['BackRail', 'DripEdge', 'EndBoltL_0', 'EndBoltL_1', 'EndBoltR_0', 'EndBoltR_1', 'EndCapL', 'EndCapR', 'Groove0', 'Groove1', 'Groove2', 'JointStrip0_0', 'JointStrip0_1', 'JointStrip1_0', 'JointStrip1_1', 'JointStrip2_0', 'JointStrip2_1', 'JointStrip3_0', 'JointStrip3_1', 'Nosing', 'Panel0', 'Panel1', 'Panel2', 'Panel3', 'Rib0', 'Rib1', 'Rib2', 'Rib3', 'Rib4', 'Rib5', 'Rib6', 'Rib7', 'RibBolt0_0', 'RibBolt0_1', 'RibBolt1_0', 'RibBolt1_1', 'RibBolt2_0', 'RibBolt2_1', 'RibBolt3_0', 'RibBolt3_1', 'RibBolt4_0', 'RibBolt4_1', 'RibBolt5_0', 'RibBolt5_1', 'RibBolt6_0', 'RibBolt6_1', 'RibBolt7_0', 'RibBolt7_1', 'RubStrip', 'TopCap']"
+    },
+    {
+      "name": "pivot Panel0",
+      "ok": true,
+      "detail": "[0.0, -0.11, -0.092]"
+    },
+    {
+      "name": "pivot Panel1",
+      "ok": true,
+      "detail": "[0.0, -0.11, -0.287]"
+    },
+    {
+      "name": "pivot Panel2",
+      "ok": true,
+      "detail": "[0.0, -0.11, -0.482]"
+    },
+    {
+      "name": "pivot Panel3",
+      "ok": true,
+      "detail": "[0.0, -0.11, -0.678]"
+    },
+    {
+      "name": "pivot JointStrip0_0",
+      "ok": true,
+      "detail": "[-1.2, -0.221, -0.092]"
+    },
+    {
+      "name": "pivot JointStrip0_1",
+      "ok": true,
+      "detail": "[0.8, -0.221, -0.092]"
+    },
+    {
+      "name": "pivot JointStrip1_0",
+      "ok": true,
+      "detail": "[-0.4, -0.222, -0.287]"
+    },
+    {
+      "name": "pivot JointStrip1_1",
+      "ok": true,
+      "detail": "[1.4, -0.222, -0.287]"
+    },
+    {
+      "name": "pivot JointStrip2_0",
+      "ok": true,
+      "detail": "[-1.6, -0.222, -0.482]"
+    },
+    {
+      "name": "pivot JointStrip2_1",
+      "ok": true,
+      "detail": "[0.4, -0.222, -0.482]"
+    },
+    {
+      "name": "pivot JointStrip3_0",
+      "ok": true,
+      "detail": "[-0.8, -0.222, -0.678]"
+    },
+    {
+      "name": "pivot JointStrip3_1",
+      "ok": true,
+      "detail": "[1.2, -0.222, -0.678]"
+    },
+    {
+      "name": "pivot Nosing",
+      "ok": true,
+      "detail": "[0.0, -0.2, -0.032]"
+    },
+    {
+      "name": "pivot TopCap",
+      "ok": true,
+      "detail": "[0.0, -0.11, -0.035]"
+    },
+    {
+      "name": "pivot DripEdge",
+      "ok": true,
+      "detail": "[0.0, -0.205, -0.76]"
+    },
+    {
+      "name": "pivot RubStrip",
+      "ok": true,
+      "detail": "[0.0, -0.224, -0.775]"
+    },
+    {
+      "name": "pivot Rib0",
+      "ok": true,
+      "detail": "[-1.75, -0.224, -0.4]"
+    },
+    {
+      "name": "pivot RibBolt0_0",
+      "ok": true,
+      "detail": "[-1.75, -0.227, -0.15]"
+    },
+    {
+      "name": "pivot RibBolt0_1",
+      "ok": true,
+      "detail": "[-1.75, -0.227, -0.65]"
+    },
+    {
+      "name": "pivot Rib1",
+      "ok": true,
+      "detail": "[-1.25, -0.224, -0.4]"
+    },
+    {
+      "name": "pivot RibBolt1_0",
+      "ok": true,
+      "detail": "[-1.25, -0.227, -0.15]"
+    },
+    {
+      "name": "pivot RibBolt1_1",
+      "ok": true,
+      "detail": "[-1.25, -0.227, -0.65]"
+    },
+    {
+      "name": "pivot Rib2",
+      "ok": true,
+      "detail": "[-0.75, -0.224, -0.4]"
+    },
+    {
+      "name": "pivot RibBolt2_0",
+      "ok": true,
+      "detail": "[-0.75, -0.227, -0.15]"
+    },
+    {
+      "name": "pivot RibBolt2_1",
+      "ok": true,
+      "detail": "[-0.75, -0.227, -0.65]"
+    },
+    {
+      "name": "pivot Rib3",
+      "ok": true,
+      "detail": "[-0.25, -0.224, -0.4]"
+    },
+    {
+      "name": "pivot RibBolt3_0",
+      "ok": true,
+      "detail": "[-0.25, -0.227, -0.15]"
+    },
+    {
+      "name": "pivot RibBolt3_1",
+      "ok": true,
+      "detail": "[-0.25, -0.227, -0.65]"
+    },
+    {
+      "name": "pivot Rib4",
+      "ok": true,
+      "detail": "[0.25, -0.224, -0.4]"
+    },
+    {
+      "name": "pivot RibBolt4_0",
+      "ok": true,
+      "detail": "[0.25, -0.227, -0.15]"
+    },
+    {
+      "name": "pivot RibBolt4_1",
+      "ok": true,
+      "detail": "[0.25, -0.227, -0.65]"
+    },
+    {
+      "name": "pivot Rib5",
+      "ok": true,
+      "detail": "[0.75, -0.224, -0.4]"
+    },
+    {
+      "name": "pivot RibBolt5_0",
+      "ok": true,
+      "detail": "[0.75, -0.227, -0.15]"
+    },
+    {
+      "name": "pivot RibBolt5_1",
+      "ok": true,
+      "detail": "[0.75, -0.227, -0.65]"
+    },
+    {
+      "name": "pivot Rib6",
+      "ok": true,
+      "detail": "[1.25, -0.224, -0.4]"
+    },
+    {
+      "name": "pivot RibBolt6_0",
+      "ok": true,
+      "detail": "[1.25, -0.227, -0.15]"
+    },
+    {
+      "name": "pivot RibBolt6_1",
+      "ok": true,
+      "detail": "[1.25, -0.227, -0.65]"
+    },
+    {
+      "name": "pivot Rib7",
+      "ok": true,
+      "detail": "[1.75, -0.224, -0.4]"
+    },
+    {
+      "name": "pivot RibBolt7_0",
+      "ok": true,
+      "detail": "[1.75, -0.227, -0.15]"
+    },
+    {
+      "name": "pivot RibBolt7_1",
+      "ok": true,
+      "detail": "[1.75, -0.227, -0.65]"
+    },
+    {
+      "name": "pivot Groove0",
+      "ok": true,
+      "detail": "[0.0, -0.218, -0.19]"
+    },
+    {
+      "name": "pivot Groove1",
+      "ok": true,
+      "detail": "[0.0, -0.218, -0.385]"
+    },
+    {
+      "name": "pivot Groove2",
+      "ok": true,
+      "detail": "[0.0, -0.218, -0.58]"
+    },
+    {
+      "name": "pivot BackRail",
+      "ok": true,
+      "detail": "[0.0, -0.02, -0.65]"
+    },
+    {
+      "name": "pivot EndCapL",
+      "ok": true,
+      "detail": "[-1.97, -0.11, -0.4]"
+    },
+    {
+      "name": "pivot EndBoltL_0",
+      "ok": true,
+      "detail": "[-1.995, -0.11, -0.2]"
+    },
+    {
+      "name": "pivot EndBoltL_1",
+      "ok": true,
+      "detail": "[-1.995, -0.11, -0.6]"
+    },
+    {
+      "name": "pivot EndCapR",
+      "ok": true,
+      "detail": "[1.97, -0.11, -0.4]"
+    },
+    {
+      "name": "pivot EndBoltR_0",
+      "ok": true,
+      "detail": "[1.995, -0.11, -0.2]"
+    },
+    {
+      "name": "pivot EndBoltR_1",
+      "ok": true,
+      "detail": "[1.995, -0.11, -0.6]"
+    },
+    {
+      "name": "dims within +-5% of (4.0, 0.22, 0.8)",
+      "ok": true,
+      "detail": "[4.0, 0.231, 0.8]"
+    },
+    {
+      "name": "fascia anchor max_z 0, max_y 0",
+      "ok": true,
+      "detail": "(0.0, 0.0)"
+    },
+    {
+      "name": "Panel0 tris 432",
+      "ok": true,
+      "detail": "432"
+    },
+    {
+      "name": "Panel0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Panel0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "Panel0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Panel1 tris 432",
+      "ok": true,
+      "detail": "432"
+    },
+    {
+      "name": "Panel1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Panel1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "Panel1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Panel2 tris 432",
+      "ok": true,
+      "detail": "432"
+    },
+    {
+      "name": "Panel2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Panel2 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "Panel2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Panel3 tris 432",
+      "ok": true,
+      "detail": "432"
+    },
+    {
+      "name": "Panel3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Panel3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Panel3 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "Panel3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip0_0 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "JointStrip0_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip0_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip0_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip0_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip0_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip0_0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "JointStrip0_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip0_1 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "JointStrip0_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip0_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip0_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip0_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip0_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip0_1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "JointStrip0_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip1_0 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "JointStrip1_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip1_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip1_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip1_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip1_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip1_0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "JointStrip1_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip1_1 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "JointStrip1_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip1_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip1_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip1_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip1_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip1_1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "JointStrip1_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip2_0 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "JointStrip2_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip2_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip2_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip2_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip2_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip2_0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "JointStrip2_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip2_1 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "JointStrip2_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip2_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip2_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip2_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip2_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip2_1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "JointStrip2_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip3_0 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "JointStrip3_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip3_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip3_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip3_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip3_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip3_0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "JointStrip3_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip3_1 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "JointStrip3_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip3_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip3_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip3_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "JointStrip3_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "JointStrip3_1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "JointStrip3_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Nosing tris 60",
+      "ok": true,
+      "detail": "60"
+    },
+    {
+      "name": "Nosing zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Nosing non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Nosing loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Nosing duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Nosing has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Nosing materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "Nosing single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "TopCap tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "TopCap zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "TopCap non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "TopCap loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "TopCap duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "TopCap has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "TopCap materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "TopCap single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "DripEdge tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "DripEdge zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "DripEdge non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "DripEdge loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "DripEdge duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "DripEdge has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "DripEdge materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "DripEdge single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RubStrip tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "RubStrip zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RubStrip non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RubStrip loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RubStrip duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RubStrip has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RubStrip materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RubStrip single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib0 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Rib0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "Rib0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt0_0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt0_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt0_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt0_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt0_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt0_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt0_0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt0_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt0_1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt0_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt0_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt0_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt0_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt0_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt0_1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt0_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib1 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Rib1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "Rib1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt1_0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt1_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt1_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt1_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt1_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt1_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt1_0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt1_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt1_1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt1_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt1_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt1_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt1_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt1_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt1_1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt1_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib2 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Rib2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib2 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "Rib2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt2_0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt2_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt2_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt2_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt2_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt2_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt2_0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt2_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt2_1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt2_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt2_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt2_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt2_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt2_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt2_1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt2_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib3 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Rib3 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib3 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib3 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib3 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib3 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib3 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "Rib3 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt3_0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt3_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt3_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt3_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt3_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt3_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt3_0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt3_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt3_1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt3_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt3_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt3_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt3_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt3_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt3_1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt3_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib4 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Rib4 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib4 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib4 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib4 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib4 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib4 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "Rib4 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt4_0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt4_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt4_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt4_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt4_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt4_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt4_0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt4_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt4_1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt4_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt4_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt4_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt4_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt4_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt4_1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt4_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib5 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Rib5 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib5 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib5 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib5 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib5 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib5 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "Rib5 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt5_0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt5_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt5_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt5_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt5_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt5_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt5_0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt5_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt5_1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt5_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt5_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt5_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt5_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt5_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt5_1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt5_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib6 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Rib6 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib6 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib6 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib6 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib6 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib6 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "Rib6 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt6_0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt6_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt6_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt6_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt6_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt6_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt6_0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt6_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt6_1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt6_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt6_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt6_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt6_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt6_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt6_1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt6_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib7 tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "Rib7 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib7 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib7 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib7 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Rib7 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Rib7 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "Rib7 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt7_0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt7_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt7_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt7_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt7_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt7_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt7_0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt7_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt7_1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "RibBolt7_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt7_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt7_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt7_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "RibBolt7_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "RibBolt7_1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "RibBolt7_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Groove0 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "Groove0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Groove0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Groove0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Groove0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Groove0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Groove0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "Groove0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Groove1 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "Groove1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Groove1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Groove1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Groove1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Groove1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Groove1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "Groove1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Groove2 tris 44",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "Groove2 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Groove2 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Groove2 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Groove2 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Groove2 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Groove2 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "Groove2 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "BackRail tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "BackRail zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "BackRail non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "BackRail loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "BackRail duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "BackRail has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "BackRail materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "BackRail single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndCapL tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "EndCapL zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndCapL non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndCapL loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndCapL duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndCapL has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndCapL materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "EndCapL single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndBoltL_0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "EndBoltL_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltL_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltL_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltL_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltL_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndBoltL_0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "EndBoltL_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndBoltL_1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "EndBoltL_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltL_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltL_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltL_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltL_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndBoltL_1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "EndBoltL_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndCapR tris 108",
+      "ok": true,
+      "detail": "108"
+    },
+    {
+      "name": "EndCapR zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndCapR non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndCapR loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndCapR duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndCapR has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndCapR materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Fascia']"
+    },
+    {
+      "name": "EndCapR single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndBoltR_0 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "EndBoltR_0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltR_0 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltR_0 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltR_0 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltR_0 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndBoltR_0 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "EndBoltR_0 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndBoltR_1 tris 20",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "EndBoltR_1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltR_1 non-manifold edges",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltR_1 loose verts",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltR_1 duplicate faces",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "EndBoltR_1 has UV0",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "EndBoltR_1 materials subset of ['Dark', 'Fascia']",
+      "ok": true,
+      "detail": "['Dark']"
+    },
+    {
+      "name": "EndBoltR_1 single island",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "total tris 4184 <= 6000",
+      "ok": true,
+      "detail": "4184"
+    },
+    {
+      "name": "part Panel0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Panel1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Panel2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Panel3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointStrip0_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointStrip0_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointStrip1_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointStrip1_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointStrip2_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointStrip2_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointStrip3_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part JointStrip3_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Nosing attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part TopCap attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part DripEdge attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RubStrip attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Rib0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt0_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt0_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Rib1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt1_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt1_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Rib2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt2_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt2_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Rib3 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt3_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt3_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Rib4 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt4_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt4_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Rib5 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt5_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt5_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Rib6 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt6_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt6_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Rib7 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt7_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part RibBolt7_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Groove0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Groove1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part Groove2 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part BackRail attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part EndCapL attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part EndBoltL_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part EndBoltL_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part EndCapR attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part EndBoltR_0 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "part EndBoltR_1 attached (touches another part / ground)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "textures present",
+      "ok": true,
+      "detail": "['accent_albedo.png', 'accent_metal.png', 'accent_normal.png', 'accent_rough.png', 'dark_albedo.png', 'dark_metal.png', 'dark_normal.png', 'dark_rough.png', 'fascia_albedo.png', 'fascia_metal.png', 'fascia_normal.png', 'fascia_rough.png']"
+    },
+    {
+      "name": "repeat3 joint gaps 0.00, total_x 12.00",
+      "ok": true,
+      "detail": "[0.0, 0.0, 12.0]"
+    },
+    {
+      "name": "source .blend has collection MOD_Fascia_A",
+      "ok": true,
+      "detail": "['MOD_Fascia_A']"
+    },
+    {
+      "name": "source root MOD_Fascia_A loc/rot/scale identity",
+      "ok": true,
+      "detail": "((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), (1.0, 1.0, 1.0))"
+    },
+    {
+      "name": "source Panel0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Panel0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Panel1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Panel1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Panel2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Panel2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Panel3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Panel3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointStrip0_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointStrip0_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointStrip0_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointStrip0_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointStrip1_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointStrip1_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointStrip1_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointStrip1_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointStrip2_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointStrip2_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointStrip2_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointStrip2_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointStrip3_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointStrip3_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source JointStrip3_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source JointStrip3_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Nosing modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Nosing UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source TopCap modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source TopCap UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source DripEdge modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source DripEdge UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RubStrip modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RubStrip UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Rib0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Rib0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt0_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt0_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt0_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt0_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Rib1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Rib1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt1_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt1_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt1_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt1_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Rib2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Rib2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt2_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt2_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt2_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt2_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Rib3 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Rib3 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt3_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt3_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt3_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt3_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Rib4 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Rib4 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt4_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt4_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt4_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt4_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Rib5 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Rib5 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt5_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt5_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt5_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt5_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Rib6 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Rib6 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt6_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt6_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt6_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt6_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Rib7 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Rib7 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt7_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt7_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source RibBolt7_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source RibBolt7_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Groove0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Groove0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Groove1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Groove1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source Groove2 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source Groove2 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source BackRail modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source BackRail UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source EndCapL modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source EndCapL UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source EndBoltL_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source EndBoltL_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source EndBoltL_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source EndBoltL_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source EndCapR modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source EndCapR UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source EndBoltR_0 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source EndBoltR_0 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source EndBoltR_1 modifiers all applied",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "source EndBoltR_1 UV0",
+      "ok": true,
+      "detail": "['UVMap']"
+    },
+    {
+      "name": "source .blend texture references all exist",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

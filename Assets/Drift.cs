@@ -42,7 +42,7 @@ public partial class Drift : MonoBehaviour {
         Cursor.lockState=CursorLockMode.None;
     }
     Pilot AddPilot(int id,int team) {
-        var p=new Pilot(id,team,court.root.transform,ColorOf(team),cfg,link?.seats[id]?.look??(id==0?prefs.look:id*3));
+        var p=new Pilot(id,team,court.root.transform,ColorOf(team),cfg,link?.seats[id]?.look??(id==0?prefs.look:BotLook(id)));
         crew.Add(p);return p;
     }
     void Update() {
@@ -74,6 +74,7 @@ public partial class Drift : MonoBehaviour {
         }
         bool active=Playing && !debugPanel;
         Cursor.lockState=active?CursorLockMode.Locked:CursorLockMode.None;
+        Motion();
         ui.Begin();
         if(page==Page.Play && overlay==Page.None) {
             if(AtSea) VoyageHud();else DrawHUD();

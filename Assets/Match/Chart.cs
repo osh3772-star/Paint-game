@@ -31,8 +31,10 @@ public partial class Drift {
             }
             chart.SetPixels32(mapPixels);chart.Apply(false,false);
         }
-        ui.Box(333,28,614,658,Glass);
+        bool framed=MapFrame();
+        if(!framed) ui.Box(333,28,614,658,Glass);
         ui.Picture(454,75,372,558,chart);
+        if(framed) Backing(640,33,40,L("경로 선택","Travel map"),23);
         ui.Label(343,30,594,45,L("경로 선택","Travel map"),23,Lime);
         if(activeRule==Rule.Zone) {
             for(int side=-1;side<=1;side+=2) {
@@ -50,6 +52,7 @@ public partial class Drift {
         }
         var point=destination==0?Pad(me):FindPilot(destination-1)?.Pos??Pad(me);
         ui.Label(612+point.x*10.33f,324-point.z*10.33f,56,60,"◎",41,Lime);
+        if(framed) Backing(640,636,38,L("← →  목적지     점프  출발     지도 닫기  취소","← → Destination    Jump to launch    Release to cancel"),17);
         ui.Label(337,634,606,43,L("← →  목적지     점프  출발     지도 닫기  취소","← → Destination    Jump to launch    Release to cancel"),17,Paper);
     }
     int[] choices=new int[6];
@@ -91,7 +94,8 @@ public partial class Drift {
     }
     Material allyEcho;
     void Ally(Pilot ally) {
-        if(ally.art==null || !Physics.Linecast(cam.transform.position,ally.Eye,1)) return;
+        if(ally.art==null)return;
+        if(!Physics.Linecast(cam.transform.position,ally.Eye,1)) {ally.art.SetEcho(null);return;}
         if(!allyEcho) allyEcho=new Material(Resources.Load<Shader>("Echo"));
         Color c=ColorOf(ally.team);c.a=.52f;allyEcho.SetColor("_Tint",c);
         var pars=new RenderParams(allyEcho){camera=cam,receiveShadows=false,shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off};
@@ -99,6 +103,7 @@ public partial class Drift {
     }
     void TeamOverlay() {
         foreach(var q in crew) {
+            if(q.left || !q.Alive || q==me || q.team!=me.team || q.Hidden)q.art?.SetEcho(null);
             if(q.left || !q.Alive) continue;
             if(q.flight>0) Tag(q.to,"◎",ColorOf(q.team),42);
             if(q.team!=me.team) continue;

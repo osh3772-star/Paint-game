@@ -4,7 +4,7 @@ using UnityEditor.Build;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Render the same original Pico model as the Windows application icon.
+// Render the imported companion in the Windows application icon.
 public static class Badge {
     [MenuItem("Drift/Render icon")]
     public static void Make() {
@@ -14,8 +14,9 @@ public static class Badge {
         var stage=new GameObject("Badge stage");
         UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(stage,scene);
         var parent=stage.transform;
-        var pilot=Pico.Model("CHR_Pico_A",parent,new Color32(255,92,24,255));
-        foreach(Transform child in pilot) child.gameObject.SetActive(child.name=="Bell" || child.name=="Crest0");
+        var pilot=CastRig.Load("Smallfry",parent,Color.clear);
+        pilot.localScale=Vector3.one*1.48f;
+        pilot.localPosition=Vector3.up*1.07f;
         pilot.rotation=Quaternion.Euler(0,162,0);
         var lens=new GameObject("Lens").AddComponent<Camera>();
         lens.transform.SetParent(parent,false);

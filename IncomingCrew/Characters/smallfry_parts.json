@@ -1,0 +1,59 @@
+{
+  "character": "smallfry",
+  "parts": {
+    "Tail": {
+      "verts": 6463,
+      "faces": 15765,
+      "nonmanifold": 1948,
+      "zeroarea": 0
+    },
+    "Fin_R": {
+      "verts": 3088,
+      "faces": 6665,
+      "nonmanifold": 1331,
+      "zeroarea": 0
+    },
+    "Fin_L": {
+      "verts": 3430,
+      "faces": 7606,
+      "nonmanifold": 1377,
+      "zeroarea": 0
+    },
+    "Crest": {
+      "verts": 456,
+      "faces": 866,
+      "nonmanifold": 162,
+      "zeroarea": 0
+    },
+    "Head": {
+      "verts": 7097,
+      "faces": 15876,
+      "nonmanifold": 2503,
+      "zeroarea": 0
+    },
+    "Body": {
+      "verts": 11054,
+      "faces": 17583,
+      "nonmanifold": 5084,
+      "zeroarea": 0
+    }
+  },
+  "accessory": null,
+  "height_target": 0.5,
+  "body_bbox": {
+    "min": [
+      -0.3119,
+      -0.3218,
+      0.0
+    ],
+    "max": [
+      0.3119,
+      0.3218,
+      0.5
+    ],
+    "height": 0.5,
+    "feet_z": 0.0
+  },
+  "body_faces": 64361,
+  "body_verts": 31588
+}

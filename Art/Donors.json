@@ -1,0 +1,30 @@
+{
+  "Inkling": {
+    "sha256": "d555e378f1f766ebe190ff48a04d2da7c40f23a80f0323c799c1ea7d87f452d0",
+    "sourceVertices": 806885,
+    "keptVertices": 3867,
+    "faces": 8123,
+    "bones": 15
+  },
+  "InklingVariant": {
+    "sha256": "11a1a4e3ea40f16f505eb0609ec604ddadd79bdae8a5db2229065001bc5c83c9",
+    "sourceVertices": 787017,
+    "keptVertices": 7037,
+    "faces": 15128,
+    "bones": 15
+  },
+  "Octoling": {
+    "sha256": "b03cc9d7c31cbe40f1d3a1aca26cf106d152d175fc2c18a67bc0b6418e96ce3f",
+    "sourceVertices": 808677,
+    "keptVertices": 7887,
+    "faces": 16841,
+    "bones": 15
+  },
+  "Smallfry": {
+    "sha256": "01d81417568eac85a358e1edb7ec61cbfe37a903086750bbcc7927005f6995e4",
+    "sourceVertices": 813022,
+    "keptVertices": 3721,
+    "faces": 9428,
+    "bones": 5
+  }
+}

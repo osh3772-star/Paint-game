@@ -1,0 +1,587 @@
+{
+ "about": "게임이 그리는 UI 그림 목록. key는 코드가 부르는 이름, file은 Assets/Art/UI 기준 경로. border는 9-slice 경계 [왼쪽, 아래, 오른쪽, 위] 픽셀, outset은 글로우·여백처럼 그리는 칸 밖으로 넘치는 부분, scale은 늘이는 테두리의 원본 픽셀/화면 단위(0이면 높이에 맞춤), team이면 라임·핑크가 팀 색으로 바뀜. 고치면 Unity 메뉴 Drift/UI/Build skin이 자동으로 다시 만든다.",
+ "entries": [
+  {
+   "key": "button",
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_09.png",
+   "note": "메뉴 행·버튼 기본 (어두운 알약)",
+   "border": [
+    68,
+    0,
+    69,
+    0
+   ],
+   "outset": [
+    6,
+    6,
+    6,
+    6
+   ]
+  },
+  {
+   "key": "button_focus",
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_10.png",
+   "note": "메뉴 행·버튼 선택됨 (라임 글로우 알약)",
+   "border": [
+    86,
+    0,
+    85,
+    0
+   ],
+   "outset": [
+    24,
+    24,
+    20,
+    24
+   ]
+  },
+  {
+   "key": "panel",
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_06.png",
+   "note": "메뉴 패널, 대화상자, 정보 상자",
+   "border": [
+    145,
+    135,
+    170,
+    134
+   ],
+   "outset": [
+    6,
+    6,
+    6,
+    5
+   ],
+   "scale": 2.2
+  },
+  {
+   "key": "panel_soft",
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_08.png",
+   "note": "경기 중 알림·작은 상자",
+   "border": [
+    205,
+    150,
+    220,
+    150
+   ],
+   "outset": [
+    6,
+    7,
+    4,
+    6
+   ],
+   "scale": 3.0
+  },
+  {
+   "key": "tape_lime",
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_04.png",
+   "note": "제목 테이프 (라임 강조색 화면). 02_01은 끝의 잉크 얼룩이 긴 제목과 겹쳐 02_04를 쓴다",
+   "outset": [
+    6,
+    6,
+    4,
+    3
+   ]
+  },
+  {
+   "key": "tape_pink",
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_02.png",
+   "note": "제목 테이프 (제작 정보 등 보라 강조 화면)",
+   "outset": [
+    7,
+    6,
+    5,
+    4
+   ]
+  },
+  {
+   "key": "tape_cyan",
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_03.png",
+   "note": "제목 테이프 (탐사편 화면)",
+   "outset": [
+    6,
+    7,
+    4,
+    4
+   ]
+  },
+  {
+   "key": "tape_dark",
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_05.png",
+   "note": "제목 테이프 (호박색 강조 화면, 글자는 강조색)",
+   "outset": [
+    6,
+    7,
+    3,
+    6
+   ]
+  },
+  {
+   "key": "toggle_on",
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_01.png",
+   "note": "설정 켜짐",
+   "outset": [
+    6,
+    6,
+    4,
+    5
+   ]
+  },
+  {
+   "key": "toggle_off",
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_02.png",
+   "note": "설정 꺼짐",
+   "outset": [
+    6,
+    6,
+    5,
+    5
+   ]
+  },
+  {
+   "key": "stepper",
+   "file": "Derived/stepper_blank.png",
+   "note": "‹ 값 › 선택 칸 (04_16에서 OPTION 글자 지움)",
+   "border": [
+    142,
+    0,
+    166,
+    0
+   ],
+   "outset": [
+    6,
+    6,
+    6,
+    3
+   ]
+  },
+  {
+   "key": "prompt_a",
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_18.png",
+   "note": "패드 A 버튼 안내"
+  },
+  {
+   "key": "prompt_b",
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_19.png",
+   "note": "패드 B 버튼 안내"
+  },
+  {
+   "key": "prompt_dpad",
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_26.png",
+   "note": "패드 십자키 안내"
+  },
+  {
+   "key": "bar_track",
+   "file": "Derived/bar_track.png",
+   "note": "얇은 게이지 빈 트랙 (02_19에서 채움 제거)",
+   "border": [
+    48,
+    0,
+    48,
+    0
+   ],
+   "outset": [
+    6,
+    6,
+    6,
+    4
+   ]
+  },
+  {
+   "key": "bar_fill",
+   "file": "Derived/bar_fill.png",
+   "note": "얇은 게이지 채움, 잉크 탱크는 팀 색으로 바뀜",
+   "border": [
+    14,
+    0,
+    16,
+    0
+   ],
+   "outset": [
+    9,
+    3,
+    11,
+    4
+   ],
+   "team": true
+  },
+  {
+   "key": "team_bar",
+   "file": "Derived/hud_team_bar_empty.png",
+   "note": "경기 상단 시계와 양 팀 칠 비율 바 (01_01에서 채움 제거, 라임·핑크는 팀 색)",
+   "team": true
+  },
+  {
+   "key": "squid",
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_06.png",
+   "note": "경기 상단 플레이어 아이콘, 팀 색으로 바뀜",
+   "team": true
+  },
+  {
+   "key": "squid_out",
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_07.png",
+   "note": "경기 상단 쓰러진 플레이어 아이콘, 팀 색으로 바뀜",
+   "team": true
+  },
+  {
+   "key": "special_base",
+   "file": "Derived/special_gauge_base.png",
+   "note": "스페셜 게이지 바탕 (01_02, 링 중심에 맞춤)"
+  },
+  {
+   "key": "special_fill",
+   "file": "Derived/special_gauge_fill.png",
+   "note": "스페셜 게이지 채움, 내 팀 색으로 바뀜 (01_03 12칸 모두 켬)",
+   "team": true
+  },
+  {
+   "key": "special_ready",
+   "file": "Derived/special_gauge_ready.png",
+   "note": "스페셜 준비 완료 (01_04, 같은 크기로 맞춤)"
+  },
+  {
+   "key": "minimap_frame",
+   "file": "Derived/minimap_frame.png",
+   "note": "경기 중 지도 테두리 (01_14에서 변 중앙 눈금 지움, 라임·핑크는 팀 색)",
+   "border": [
+    310,
+    300,
+    440,
+    300
+   ],
+   "outset": [
+    6,
+    6,
+    7,
+    4
+   ],
+   "scale": 1.4,
+   "team": true
+  },
+  {
+   "key": "ribbon_win",
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_01.png",
+   "note": "승리, TIME UP, 탐사 귀환 리본 (사각형은 글자 칸)",
+   "outset": [
+    279,
+    93,
+    271,
+    89
+   ]
+  },
+  {
+   "key": "ribbon_lose",
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_02.png",
+   "note": "패배, 신호 끊김 리본 (사각형은 글자 칸)",
+   "outset": [
+    279,
+    92,
+    271,
+    88
+   ]
+  },
+  {
+   "key": "rank_s",
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_03.png",
+   "note": "탐사 결과 S 등급"
+  },
+  {
+   "key": "rank_a",
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_04.png",
+   "note": "탐사 결과 A 등급"
+  },
+  {
+   "key": "rank_b",
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_05.png",
+   "note": "탐사 결과 B 등급"
+  },
+  {
+   "key": "crown",
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_04.png",
+   "note": "결과 화면 MVP"
+  },
+  {
+   "key": "blueprint",
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_01.png",
+   "note": "탐사 항해 지도 판",
+   "border": [
+    450,
+    243,
+    450,
+    248
+   ],
+   "outset": [
+    6,
+    7,
+    6,
+    4
+   ],
+   "scale": 1.45
+  },
+  {
+   "key": "hazard_panel",
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_04.png",
+   "note": "탐사 중 임무·기록 상자",
+   "border": [
+    290,
+    100,
+    288,
+    97
+   ],
+   "outset": [
+    6,
+    6,
+    7,
+    4
+   ],
+   "scale": 2.2
+  },
+  {
+   "key": "rivet_panel",
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_05.png",
+   "note": "탐사 메뉴 정보 상자",
+   "border": [
+    96,
+    96,
+    93,
+    93
+   ],
+   "outset": [
+    6,
+    6,
+    4,
+    3
+   ],
+   "scale": 2.4
+  },
+  {
+   "key": "rivet_glow",
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_06.png",
+   "note": "피코의 작업대 장착 중인 장비",
+   "border": [
+    130,
+    134,
+    128,
+    135
+   ],
+   "outset": [
+    8,
+    7,
+    4,
+    5
+   ],
+   "scale": 2.4
+  },
+  {
+   "key": "warning_panel",
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_05.png",
+   "note": "수호자 체력 상자",
+   "border": [
+    108,
+    106,
+    106,
+    106
+   ],
+   "outset": [
+    6,
+    6,
+    4,
+    6
+   ],
+   "scale": 3.4
+  },
+  {
+   "key": "ring",
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_07.png",
+   "note": "남은 구조 횟수"
+  },
+  {
+   "key": "ring_down",
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_10.png",
+   "note": "쓴 구조 횟수"
+  },
+  {
+   "key": "nameplate",
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_04.png",
+   "note": "피코의 통신 이름표 (사각형은 글자 칸)",
+   "outset": [
+    60,
+    35,
+    60,
+    33
+   ]
+  },
+  {
+   "key": "spinner",
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_19.png",
+   "note": "불러오기 화면 회전 링"
+  },
+  {
+   "key": "compass",
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_01.png",
+   "note": "항해 지도 나침반"
+  },
+  {
+   "key": "pin_anchor",
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_06.png",
+   "note": "항해 지도에서 고른 섬"
+  },
+  {
+   "key": "mystery",
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_14.png",
+   "note": "항해 지도의 잠긴 섬"
+  },
+  {
+   "key": "slider_track",
+   "file": "Derived/slider_track.png",
+   "note": "볼륨·감도 슬라이더 트랙 (04_05에서 손잡이 지움). outset은 채움 구간 x 18-528",
+   "outset": [
+    18,
+    0,
+    16,
+    0
+   ]
+  },
+  {
+   "key": "slider_fill",
+   "file": "Derived/slider_fill.png",
+   "note": "슬라이더 라임 채움 (04_07, 트랙과 같은 캔버스)",
+   "outset": [
+    18,
+    0,
+    16,
+    0
+   ]
+  },
+  {
+   "key": "slider_knob",
+   "file": "Derived/slider_knob.png",
+   "note": "슬라이더 잉크방울 손잡이 (04_05에서 떼어 냄)",
+   "outset": [
+    16,
+    8,
+    4,
+    7
+   ]
+  },
+  {
+   "key": "radio_on",
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_12.png",
+   "note": "장비 목록에서 고른 장비"
+  },
+  {
+   "key": "radio_off",
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_11.png",
+   "note": "장비 목록의 다른 장비"
+  },
+  {
+   "key": "prompt_x",
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_20.png",
+   "note": "패드 X 버튼 안내 (키보드 화면 지우기)"
+  },
+  {
+   "key": "prompt_l",
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_22.png",
+   "note": "패드 L 버튼 안내 (키보드 화면 대소문자, 탐사 지도)"
+  },
+  {
+   "key": "prompt_plus",
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_27.png",
+   "note": "패드 START(+) 안내 (키보드 화면 완료)"
+  },
+  {
+   "key": "field",
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_14.png",
+   "note": "글자 입력 칸",
+   "border": [
+    46,
+    0,
+    45,
+    0
+   ],
+   "outset": [
+    6,
+    7,
+    5,
+    4
+   ]
+  },
+  {
+   "key": "button_off",
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_11.png",
+   "note": "누를 수 없는 버튼 (부품 부족, 잠긴 섬)",
+   "border": [
+    62,
+    0,
+    60,
+    0
+   ],
+   "outset": [
+    6,
+    6,
+    4,
+    4
+   ]
+  },
+  {
+   "key": "swatch",
+   "file": "Derived/swatch_white.png",
+   "note": "팀 색 견본, 실제 색은 코드가 곱한다 (13_03을 흰색으로)"
+  },
+  {
+   "key": "star",
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_11.png",
+   "note": "항로 조각 (얻지 못한 것은 어둡게)"
+  },
+  {
+   "key": "chest",
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_07.png",
+   "note": "금고 (못 찾았으면 어둡게)"
+  },
+  {
+   "key": "danger",
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_05.png",
+   "note": "공격 직전 경비 기계 경고"
+  },
+  {
+   "key": "buoy_base",
+   "file": "Derived/buoy_base.png",
+   "note": "피코 구조 대기 바탕 (10_04)"
+  },
+  {
+   "key": "buoy_fill",
+   "file": "Derived/buoy_fill.png",
+   "note": "피코 구조 진행 (10_02, 바탕과 같은 캔버스)"
+  },
+  {
+   "key": "count_ring",
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_05.png",
+   "note": "경기 시작 카운트다운 숫자 테두리",
+   "outset": [
+    6,
+    10,
+    7,
+    7
+   ]
+  },
+  {
+   "key": "ink_wave",
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_20.png",
+   "note": "불러오기 화면 아래 잉크 물결"
+  },
+  {
+   "key": "slash_win",
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_17.png",
+   "note": "결과 점수 뒤 라임 붓자국 (승리·무승부)"
+  },
+  {
+   "key": "slash_lose",
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_18.png",
+   "note": "결과 점수 뒤 핑크 붓자국 (패배)"
+  },
+  {
+   "key": "medal",
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_01.png",
+   "note": "기록 화면 대전 제목 옆 메달"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "OBJ_Relay_A",
+  "meshes": {
+    "Body": {
+      "tris": 20668,
+      "zero_area_tris": 0,
+      "signed_volume": 1.300694,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "uv_layers": 1,
+      "materials": [
+        "Rubber",
+        "DarkSteel",
+        "ShellTeal",
+        "Cream",
+        "Signal",
+        "Gold",
+        "Team"
+      ],
+      "world_zmin": -0.0
+    },
+    "Rotor": {
+      "tris": 1424,
+      "zero_area_tris": 0,
+      "signed_volume": 0.014169,
+      "location": [
+        0.0,
+        2.28,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "uv_layers": 1,
+      "materials": [
+        "DarkSteel",
+        "ShellTeal",
+        "Signal",
+        "Gold"
+      ],
+      "world_zmin": 2.203
+    }
+  },
+  "empties": {
+    "Signal": [
+      0.0,
+      2.2,
+      0.0
+    ],
+    "OBJ_Relay_A": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "issues": [],
+  "dims_meas": [
+    1.3,
+    1.31,
+    2.42
+  ],
+  "dims_min": [
+    -0.65,
+    -0.65,
+    -0.0
+  ],
+  "dims_max": [
+    0.65,
+    0.66,
+    2.42
+  ],
+  "total_tris": 22092,
+  "ground_min_z": -0.0,
+  "textures_in_export": [
+    "Cream_BaseColor.png",
+    "Cream_Metallic.png",
+    "Cream_Roughness.png",
+    "DarkSteel_BaseColor.png",
+    "DarkSteel_Metallic.png",
+    "DarkSteel_Roughness.png",
+    "Gold_BaseColor.png",
+    "Gold_Metallic.png",
+    "Gold_Roughness.png",
+    "Rubber_BaseColor.png",
+    "Rubber_Metallic.png",
+    "Rubber_Roughness.png",
+    "ShellTeal_BaseColor.png",
+    "ShellTeal_Metallic.png",
+    "ShellTeal_Roughness.png",
+    "Signal_BaseColor.png",
+    "Signal_Metallic.png",
+    "Signal_Roughness.png",
+    "Team_BaseColor.png",
+    "Team_Metallic.png",
+    "Team_Roughness.png"
+  ]
+}

@@ -143,13 +143,13 @@ public partial class Drift {
             }
             foreach(var q in crew) if(Enemy(b.owner,q) && (q.Eye-pos).sqrMagnitude<b.radius*b.radius && !Physics.Linecast(pos,q.Eye,1))
                 Hurt(q,b.owner,b.power);
-            audioBank.Play(Cue.Plop,pos,1);
+            audioBank.Play(Cue.Blast,pos,1);
         }
         foreach(var p in crew) {
             float last=p.meter;
             p.meter=Mathf.Clamp01(p.meter+(p.points-p.previousPoints)/cfg.burstCells);
             p.previousPoints=p.points;
-            if(p==me && last<1 && p.meter==1) audioBank.Play(Cue.Alert);
+            if(p==me && last<1 && p.meter==1) audioBank.Play(Cue.Ready);
         }
     }
     readonly List<Marker>[] markers={new(),new(),new(),new()};
@@ -181,6 +181,6 @@ public partial class Drift {
         Marker marker=null;
         for(int i=0;i<group.Count;i++) if(!group[i].gameObject.activeSelf) {marker=group[i];break;}
         if(!marker && group.Count<48) marker=NewMarker(key);
-        marker?.Begin(high?point+Vector3.up*10:p.Eye,point,delay,high,radius);
+        marker?.Begin(high?point+Vector3.up*10:p.Eye,point,delay,high,radius,p.kit,p.subLook);
     }
 }

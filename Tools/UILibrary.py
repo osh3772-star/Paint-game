@@ -1,0 +1,299 @@
+"""Copies the generated UI sprites into Assets/Art/UI and builds the derived variants the game needs.
+
+    python Tools/UILibrary.py ["<folder with Sliced_Sprites>"]
+
+Each sprite keeps its name. Transparent margin is trimmed on the right and top until both sides are
+multiples of 4 so Unity can block-compress it; left and bottom edges do not move, so nine-slice
+borders measured from those sides stay valid. Assets/Art/UI/library.json records what was trimmed.
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "aI 이미지 생성" / "Sliced_Sprites"
+DEST = ROOT / "Assets" / "Art" / "UI"
+DERIVED = DEST / "Derived"
+
+
+def trim4(img: Image.Image):
+    """Remove up to 3 transparent columns on the right and rows on top."""
+    w, h = img.size
+    cut_r, cut_t = w % 4, h % 4
+    alpha = np.asarray(img.getchannel("A"))
+    if cut_r and alpha[:, w - cut_r:].max() > 0:
+        raise ValueError("right margin is not transparent")
+    if cut_t and alpha[:cut_t, :].max() > 0:
+        raise ValueError("top margin is not transparent")
+    return img.crop((0, cut_t, w - cut_r, h)), cut_r, cut_t
+
+
+def save(img: Image.Image, path: Path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path, optimize=True)
+
+
+def copy_library():
+    if not SOURCE.is_dir():
+        sys.exit(f"Sliced sprites not found: {SOURCE}")
+    records = []
+    for sheet in sorted(p for p in SOURCE.iterdir() if p.is_dir()):
+        for src in sorted(sheet.glob("*.png")):
+            img = Image.open(src).convert("RGBA")
+            ow, oh = img.size
+            img, cut_r, cut_t = trim4(img)
+            save(img, DEST / sheet.name / src.name)
+            records.append({"file": f"{sheet.name}/{src.name}", "source": [ow, oh], "size": list(img.size),
+                            "trim_right": cut_r, "trim_top": cut_t})
+    return records
+
+
+def load(rel: str) -> Image.Image:
+    return Image.open(DEST / rel).convert("RGBA")
+
+
+def derive():
+    """Variants the game needs that the sheets do not contain as-is. Filled in by build_derived()."""
+    made = []
+    for name, img in build_derived():
+        img, _, _ = trim4(pad4(img))
+        save(img, DERIVED / name)
+        made.append({"file": f"Derived/{name}", "size": list(img.size)})
+    return made
+
+
+def pad4(img: Image.Image) -> Image.Image:
+    """Grow the canvas to a multiple of 4 plus margin on the right and top only."""
+    w, h = img.size
+    nw, nh = w + (-w) % 4, h + (-h) % 4
+    if (nw, nh) == (w, h):
+        return img
+    out = Image.new("RGBA", (nw, nh), (0, 0, 0, 0))
+    out.paste(img, (0, nh - h))
+    return out
+
+
+def hsv(a: np.ndarray):
+    rgb = a[..., :3].astype(float) / 255
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    d = mx - mn + 1e-6
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) / 6
+    return h, d / (mx + 1e-6), mx
+
+
+def empty_team_bar():
+    """01_01 with the baked lime and pink fills replaced by the empty track, so the game can draw live fills.
+    Fill interiors (sprite pixels): left x 145-688, right x 960-1501, rows 92-146."""
+    a = np.asarray(load("01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_01.png")).copy()
+    _, s, v = hsv(a)
+    for x0, x1, sample in ((112, 692, 200), (956, 1538, 1450)):
+        for y in range(88, 150):
+            row = a[y, x0:x1]
+            # Near-black outline pixels read as saturated; only bright colour is fill.
+            vivid = (s[y, x0:x1] > 0.25) & (v[y, x0:x1] > 0.3)
+            row[vivid] = a[y, sample]
+    return Image.fromarray(a)
+
+
+def center_on(img: Image.Image, cx: float, cy: float, half: int) -> Image.Image:
+    """Square canvas of side 2*half centered on (cx, cy)."""
+    out = Image.new("RGBA", (2 * half, 2 * half), (0, 0, 0, 0))
+    out.paste(img, (int(round(half - cx)), int(round(half - cy))), img)
+    return out
+
+
+def special_gauge():
+    """Base, fill and ready states of the special gauge on one shared canvas centered on the ring,
+    so radial fill sweeps around the real center and the three can be drawn in the same rect."""
+    empty = load("01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_02.png")
+    charging = np.asarray(load("01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_03.png")).astype(float)
+    full = load("01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_04.png")
+    h, s, v = hsv(charging)
+    pink = (np.minimum(abs(h - 0.92), 1 - abs(h - 0.92)) < 0.08) & (s > 0.3) & (charging[..., 3] > 40)
+    ys, xs = np.nonzero(pink)
+    cx, cy = xs.mean(), ys.mean()
+    radius = np.hypot(xs - cx, ys - cy).mean()
+    # The frame carries a faint pink fringe; keep only the segment annulus.
+    yy, xx = np.indices(pink.shape)
+    ring = np.hypot(xx - cx, yy - cy)
+    core = pink & (v > 0.75)
+    r_in, r_out = np.percentile(ring[core], [0.5, 99.5])
+    pink &= (ring >= r_in - 2) & (ring <= r_out + 2)
+    lit = pink & (v > 0.75)
+    dim = pink & ~lit
+    # Light the unlit segments in place: same shapes, lit color, their own shading scaled up.
+    segments = np.zeros_like(charging)
+    segments[lit] = charging[lit]
+    lit_rgb = np.median(charging[lit][:, :3], axis=0)
+    # Brightness relative to the unlit segments' own median, so relit ones match the lit ones.
+    shade = np.clip(v[dim] / max(np.median(v[dim]), 1e-3), 0.6, 1.25)
+    segments[dim, :3] = np.clip(lit_rgb[None, :] * shade[:, None], 0, 255)
+    segments[dim, 3] = charging[dim, 3]
+    half = int(np.ceil(max(cx, cy, empty.width - cx, empty.height - cy))) + 8
+    # Ready state: scale 01_04 so its lime ring matches the pink ring.
+    fa = np.asarray(full).astype(float)
+    fh, fs, fv = hsv(fa)
+    lime = (abs(fh - 0.21) < 0.07) & (fs > 0.4) & (fv > 0.6) & (fa[..., 3] > 200)
+    ly, lx = np.nonzero(lime)
+    fcx, fcy = lx.mean(), ly.mean()
+    # The glowing badge at the top right pulls the centroid; refit on the ring itself.
+    for _ in range(3):
+        dist = np.hypot(lx - fcx, ly - fcy)
+        keep = dist < np.percentile(dist, 80)
+        fcx, fcy = lx[keep].mean(), ly[keep].mean()
+    # Segments sit inside the glow ring; compare the inner band only.
+    dist = np.hypot(lx - fcx, ly - fcy)
+    inner = dist < np.percentile(dist, 60)
+    k = radius / dist[inner].mean()
+    big = full.resize((round(full.width * k), round(full.height * k)), Image.LANCZOS)
+    # The glow reaches past the empty gauge; grow the shared canvas so nothing is clipped.
+    half = max(half, int(np.ceil(max(fcx * k, fcy * k, big.width - fcx * k, big.height - fcy * k))) + 4)
+    base = center_on(empty, cx, cy, half)
+    fill = center_on(Image.fromarray(segments.astype(np.uint8)), cx, cy, half)
+    ready = center_on(big, fcx * k, fcy * k, half)
+    return base, fill, ready
+
+
+def blank_stepper():
+    """04_16 without the baked OPTION text; the game writes the value in the inner box."""
+    a = np.asarray(load("04_Options_Settings_Controls/04_Options_Settings_Controls_16.png")).copy()
+    for y in range(34, 112):
+        a[y, 140:500] = a[y, 150]
+    return Image.fromarray(a)
+
+
+def meter_fill():
+    """Lights of 02_16 alone, all 14 segments lit, to lay over the empty track 02_15.
+    Segments repeat every ~30.4 px from x 27 to 449; the art lit only the first 12."""
+    a = np.asarray(load("02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_16.png")).copy()
+    _, s, v = hsv(a)
+    lights = (s > 0.3) & (v > 0.35) & (a[..., 3] > 40)
+    lights[:20], lights[70:] = False, False
+    out = np.zeros_like(a)
+    out[lights] = a[lights]
+    last = out[:, 360:391].copy()
+    for shift in (30, 61):
+        region = out[:, 360 + shift:391 + shift]
+        take = last[..., 3] > region[..., 3]
+        region[take] = last[take]
+    return Image.fromarray(out)
+
+
+def progress_bar():
+    """02_19 split into an empty track and the lime fill alone, so thin meters can stretch.
+    The fill well of the track is x 26-450, y 24-64 of 476x92."""
+    a = np.asarray(load("02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_19.png")).copy()
+    _, s, _ = hsv(a)
+    track = a.copy()
+    fill = np.zeros_like(a)
+    for y in range(18, 70):
+        lime = s[y, 18:380] > 0.25
+        fill[y, 18:380][lime] = a[y, 18:380][lime]
+        track[y, 18:380][lime] = a[y, 420]
+        if 22 <= y <= 66:
+            track[y, 26:451] = a[y, 420]
+    return Image.fromarray(track), Image.fromarray(fill[18:70, 18:380])
+
+
+def minimap_frame():
+    """01_14 without the tick marks at the middle of each side, which would smear under nine-slice.
+    Each tick is covered by a plain stretch of the same edge, shifted by whole grid cells (56 x 62 px)
+    so the interior grid lines stay continuous; the sides borrow from one cell away, which is clean."""
+    a = np.asarray(load("01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_14.png")).copy()
+    a[16:124, 466:546] = a[16:124, 354:434]      # top
+    a[564:668, 466:546] = a[564:668, 354:434]    # bottom
+    a[306:374, 0:126] = a[368:436, 0:126]        # left
+    a[306:374, 840:960] = a[244:312, 840:960]    # right
+    return Image.fromarray(a)
+
+
+def slider():
+    """Ink-drop slider split into parts. Track: 04_05 without its knob (the knob's columns are covered
+    from two tick periods, 130 px, to the right). Fill: the lime band of 04_07 on the same 544x120
+    canvas, extended to the track end. Knob: the lime drop of 04_05 alone.
+    The track well runs x 18-528 of 544."""
+    empty = np.asarray(load("04_Options_Settings_Controls/04_Options_Settings_Controls_05.png")).copy()
+    full = np.asarray(load("04_Options_Settings_Controls/04_Options_Settings_Controls_07.png"))
+    # Keep only the drop and its outline: lime pixels grown by the outline width.
+    knob = empty[0:116, 80:172].copy()
+    _, ks, kv = hsv(knob)
+    drop = ndimage.binary_dilation((ks > 0.35) & (kv > 0.35), iterations=7)
+    knob[~drop] = 0
+    track = empty.copy()
+    track[:, 80:172] = empty[:, 210:302]
+    _, s, v = hsv(full)
+    band = (s > 0.35) & (v > 0.35) & (full[..., 3] > 40)
+    band[:36], band[82:] = False, False
+    band[:, 476:] = False
+    fill = np.zeros_like(empty)
+    w = min(fill.shape[1], full.shape[1])
+    fill[:, :w][band[:, :w]] = full[:, :w][band[:, :w]]
+    fill[:, 470:530] = fill[:, 400:460]
+    return Image.fromarray(track), Image.fromarray(fill), Image.fromarray(knob)
+
+
+def tint_base(rel: str) -> Image.Image:
+    """A coloured sprite turned white where it was saturated, so a multiply tint gives any colour
+    with the original shading. Outlines and dark shadow stay dark."""
+    a = np.asarray(load(rel)).astype(float)
+    _, s, v = hsv(a)
+    body = (s > 0.3) & (a[..., 3] > 0)
+    ref = np.median(v[body])
+    level = np.clip(v / ref, 0, 1.15)
+    out = a.copy()
+    for c in range(3):
+        out[..., c] = np.where(body, np.clip(level * 255, 0, 255), a[..., c])
+    return Image.fromarray(out.astype(np.uint8))
+
+
+def lifebuoy():
+    """Rescue timer: the dark empty buoy 10_04 and the glowing full buoy 10_02 on one canvas, both centred
+    on their own ring, so a radial fill of the second over the first reads as the rescue filling up."""
+    empty = load("10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_04.png")
+    full = load("10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_02.png")
+    def centre(img):
+        ys, xs = np.nonzero(np.asarray(img)[..., 3] > 128)
+        return (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, max(xs.max() - xs.min(), ys.max() - ys.min()) / 2
+    ex, ey, er = centre(empty)
+    fx, fy, fr = centre(full)
+    k = er / fr * 1.04
+    full = full.resize((round(full.width * k), round(full.height * k)), Image.LANCZOS)
+    half = int(max(er, fr * k)) + 12
+    return center_on(empty, ex, ey, half), center_on(full, fx * k, fy * k, half)
+
+
+def build_derived():
+    base, fill, ready = special_gauge()
+    track, lime = progress_bar()
+    slide_track, slide_fill, slide_knob = slider()
+    buoy_base, buoy_fill = lifebuoy()
+    return [
+        ("hud_team_bar_empty.png", empty_team_bar()),
+        ("special_gauge_base.png", base),
+        ("special_gauge_fill.png", fill),
+        ("special_gauge_ready.png", ready),
+        ("stepper_blank.png", blank_stepper()),
+        ("meter_fill.png", meter_fill()),
+        ("bar_track.png", track),
+        ("bar_fill.png", lime),
+        ("minimap_frame.png", minimap_frame()),
+        ("slider_track.png", slide_track),
+        ("slider_fill.png", slide_fill),
+        ("slider_knob.png", slide_knob),
+        ("swatch_white.png", tint_base("13_Character_Customize_UI/13_Character_Customize_UI_03.png")),
+        ("buoy_base.png", buoy_base),
+        ("buoy_fill.png", buoy_fill),
+    ]
+
+
+if __name__ == "__main__":
+    library = copy_library()
+    derived = derive()
+    (DEST / "library.json").write_text(json.dumps({"source": str(SOURCE), "sprites": library, "derived": derived},
+                                                  ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"UILIBRARY {len(library)} sprites, {len(derived)} derived -> {DEST}")

@@ -1,0 +1,3622 @@
+{
+ "source": "C:\\Users\\eric5\\OneDrive\\Desktop\\스플래툰4\\aI 이미지 생성\\Sliced_Sprites",
+ "sprites": [
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_01.png",
+   "source": [
+    1657,
+    241
+   ],
+   "size": [
+    1656,
+    240
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_02.png",
+   "source": [
+    460,
+    462
+   ],
+   "size": [
+    460,
+    460
+   ],
+   "trim_right": 0,
+   "trim_top": 2
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_03.png",
+   "source": [
+    461,
+    462
+   ],
+   "size": [
+    460,
+    460
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_04.png",
+   "source": [
+    507,
+    512
+   ],
+   "size": [
+    504,
+    512
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_05.png",
+   "source": [
+    869,
+    289
+   ],
+   "size": [
+    868,
+    288
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_06.png",
+   "source": [
+    302,
+    282
+   ],
+   "size": [
+    300,
+    280
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_07.png",
+   "source": [
+    301,
+    282
+   ],
+   "size": [
+    300,
+    280
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_08.png",
+   "source": [
+    304,
+    286
+   ],
+   "size": [
+    304,
+    284
+   ],
+   "trim_right": 0,
+   "trim_top": 2
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_09.png",
+   "source": [
+    303,
+    285
+   ],
+   "size": [
+    300,
+    284
+   ],
+   "trim_right": 3,
+   "trim_top": 1
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_10.png",
+   "source": [
+    311,
+    282
+   ],
+   "size": [
+    308,
+    280
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_11.png",
+   "source": [
+    311,
+    281
+   ],
+   "size": [
+    308,
+    280
+   ],
+   "trim_right": 3,
+   "trim_top": 1
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_12.png",
+   "source": [
+    310,
+    282
+   ],
+   "size": [
+    308,
+    280
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_13.png",
+   "source": [
+    308,
+    281
+   ],
+   "size": [
+    308,
+    280
+   ],
+   "trim_right": 0,
+   "trim_top": 1
+  },
+  {
+   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_14.png",
+   "source": [
+    960,
+    678
+   ],
+   "size": [
+    960,
+    676
+   ],
+   "trim_right": 0,
+   "trim_top": 2
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_01.png",
+   "source": [
+    532,
+    196
+   ],
+   "size": [
+    532,
+    196
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_02.png",
+   "source": [
+    525,
+    195
+   ],
+   "size": [
+    524,
+    192
+   ],
+   "trim_right": 1,
+   "trim_top": 3
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_03.png",
+   "source": [
+    526,
+    194
+   ],
+   "size": [
+    524,
+    192
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_04.png",
+   "source": [
+    370,
+    135
+   ],
+   "size": [
+    368,
+    132
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_05.png",
+   "source": [
+    375,
+    140
+   ],
+   "size": [
+    372,
+    140
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_06.png",
+   "source": [
+    1240,
+    525
+   ],
+   "size": [
+    1240,
+    524
+   ],
+   "trim_right": 0,
+   "trim_top": 1
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_07.png",
+   "source": [
+    744,
+    440
+   ],
+   "size": [
+    744,
+    440
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_08.png",
+   "source": [
+    446,
+    316
+   ],
+   "size": [
+    444,
+    316
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_09.png",
+   "source": [
+    521,
+    132
+   ],
+   "size": [
+    520,
+    132
+   ],
+   "trim_right": 1,
+   "trim_top": 0
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_10.png",
+   "source": [
+    551,
+    164
+   ],
+   "size": [
+    548,
+    164
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_11.png",
+   "source": [
+    514,
+    126
+   ],
+   "size": [
+    512,
+    124
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_12.png",
+   "source": [
+    261,
+    94
+   ],
+   "size": [
+    260,
+    92
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_13.png",
+   "source": [
+    260,
+    94
+   ],
+   "size": [
+    260,
+    92
+   ],
+   "trim_right": 0,
+   "trim_top": 2
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_14.png",
+   "source": [
+    261,
+    94
+   ],
+   "size": [
+    260,
+    92
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_15.png",
+   "source": [
+    476,
+    94
+   ],
+   "size": [
+    476,
+    92
+   ],
+   "trim_right": 0,
+   "trim_top": 2
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_16.png",
+   "source": [
+    477,
+    94
+   ],
+   "size": [
+    476,
+    92
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_17.png",
+   "source": [
+    477,
+    94
+   ],
+   "size": [
+    476,
+    92
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_18.png",
+   "source": [
+    477,
+    94
+   ],
+   "size": [
+    476,
+    92
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_19.png",
+   "source": [
+    476,
+    94
+   ],
+   "size": [
+    476,
+    92
+   ],
+   "trim_right": 0,
+   "trim_top": 2
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_20.png",
+   "source": [
+    1232,
+    157
+   ],
+   "size": [
+    1232,
+    156
+   ],
+   "trim_right": 0,
+   "trim_top": 1
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_21.png",
+   "source": [
+    730,
+    269
+   ],
+   "size": [
+    728,
+    268
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_22.png",
+   "source": [
+    214,
+    212
+   ],
+   "size": [
+    212,
+    212
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_23.png",
+   "source": [
+    233,
+    223
+   ],
+   "size": [
+    232,
+    220
+   ],
+   "trim_right": 1,
+   "trim_top": 3
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_01.png",
+   "source": [
+    315,
+    341
+   ],
+   "size": [
+    312,
+    340
+   ],
+   "trim_right": 3,
+   "trim_top": 1
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_02.png",
+   "source": [
+    314,
+    341
+   ],
+   "size": [
+    312,
+    340
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_03.png",
+   "source": [
+    315,
+    341
+   ],
+   "size": [
+    312,
+    340
+   ],
+   "trim_right": 3,
+   "trim_top": 1
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_04.png",
+   "source": [
+    315,
+    215
+   ],
+   "size": [
+    312,
+    212
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_05.png",
+   "source": [
+    316,
+    215
+   ],
+   "size": [
+    316,
+    212
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_06.png",
+   "source": [
+    315,
+    215
+   ],
+   "size": [
+    312,
+    212
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_07.png",
+   "source": [
+    313,
+    318
+   ],
+   "size": [
+    312,
+    316
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_08.png",
+   "source": [
+    319,
+    306
+   ],
+   "size": [
+    316,
+    304
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_09.png",
+   "source": [
+    321,
+    318
+   ],
+   "size": [
+    320,
+    316
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_10.png",
+   "source": [
+    335,
+    246
+   ],
+   "size": [
+    332,
+    244
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_11.png",
+   "source": [
+    267,
+    272
+   ],
+   "size": [
+    264,
+    272
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_12.png",
+   "source": [
+    264,
+    264
+   ],
+   "size": [
+    264,
+    264
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "03_Shop_Equip_Cards_Badges/03_Shop_Equip_Cards_Badges_13.png",
+   "source": [
+    1110,
+    289
+   ],
+   "size": [
+    1108,
+    288
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_01.png",
+   "source": [
+    558,
+    153
+   ],
+   "size": [
+    556,
+    152
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_02.png",
+   "source": [
+    557,
+    153
+   ],
+   "size": [
+    556,
+    152
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_03.png",
+   "source": [
+    559,
+    164
+   ],
+   "size": [
+    556,
+    164
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_04.png",
+   "source": [
+    558,
+    137
+   ],
+   "size": [
+    556,
+    136
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_05.png",
+   "source": [
+    544,
+    123
+   ],
+   "size": [
+    544,
+    120
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_06.png",
+   "source": [
+    545,
+    121
+   ],
+   "size": [
+    544,
+    120
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_07.png",
+   "source": [
+    562,
+    123
+   ],
+   "size": [
+    560,
+    120
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_08.png",
+   "source": [
+    542,
+    141
+   ],
+   "size": [
+    540,
+    140
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_09.png",
+   "source": [
+    162,
+    159
+   ],
+   "size": [
+    160,
+    156
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_10.png",
+   "source": [
+    183,
+    170
+   ],
+   "size": [
+    180,
+    168
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_11.png",
+   "source": [
+    175,
+    175
+   ],
+   "size": [
+    172,
+    172
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_12.png",
+   "source": [
+    174,
+    175
+   ],
+   "size": [
+    172,
+    172
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_13.png",
+   "source": [
+    175,
+    171
+   ],
+   "size": [
+    172,
+    168
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_14.png",
+   "source": [
+    194,
+    178
+   ],
+   "size": [
+    192,
+    176
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_15.png",
+   "source": [
+    790,
+    155
+   ],
+   "size": [
+    788,
+    152
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_16.png",
+   "source": [
+    664,
+    155
+   ],
+   "size": [
+    664,
+    152
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_17.png",
+   "source": [
+    790,
+    155
+   ],
+   "size": [
+    788,
+    152
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_18.png",
+   "source": [
+    149,
+    150
+   ],
+   "size": [
+    148,
+    148
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_19.png",
+   "source": [
+    149,
+    150
+   ],
+   "size": [
+    148,
+    148
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_20.png",
+   "source": [
+    149,
+    150
+   ],
+   "size": [
+    148,
+    148
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_21.png",
+   "source": [
+    149,
+    150
+   ],
+   "size": [
+    148,
+    148
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_22.png",
+   "source": [
+    178,
+    115
+   ],
+   "size": [
+    176,
+    112
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_23.png",
+   "source": [
+    179,
+    115
+   ],
+   "size": [
+    176,
+    112
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_24.png",
+   "source": [
+    175,
+    135
+   ],
+   "size": [
+    172,
+    132
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_25.png",
+   "source": [
+    176,
+    135
+   ],
+   "size": [
+    176,
+    132
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_26.png",
+   "source": [
+    160,
+    159
+   ],
+   "size": [
+    160,
+    156
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_27.png",
+   "source": [
+    171,
+    89
+   ],
+   "size": [
+    168,
+    88
+   ],
+   "trim_right": 3,
+   "trim_top": 1
+  },
+  {
+   "file": "04_Options_Settings_Controls/04_Options_Settings_Controls_28.png",
+   "source": [
+    170,
+    89
+   ],
+   "size": [
+    168,
+    88
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_01.png",
+   "source": [
+    1163,
+    303
+   ],
+   "size": [
+    1160,
+    300
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_02.png",
+   "source": [
+    1163,
+    303
+   ],
+   "size": [
+    1160,
+    300
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_03.png",
+   "source": [
+    353,
+    386
+   ],
+   "size": [
+    352,
+    384
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_04.png",
+   "source": [
+    399,
+    383
+   ],
+   "size": [
+    396,
+    380
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_05.png",
+   "source": [
+    363,
+    375
+   ],
+   "size": [
+    360,
+    372
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_06.png",
+   "source": [
+    350,
+    380
+   ],
+   "size": [
+    348,
+    380
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_07.png",
+   "source": [
+    608,
+    164
+   ],
+   "size": [
+    608,
+    164
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_08.png",
+   "source": [
+    588,
+    156
+   ],
+   "size": [
+    588,
+    156
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_09.png",
+   "source": [
+    586,
+    155
+   ],
+   "size": [
+    584,
+    152
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_10.png",
+   "source": [
+    533,
+    88
+   ],
+   "size": [
+    532,
+    88
+   ],
+   "trim_right": 1,
+   "trim_top": 0
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_11.png",
+   "source": [
+    241,
+    240
+   ],
+   "size": [
+    240,
+    240
+   ],
+   "trim_right": 1,
+   "trim_top": 0
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_12.png",
+   "source": [
+    264,
+    263
+   ],
+   "size": [
+    264,
+    260
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_13.png",
+   "source": [
+    308,
+    305
+   ],
+   "size": [
+    308,
+    304
+   ],
+   "trim_right": 0,
+   "trim_top": 1
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_14.png",
+   "source": [
+    242,
+    277
+   ],
+   "size": [
+    240,
+    276
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_15.png",
+   "source": [
+    269,
+    293
+   ],
+   "size": [
+    268,
+    292
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_16.png",
+   "source": [
+    316,
+    315
+   ],
+   "size": [
+    316,
+    312
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_17.png",
+   "source": [
+    416,
+    180
+   ],
+   "size": [
+    416,
+    180
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_18.png",
+   "source": [
+    415,
+    180
+   ],
+   "size": [
+    412,
+    180
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_19.png",
+   "source": [
+    414,
+    178
+   ],
+   "size": [
+    412,
+    176
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_20.png",
+   "source": [
+    233,
+    187
+   ],
+   "size": [
+    232,
+    184
+   ],
+   "trim_right": 1,
+   "trim_top": 3
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_21.png",
+   "source": [
+    236,
+    183
+   ],
+   "size": [
+    236,
+    180
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_22.png",
+   "source": [
+    251,
+    177
+   ],
+   "size": [
+    248,
+    176
+   ],
+   "trim_right": 3,
+   "trim_top": 1
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_23.png",
+   "source": [
+    175,
+    174
+   ],
+   "size": [
+    172,
+    172
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_24.png",
+   "source": [
+    172,
+    167
+   ],
+   "size": [
+    172,
+    164
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_01.png",
+   "source": [
+    573,
+    802
+   ],
+   "size": [
+    572,
+    800
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_02.png",
+   "source": [
+    572,
+    801
+   ],
+   "size": [
+    572,
+    800
+   ],
+   "trim_right": 0,
+   "trim_top": 1
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_03.png",
+   "source": [
+    584,
+    812
+   ],
+   "size": [
+    584,
+    812
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_04.png",
+   "source": [
+    572,
+    801
+   ],
+   "size": [
+    572,
+    800
+   ],
+   "trim_right": 0,
+   "trim_top": 1
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_05.png",
+   "source": [
+    474,
+    471
+   ],
+   "size": [
+    472,
+    468
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_06.png",
+   "source": [
+    690,
+    170
+   ],
+   "size": [
+    688,
+    168
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_07.png",
+   "source": [
+    200,
+    201
+   ],
+   "size": [
+    200,
+    200
+   ],
+   "trim_right": 0,
+   "trim_top": 1
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_08.png",
+   "source": [
+    201,
+    158
+   ],
+   "size": [
+    200,
+    156
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_09.png",
+   "source": [
+    194,
+    153
+   ],
+   "size": [
+    192,
+    152
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_10.png",
+   "source": [
+    213,
+    213
+   ],
+   "size": [
+    212,
+    212
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_11.png",
+   "source": [
+    140,
+    136
+   ],
+   "size": [
+    140,
+    136
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_12.png",
+   "source": [
+    139,
+    136
+   ],
+   "size": [
+    136,
+    136
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_13.png",
+   "source": [
+    215,
+    214
+   ],
+   "size": [
+    212,
+    212
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_14.png",
+   "source": [
+    141,
+    136
+   ],
+   "size": [
+    140,
+    136
+   ],
+   "trim_right": 1,
+   "trim_top": 0
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_15.png",
+   "source": [
+    215,
+    215
+   ],
+   "size": [
+    212,
+    212
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_16.png",
+   "source": [
+    147,
+    147
+   ],
+   "size": [
+    144,
+    144
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_17.png",
+   "source": [
+    166,
+    166
+   ],
+   "size": [
+    164,
+    164
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_18.png",
+   "source": [
+    118,
+    68
+   ],
+   "size": [
+    116,
+    68
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_19.png",
+   "source": [
+    115,
+    113
+   ],
+   "size": [
+    112,
+    112
+   ],
+   "trim_right": 3,
+   "trim_top": 1
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_20.png",
+   "source": [
+    249,
+    99
+   ],
+   "size": [
+    248,
+    96
+   ],
+   "trim_right": 1,
+   "trim_top": 3
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_21.png",
+   "source": [
+    147,
+    146
+   ],
+   "size": [
+    144,
+    144
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_22.png",
+   "source": [
+    159,
+    58
+   ],
+   "size": [
+    156,
+    56
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "06_Tableturf_Card_Frames/06_Tableturf_Card_Frames_23.png",
+   "source": [
+    163,
+    161
+   ],
+   "size": [
+    160,
+    160
+   ],
+   "trim_right": 3,
+   "trim_top": 1
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_01.png",
+   "source": [
+    755,
+    448
+   ],
+   "size": [
+    752,
+    448
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_02.png",
+   "source": [
+    453,
+    448
+   ],
+   "size": [
+    452,
+    448
+   ],
+   "trim_right": 1,
+   "trim_top": 0
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_03.png",
+   "source": [
+    597,
+    217
+   ],
+   "size": [
+    596,
+    216
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_04.png",
+   "source": [
+    194,
+    194
+   ],
+   "size": [
+    192,
+    192
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_05.png",
+   "source": [
+    194,
+    194
+   ],
+   "size": [
+    192,
+    192
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_06.png",
+   "source": [
+    194,
+    194
+   ],
+   "size": [
+    192,
+    192
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_07.png",
+   "source": [
+    194,
+    194
+   ],
+   "size": [
+    192,
+    192
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_08.png",
+   "source": [
+    194,
+    194
+   ],
+   "size": [
+    192,
+    192
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_09.png",
+   "source": [
+    194,
+    194
+   ],
+   "size": [
+    192,
+    192
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_10.png",
+   "source": [
+    195,
+    194
+   ],
+   "size": [
+    192,
+    192
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_11.png",
+   "source": [
+    194,
+    194
+   ],
+   "size": [
+    192,
+    192
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_12.png",
+   "source": [
+    195,
+    194
+   ],
+   "size": [
+    192,
+    192
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_13.png",
+   "source": [
+    195,
+    194
+   ],
+   "size": [
+    192,
+    192
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_14.png",
+   "source": [
+    189,
+    213
+   ],
+   "size": [
+    188,
+    212
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_15.png",
+   "source": [
+    837,
+    228
+   ],
+   "size": [
+    836,
+    228
+   ],
+   "trim_right": 1,
+   "trim_top": 0
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_16.png",
+   "source": [
+    331,
+    324
+   ],
+   "size": [
+    328,
+    324
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_17.png",
+   "source": [
+    323,
+    323
+   ],
+   "size": [
+    320,
+    320
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_18.png",
+   "source": [
+    165,
+    163
+   ],
+   "size": [
+    164,
+    160
+   ],
+   "trim_right": 1,
+   "trim_top": 3
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_19.png",
+   "source": [
+    164,
+    162
+   ],
+   "size": [
+    164,
+    160
+   ],
+   "trim_right": 0,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_20.png",
+   "source": [
+    313,
+    313
+   ],
+   "size": [
+    312,
+    312
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_21.png",
+   "source": [
+    311,
+    311
+   ],
+   "size": [
+    308,
+    308
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_22.png",
+   "source": [
+    222,
+    226
+   ],
+   "size": [
+    220,
+    224
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_23.png",
+   "source": [
+    317,
+    317
+   ],
+   "size": [
+    316,
+    316
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_24.png",
+   "source": [
+    1034,
+    100
+   ],
+   "size": [
+    1032,
+    100
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_25.png",
+   "source": [
+    322,
+    92
+   ],
+   "size": [
+    320,
+    92
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_26.png",
+   "source": [
+    322,
+    77
+   ],
+   "size": [
+    320,
+    76
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_27.png",
+   "source": [
+    322,
+    92
+   ],
+   "size": [
+    320,
+    92
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_28.png",
+   "source": [
+    322,
+    77
+   ],
+   "size": [
+    320,
+    76
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_29.png",
+   "source": [
+    322,
+    92
+   ],
+   "size": [
+    320,
+    92
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_30.png",
+   "source": [
+    322,
+    77
+   ],
+   "size": [
+    320,
+    76
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_31.png",
+   "source": [
+    112,
+    446
+   ],
+   "size": [
+    112,
+    444
+   ],
+   "trim_right": 0,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_32.png",
+   "source": [
+    499,
+    52
+   ],
+   "size": [
+    496,
+    52
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_33.png",
+   "source": [
+    93,
+    93
+   ],
+   "size": [
+    92,
+    92
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_34.png",
+   "source": [
+    494,
+    38
+   ],
+   "size": [
+    492,
+    36
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_35.png",
+   "source": [
+    94,
+    93
+   ],
+   "size": [
+    92,
+    92
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_36.png",
+   "source": [
+    98,
+    99
+   ],
+   "size": [
+    96,
+    96
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_37.png",
+   "source": [
+    95,
+    95
+   ],
+   "size": [
+    92,
+    92
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_38.png",
+   "source": [
+    122,
+    123
+   ],
+   "size": [
+    120,
+    120
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_39.png",
+   "source": [
+    279,
+    159
+   ],
+   "size": [
+    276,
+    156
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_40.png",
+   "source": [
+    235,
+    109
+   ],
+   "size": [
+    232,
+    108
+   ],
+   "trim_right": 3,
+   "trim_top": 1
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_41.png",
+   "source": [
+    323,
+    94
+   ],
+   "size": [
+    320,
+    92
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_42.png",
+   "source": [
+    324,
+    97
+   ],
+   "size": [
+    324,
+    96
+   ],
+   "trim_right": 0,
+   "trim_top": 1
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_43.png",
+   "source": [
+    324,
+    96
+   ],
+   "size": [
+    324,
+    96
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_44.png",
+   "source": [
+    498,
+    56
+   ],
+   "size": [
+    496,
+    56
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "07_SideOrder_SciFi_UI_Parts/07_SideOrder_SciFi_UI_Parts_45.png",
+   "source": [
+    69,
+    68
+   ],
+   "size": [
+    68,
+    68
+   ],
+   "trim_right": 1,
+   "trim_top": 0
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_01.png",
+   "source": [
+    1000,
+    658
+   ],
+   "size": [
+    1000,
+    656
+   ],
+   "trim_right": 0,
+   "trim_top": 2
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_02.png",
+   "source": [
+    1459,
+    212
+   ],
+   "size": [
+    1456,
+    212
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_03.png",
+   "source": [
+    1072,
+    150
+   ],
+   "size": [
+    1072,
+    148
+   ],
+   "trim_right": 0,
+   "trim_top": 2
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_04.png",
+   "source": [
+    908,
+    207
+   ],
+   "size": [
+    908,
+    204
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_05.png",
+   "source": [
+    283,
+    283
+   ],
+   "size": [
+    280,
+    280
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_06.png",
+   "source": [
+    331,
+    334
+   ],
+   "size": [
+    328,
+    332
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_07.png",
+   "source": [
+    289,
+    292
+   ],
+   "size": [
+    288,
+    292
+   ],
+   "trim_right": 1,
+   "trim_top": 0
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_08.png",
+   "source": [
+    362,
+    343
+   ],
+   "size": [
+    360,
+    340
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_09.png",
+   "source": [
+    706,
+    352
+   ],
+   "size": [
+    704,
+    352
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_10.png",
+   "source": [
+    550,
+    200
+   ],
+   "size": [
+    548,
+    200
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_11.png",
+   "source": [
+    539,
+    185
+   ],
+   "size": [
+    536,
+    184
+   ],
+   "trim_right": 3,
+   "trim_top": 1
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_12.png",
+   "source": [
+    216,
+    216
+   ],
+   "size": [
+    216,
+    216
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "08_Raiders_Workshop_Upgrade_UI/08_Raiders_Workshop_Upgrade_UI_13.png",
+   "source": [
+    224,
+    204
+   ],
+   "size": [
+    224,
+    204
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_01.png",
+   "source": [
+    300,
+    300
+   ],
+   "size": [
+    300,
+    300
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_02.png",
+   "source": [
+    255,
+    257
+   ],
+   "size": [
+    252,
+    256
+   ],
+   "trim_right": 3,
+   "trim_top": 1
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_03.png",
+   "source": [
+    229,
+    271
+   ],
+   "size": [
+    228,
+    268
+   ],
+   "trim_right": 1,
+   "trim_top": 3
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_04.png",
+   "source": [
+    215,
+    226
+   ],
+   "size": [
+    212,
+    224
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_05.png",
+   "source": [
+    262,
+    263
+   ],
+   "size": [
+    260,
+    260
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_06.png",
+   "source": [
+    196,
+    253
+   ],
+   "size": [
+    196,
+    252
+   ],
+   "trim_right": 0,
+   "trim_top": 1
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_07.png",
+   "source": [
+    270,
+    208
+   ],
+   "size": [
+    268,
+    208
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_08.png",
+   "source": [
+    239,
+    223
+   ],
+   "size": [
+    236,
+    220
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_09.png",
+   "source": [
+    279,
+    245
+   ],
+   "size": [
+    276,
+    244
+   ],
+   "trim_right": 3,
+   "trim_top": 1
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_10.png",
+   "source": [
+    227,
+    237
+   ],
+   "size": [
+    224,
+    236
+   ],
+   "trim_right": 3,
+   "trim_top": 1
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_11.png",
+   "source": [
+    249,
+    236
+   ],
+   "size": [
+    248,
+    236
+   ],
+   "trim_right": 1,
+   "trim_top": 0
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_12.png",
+   "source": [
+    234,
+    233
+   ],
+   "size": [
+    232,
+    232
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_13.png",
+   "source": [
+    433,
+    236
+   ],
+   "size": [
+    432,
+    236
+   ],
+   "trim_right": 1,
+   "trim_top": 0
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_14.png",
+   "source": [
+    216,
+    230
+   ],
+   "size": [
+    216,
+    228
+   ],
+   "trim_right": 0,
+   "trim_top": 2
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_15.png",
+   "source": [
+    233,
+    159
+   ],
+   "size": [
+    232,
+    156
+   ],
+   "trim_right": 1,
+   "trim_top": 3
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_16.png",
+   "source": [
+    203,
+    187
+   ],
+   "size": [
+    200,
+    184
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_17.png",
+   "source": [
+    198,
+    188
+   ],
+   "size": [
+    196,
+    188
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_18.png",
+   "source": [
+    215,
+    188
+   ],
+   "size": [
+    212,
+    188
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_19.png",
+   "source": [
+    233,
+    234
+   ],
+   "size": [
+    232,
+    232
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_01.png",
+   "source": [
+    782,
+    484
+   ],
+   "size": [
+    780,
+    484
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_02.png",
+   "source": [
+    378,
+    379
+   ],
+   "size": [
+    376,
+    376
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_03.png",
+   "source": [
+    369,
+    374
+   ],
+   "size": [
+    368,
+    372
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_04.png",
+   "source": [
+    360,
+    360
+   ],
+   "size": [
+    360,
+    360
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_05.png",
+   "source": [
+    1226,
+    268
+   ],
+   "size": [
+    1224,
+    268
+   ],
+   "trim_right": 2,
+   "trim_top": 0
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_06.png",
+   "source": [
+    499,
+    239
+   ],
+   "size": [
+    496,
+    236
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_07.png",
+   "source": [
+    184,
+    184
+   ],
+   "size": [
+    184,
+    184
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_08.png",
+   "source": [
+    184,
+    184
+   ],
+   "size": [
+    184,
+    184
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_09.png",
+   "source": [
+    184,
+    185
+   ],
+   "size": [
+    184,
+    184
+   ],
+   "trim_right": 0,
+   "trim_top": 1
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_10.png",
+   "source": [
+    184,
+    185
+   ],
+   "size": [
+    184,
+    184
+   ],
+   "trim_right": 0,
+   "trim_top": 1
+  },
+  {
+   "file": "10_SalmonRun_Coop_HUD_Parts/10_SalmonRun_Coop_HUD_Parts_11.png",
+   "source": [
+    689,
+    883
+   ],
+   "size": [
+    688,
+    880
+   ],
+   "trim_right": 1,
+   "trim_top": 3
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_01.png",
+   "source": [
+    666,
+    257
+   ],
+   "size": [
+    664,
+    256
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_02.png",
+   "source": [
+    519,
+    132
+   ],
+   "size": [
+    516,
+    132
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_03.png",
+   "source": [
+    519,
+    132
+   ],
+   "size": [
+    516,
+    132
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_04.png",
+   "source": [
+    519,
+    132
+   ],
+   "size": [
+    516,
+    132
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_05.png",
+   "source": [
+    308,
+    304
+   ],
+   "size": [
+    308,
+    304
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_06.png",
+   "source": [
+    301,
+    301
+   ],
+   "size": [
+    300,
+    300
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_07.png",
+   "source": [
+    327,
+    326
+   ],
+   "size": [
+    324,
+    324
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_08.png",
+   "source": [
+    429,
+    429
+   ],
+   "size": [
+    428,
+    428
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_09.png",
+   "source": [
+    291,
+    52
+   ],
+   "size": [
+    288,
+    52
+   ],
+   "trim_right": 3,
+   "trim_top": 0
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_10.png",
+   "source": [
+    276,
+    29
+   ],
+   "size": [
+    276,
+    28
+   ],
+   "trim_right": 0,
+   "trim_top": 1
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_11.png",
+   "source": [
+    188,
+    188
+   ],
+   "size": [
+    188,
+    188
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_12.png",
+   "source": [
+    179,
+    178
+   ],
+   "size": [
+    176,
+    176
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_13.png",
+   "source": [
+    76,
+    76
+   ],
+   "size": [
+    76,
+    76
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_14.png",
+   "source": [
+    1085,
+    253
+   ],
+   "size": [
+    1084,
+    252
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_15.png",
+   "source": [
+    177,
+    29
+   ],
+   "size": [
+    176,
+    28
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_16.png",
+   "source": [
+    142,
+    141
+   ],
+   "size": [
+    140,
+    140
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_17.png",
+   "source": [
+    79,
+    78
+   ],
+   "size": [
+    76,
+    76
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_18.png",
+   "source": [
+    1031,
+    231
+   ],
+   "size": [
+    1028,
+    228
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_19.png",
+   "source": [
+    292,
+    287
+   ],
+   "size": [
+    292,
+    284
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_20.png",
+   "source": [
+    788,
+    156
+   ],
+   "size": [
+    788,
+    156
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_01.png",
+   "source": [
+    1076,
+    272
+   ],
+   "size": [
+    1076,
+    272
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_02.png",
+   "source": [
+    87,
+    78
+   ],
+   "size": [
+    84,
+    76
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_03.png",
+   "source": [
+    85,
+    79
+   ],
+   "size": [
+    84,
+    76
+   ],
+   "trim_right": 1,
+   "trim_top": 3
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_04.png",
+   "source": [
+    440,
+    146
+   ],
+   "size": [
+    440,
+    144
+   ],
+   "trim_right": 0,
+   "trim_top": 2
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_05.png",
+   "source": [
+    396,
+    122
+   ],
+   "size": [
+    396,
+    120
+   ],
+   "trim_right": 0,
+   "trim_top": 2
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_06.png",
+   "source": [
+    87,
+    110
+   ],
+   "size": [
+    84,
+    108
+   ],
+   "trim_right": 3,
+   "trim_top": 2
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_07.png",
+   "source": [
+    88,
+    87
+   ],
+   "size": [
+    88,
+    84
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_08.png",
+   "source": [
+    107,
+    75
+   ],
+   "size": [
+    104,
+    72
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_09.png",
+   "source": [
+    1080,
+    276
+   ],
+   "size": [
+    1080,
+    276
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_10.png",
+   "source": [
+    416,
+    369
+   ],
+   "size": [
+    416,
+    368
+   ],
+   "trim_right": 0,
+   "trim_top": 1
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_11.png",
+   "source": [
+    295,
+    353
+   ],
+   "size": [
+    292,
+    352
+   ],
+   "trim_right": 3,
+   "trim_top": 1
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_12.png",
+   "source": [
+    338,
+    337
+   ],
+   "size": [
+    336,
+    336
+   ],
+   "trim_right": 2,
+   "trim_top": 1
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_13.png",
+   "source": [
+    1092,
+    707
+   ],
+   "size": [
+    1092,
+    704
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_14.png",
+   "source": [
+    434,
+    658
+   ],
+   "size": [
+    432,
+    656
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_15.png",
+   "source": [
+    433,
+    658
+   ],
+   "size": [
+    432,
+    656
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_16.png",
+   "source": [
+    433,
+    658
+   ],
+   "size": [
+    432,
+    656
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_01.png",
+   "source": [
+    1241,
+    241
+   ],
+   "size": [
+    1240,
+    240
+   ],
+   "trim_right": 1,
+   "trim_top": 1
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_02.png",
+   "source": [
+    1196,
+    177
+   ],
+   "size": [
+    1196,
+    176
+   ],
+   "trim_right": 0,
+   "trim_top": 1
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_03.png",
+   "source": [
+    146,
+    118
+   ],
+   "size": [
+    144,
+    116
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_04.png",
+   "source": [
+    145,
+    118
+   ],
+   "size": [
+    144,
+    116
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_05.png",
+   "source": [
+    147,
+    119
+   ],
+   "size": [
+    144,
+    116
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_06.png",
+   "source": [
+    145,
+    119
+   ],
+   "size": [
+    144,
+    116
+   ],
+   "trim_right": 1,
+   "trim_top": 3
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_07.png",
+   "source": [
+    146,
+    119
+   ],
+   "size": [
+    144,
+    116
+   ],
+   "trim_right": 2,
+   "trim_top": 3
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_08.png",
+   "source": [
+    146,
+    118
+   ],
+   "size": [
+    144,
+    116
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_09.png",
+   "source": [
+    1229,
+    658
+   ],
+   "size": [
+    1228,
+    656
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_10.png",
+   "source": [
+    188,
+    180
+   ],
+   "size": [
+    188,
+    180
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_11.png",
+   "source": [
+    101,
+    122
+   ],
+   "size": [
+    100,
+    120
+   ],
+   "trim_right": 1,
+   "trim_top": 2
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_12.png",
+   "source": [
+    210,
+    210
+   ],
+   "size": [
+    208,
+    208
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_13.png",
+   "source": [
+    208,
+    208
+   ],
+   "size": [
+    208,
+    208
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_14.png",
+   "source": [
+    206,
+    206
+   ],
+   "size": [
+    204,
+    204
+   ],
+   "trim_right": 2,
+   "trim_top": 2
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_15.png",
+   "source": [
+    204,
+    204
+   ],
+   "size": [
+    204,
+    204
+   ],
+   "trim_right": 0,
+   "trim_top": 0
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_16.png",
+   "source": [
+    196,
+    195
+   ],
+   "size": [
+    196,
+    192
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_17.png",
+   "source": [
+    196,
+    195
+   ],
+   "size": [
+    196,
+    192
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_18.png",
+   "source": [
+    196,
+    195
+   ],
+   "size": [
+    196,
+    192
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_19.png",
+   "source": [
+    196,
+    195
+   ],
+   "size": [
+    196,
+    192
+   ],
+   "trim_right": 0,
+   "trim_top": 3
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_20.png",
+   "source": [
+    195,
+    195
+   ],
+   "size": [
+    192,
+    192
+   ],
+   "trim_right": 3,
+   "trim_top": 3
+  },
+  {
+   "file": "13_Character_Customize_UI/13_Character_Customize_UI_21.png",
+   "source": [
+    393,
+    167
+   ],
+   "size": [
+    392,
+    164
+   ],
+   "trim_right": 1,
+   "trim_top": 3
+  }
+ ],
+ "derived": [
+  {
+   "file": "Derived/hud_team_bar_empty.png",
+   "size": [
+    1656,
+    240
+   ]
+  },
+  {
+   "file": "Derived/special_gauge_base.png",
+   "size": [
+    592,
+    592
+   ]
+  },
+  {
+   "file": "Derived/special_gauge_fill.png",
+   "size": [
+    592,
+    592
+   ]
+  },
+  {
+   "file": "Derived/special_gauge_ready.png",
+   "size": [
+    592,
+    592
+   ]
+  },
+  {
+   "file": "Derived/stepper_blank.png",
+   "size": [
+    664,
+    152
+   ]
+  },
+  {
+   "file": "Derived/meter_fill.png",
+   "size": [
+    476,
+    92
+   ]
+  },
+  {
+   "file": "Derived/bar_track.png",
+   "size": [
+    476,
+    92
+   ]
+  },
+  {
+   "file": "Derived/bar_fill.png",
+   "size": [
+    364,
+    52
+   ]
+  },
+  {
+   "file": "Derived/minimap_frame.png",
+   "size": [
+    960,
+    676
+   ]
+  },
+  {
+   "file": "Derived/slider_track.png",
+   "size": [
+    544,
+    120
+   ]
+  },
+  {
+   "file": "Derived/slider_fill.png",
+   "size": [
+    544,
+    120
+   ]
+  },
+  {
+   "file": "Derived/slider_knob.png",
+   "size": [
+    92,
+    116
+   ]
+  },
+  {
+   "file": "Derived/swatch_white.png",
+   "size": [
+    144,
+    116
+   ]
+  },
+  {
+   "file": "Derived/buoy_base.png",
+   "size": [
+    384,
+    384
+   ]
+  },
+  {
+   "file": "Derived/buoy_fill.png",
+   "size": [
+    384,
+    384
+   ]
+  }
+ ]
+}

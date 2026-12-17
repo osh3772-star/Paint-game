@@ -1,0 +1,206 @@
+[
+  {
+    "source": "../Characters/originals/character_inkling_v2.glb",
+    "sha256": "d555e378f1f766ebe190ff48a04d2da7c40f23a80f0323c799c1ea7d87f452d0",
+    "staged": "IncomingCrew/Original/character_inkling_v2.glb",
+    "match": true
+  },
+  {
+    "source": "../Characters/originals/inkling-variant.glb",
+    "sha256": "11a1a4e3ea40f16f505eb0609ec604ddadd79bdae8a5db2229065001bc5c83c9",
+    "staged": "IncomingCrew/Original/inkling-variant.glb",
+    "match": true
+  },
+  {
+    "source": "../Characters/originals/octoling.glb",
+    "sha256": "b03cc9d7c31cbe40f1d3a1aca26cf106d152d175fc2c18a67bc0b6418e96ce3f",
+    "staged": "IncomingCrew/Original/octoling.glb",
+    "match": true
+  },
+  {
+    "source": "../Characters/originals/smallfry.glb",
+    "sha256": "01d81417568eac85a358e1edb7ec61cbfe37a903086750bbcc7927005f6995e4",
+    "staged": "IncomingCrew/Original/smallfry.glb",
+    "match": true
+  },
+  {
+    "source": "../Characters/originals/weapon_inkgun_v4.glb",
+    "sha256": "3f152e585e5339088c3c2ad6d639d8d60776b95f897151212733315a204ef8ad",
+    "staged": "IncomingCrew/Original/weapon_inkgun_v4.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/bomb.glb",
+    "sha256": "1c9a06076fc9620ed73d1be43ba5a921eeaa9655706aaf3bcba8e60fa1d5b590",
+    "staged": "IncomingCrew/Weapons/bomb.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/bounce-bomb.glb",
+    "sha256": "1d0f7c5d1103bda6e00fe7113cf5cb0bd0a0dc45abd136f2057d6b4a6589904d",
+    "staged": "IncomingCrew/Weapons/bounce-bomb.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/bow.glb",
+    "sha256": "6002b719dca298fe32905ab070dc817478c0b0ebe304e75087bb1139d9cddade",
+    "staged": "IncomingCrew/Weapons/bow.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/brush.glb",
+    "sha256": "27f4ebb044d5dd5e406df99faaffdd832f5728eb8d6dbcba851683c851b4dd88",
+    "staged": "IncomingCrew/Weapons/brush.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/bucket.glb",
+    "sha256": "aa76704415fb80afe1f57e0faa459e7e46fccbde475bc96a1123818a38746a1f",
+    "staged": "IncomingCrew/Weapons/bucket.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/charger.glb",
+    "sha256": "c62cef33eab702ce18aee0d3f166038c816d957041e61445811a9a162a1bf94b",
+    "staged": "IncomingCrew/Weapons/charger.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/dual-pistols.glb",
+    "sha256": "fb6f850cf08345e7853ba8dfccdf0678f50522dd1263892ca8d25468d291fb55",
+    "staged": "IncomingCrew/Weapons/dual-pistols.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/gatling.glb",
+    "sha256": "85cea0491bc2c6672ea6681cf986a3b5a5e92f64bd7d0e1b1d0885696e23d5e4",
+    "staged": "IncomingCrew/Weapons/gatling.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/mine.glb",
+    "sha256": "02071759c5e56095309d1b3b4cfd082155e5e8d483de8c72b8426f22491ed6b2",
+    "staged": "IncomingCrew/Weapons/mine.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/roller.glb",
+    "sha256": "daa3afb91aa4202e77a94de8f60274f64955d2e69c259ef99ade344c5915628e",
+    "staged": "IncomingCrew/Weapons/roller.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/shooter.glb",
+    "sha256": "94c3b47934a6b3dec66799170de164d586ea18c75b4a9b033827d3a88916b13f",
+    "staged": "IncomingCrew/Weapons/shooter.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/smoke-canister.glb",
+    "sha256": "a2466d8e9d930a81e57435a5faab17d110a31fdaee1f60d6d25a040242dae6e6",
+    "staged": "IncomingCrew/Weapons/smoke-canister.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/sticky-bomb.glb",
+    "sha256": "1bcf66f6acb26c74f6c86b44ea39ab71718e28ad3e68ac4369657fb18d88c5db",
+    "staged": "IncomingCrew/Weapons/sticky-bomb.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/sword.glb",
+    "sha256": "03e1bdab4849e0824777e81657b2e77e6c9c00831a7d8a18427c5e579582ca19",
+    "staged": "IncomingCrew/Weapons/sword.glb",
+    "match": true
+  },
+  {
+    "source": "../Weapons/umbrella-shield.glb",
+    "sha256": "bd01313536c2e37a6688029b67cb43df6f1566983965e000db80fa5d71e17126",
+    "staged": "IncomingCrew/Weapons/umbrella-shield.glb",
+    "match": true
+  },
+  {
+    "source": "../Parts/cap-snapback.glb",
+    "sha256": "b3da20d4db1060c5d4647628b06a069929d997f02622ce87d0c319e0525da727",
+    "staged": "IncomingCrew/Parts/cap-snapback.glb",
+    "match": true
+  },
+  {
+    "source": "../Parts/glasses-round.glb",
+    "sha256": "1ba104d09f46692fc44efc64e62b200fb97f2e044c94abc308fb78626fb41838",
+    "staged": "IncomingCrew/Parts2/glasses-round.glb",
+    "match": true
+  },
+  {
+    "source": "../Parts/glasses-star.glb",
+    "sha256": "0ba3c9efb8fc99c8a33c8c35d4d928b22420ee02c73186e59770b886c31eaa08",
+    "staged": "IncomingCrew/Parts2/glasses-star.glb",
+    "match": true
+  },
+  {
+    "source": "../Parts/hair-bob.glb",
+    "sha256": "e596b28b22d44f53e523dbf11ba3c322486cb011ce91f0685cd6d0332433421a",
+    "staged": "IncomingCrew/Parts2/hair-bob.glb",
+    "match": true
+  },
+  {
+    "source": "../Parts/hair-long.glb",
+    "sha256": "1ea8732b72333b51b14460d87df2f1c9a9328ecf5a3ed2fcd612f1cf13292f2b",
+    "staged": "IncomingCrew/Parts2/hair-long.glb",
+    "match": true
+  },
+  {
+    "source": "../Parts/hair-spiky.glb",
+    "sha256": "96c7b56a279a6007b732505b153c714f7388848d4d142581be98656a5a2920e9",
+    "staged": "IncomingCrew/Parts2/hair-spiky.glb",
+    "match": true
+  },
+  {
+    "source": "../Parts/hair-twintail.glb",
+    "sha256": "105cbeda0170daa55f9af70bf893088594d6890bf658625f8e2b1ef383e9cd0f",
+    "staged": "IncomingCrew/Parts2/hair-twintail.glb",
+    "match": true
+  },
+  {
+    "source": "../Parts/headphones-dj.glb",
+    "sha256": "7541abee7104413a0cc95fa63619acdc56bf250032bc283e022b74a0365b7d15",
+    "staged": "IncomingCrew/Parts/headphones-dj.glb",
+    "match": true
+  },
+  {
+    "source": "../Parts/headphones-pink.glb",
+    "sha256": "3667bac2397a86262f895a18dcf8a84023e341e52da66e7c5d9babf7020a51a8",
+    "staged": "IncomingCrew/Parts/headphones-pink.glb",
+    "match": true
+  },
+  {
+    "source": "../Parts/helmet-horn.glb",
+    "sha256": "f57b505819095741a2df43082c4ed5a6bd7b2833c9567e1d9f2b458cf556357f",
+    "staged": "IncomingCrew/Parts/helmet-horn.glb",
+    "match": true
+  },
+  {
+    "source": "../Parts/outfit-hoodie.glb",
+    "sha256": "fd72a1efbc70b69b68a64af27dd290ce2868bdda926da90c45a244c3b4ea3b5f",
+    "staged": "IncomingCrew/Parts2/outfit-hoodie.glb",
+    "match": true
+  },
+  {
+    "source": "../Parts/outfit-jacket.glb",
+    "sha256": "85b1365d59c00086ef19f09d5ff09984d5a5666a3119f1d142f0c3869d6120c4",
+    "staged": "IncomingCrew/Parts2/outfit-jacket.glb",
+    "match": true
+  },
+  {
+    "source": "../Parts/outfit-sailor.glb",
+    "sha256": "0090856494f1e9337fea77d98f41792f5e47e65f5a62a605486c6a8919db89d1",
+    "staged": "IncomingCrew/Parts2/outfit-sailor.glb",
+    "match": true
+  },
+  {
+    "source": "../Parts/outfit-sport.glb",
+    "sha256": "1fe3eba5808b7448a7c664b494c9629a464cf8138a298f72a9ad7a2f9c8115e0",
+    "staged": "IncomingCrew/Parts2/outfit-sport.glb",
+    "match": true
+  }
+]

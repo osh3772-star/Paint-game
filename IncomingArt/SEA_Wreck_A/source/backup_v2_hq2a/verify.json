@@ -1,0 +1,258 @@
+{
+  "id": "SEA_Wreck_A",
+  "checks": [
+    {
+      "name": "LOD0 dim X",
+      "ok": true,
+      "detail": "6.785 vs target 6.60"
+    },
+    {
+      "name": "LOD0 dim Y",
+      "ok": true,
+      "detail": "3.880 vs target 3.80"
+    },
+    {
+      "name": "LOD0 dim Z",
+      "ok": true,
+      "detail": "3.246 vs target 3.20"
+    },
+    {
+      "name": "LOD0 ground/waterline z",
+      "ok": true,
+      "detail": "min z -0.696 vs -0.696"
+    },
+    {
+      "name": "LOD0 tris (target ~21000)",
+      "ok": true,
+      "detail": "17176"
+    },
+    {
+      "name": "LOD0 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "LOD0 smooth shading",
+      "ok": true,
+      "detail": "100.0% polys smooth"
+    },
+    {
+      "name": "LOD0 unique names",
+      "ok": true,
+      "detail": "['Body']"
+    },
+    {
+      "name": "LOD0 part Body x1",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "LOD0 scale Body",
+      "ok": true,
+      "detail": "(1.0, 1.0, 1.0)"
+    },
+    {
+      "name": "LOD0 Body at origin",
+      "ok": true,
+      "detail": "loc=(0.0, 0.0, 0.0) rot=(1.5708, -0.0, 0.0)"
+    },
+    {
+      "name": "LOD0 UV0 Body",
+      "ok": true,
+      "detail": "1 layers"
+    },
+    {
+      "name": "LOD0 UV finite Body",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "LOD0 materials incl Team/PBR",
+      "ok": true,
+      "detail": "['PBR_SEA_Wreck_A_Body', 'Team']"
+    },
+    {
+      "name": "LOD1 dim X",
+      "ok": true,
+      "detail": "6.785 vs target 6.60"
+    },
+    {
+      "name": "LOD1 dim Y",
+      "ok": true,
+      "detail": "3.856 vs target 3.80"
+    },
+    {
+      "name": "LOD1 dim Z",
+      "ok": true,
+      "detail": "3.228 vs target 3.20"
+    },
+    {
+      "name": "LOD1 ground/waterline z",
+      "ok": true,
+      "detail": "min z -0.696 vs -0.696"
+    },
+    {
+      "name": "LOD1 tris <= 40% LOD0",
+      "ok": true,
+      "detail": "6010 <= 6870"
+    },
+    {
+      "name": "LOD1 zero-area tris",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "LOD1 smooth shading",
+      "ok": true,
+      "detail": "100.0% polys smooth"
+    },
+    {
+      "name": "LOD1 unique names",
+      "ok": true,
+      "detail": "['Body']"
+    },
+    {
+      "name": "LOD1 part Body x1",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "LOD1 scale Body",
+      "ok": true,
+      "detail": "(1.0, 1.0, 1.0)"
+    },
+    {
+      "name": "LOD1 Body at origin",
+      "ok": true,
+      "detail": "loc=(0.0, 0.0, 0.0) rot=(1.5708, -0.0, 0.0)"
+    },
+    {
+      "name": "LOD1 UV0 Body",
+      "ok": true,
+      "detail": "1 layers"
+    },
+    {
+      "name": "LOD1 UV finite Body",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "LOD1 materials incl Team/PBR",
+      "ok": true,
+      "detail": "['PBR_SEA_Wreck_A_Body', 'Team']"
+    },
+    {
+      "name": "texture Body albedo exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_albedo.png"
+    },
+    {
+      "name": "texture Body albedo in FBX",
+      "ok": true,
+      "detail": "SEA_Wreck_A_Body_albedo.png"
+    },
+    {
+      "name": "texture Body rough exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_rough.png"
+    },
+    {
+      "name": "texture Body rough in FBX",
+      "ok": true,
+      "detail": "SEA_Wreck_A_Body_rough.png"
+    },
+    {
+      "name": "texture Body normal exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_normal.png"
+    },
+    {
+      "name": "texture Body normal in FBX",
+      "ok": true,
+      "detail": "SEA_Wreck_A_Body_normal.png"
+    },
+    {
+      "name": "texture Body metal exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_metal.png"
+    },
+    {
+      "name": "texture Body metal in FBX",
+      "ok": true,
+      "detail": "SEA_Wreck_A_Body_metal.png"
+    },
+    {
+      "name": "texture Body emit exists",
+      "ok": true,
+      "detail": "/home/hatch/jellydrift/IncomingArt/SEA_Wreck_A/export/textures/SEA_Wreck_A_Body_emit.png"
+    },
+    {
+      "name": "texture Body emit in FBX",
+      "ok": true,
+      "detail": "SEA_Wreck_A_Body_emit.png"
+    },
+    {
+      "name": "Team orange region == blue region",
+      "ok": true,
+      "detail": "IoU=0.983 orange 0.004 blue 0.004"
+    },
+    {
+      "name": "Team region fraction sane",
+      "ok": true,
+      "detail": "0.004"
+    }
+  ],
+  "unverified": [],
+  "passed": 40,
+  "failed": 0,
+  "lod0": {
+    "label": "LOD0",
+    "objects": [
+      "Body"
+    ],
+    "dims": [
+      6.785,
+      3.88,
+      3.246
+    ],
+    "z_range": [
+      -0.696,
+      2.55
+    ],
+    "tris": 17176,
+    "zero_area_tris": 0,
+    "smooth_frac": 1.0,
+    "materials": [
+      "PBR_SEA_Wreck_A_Body",
+      "Team"
+    ],
+    "meshes": 1,
+    "empties": 0,
+    "team_faces": 108
+  },
+  "lod1": {
+    "label": "LOD1",
+    "objects": [
+      "Body"
+    ],
+    "dims": [
+      6.785,
+      3.856,
+      3.228
+    ],
+    "z_range": [
+      -0.696,
+      2.532
+    ],
+    "tris": 6010,
+    "zero_area_tris": 0,
+    "smooth_frac": 1.0,
+    "materials": [
+      "PBR_SEA_Wreck_A_Body",
+      "Team"
+    ],
+    "meshes": 1,
+    "empties": 0,
+    "team_faces": 36
+  }
+}

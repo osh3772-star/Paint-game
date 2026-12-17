@@ -1,0 +1,83 @@
+{
+  "id": "BOS_Carillon_A",
+  "dims": [
+    4.591458559036255,
+    3.7450000047683716,
+    3.8021469116210938
+  ],
+  "dims_min": [
+    -2.295729637145996,
+    -2.1449999809265137,
+    0.0
+  ],
+  "dims_max": [
+    2.295728921890259,
+    1.600000023841858,
+    3.8021469116210938
+  ],
+  "tris": {
+    "Body": 71754,
+    "ArmL": 3924,
+    "ArmR": 3924,
+    "Bell": 16208
+  },
+  "total_tris": 95810,
+  "tri_target": [
+    88000,
+    176000
+  ],
+  "meshes": [
+    "Body",
+    "ArmL",
+    "ArmR",
+    "Bell"
+  ],
+  "materials": [
+    "Shell",
+    "Dark",
+    "Metal",
+    "Signal",
+    "Gold",
+    "Team"
+  ],
+  "textures": [
+    "BOS_Carillon_A_Dark_BaseColor.png",
+    "BOS_Carillon_A_Dark_Metallic.png",
+    "BOS_Carillon_A_Dark_Roughness.png",
+    "BOS_Carillon_A_Gold_BaseColor.png",
+    "BOS_Carillon_A_Gold_Metallic.png",
+    "BOS_Carillon_A_Gold_Roughness.png",
+    "BOS_Carillon_A_Metal_BaseColor.png",
+    "BOS_Carillon_A_Metal_Metallic.png",
+    "BOS_Carillon_A_Metal_Roughness.png",
+    "BOS_Carillon_A_Shell_BaseColor.png",
+    "BOS_Carillon_A_Shell_Metallic.png",
+    "BOS_Carillon_A_Shell_Roughness.png",
+    "BOS_Carillon_A_Signal_BaseColor.png",
+    "BOS_Carillon_A_Signal_Metallic.png",
+    "BOS_Carillon_A_Signal_Roughness.png",
+    "BOS_Carillon_A_Team_BaseColor.png",
+    "BOS_Carillon_A_Team_Metallic.png",
+    "BOS_Carillon_A_Team_Roughness.png"
+  ],
+  "sockets_unity": {
+    "Core": [
+      0.0,
+      2.3,
+      0.68
+    ],
+    "Muzzle": [
+      0.0,
+      2.52,
+      1.2
+    ]
+  },
+  "blend": "/home/hatch/jellydrift/IncomingArt/BOS_Carillon_A/source/BOS_Carillon_A.blend",
+  "fbx": "/home/hatch/jellydrift/IncomingArt/BOS_Carillon_A/export/BOS_Carillon_A.fbx",
+  "preview": "/home/hatch/jellydrift/IncomingArt/BOS_Carillon_A/preview/BOS_Carillon_A.png",
+  "max_pose": {
+    "Bell": "Unity X swing +25 deg (preview shows +25)",
+    "ArmL": "Unity X swing -60 deg (preview shows -60)",
+    "ArmR": "Unity X swing -60 deg (preview shows -60)"
+  }
+}

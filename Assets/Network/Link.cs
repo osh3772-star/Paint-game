@@ -19,7 +19,7 @@ public class Seat {
     public bool ready,loaded,left,bot;
 }
 public sealed class Link {
-    const int Version=1011;
+    const int Version=1012;
     public string reason;
     public bool retryable;
     string invitation,password,roomId,ticket=Guid.NewGuid().ToString("N");
@@ -246,7 +246,7 @@ public sealed class Link {
                         int one=0,two=0;
                         foreach(var slot in seats) if(slot!=null && slot.team>0) {if(slot.team==1) one++;else two++;}
                         from=seats[seat]=new Seat{id=seat,peer=sender,ticket=tag,team=seat<8?(one<=two?1:2):0,
-                            name=name.Substring(0,Math.Min(name.Length,12)),kit=Mathf.Clamp(r.ReadInt32(),0,7),look=Mathf.Clamp(r.ReadInt32(),0,31)};
+                            name=name.Substring(0,Math.Min(name.Length,12)),kit=Mathf.Clamp(r.ReadInt32(),0,7),look=Outfit.Read(r.ReadInt32()).Code};
                     }
                     Roster();
                     receive?.Invoke(type,from,r);
@@ -268,7 +268,7 @@ public sealed class Link {
                     if(map>3 || rule>2 || minutes<1 || minutes>5 || accent>4 || n>10) throw new InvalidDataException();
                     for(int i=0;i<n;i++) {
                         var s=new Seat{id=r.ReadByte(),peer=r.ReadUInt64(),name=r.ReadString(),
-                            team=r.ReadByte(),kit=r.ReadByte(),look=r.ReadInt32(),ready=r.ReadBoolean(),left=r.ReadBoolean(),bot=r.ReadBoolean()};
+                            team=r.ReadByte(),kit=r.ReadByte(),look=Outfit.Read(r.ReadInt32()).Code,ready=r.ReadBoolean(),left=r.ReadBoolean(),bot=r.ReadBoolean()};
                         if(s.kit>=8 || s.team>2 || s.id>=10 || seats[s.id]!=null || (s.id>=8)!=(s.team==0)) throw new InvalidDataException();
                         seats[s.id]=s;
                         if(!s.bot && s.peer==net.LocalClientId) local=s.id;
@@ -283,7 +283,7 @@ public sealed class Link {
     }
     public void Change(Seat s,int team,int choice,int style) {
         if(!host || team>2 || playing) return;
-        s.kit=choice;s.look=style;s.ready=false;
+        s.kit=choice;s.look=Outfit.Read(style).Code;s.ready=false;
         if(s.team!=team && s.id!=0 || s.id==0 && team!=0) {
             int occupied=Array.FindAll(seats,v=>v!=null && v.team==team).Length;
             if(occupied<(team==0?2:4)) {

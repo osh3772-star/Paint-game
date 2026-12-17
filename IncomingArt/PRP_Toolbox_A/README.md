@@ -1,0 +1,21 @@
+# PRP_Toolbox_A
+
+- 제작 도구: Blender 4.2.16 LTS (헤드리스, bpy 스크립트)
+- 소스: 외부 에셋 없음. 전부 새로 모델링한 오리지널. 기존 게임 캐릭터/마크/무기/지도 및 추출 파일 미사용.
+- 생성 스크립트: source/hq4_build.py + source/hq4_lib.py (HQ4 생성기, rigpass 2026-12-17 반영). source/batch3_c.py·batch3_hq_a.py·hq3_c.py는 구버전 기록용이며 현 .blend를 만들지 않는다.
+- 지정 치수(W x D x H): 0.84 x 0.46 x 0.42 m
+- 실측 치수(W x D x H): 0.866 x 0.475 x 0.431 m (허용 0.798~0.882 / 0.437~0.483 / 0.399~0.441 이내, 상한 여유 W 16mm / D 8mm / H 10mm)
+- 삼각형 LOD0: 4860 (목표 약 6000, 상한 폐기·고퀄 재설계), LOD1: 없음
+- 메시 수: 1 (Body — 아래 부위들을 하나로 합친 단일 고정 메시). Ground 평면은 미리보기 전용으로 .blend·FBX에 없음.
+- 컬렉션: Body (Body)
+- Body 내부 부위(합쳐져 이름이 남지 않으므로 스크립트·여기에 기록): Lower(밑통), Lid(뚜껑), Seam(뚜껑 이음새), Guard_*(모서리 보호대 8개), Handle + HandleBase + HandlePost0/1(윗손잡이), LidRib0/1/2(뚜껑 리브), Latch0/1 + Clasp0/1 + LatchPin0/1(앞면 걸쇠), Hinge0/1(뒷면 힌지), FrameV_*/FrameH(앞면 테두리), SpannerHandle + SpannerHead(측면 스패너 릴리프, 노치 절단), Nameplate + Rivet_*(앞면 명판·리벳), Groove_*(앞면 홈), Foot_*(다리 4개). 뚜껑을 나중에 여는 애니메이션을 넣으려면 Lid(+Handle)를 별도 메시로 남기고 다시 빌드할 것.
+- 재질: PBR 텍스처 (shell, rubber, metal_teal, metal_dark, signal, gold, team_orange, team_blue 중 사용). 스무스 셰이딩 + 서브디비전/베벨.
+- 텍스처: textures/ (gold_basecolor.png, gold_metallic.png, gold_roughness.png, metal_dark_basecolor.png, metal_dark_metallic.png, metal_dark_roughness.png, metal_teal_basecolor.png, metal_teal_metallic.png, metal_teal_roughness.png, rubber_basecolor.png, rubber_metallic.png, rubber_roughness.png, shell_basecolor.png, shell_metallic.png, shell_roughness.png, signal_basecolor.png, signal_metallic.png, signal_roughness.png, team_blue_basecolor.png, team_blue_metallic.png, team_blue_roughness.png, team_orange_basecolor.png, team_orange_metallic.png, team_orange_roughness.png)
+- 소켓 (Unity 기준 위치 x, y, z): 없음
+- 움직이는 부품: 없음
+- 가동 각도/간섭 주의: 단일 고정 메시 Body 하나로 합침. 움직이는 부품 없음. 곡면 뚜껑 이음새·걸쇠·모서리 보호대, 측면 스패너 릴리프(노치 절단). 전면 재설계(HQ4).
+- 원점: 접지면 중앙
+- 지면 접촉(Unity 기준): minY 0.000 m — 원점 배치 시 최하단이 지면에 닿음.
+- 정리 내역 (rigpass 2026-12-17): 치수 여유 확보 — 앞면 부위 일괄 후퇴(LatchPin y -0.240→-0.234, Clasp -0.236→-0.233, Latch -0.232→-0.229, Nameplate -0.234→-0.231, Frame -0.232→-0.230, Groove -0.233→-0.231, Rivet -0.238→-0.234)해 깊이 0.4805→0.4745. 각 부위는 여전히 밑통 앞면에 3mm 이상 박혀 있음. 단일 Body 구조 유지(설계상 고정 메시). 부유물 없음 — 단일 메시이며 비매니폴드 엣지 0, 0면적 삼각형 0. 원점 미변경. 수정 전 .blend/.fbx는 source/backup_pre_rigpass/에 보관.
+- 검증 2026-12-17: FBX를 새 빈 씬에 다시 가져와 실측 0.866 x 0.475 x 0.431 m, 삼각형 4860, 비매니폴드 엣지 0, 0면적 삼각형 0, 전 재질 PBR 텍스처 연결. FBX 내 단일 고정 메시 Body 1개 확인.
+- 미리보기: Eevee (조명·그림자), 1200x800 시트 + 정면/측면/뒤 3/4/96px 축소.

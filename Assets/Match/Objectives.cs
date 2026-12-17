@@ -175,8 +175,9 @@ public partial class Drift {
             }
             c=Amber;
         }
-        ui.Box(37,36,278,51,Glass);
-        var label=ui.Label(46,36,260,51,msg,16,c);
+        float top=ClockSkinned?92:36;
+        ui.Box(37,top,278,51,Glass);
+        var label=ui.Label(46,top,260,51,msg,16,c);
         Fit(label,12);
     }
     void WriteObjective(BinaryWriter w) {
