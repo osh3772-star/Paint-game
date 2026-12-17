@@ -67,21 +67,27 @@ public partial class Drift {
             var k=Keyboard.current;var g=Gamepad.current;
             int delta=k?.rightArrowKey.wasPressedThisFrame==true || g?.dpad.right.wasPressedThisFrame==true?1:
                 k?.leftArrowKey.wasPressedThisFrame==true || g?.dpad.left.wasPressedThisFrame==true?-1:0;
-            int n=1,idx=0;
-            foreach(var q in crew) if(q!=me && q.team==me.team && q.Alive && !q.left) {
-                if(destination==q.id+1) idx=n;
-                choices[n++]=q.id+1;
-            }
-            destination=choices[Wrap(idx+delta,n)];
-            return new Orders{travel=o.jump?destination+1:0};
+            return new Orders{travel=SelectTravel(delta,o.jump)};
         }
         opened=false;
         return o;
     }
+    static bool LandingAlly(Pilot p,Pilot ally)=>
+        ally!=null && ally!=p && ally.team==p.team && ally.Alive && !ally.left && ally.grounded && ally.flight<=0;
+    int SelectTravel(int delta,bool launch) {
+        int n=1,idx=destination==0?0:-1; // slot zero is the home pad
+        foreach(var ally in crew) if(LandingAlly(me,ally)) {
+            if(destination==ally.id+1) idx=n;
+            choices[n++]=ally.id+1;
+        }
+        destination=choices[Wrap(Mathf.Max(0,idx)+delta,n)];
+        // A confirm on a target that just disappeared must not launch to home instead.
+        return launch && idx>=0?destination+1:0;
+    }
     void Travel(Pilot p,int option) {
         if(option<=0 || p.flight>0 || !p.Alive || !p.grounded) return;
         var ally=option==1?null:FindPilot(option-2);
-        if(option!=1 && (ally==null || ally==p || !ally.Alive || ally.left || ally.team!=p.team || !ally.grounded)) return;
+        if(option!=1 && !LandingAlly(p,ally)) return;
         p.from=p.Pos;p.to=ally==null?Pad(p):ally.Pos+Vector3.up*.4f;
         p.flight=cfg.flyTime;p.firing=false;p.charge=0;p.rounds=0;
         p.body.enabled=false;

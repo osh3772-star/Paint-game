@@ -92,6 +92,40 @@ public class Harbor {
         Assert.AreEqual(painted,counts[1]);
         Assert.AreEqual(finish,root.position);
     }
+    [UnityTest] public IEnumerator TravelOnlyTargetsLandedAllies() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var g=GameObject.Find("Harbor").GetComponent("Drift");
+        var type=g.GetType();
+        type.GetMethod("LocalGame").Invoke(g,null);
+        var me=Get(g,"me");
+        var pilots=((IList)Get(g,"crew")).Cast<object>().ToArray();
+        var ally=pilots.First(q=>q!=me && (int)Get(q,"team")==(int)Get(me,"team"));
+        foreach(var pilot in pilots) Set(pilot,"grounded",pilot==me);
+        const System.Reflection.BindingFlags priv=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+        var choose=type.GetMethod("SelectTravel",priv);var travel=type.GetMethod("Travel",priv);
+        int Choose(int delta)=>(int)choose.Invoke(g,new object[]{delta,true});
+        void Launch(object pilot,int option)=>travel.Invoke(g,new object[]{pilot,option});
+        int allyOption=(int)Get(ally,"id")+2;
+        Assert.AreEqual(1,Choose(1),"Only the home pad is available while teammates are airborne");
+        Launch(me,allyOption);
+        Assert.AreEqual(0f,Get(me,"flight"),"Reject an ordinary airborne ally as well");
+        Set(ally,"grounded",true);
+        Assert.AreEqual(allyOption,Choose(1));
+        Launch(ally,1);
+        float duration=(float)Get(ally,"flight");
+        Assert.Greater(duration,0);
+        var fly=type.GetMethod("Fly",priv);
+        fly.Invoke(g,new object[]{ally,duration*.5f});
+        Assert.AreEqual(0,Choose(0),"Losing the selected target must cancel this confirm, not send the player home");
+        Launch(me,allyOption);
+        Assert.AreEqual(0f,Get(me,"flight"),"Reject a stale request for a teammate already in flight");
+        Assert.AreEqual(1,Choose(1),"A fresh confirm can still choose the home pad");
+        fly.Invoke(g,new object[]{ally,duration});
+        Set(ally,"grounded",true);
+        Assert.AreEqual(allyOption,Choose(1));
+        Launch(me,allyOption);
+        Assert.Greater((float)Get(me,"flight"),0f,"An ally can be targeted again after landing");
+    }
     [UnityTest] public IEnumerator OnlyPaintDueByTheBuzzerCounts() {
         yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
         var g=GameObject.Find("Harbor").GetComponent("Drift");
