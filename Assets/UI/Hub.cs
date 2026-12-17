@@ -19,7 +19,9 @@ public partial class Drift {
             // Charcoal ground, a faint halftone field, and one full-strength splat the title tape is slapped over.
             ui.Art("halftone",860,-120,560,560,new Color(1,1,1,.07f));
             ui.Art("halftone",-160,380,420,420,new Color(1,1,1,.04f));
-            ui.Art("splat_team",-46,-40,ui.Wide("splat_team",150),150,accentColor);
+            // The title tape lands on a fresh splat; a second, Raiders-cyan one peeks from behind the lower right.
+            ui.Art("splat_team",-70,-66,ui.Wide("splat_team",230),230,accentColor);
+            if(accentColor==Lime) ui.Art("splat_team",1080,446,ui.Wide("splat_team",250),250,Lagoon);
             return;
         }
         ui.Circle(1085,-79,386,Navy);
@@ -65,7 +67,7 @@ public partial class Drift {
             // Player nameplate: squid in the ring, name on the band.
             const float px=948,py=36,ph=72;
             float pw=ui.Wide("nameplate_avatar",ph);
-            ui.Art("nameplate_avatar",px+6,py+8,pw,ph,new Color(0,0,0,.5f));
+            ui.Art("nameplate_avatar",px+6,py+8,pw,ph,new Color(0,0,0,.85f));
             ui.Art("nameplate_avatar",px,py,pw,ph);
             ui.Art("squid",px+ph*.13f,py+ph*.2f,ph*.6f,ph*.56f,null,Tint(1));
             ui.Title(px+pw*.27f,py+ph*.3f,pw*.6f,ph*.36f,nick,22,Paper,MiddleLeft,2);
@@ -79,11 +81,13 @@ public partial class Drift {
             if(Hover(i,x,144,554,402)) action=()=>Go(expedition?Page.Chart:Page.Main);
             bool hot=focus==i;
             bool art=ui.Has("box");
-            float y=art?148:hot?134:148;
+            // The focused card lifts a little and wears a thick rim in its mode colour.
+            float y=art?(hot?140:148):hot?134:148;
             Color pop=expedition?Lagoon:Lime;
-            if(art) ui.Box(x+11,y+13,554,390,new Color(0,0,0,.55f));
+            if(art) ui.Box(x+11,y+13,554,390,new Color(0,0,0,.85f));
             else ui.Box(x+3,y+8,554,390,Color.black);
-            ui.Box(x-4,y-4,562,397,hot?pop:Slate);
+            if(art) ui.Box(x-7,y-7,568,403,hot?pop:Slate);
+            else ui.Box(x-4,y-4,562,397,hot?pop:Slate);
             ui.Box(x,y,554,389,Navy);
             var cover=ui.Picture(x+9,y+10,536,237,CardArt(i));
             cover.uvRect=expedition?new Rect(.122f,.302f,.76f,.638f):new Rect(.02f,.432f,.851f,.565f);
@@ -92,7 +96,7 @@ public partial class Drift {
             string chip=expedition?"01  /  SOLO":"4 vs 4  /  TEAM";
             if(art && ui.Has("tape_dark")) {
                 float cw=ui.Measure(chip,16,true)+64;
-                ui.Art("tape_dark",x-14+5,y+16+7,cw,46,new Color(0,0,0,.5f));
+                ui.Art("tape_dark",x-14+5,y+16+7,cw,46,new Color(0,0,0,.85f));
                 ui.Art("tape_dark",x-14,y+16,cw,46);
                 ui.Title(x-14,y+16,cw,46,chip,16,pop,MiddleCenter,1.6f,2.5f);
             } else {
@@ -106,14 +110,23 @@ public partial class Drift {
                 L("탐사 완료  ","Islands cleared  ")+logbook.cleared+" / 6     "+L("항로 조각  ","Stars  ")+logbook.Stars+" / 18"):
                 L("온라인 · LAN · 봇 대전 · 연습장","Online · LAN · Bots · Practice");
             ui.Label(x+28,y+342,460,32,detail,16,Soft,MiddleLeft);
-            ui.Circle(x+496,y+323,30,hot?pop:Slate);
-            ui.Label(x+465,y+287,62,68,"→",31,hot?Ink:Paper);
+            if(art && ui.Has("button_focus")) {
+                // Only the focused card shows its start button.
+                if(hot) {
+                    var go=ui.Art("button_focus",x+392,y+296,140,52);
+                    var word=ui.Title(x+392,y+295,140,52,L("시작  ▶","GO  ▶"),18,Ink,MiddleCenter,0);
+                    float k=1+.04f*Wobble(Now-focusAt);Scale(new Vector3(k,k,1),go,word);
+                }
+            } else {
+                ui.Circle(x+496,y+323,30,hot?pop:Slate);
+                ui.Label(x+465,y+287,62,68,"→",31,hot?Ink:Paper);
+            }
         }
         string[] tabs={L("장비","Loadout"),L("꾸미기","Style"),L("기록","Journal"),L("설정","Options"),L("제작 정보","Credits"),L("게임 종료","Exit")};
         // Each tab carries a sheet icon at its left; exit keeps none so it reads apart from the others.
-        string[] glyphs={"squid","swatch","scroll","gear","rosette",null};
+        string[] glyphs={"icon_squid","icon_style","icon_scroll","icon_gear","icon_rosette","icon_exit"};
         for(int i=0;i<tabs.Length;i++) {
-            if(glyphs[i]==null || !ui.Has(glyphs[i]) || !ui.Has("box")) continue;
+            if(!ui.Has(glyphs[i]) || !ui.Has("box")) continue;
             float gx=68+i*192+18,gy=567+12,gs=33,gw=ui.Wide(glyphs[i],gs);
             tabIcons[i]=(glyphs[i],gx,gy,gw,gs);
         }

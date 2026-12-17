@@ -46,7 +46,7 @@ public partial class Drift {
         float beat=1+.25f*Mathf.Pow(left-Mathf.Floor(left),8);Scale(new Vector3(beat,beat,1),n);
         string who=last!=null?L("당함  ","Splatted by  ")+last.name:L("경기장 이탈","Out of bounds");
         float tw=ui.Measure(who,18,true)+96;
-        ui.Art("tape_dark",cx-tw/2+5,cy+size/2+8+7,tw,48,new Color(0,0,0,.5f));
+        ui.Art("tape_dark",cx-tw/2+5,cy+size/2+8+7,tw,48,new Color(0,0,0,.85f));
         ui.Art("tape_dark",cx-tw/2,cy+size/2+8,tw,48);
         if(last!=null) ui.Art("squid",cx-tw/2+22,cy+size/2+17,32,30,null,ColorOf(last.team));
         ui.Title(cx-tw/2+(last!=null?30:0),cy+size/2+8,tw-(last!=null?30:0),48,who,18,Paper,MiddleCenter,2,TapeTilt(tw,48));
@@ -57,12 +57,12 @@ public partial class Drift {
     bool IntroArt() {
         if(!ui.Has("ribbon_team") || !ui.Has("tape_dark") || !ui.Has("warning_panel")) return false;
         float fall=Drop(PhaseAge,110);
-        ui.Art("ribbon_team",440+9,120-fall+11,400,76,new Color(0,0,0,.5f));
+        ui.Art("ribbon_team",440+9,120-fall+11,400,76,new Color(0,0,0,.85f));
         ui.Art("ribbon_team",440,120-fall,400,76,null,Lagoon,Lagoon);
         ui.Title(440,116-fall,400,84,IslandName(chosen),44,Paper,MiddleCenter,4.5f,RibbonTilt(400,76),.18f);
         string number="ISLAND  0"+(chosen+1);
         float nw=ui.Measure(number,18,true)+70;
-        ui.Art("tape_dark",344+5,88-fall+7,nw,44,new Color(0,0,0,.5f));
+        ui.Art("tape_dark",344+5,88-fall+7,nw,44,new Color(0,0,0,.85f));
         ui.Art("tape_dark",344,88-fall,nw,44);
         ui.Title(344,88-fall,nw,44,number,18,Lagoon,MiddleCenter,1.8f,2.5f);
         float rise=Drop(PhaseAge-.2f,-40);
@@ -75,10 +75,11 @@ public partial class Drift {
     // Hub tab with its icon drawn over the pill after the tile; the tile keeps its own hit area.
     readonly (string key,float x,float y,float w,float h)[] tabIcons=new (string,float,float,float,float)[6];
     bool TabWithIcon(int i,string text) {
-        bool fire=Tile(i+2,68+i*192,567,184,57,text,20);
+        // Leading spaces move the centred label clear of the icon.
+        bool fire=Tile(i+2,68+i*192,567,184,57,tabIcons[i].key!=null?"        "+text:text,20);
         var icon=tabIcons[i];
         if(icon.key!=null) {
-            var g=ui.Art(icon.key,icon.x,icon.y,icon.w,icon.h,icon.key=="swatch"?Tint(1):(Color?)null,icon.key=="squid"?Tint(1):(Color?)null);
+            var g=ui.Art(icon.key,icon.x,icon.y-2,icon.w+4,icon.h+4);
             if(g && focus==i+2) {float k=Wobble(Now-focusAt);g.rectTransform.localRotation=Quaternion.Euler(0,0,18*k);}
         }
         tabIcons[i]=default;
@@ -143,6 +144,36 @@ public partial class Drift {
             }
             y+=step;
         }
+        return true;
+    }
+    // Display and audio tabs: the right panel explains the focused option instead of listing the controls.
+    bool SettingHelp() {
+        if(!ui.Has("box") || !ui.Has("tape_cyan")) return false;
+        string[][] names={null,
+            new[]{L("분류","Page"),L("해상도","Resolution"),L("전체 화면","Fullscreen"),L("그래픽","Graphics"),L("렌더링 해상도","Render scale"),L("초당 프레임","Frame limit"),L("저사양 추천 설정","Low power preset"),L("저장 후 돌아가기","Save and return")},
+            new[]{L("분류","Page"),L("효과음","Effects"),L("음악","Music"),L("메뉴 소리","Interface"),L("언어","Language"),L("저장 후 돌아가기","Save and return")}};
+        string[][] notes={null,
+            new[]{L("← → 로 조작 · 화면 · 소리 · 키 탭을\n오갑니다.","Use ← → to switch between\nthe settings tabs."),
+                L("창 크기와 전체 화면 해상도입니다.\n모니터에 맞는 값을 고르세요.","Window and fullscreen size.\nPick the one that fits your monitor."),
+                L("켜면 모니터 전체를 씁니다.\n끄면 창 모드로 실행합니다.","On fills the monitor.\nOff runs in a window."),
+                L("고화질은 더 선명한 그래픽,\n내장 그래픽은 노트북 내장 GPU에\n맞춘 가벼운 설정입니다.","High looks sharper. Integrated is\na lighter setting for laptop GPUs."),
+                L("3D 장면을 그리는 해상도 비율입니다.\n낮추면 프레임이 오르고,\n글자와 메뉴는 그대로 선명합니다.","How sharply the 3D scene is drawn.\nLower is faster; text and menus\nstay sharp."),
+                L("프레임 상한입니다.\n낮추면 발열과 소음이 줄어듭니다.","The frame rate cap.\nLower runs cooler and quieter."),
+                L("해상도 · 그래픽 · 프레임 · 렌더링\n해상도를 가벼운 값으로\n한 번에 맞춥니다.","Sets resolution, graphics, frame cap\nand render scale to light values\nin one go."),
+                L("바꾼 설정을 저장하고\n이전 화면으로 돌아갑니다.","Saves your changes and\ngoes back.")},
+            new[]{L("← → 로 조작 · 화면 · 소리 · 키 탭을\n오갑니다.","Use ← → to switch between\nthe settings tabs."),
+                L("발사 · 착지 · 칠하기 같은\n게임 소리의 크기입니다.","Volume of shots, landings\nand painting."),
+                L("경기와 메뉴의\n배경 음악 크기입니다.","Volume of the match\nand menu music."),
+                L("메뉴를 움직이고 고를 때\n나는 소리의 크기입니다.","Volume of menu moves\nand selections."),
+                L("메뉴와 안내 문구의 언어입니다.","Language of menus and hints."),
+                L("바꾼 설정을 저장하고\n이전 화면으로 돌아갑니다.","Saves your changes and\ngoes back.")}};
+        int i=Mathf.Clamp(focus,0,names[tab].Length-1);
+        Sheet(642,54,564,276,Glass);
+        Tape(620,30,60,L("도움말","Help"),28,Lagoon,300);
+        float pop=Mathf.LerpUnclamped(14,0,OutCubic((Now-focusAt)/.22f));
+        ui.Title(678+pop,112,500,52,names[tab][i],28,Paper,MiddleLeft,2.4f);
+        ui.Rect(680,168,72,5,Lagoon);
+        ui.Label(680,184,500,120,notes[tab][i],19,Soft,UpperLeft).lineSpacing=1.25f;
         return true;
     }
 }

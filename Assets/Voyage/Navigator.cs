@@ -32,9 +32,20 @@ public partial class Drift {
             return;
         }
         if(opened && me.Alive) {SeaMap();return;}
-        Sheet(39,32,329,91,Glass);
-        ui.Label(57,39,294,35,"0"+(chosen+1)+"     "+IslandName(chosen),17,Soft,MiddleLeft);
-        ui.Title(57,70,294,42,MissionCounter(),21,Lagoon,MiddleLeft,2);
+        if(ui.Has("tape_cyan") && ui.Has("box")) {
+            // The island's name rides a cyan tape across the top of the mission box.
+            Sheet(39,44,329,80,Glass);
+            string isle="0"+(chosen+1)+"   "+IslandName(chosen);
+            float iw=Mathf.Min(300,ui.Measure(isle,15,true)+64);
+            ui.Art("tape_cyan",26+5,22+6,iw,38,new Color(0,0,0,.85f));
+            ui.Art("tape_cyan",26,22,iw,38);
+            ui.Title(26,22,iw,38,isle,15,Ink,MiddleCenter,0,TapeTilt(iw,38));
+            ui.Title(57,66,294,46,MissionCounter(),23,Lagoon,MiddleLeft,2.2f);
+        } else {
+            Sheet(39,32,329,91,Glass);
+            ui.Label(57,39,294,35,"0"+(chosen+1)+"     "+IslandName(chosen),17,Soft,MiddleLeft);
+            ui.Title(57,70,294,42,MissionCounter(),21,Lagoon,MiddleLeft,2);
+        }
         Sheet(976,32,265,91,Glass);
         if(ui.Has("star") && ui.Has("chest")) {
             ui.Label(992,39,90,36,L("조각","Stars"),18,Amber,MiddleLeft);
@@ -109,9 +120,9 @@ public partial class Drift {
             // Shield time on a cyan tape rising off the ink tank; the gadget docks above the special ring.
             if(me.shield>.05f) {
                 float sw=ui.Measure(shield,17,true)+80;
-                ui.Art("tape_cyan",40+5,548+7,sw,50,new Color(0,0,0,.5f));
-                ui.Art("tape_cyan",40,548,sw,50);
-                ui.Title(40,548,sw,50,shield,17,Ink,MiddleCenter,0,TapeTilt(sw,50));
+                ui.Art("tape_cyan",40+5,526+7,sw,50,new Color(0,0,0,.85f));
+                ui.Art("tape_cyan",40,526,sw,50);
+                ui.Title(40,526,sw,50,shield,17,Ink,MiddleCenter,0,TapeTilt(sw,50));
             }
             Sheet(930,514,290,62,Glass);
             int g=logbook.gadget;
@@ -119,7 +130,13 @@ public partial class Drift {
             if(gearArt[g]) {ui.Box(938,518,54,54,Slate);ui.Picture(941,521,48,48,gearArt[g]);}
             ui.Title(1002,516,210,32,Gadget(g),17,Paper,MiddleLeft,1.6f);
             ui.Title(1002,544,210,28,key+"   /   "+status,14,support>0?Soft:Lagoon,MiddleLeft,1.4f);
-            ui.Title(40,30+96,320,26,(pad?"LB":KeyName(prefs.bindings[4]))+L("   지도 보기","   View chart"),14,Soft,MiddleLeft,1.4f);
+            // The chart key on a keycap under the mission box.
+            string mapKey=pad?"LB":KeyName(prefs.bindings[4]);
+            float kw=Mathf.Max(40,ui.Measure(mapKey,13,true)+20);
+            ui.Box(44+3,136+4,kw,28,new Color(0,0,0,.85f));
+            ui.Box(44,136,kw,28,new Color32(70,70,80,255));
+            ui.Title(44,135,kw,28,mapKey,13,Paper,MiddleCenter,0);
+            ui.Title(44+kw+8,135,200,28,L("지도 보기","View chart"),14,Paper,MiddleLeft,1.6f);
             return;
         }
         if(me.shield>.05f) {

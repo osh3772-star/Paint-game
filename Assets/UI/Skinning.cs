@@ -15,7 +15,7 @@ public partial class Drift {
         size=Mathf.Min(size,Mathf.RoundToInt(h*.45f));
         // The torn ends and their ink splats take about 13% of the strip at each side.
         float tw=ui.Measure(text,size,true),w=Mathf.Min(max,Mathf.Max(tw+1.24f*h,tw/.74f)),pad=Mathf.Max(0,(w-tw)/2);
-        var shade=ui.Art(key,x+6,y+8,w,h,new Color(0,0,0,.55f));
+        var shade=ui.Art(key,x+6,y+8,w,h,new Color(0,0,0,.85f));
         var strip=ui.Art(key,x,y,w,h);
         var label=ui.Title(x+pad,y,w-2*pad,h,text,size,key=="tape_dark"?tint:Ink,MiddleCenter,key=="tape_dark"?2:0);
         label.rectTransform.localRotation=Quaternion.Euler(0,0,TapeTilt(w,h));
@@ -131,7 +131,7 @@ public partial class Drift {
         if(!ui.Has("tape_team")) return false;
         string text=team==1?"TEAM  A":"TEAM  B";
         float h=size*2.2f,w=ui.Measure(text,size,true)+h*1.4f;
-        ui.Art("tape_team",cx-w/2+4,y+6,w,h,new Color(0,0,0,.55f));
+        ui.Art("tape_team",cx-w/2+4,y+6,w,h,new Color(0,0,0,.85f));
         ui.Art("tape_team",cx-w/2,y,w,h,null,ColorOf(team));
         var label=ui.Title(cx-w/2,y,w,h,text,size,Paper,MiddleCenter,1.8f);
         label.rectTransform.localRotation=Quaternion.Euler(0,0,TapeTilt(w,h));
@@ -150,6 +150,23 @@ public partial class Drift {
         else if(!PadHints(100,675,34,17,Paper)) KeyHints(100,673,38);
         if(version) ui.Label(860,670,360,46,L("비공식 팬 프로젝트","UNOFFICIAL FAN PROJECT")+"   /   "+Application.version,14,new Color(1,1,1,.5f),MiddleRight);
         return true;
+    }
+    // Any row of keycaps and their words, and its width for centring.
+    float HintsWidth(string[] caps,string[] words,float h) {
+        float w=0;
+        for(int i=0;i<caps.Length;i++) w+=Mathf.Max(h*1.5f,ui.Measure(caps[i],14,true)+26)+8+ui.Measure(words[i],17)+(i<caps.Length-1?30:4);
+        return w;
+    }
+    void Hints(float x,float y,float h,string[] caps,string[] words) {
+        for(int i=0;i<caps.Length;i++) {
+            float cw=Mathf.Max(h*1.5f,ui.Measure(caps[i],14,true)+26);
+            ui.Box(x,y+2,cw,h-4,new Color32(70,70,80,255));
+            ui.Title(x,y+1,cw,h-4,caps[i],14,Paper,MiddleCenter,0);
+            x+=cw+8;
+            float tw=ui.Measure(words[i],17);
+            ui.Label(x,y,tw+4,h,words[i],17,Paper,MiddleLeft);
+            x+=tw+30;
+        }
     }
     // Keyboard hints as keycaps.
     void KeyHints(float x,float y,float h) {
@@ -186,7 +203,7 @@ public partial class Drift {
         return ui.Art(key,x,y,w,h);
     }
     // Dims the game or menu behind a modal.
-    void Scrim(float alpha=.55f) {
+    void Scrim(float alpha=.62f) {
         if(ui.Has("box")) ui.Rect(-2600,-1600,6500,3900,new Color(0,0,0,alpha));
     }
     // Readable names for Input System key paths shown in hints.

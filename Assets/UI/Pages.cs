@@ -124,14 +124,18 @@ public partial class Drift {
         Sheet(240,72,800,576,Glass);
         if(!Tape(216,46,62,prompt,30,Lime,500)) ui.Label(260,98,760,51,prompt,30,Lime);
         Sheet(310,162,660,61,Slate,"field");
-        ui.Label(320,162,640,61,(prompt==L("비밀번호","Password")?new string('•',editing.Length):editing)+"_",26,Paper);
+        // A blinking caret and a length counter, like a real text field.
+        bool blink=Mathf.Repeat(Now,1)<.55f;
+        string shown=prompt==L("비밀번호","Password")?new string('•',editing.Length):editing;
+        ui.Label(320,162,640,61,shown+(blink?"_":" "),26,Paper);
+        if(ui.Has("box")) ui.Label(330,162,620,61,editing.Length+" / "+maxLength,15,Soft,MiddleRight);
         focus=Wrap(focus+dir,41);
         for(int i=0;i<40;i++) {
             string token=(upper?letters:letters.ToLowerInvariant())[i].ToString();
             if(Tile(i,310+(i%10)*66,246+(i/10)*58,60,49,token==" "? "␣":token,20) && k?.enterKey.wasPressedThisFrame!=true)
                 action=()=>{if(editing.Length<maxLength) editing+=token;};
         }
-        if(Tile(40,310,498,660,54,L("완료","Done"),23) || pad?.startButton.wasPressedThisFrame==true || k?.enterKey.wasPressedThisFrame==true)
+        if(Tile(40,310,498,660,54,L("완료","Done"),23,false,false,true) || pad?.startButton.wasPressedThisFrame==true || k?.enterKey.wasPressedThisFrame==true)
             action=()=>{Go(writingPage);commit(editing.Trim());};
         if(!PadHints(442,566,32,17,Soft,new[]{"prompt_x","prompt_l","prompt_plus"},new[]{L("지우기","Delete"),L("대소문자","Case"),L("완료","Done")}))
             ui.Label(270,564,740,36,L("X 지우기    LB 대소문자    START 완료","X Delete     LB Case     START Done"),17,Soft);
@@ -164,10 +168,10 @@ public partial class Drift {
     void Group(string label,Color tint) {
         if(!ui.Has("tape_dark") || scroll>0) return;
         float y=rowY+(rowIndex-scroll)*rowStep+rowGap;
-        rowGap+=27;
-        float w=ui.Measure(label,13,true)+44;
-        ui.Art("tape_dark",rowX-10,y-3,w,27);
-        ui.Title(rowX-10,y-3,w,27,label,13,tint,MiddleCenter,0,TapeTilt(w,27));
+        rowGap+=29;
+        float w=ui.Measure(label,15,true)+46;
+        ui.Art("tape_dark",rowX-10,y-4,w,29);
+        ui.Title(rowX-10,y-4,w,29,label,15,tint,MiddleCenter,0,TapeTilt(w,29));
     }
     int rowIndex,scroll;
     // fit sizes the panel to last frame's row count; pages with content below the rows pass false.

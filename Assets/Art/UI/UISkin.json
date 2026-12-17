@@ -20,8 +20,8 @@
   },
   {
    "key": "button_focus",
-   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_10.png",
-   "note": "메뉴 행·버튼 선택됨 (라임 글로우 알약)",
+   "file": "Derived/button_focus_hard.png",
+   "note": "메뉴 행·버튼 선택됨 (02_10의 바깥 번짐을 잘라내고 단단한 검은 그림자를 깐 라임 알약, UILibrary.py 생성)",
    "border": [
     86,
     0,
@@ -765,6 +765,36 @@
     271,
     89
    ]
+  },
+  {
+   "key": "icon_squid",
+   "file": "Derived/icon_squid.png",
+   "note": "허브 장비 탭 아이콘 (시트 아이콘을 흰·회·검 세 톤과 굵은 외곽선으로 통일, UILibrary.py 생성)"
+  },
+  {
+   "key": "icon_style",
+   "file": "Derived/icon_style.png",
+   "note": "허브 꾸미기 탭 아이콘 (시트 아이콘을 흰·회·검 세 톤과 굵은 외곽선으로 통일, UILibrary.py 생성)"
+  },
+  {
+   "key": "icon_scroll",
+   "file": "Derived/icon_scroll.png",
+   "note": "허브 기록 탭 아이콘 (시트 아이콘을 흰·회·검 세 톤과 굵은 외곽선으로 통일, UILibrary.py 생성)"
+  },
+  {
+   "key": "icon_gear",
+   "file": "Derived/icon_gear.png",
+   "note": "허브 설정 탭 아이콘 (시트 아이콘을 흰·회·검 세 톤과 굵은 외곽선으로 통일, UILibrary.py 생성)"
+  },
+  {
+   "key": "icon_rosette",
+   "file": "Derived/icon_rosette.png",
+   "note": "허브 제작 정보 탭 아이콘 (시트 아이콘을 흰·회·검 세 톤과 굵은 외곽선으로 통일, UILibrary.py 생성)"
+  },
+  {
+   "key": "icon_exit",
+   "file": "Derived/icon_exit.png",
+   "note": "허브 게임 종료 탭 아이콘 (시트 아이콘을 흰·회·검 세 톤과 굵은 외곽선으로 통일, UILibrary.py 생성)"
   }
  ]
 }

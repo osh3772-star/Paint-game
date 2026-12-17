@@ -10,7 +10,8 @@ public partial class Drift {
         int lead=RelativeScore(me.team);
         bool draw=lead==0,won=lead>0 || Spectating && !draw;
         int side=Spectating?(RelativeScore(1)>=0?1:2):me.team;
-        Color mine=ColorOf(side),dull=new Color32(46,46,54,255);
+        // A loss keeps a washed-out trace of my team colour, so the ribbon still reads against the near-black band.
+        Color mine=ColorOf(side),dull=Color.Lerp(mine,new Color32(112,112,124,255),.72f);
         string verdict=lead==0?L("무승부","Draw"):Spectating?(RelativeScore(1)>0?"TEAM A":"TEAM B")+L(" 승리"," wins"):lead>0?L("승리!","Victory!"):L("패배","Defeat");
         float age=PhaseAge,count=OutCubic((age-.35f)/.7f);
 

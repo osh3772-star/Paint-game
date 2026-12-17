@@ -324,6 +324,85 @@ def ink_pill():
     return _ink_shape((240, 80), (3, 3, 232, 71), 34, 5, .88, 1.0, .72, (4, 6), glare=False, dots=False)
 
 
+def hard_focus_pill():
+    """The lime focus pill 02_10 without its soft outer glow: everything outside the black outline is
+    cut, and a solid black offset shadow is laid under it, like the sheets' other hard-shadowed parts."""
+    a = np.asarray(load("02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_10.png")).astype(float)
+    dark = (a[..., :3].max(axis=2) < 70) & (a[..., 3] > 180)
+    body = ndimage.binary_fill_holes(dark)
+    parts, count = ndimage.label(body)
+    if count > 1:
+        sizes = ndimage.sum(body, parts, range(1, count + 1))
+        body = parts == (1 + int(np.argmax(sizes)))
+    keep = ndimage.binary_dilation(body, iterations=1)
+    out = a.copy()
+    out[..., 3] = np.where(keep, a[..., 3], 0)
+    shadow = np.zeros_like(out)
+    dy, dx = 12, 9
+    moved = np.zeros_like(keep)
+    moved[dy:, dx:] = keep[:-dy, :-dx]
+    shadow[..., 3] = np.where(moved, 220, 0)
+    base = Image.fromarray(shadow.astype(np.uint8))
+    base.alpha_composite(Image.fromarray(out.astype(np.uint8)))
+    return base
+
+
+def _icon_flat(a: np.ndarray, out_px: int = 160) -> Image.Image:
+    """One icon family for the hub tabs: the source shape in three flat tones (white, grey, black lines),
+    a thick black outline and a hard black shadow, so painted, glossy and flat sources read alike."""
+    img = Image.fromarray(a.astype(np.uint8))
+    bbox = img.getbbox()
+    img = img.crop(bbox)
+    scale = (out_px - 36) / max(img.size)
+    img = img.resize((max(1, round(img.width * scale)), max(1, round(img.height * scale))), Image.LANCZOS)
+    a = np.asarray(img).astype(float)
+    canvas = np.zeros((out_px, out_px, 4))
+    oy, ox = (out_px - a.shape[0]) // 2 - 4, (out_px - a.shape[1]) // 2 - 4
+    canvas[oy:oy + a.shape[0], ox:ox + a.shape[1]] = a
+    alpha = canvas[..., 3] / 255
+    shape = alpha > 0.35
+    lum = (0.3 * canvas[..., 0] + 0.59 * canvas[..., 1] + 0.11 * canvas[..., 2]) / 255
+    _, sat, val = hsv(canvas)
+    tone = np.where(val < 0.18, 26, np.where(lum < 0.36, 200, 255))
+    outline = ndimage.binary_dilation(shape, iterations=6) & ~shape
+    body = shape | outline
+    out = np.zeros_like(canvas)
+    for c in range(3):
+        out[..., c] = np.where(shape, tone, 16)
+    out[..., 3] = np.where(body, 255, 0)
+    moved = np.zeros_like(body)
+    moved[7:, 5:] = body[:-7, :-5]
+    base = np.zeros_like(canvas)
+    base[..., 3] = np.where(moved & ~body, 225, 0)
+    result = Image.fromarray(base.astype(np.uint8))
+    result.alpha_composite(Image.fromarray(out.astype(np.uint8)))
+    return result
+
+
+def _exit_glyph() -> np.ndarray:
+    """A door with an arrow leaving it, drawn as a white shape with dark inner lines."""
+    from PIL import ImageDraw
+    img = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((40, 28, 150, 228), 14, fill=(255, 255, 255, 255))
+    d.rounded_rectangle((62, 50, 128, 206), 8, fill=(30, 30, 30, 255))
+    d.polygon([(110, 106), (178, 106), (178, 76), (236, 128), (178, 180), (178, 150), (110, 150)], fill=(255, 255, 255, 255))
+    return np.asarray(img).astype(float)
+
+
+def icon_family():
+    sources = {
+        "icon_squid": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_06.png",
+        "icon_scroll": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_11.png",
+        "icon_gear": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_12.png",
+        "icon_rosette": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_11.png",
+    }
+    out = {k: _icon_flat(np.asarray(load(v)).astype(float)) for k, v in sources.items()}
+    out["icon_style"] = _icon_flat(np.asarray(Image.open(DEST / "Derived/splat_white.png").convert("RGBA")).astype(float))
+    out["icon_exit"] = _icon_flat(_exit_glyph())
+    return out
+
+
 def fade_h():
     """White fading to clear from left to right, for a scrim that separates a menu column from the 3D scene."""
     x = np.linspace(0, 1, 256)
@@ -376,6 +455,8 @@ def build_derived():
         ("halftone.png", halftone()),
         ("pill_ink.png", ink_pill()),
         ("fade_h.png", fade_h()),
+        ("button_focus_hard.png", hard_focus_pill()),
+        *((k + ".png", v) for k, v in icon_family().items()),
         ("ribbon_white.png", tint_base("05_Result_Victory_Banners/05_Result_Victory_Banners_01.png")),
         ("splat_white.png", tint_base("05_Result_Victory_Banners/05_Result_Victory_Banners_23.png")),
     ]

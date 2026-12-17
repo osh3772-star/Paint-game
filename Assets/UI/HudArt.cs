@@ -65,8 +65,12 @@ public partial class Drift {
         string key=Gamepad.current!=null?"R3":KeyName(prefs.bindings[3]);
         string text=ready?key+L("  소나기 준비","  DOWNPOUR"):$"SP  {me.meter*100:F0}%";
         float tw=ui.Measure(text,19,true)+30;
-        var tag=ui.Box(cx-size*.42f-tw,cy-24,tw+16,48,ready?Lime:Charcoal);
-        var words=ready?ui.Title(cx-size*.42f-tw+8,cy-24,tw-8,48,text,19,Navy,MiddleLeft,0):ui.Title(cx-size*.42f-tw+8,cy-24,tw-8,48,text,19,Paper,MiddleLeft,2);
+        // Charging: the percentage sits in the ring's hub. Ready: the call to fire rides a lime tag.
+        UnityEngine.UI.Graphic tag=null,words=null;
+        if(ready) {
+            tag=ui.Box(cx-size*.42f-tw,cy-24,tw+16,48,Lime);
+            words=ui.Title(cx-size*.42f-tw+8,cy-24,tw-8,48,text,19,Navy,MiddleLeft,0);
+        }
         if(ready) {
             // Full: bursts in oversized, then breathes gently.
             float age=Now-readyAt,s=size*(age<.36f?Mathf.LerpUnclamped(1.4f,1,OutBack(age/.32f)):1+.035f*Mathf.Sin(Now*8));
@@ -75,18 +79,21 @@ public partial class Drift {
         } else {
             ui.Art("special_base",cx-size/2,cy-size/2,size,size);
             ui.Gauge("special_fill",cx-size/2,cy-size/2,size,size,spShown,Image.FillMethod.Radial360,null,null,ColorOf(me.team),(int)Image.Origin360.Top);
+            ui.Title(cx-40,cy-24,80,40,$"{me.meter*100:F0}",24,Paper,MiddleCenter,2.4f);
+            ui.Title(cx-40,cy+8,80,20,"SP",12,Soft,MiddleCenter,1.4f);
         }
         return true;
     }
     // Map overlay frame; lime and pink corners take the two team colors.
     bool MapFrame() {
-        return ui.Art("minimap_frame",333,28,614,658,null,field.a,field.b);
+        // Sized to the stage plate (372 × 558 at 454, 75) with the frame's rails just outside it.
+        return ui.Art("minimap_frame",400,28,480,646,null,field.a,field.b);
     }
     // A ribbon behind a stamp or heading; the rect is where the text sits.
     bool Ribbon(bool win,float x,float y,float w,float h) {
         string key=win?"ribbon_win":"ribbon_lose";
         if(!ui.Has(key)) return false;
-        ui.Art(key,x+9,y+11,w,h,new Color(0,0,0,.5f));
+        ui.Art(key,x+9,y+11,w,h,new Color(0,0,0,.85f));
         return ui.Art(key,x,y,w,h);
     }
 }

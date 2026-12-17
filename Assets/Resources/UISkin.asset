@@ -19,7 +19,7 @@ MonoBehaviour:
     team: 0
     outset: {x: 6, y: 6, z: 6, w: 6}
   - key: button_focus
-    sprite: {fileID: 21300000, guid: 721b557ff0dca2d448dc41b71d7ac981, type: 3}
+    sprite: {fileID: 21300000, guid: a9c5eaa1f6ddb0a43b5d16716049f5f5, type: 3}
     scale: 0
     team: 0
     outset: {x: 24, y: 24, z: 20, w: 24}
@@ -418,3 +418,33 @@ MonoBehaviour:
     scale: 0
     team: 0
     outset: {x: 279, y: 93, z: 271, w: 89}
+  - key: icon_squid
+    sprite: {fileID: 21300000, guid: 64c7d8b7d9c02e54ba9bc1497b023d51, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_style
+    sprite: {fileID: 21300000, guid: 4068d3649d5f05245b76cc3efc3195eb, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_scroll
+    sprite: {fileID: 21300000, guid: 95947a8773d0dc44287e25af094e9bf1, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_gear
+    sprite: {fileID: 21300000, guid: 36750d8558725f24095dfe3acf835593, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_rosette
+    sprite: {fileID: 21300000, guid: 1d05bcecb5777f14fab1e032048aa14a, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_exit
+    sprite: {fileID: 21300000, guid: d840e2a498298c34dab7e0965d92c249, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}

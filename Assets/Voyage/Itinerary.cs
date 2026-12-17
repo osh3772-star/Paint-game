@@ -66,7 +66,7 @@ public partial class Drift {
                 // Island nodes from the sheets' ring sockets: locked, open, cleared and selected.
                 string ring=current?"ring_selected":i<logbook.cleared?"ring_cleared":open?"ring_open":"ring_locked";
                 float rs=current?98+3*Mathf.Sin(Now*3):i<logbook.cleared?88:80;
-                ui.Art(ring,p.x-rs/2+5,p.y-rs/2+7,rs,rs,new Color(0,0,0,.5f));
+                ui.Art(ring,p.x-rs/2+5,p.y-rs/2+7,rs,rs,new Color(0,0,0,.85f));
                 ui.Art(ring,p.x-rs/2,p.y-rs/2,rs,rs);
                 ui.Title(p.x-35,p.y-23,70,44,(i+1).ToString("00"),24,current?Lime:open?Paper:Soft,MiddleCenter,3);
                 if(i<logbook.cleared && !Icons("star",p.x-25,p.y+30,16,logbook.stars[i],3,1))

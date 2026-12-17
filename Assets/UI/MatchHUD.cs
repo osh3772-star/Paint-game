@@ -130,10 +130,23 @@ public partial class Drift {
     void Tanks() {
         bool low=me.tank<cfg.kits[me.kit].cost;
         bool ready=me.meter>=1;
-        if(ui.Has("box")) ui.Box(50,614,263,82,new Color(0,0,0,.5f));
+        bool tanked=ui.Has("box") && ui.Has("tape_dark") && ui.Has("bar_track");
+        if(ui.Has("box")) ui.Box(50,614,263,82,new Color(0,0,0,.85f));
         ui.Box(42,604,263,82,Charcoal);
-        ui.Title(60,606,120,37,"INK  "+Mathf.FloorToInt(me.tank),19,low?Lime:Paper,TextAnchor.MiddleLeft,2);
-        ui.Label(166,608,119,37,$"{me.hp:0} HP",18,Soft,TextAnchor.MiddleRight);
+        if(tanked) {
+            // INK on a dark tape tab over the tank's top edge, in my team's colour (pink and pulsing when low).
+            string ink="INK  "+Mathf.FloorToInt(me.tank);
+            float iw=ui.Measure(ink,17,true)+56;
+            Color word=low?Color.Lerp(Orchid,Paper,.5f+.5f*Mathf.Sin(Now*9)):ColorOf(me.team);
+            ui.Art("tape_dark",30+4,586+6,iw,38,new Color(0,0,0,.85f));
+            ui.Art("tape_dark",30,586,iw,38);
+            ui.Title(30,586,iw,38,ink,17,word,TextAnchor.MiddleCenter,2,TapeTilt(iw,38));
+            ui.Title(160,604,100,32,$"{me.hp:0}",17,Paper,TextAnchor.MiddleRight,1.8f);
+            ui.Label(263,606,30,30,"HP",13,Soft,TextAnchor.MiddleLeft);
+        } else {
+            ui.Title(60,606,120,37,"INK  "+Mathf.FloorToInt(me.tank),19,low?Lime:Paper,TextAnchor.MiddleLeft,2);
+            ui.Label(166,608,119,37,$"{me.hp:0} HP",18,Soft,TextAnchor.MiddleRight);
+        }
         bool inkArt=InkArt(low);
         if(!inkArt) {
             ui.Box(60,647,225,17,Slate);
@@ -141,15 +154,23 @@ public partial class Drift {
             float seed=60+225*cfg.seedCost/cfg.capacity;
             ui.Box(seed,644,3,23,Paper);
         }
-        ui.Box(60,inkArt?674:672,225*Mathf.Clamp01(me.hp/100),4,Lime);
+        if(tanked) {
+            // Health as ten segments under the tank.
+            float hp=Mathf.Clamp01(me.hp/100);
+            for(int i=0;i<10;i++) {
+                float sx=60+i*22.8f,lit=Mathf.Clamp01(hp*10-i);
+                ui.Rect(sx,671,19,8,new Color32(52,52,60,255));
+                if(lit>0) ui.Rect(sx,671,19*lit,8,me.hp<35?Orchid:Lime);
+            }
+        } else ui.Box(60,inkArt?674:672,225*Mathf.Clamp01(me.hp/100),4,Lime);
         if(low && me.Alive) {
             string warn=L("잉크 부족   /   아군 색에 잠수","Low ink   /   Dive in your color");
             if(ui.Has("tape_pink")) {
                 float ww=ui.Measure(warn,20,true)+90,wob=1+.04f*Mathf.Sin(Now*7);
                 // The warning rises off the ink tank it is about.
-                ui.Art("tape_pink",38+5,548+7,ww,56,new Color(0,0,0,.5f));
-                var tape=ui.Art("tape_pink",38,548,ww,56);
-                var words=ui.Title(38,548,ww,56,warn,20,Paper,TextAnchor.MiddleCenter,2.5f,TapeTilt(ww,56));
+                ui.Art("tape_pink",38+5,524+7,ww,56,new Color(0,0,0,.85f));
+                var tape=ui.Art("tape_pink",38,524,ww,56);
+                var words=ui.Title(38,524,ww,56,warn,20,Paper,TextAnchor.MiddleCenter,2.5f,TapeTilt(ww,56));
                 Scale(new Vector3(wob,wob,1),tape,words);
             } else {
                 Sheet(461,438,358,52,Navy,"panel_soft");
@@ -200,7 +221,7 @@ public partial class Drift {
         }
     }
     static void Fit(UnityEngine.UI.Text text,int min) {
-        text.horizontalOverflow=HorizontalWrapMode.Wrap;
+        text.horizontalOverflow=HorizontalWrapMode.Wrap;text.verticalOverflow=VerticalWrapMode.Truncate;
         text.resizeTextForBestFit=true;
         text.resizeTextMinSize=min;text.resizeTextMaxSize=text.fontSize;
     }

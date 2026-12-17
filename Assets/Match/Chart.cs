@@ -36,9 +36,21 @@ public partial class Drift {
         Scrim(.4f);
         bool framed=MapFrame();
         if(!framed) ui.Box(333,28,614,658,Glass);
+        bool taped=framed && ui.Has("tape_lime") && ui.Has("box");
+        if(taped) {
+            // The stage plate is outlined and casts the same hard shadow as the panels.
+            ui.Rect(454+6,75+8,372,558,new Color(0,0,0,.85f));
+            ui.Rect(454-3,75-3,378,564,Color.black);
+        }
         ui.Picture(454,75,372,558,chart);
-        if(framed) Backing(640,33,40,L("경로 선택","Travel map"),23);
-        ui.Label(343,30,594,45,L("경로 선택","Travel map"),23,Lime);
+        if(taped) {
+            string head=L("경로 선택","Travel map");
+            float hw=ui.Measure(head,22,true)+90;
+            Tape(640-hw/2,14,50,head,22,Lime,hw);
+        } else {
+            if(framed) Backing(640,33,40,L("경로 선택","Travel map"),23);
+            ui.Label(343,30,594,45,L("경로 선택","Travel map"),23,Lime);
+        }
         if(activeRule==Rule.Zone) {
             for(int side=-1;side<=1;side+=2) {
                 ui.Rect(588,353+side*52,104,3,Lime);
@@ -55,8 +67,18 @@ public partial class Drift {
         }
         var point=destination==0?Pad(me):FindPilot(destination-1)?.Pos??Pad(me);
         ui.Label(612+point.x*10.33f,324-point.z*10.33f,56,60,"◎",41,Lime);
-        if(framed) Backing(640,636,38,L("← →  목적지     점프  출발     지도 닫기  취소","← → Destination    Jump to launch    Release to cancel"),17);
-        ui.Label(337,634,606,43,L("← →  목적지     점프  출발     지도 닫기  취소","← → Destination    Jump to launch    Release to cancel"),17,Paper);
+        if(taped) {
+            bool pad=Gamepad.current!=null;
+            string[] caps={"← →",pad?"A":KeyName(prefs.bindings[0]),pad?"LB":KeyName(prefs.bindings[4])};
+            string[] words={L("목적지","Destination"),L("출발","Launch"),L("떼면 취소","Release to cancel")};
+            float hw=HintsWidth(caps,words,34)+48;
+            ui.Box(640-hw/2+6,640+8,hw,50,new Color(0,0,0,.85f));
+            ui.Box(640-hw/2,640,hw,50,Charcoal);
+            Hints(640-hw/2+24,648,34,caps,words);
+        } else {
+            if(framed) Backing(640,636,38,L("← →  목적지     점프  출발     지도 닫기  취소","← → Destination    Jump to launch    Release to cancel"),17);
+            ui.Label(337,634,606,43,L("← →  목적지     점프  출발     지도 닫기  취소","← → Destination    Jump to launch    Release to cancel"),17,Paper);
+        }
     }
     int[] choices=new int[6];
     Orders Local() {

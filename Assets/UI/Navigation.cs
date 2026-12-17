@@ -21,7 +21,7 @@ public partial class Drift {
                 Row(L("입장하기","Enter"),()=>{prefs.nick=nick;Save();Go(Page.Hub);},null,null,true);
                 break;
             case Page.Main:
-                Panel(L("스플래툰 4   /   대전","SPLATOON 4   /   BATTLE"),66,54,520,41,10);
+                Panel(L("스플래툰 4   /   대전","SPLATOON 4   /   BATTLE"),66,54,520,40,10);
                 Group(L("온라인","ONLINE"),Lime);
                 Row(L("방 만들기","Host a room"),()=>{localRoom=false;pwd="";Go(Page.Setup);});
                 Row(L("코드로 참가","Join by code"),()=>{localRoom=false;targetId=null;pwd="";Go(Page.Join);});
@@ -37,9 +37,9 @@ public partial class Drift {
                 Row(L("모드 선택","Switch game"),()=>Go(Page.Hub));
                 string status=signIn?.IsFaulted==true?"OFFLINE":signIn?.IsCompletedSuccessfully==true?"ONLINE":"BATTLE";
                 if(ui.Has("nameplate_avatar")) {
-                    // The player's nameplate sits under the character on the stage.
-                    const float ph=70;float pw=ui.Wide("nameplate_avatar",ph),px=1232-pw,py=572;
-                    ui.Art("nameplate_avatar",px+7,py+9,pw,ph,new Color(0,0,0,.5f));
+                    // The player's nameplate hangs top-right, clear of the character on the stage.
+                    const float ph=70;float pw=ui.Wide("nameplate_avatar",ph),px=1232-pw,py=52;
+                    ui.Art("nameplate_avatar",px+7,py+9,pw,ph,new Color(0,0,0,.85f));
                     ui.Art("nameplate_avatar",px,py,pw,ph);
                     ui.Art("squid",px+ph*.13f,py+ph*.2f,ph*.6f,ph*.56f,null,Tint(1));
                     ui.Title(px+pw*.27f,py+ph*.28f,pw*.62f,ph*.4f,nick+"   ·   "+L(cfg.kits[prefs.kit].title,cfg.kits[prefs.kit].en),18,Paper,TextAnchor.MiddleLeft,2);

@@ -58,10 +58,10 @@ public sealed class Curtain {
         Art("halftone",-200,380,460,460,new Color(1,1,1,.04f));
         Art("ink_wave",-40,560,1360,200,new Color(0,0,0,.6f));
         Art("splat_team",48,368,Wide("splat_team",200),200,new Color32(209,255,72,255));
-        Art("tape_lime",98,454,460,74,new Color(0,0,0,.55f),3);
+        Art("tape_lime",98,454,460,74,new Color(0,0,0,.85f),3);
         Art("tape_lime",90,446,460,74,Color.white,3);
         Words(bg.transform,display,"SPLATOON  4  +  RAIDERS",28,new Color32(13,13,16,255),320-640,360-483,400,70,3.5f);
-        Art("tape_dark",86,538,520,96,new Color(0,0,0,.55f),3);
+        Art("tape_dark",86,538,520,96,new Color(0,0,0,.85f),3);
         var dark=Art("tape_dark",78,530,520,96,Color.white,3);
         var title=Words(bg.transform,display,"LOADING",54,new Color32(242,242,240,255),338-640,360-578,440,90,3.5f);
         var ink=title.gameObject.AddComponent<InkText>();

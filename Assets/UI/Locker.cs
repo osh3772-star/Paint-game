@@ -29,7 +29,8 @@ public partial class Drift {
             Slide(L("효과음","Effects"),prefs.fx,0,10,d=>prefs.fx=Mathf.Clamp(prefs.fx+d,0,10));
             Slide(L("음악","Music"),prefs.music,0,10,d=>prefs.music=Mathf.Clamp(prefs.music+d,0,10));
             Slide(L("메뉴 소리","Interface"),prefs.menu,0,10,d=>prefs.menu=Mathf.Clamp(prefs.menu+d,0,10));
-            Check("English",prefs.english,()=>prefs.english=!prefs.english);
+            if(ui.Has("stepper")) Choice(L("언어","Language"),prefs.english?"English":"한국어",d=>prefs.english=!prefs.english);
+            else Check("English",prefs.english,()=>prefs.english=!prefs.english);
         } else if(tab==1) {
             Choice(L("해상도","Resolution"),new[]{"1280 × 720","1600 × 900","1920 × 1080","2560 × 1440"}[prefs.res],d=>prefs.res=Wrap(prefs.res+d,4));
             Check(L("전체 화면","Fullscreen"),prefs.wide,()=>prefs.wide=!prefs.wide);
@@ -51,6 +52,7 @@ public partial class Drift {
             }
         }
         if(tab!=3) Row(L("저장 후 돌아가기","Save and return"),Back,null,null,true);
+        if((tab==1 || tab==2) && SettingHelp()) return;
         Sheet(642,54,564,610,Glass);
         if(!Tape(620,30,60,L("기본 조작","Default controls"),28,Lagoon,420)) ui.Label(680,86,486,60,L("기본 조작","Default controls"),29,Lime,MiddleLeft);
         string guide=L("이동     WASD   /   왼쪽 스틱\n조준     마우스   /   오른쪽 스틱\n칠하기     좌클릭   /   RT\n잠수·충전     우클릭·Shift   /   LT\n점프     Space   /   A\n보조     E   /   RB\n스페셜     Q   /   오른쪽 스틱 클릭\n지도     Tab   /   LB\n정면     R   /   Y\n신호     1·2   /   십자키 위·아래",
