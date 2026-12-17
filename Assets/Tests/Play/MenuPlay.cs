@@ -137,6 +137,35 @@ public class MenuPlay {
             Assert.AreEqual("Play",Where());
         } finally {InputSystem.RemoveDevice(pad);}
     }
+    [UnityTest] public IEnumerator KeyboardGridPreservesColumnAtDone() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var game=GameObject.Find("Harbor").GetComponent("Drift");
+        const BindingFlags priv=BindingFlags.NonPublic|BindingFlags.Instance;
+        var t=game.GetType();var go=t.GetMethod("Go",priv);var nick=t.GetField("nick",priv);
+        var oldNick=nick.GetValue(game);
+        int Focus()=>(int)t.GetField("focus",priv).GetValue(game);
+        string Where()=>t.GetProperty("Shown",priv).GetValue(game).ToString();
+        const GamepadButton A=GamepadButton.South,D=GamepadButton.DpadDown,U=GamepadButton.DpadUp,
+            L=GamepadButton.DpadLeft,R=GamepadButton.DpadRight;
+        pad=InputSystem.AddDevice<Gamepad>();
+        try {
+            // Edit the live name field, but never press the registration page's Save/Enter button.
+            nick.SetValue(game,"");
+            go.Invoke(game,new[]{System.Enum.Parse(go.GetParameters()[0].ParameterType,"Name")});
+            yield return null;yield return null;
+            yield return Tap(A);Assert.AreEqual("Input",Where());
+            yield return Tap(R);yield return Tap(A); // B
+            for(int i=0;i<3;i++) yield return Tap(D);
+            Assert.AreEqual(31,Focus());
+            yield return Tap(D);Assert.AreEqual(40,Focus(),"Done spans the full row");
+            yield return Tap(R);Assert.AreEqual(40,Focus(),"Done has no horizontal neighbor");
+            yield return Tap(U);Assert.AreEqual(31,Focus(),"Return to the same column");
+            yield return Tap(L);yield return Tap(L);Assert.AreEqual(39,Focus(),"Wrap within the bottom row");
+            yield return Tap(D);yield return Tap(D);Assert.AreEqual(9,Focus(),"Wrap through Done to the same top column");
+            yield return Tap(U);Assert.AreEqual(40,Focus());yield return Tap(A);
+            Assert.AreEqual("Name",Where());Assert.AreEqual("B",nick.GetValue(game));
+        } finally {nick.SetValue(game,oldNick);InputSystem.RemoveDevice(pad);}
+    }
     [UnityTest] public IEnumerator GamepadWalkthrough() {
         yield return SceneManager.LoadSceneAsync("Harbor");
         yield return null;

@@ -107,8 +107,27 @@ public partial class Drift {
     void Edit(string title,string value,int limit,Action<string> apply) {
         writingPage=Shown;prompt=title;editing=value;commit=apply;maxLength=limit;Go(Page.Input);
     }
+    const string KeyCaps="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-_ ";
+    const int KeyColumns=10;
+    int keyColumn;
+    // Four rows of letters share one full-width Done key below them.
+    void MoveTypingFocus(int change) {
+        int done=KeyCaps.Length,lastRow=(done-1)/KeyColumns*KeyColumns;
+        if(focus==done) {
+            if(change==-1) focus=Math.Min(lastRow+keyColumn,done-1);
+            else if(change==1) focus=keyColumn;
+            return;
+        }
+        keyColumn=focus%KeyColumns;
+        if(Math.Abs(change)==2) {
+            int row=focus-keyColumn;
+            focus=row+Wrap(keyColumn+change/2,Math.Min(KeyColumns,done-row));
+        } else {
+            int next=focus+change*KeyColumns;
+            focus=next<0 || (change>0 && focus>=lastRow)?done:Math.Min(next,done-1);
+        }
+    }
     void KeyboardPanel() {
-        const string letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-_ ";
         var k=Keyboard.current;var pad=Gamepad.current;
         bool back=k?.backspaceKey.wasPressedThisFrame==true || pad?.buttonWest.wasPressedThisFrame==true;
         if(back && editing.Length>0) editing=editing[..^1];
@@ -123,13 +142,15 @@ public partial class Drift {
         ui.Label(260,98,760,51,prompt,30,Lime);
         Sheet(310,162,660,61,Slate,"field");
         ui.Label(320,162,640,61,(prompt==L("비밀번호","Password")?new string('•',editing.Length):editing)+"_",26,Paper);
-        focus=Wrap(focus+dir,41);
-        for(int i=0;i<40;i++) {
-            string token=(upper?letters:letters.ToLowerInvariant())[i].ToString();
-            if(Tile(i,310+(i%10)*66,246+(i/10)*58,60,49,token==" "? "␣":token,20) && k?.enterKey.wasPressedThisFrame!=true)
+        optionsLast=KeyCaps.Length+1;
+        string letters=upper?KeyCaps:KeyCaps.ToLowerInvariant();
+        for(int i=0;i<letters.Length;i++) {
+            string token=letters[i].ToString();
+            if(Tile(i,310+(i%KeyColumns)*66,246+(i/KeyColumns)*58,60,49,token==" "? "␣":token,20) && k?.enterKey.wasPressedThisFrame!=true)
                 action=()=>{if(editing.Length<maxLength) editing+=token;};
         }
-        if(Tile(40,310,498,660,54,L("완료","Done"),23) || pad?.startButton.wasPressedThisFrame==true || k?.enterKey.wasPressedThisFrame==true)
+        if(focus<KeyCaps.Length) keyColumn=focus%KeyColumns; // Includes pointer-selected keys.
+        if(Tile(KeyCaps.Length,310,498,660,54,L("완료","Done"),23) || pad?.startButton.wasPressedThisFrame==true || k?.enterKey.wasPressedThisFrame==true)
             action=()=>{Go(writingPage);commit(editing.Trim());};
         if(!PadHints(442,566,32,17,Soft,new[]{"prompt_x","prompt_l","prompt_plus"},new[]{L("지우기","Delete"),L("대소문자","Case"),L("완료","Done")}))
             ui.Label(270,564,740,36,L("X 지우기    LB 대소문자    START 완료","X Delete     LB Case     START Done"),17,Soft);
@@ -282,9 +303,9 @@ public partial class Drift {
             if(dir!=0) focus=focus<2?1-focus:2+Wrap(focus-2+dir,6);
             else focus=focus<2?(focus==0?2:5):(focus<5?0:1);
         } else if(Shown==Page.Workshop && change!=0) MoveWorkshopFocus(change);
-        else if(Math.Abs(change)==1 && optionsLast>0) focus=Wrap(focus+change*(Shown==Page.Input?10:1),optionsLast);
-        if(Shown==Page.Input) optionsLast=41;
-        else if(m!=null && optionsLast>1 && Mathf.Abs(m.scroll.ReadValue().y)>.1f) {
+        else if(Shown==Page.Input && change!=0) MoveTypingFocus(change);
+        else if(Math.Abs(change)==1 && optionsLast>0) focus=Wrap(focus+change,optionsLast);
+        if(Shown!=Page.Input && m!=null && optionsLast>1 && Mathf.Abs(m.scroll.ReadValue().y)>.1f) {
             int wheel=-(int)Mathf.Sign(m.scroll.ReadValue().y);
             if(Shown==Page.Workshop) {
                 if(focus<3 && wheel>0 || focus>=3 && wheel<0) MoveWorkshopFocus(wheel);
