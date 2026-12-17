@@ -7,6 +7,7 @@
   "seedCost":46,"seedRadius":3.25,"seedPower":85,"seedTravel":0.73,"seedReach":14,
   "burstCells":17800,"burstRadius":3.2,"burstPower":64,"burstCount":7,
   "burstSpan":4.6,"flyTime":1.54,"flyHeight":6.3,
+  "carryWalk":6.3,"carryShield":1.35,"carryDamage":0.71,
   "kits":[
     {"kind":0,"title":"코랄 팝","en":"Coral Pop","period":0.115,"cost":1.55,"radius":1.03,"range":20,"spread":1.8,"power":29},
     {"kind":1,"title":"피크닉 휠","en":"Picnic Wheel","period":0.09,"cost":1.2,"radius":1.36,"range":4.5,"spread":13,"power":52},

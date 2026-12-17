@@ -5,7 +5,8 @@ public partial class Drift {
     // Two independent tracks leave unpainted ground visible between them.
     void AreaBar(float x,float y,float w,float h,float progress=1) {
         ui.Box(x,y,w,h,Slate);
-        float a=field.Percent(1)*w*.01f*progress,b=field.Percent(2)*w*.01f*progress;
+        float full=SpecialRule?Mathf.Max(goalScore,tally[1]+tally[2]):100;
+        float a=(SpecialRule?tally[1]:field.Percent(1))*w/full*progress,b=(SpecialRule?tally[2]:field.Percent(2))*w/full*progress;
         if(a>.1f) ui.Box(x,y,a,h,field.a);
         if(b>.1f) ui.Box(x+w-b,y,b,h,field.b);
     }
@@ -16,14 +17,14 @@ public partial class Drift {
             ui.Box(300,221,680,265,Glass);
             ui.Stamp(302,237,676,102,"TIME UP!",70,Lime,4);
             AreaBar(345,395,590,18,r);
-            ui.Label(354,333,572,57,$"{field.Percent(1)*r:0.00}%      /      {field.Percent(2)*r:0.00}%",32,Paper);
+            ui.Label(354,333,572,57,SpecialRule?ModeName+"   "+SummaryScore():$"{field.Percent(1)*r:0.00}%      /      {field.Percent(2)*r:0.00}%",30,Paper);
             ui.Label(345,419,590,51,MapName(mapIndex),19,Soft);
             return;
         }
         if(phase==Phase.Countdown && remaining>1.64f) {Lineup();return;}
         if(opened && me.Alive && phase==Phase.Live) {MapPanel();return;}
         TeamOverlay();
-        DrawClock();
+        DrawClock();ObjectiveHUD();
         if(Spectating) {
             ui.Box(422,618,436,58,Glass);
             ui.Label(428,618,424,58,L("←   관전 중  /  ","←   Watching  /  ")+me.name+"    →",22,Paper);
@@ -70,7 +71,7 @@ public partial class Drift {
         bool rush=!practice && t<=10;
         ui.Box(533,15,214,78,Navy);
         ui.Stamp(534,13,212,51,lab?"8 × SP":practice?"LAB":$"{t/60}:{t%60:00}",36,rush?Lime:Paper);
-        ui.Label(538,58,204,24,$"{field.Percent(1):0.0}%   /   {field.Percent(2):0.0}%",16,Soft);
+        ui.Label(538,58,204,24,SpecialRule?$"{tally[1]}   /   {goalScore}   /   {tally[2]}":$"{field.Percent(1):0.0}%   /   {field.Percent(2):0.0}%",16,Soft);
         AreaBar(555,84,170,4);
         int a=0,b=0;
         foreach(var p in crew) {
@@ -136,11 +137,11 @@ public partial class Drift {
         text.resizeTextMinSize=min;text.resizeTextMaxSize=text.fontSize;
     }
     void Results() {
-        int lead=field.count[me.team]-field.count[3-me.team];
-        string win=lead==0?L("무승부","Draw"):Spectating?(field.count[1]>field.count[2]?"TEAM A":"TEAM B")+L(" 승리"," wins"):lead>0?L("승리","Victory"):L("패배","Defeat");
+        int lead=RelativeScore(me.team);
+        string win=lead==0?L("무승부","Draw"):Spectating?(RelativeScore(1)>0?"TEAM A":"TEAM B")+L(" 승리"," wins"):lead>0?L("승리","Victory"):L("패배","Defeat");
         ui.Box(396,51,832,526,Glass);
         ui.Label(425,71,354,70,win,44,Lime,TextAnchor.MiddleLeft);
-        ui.Stamp(769,80,425,56,$"{field.Percent(1):0.00}%    /    {field.Percent(2):0.00}%",29,Paper);
+        ui.Stamp(769,80,425,56,SummaryScore(),29,Paper);
         AreaBar(423,155,778,16);
         Pilot best=null;int merit=-1;
         foreach(var p in crew) {

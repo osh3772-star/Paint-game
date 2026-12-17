@@ -34,8 +34,9 @@ public partial class Drift {
         return new Color32((byte)(c>>16),(byte)(c>>8),(byte)c,255);
     }
     string L(string ko,string en)=>prefs!=null && prefs.english?en:ko;
-    string MapName(int idx)=>idx==0?L("해빛 부두","Sun Pier"):L("자정 온실","Midnight Atrium");
-    string ModeName=>L("컬러 러시","Color Rush");
+    string MapName(int idx)=>idx switch {
+        0=>L("해빛 부두","Sun Pier"),1=>L("자정 온실","Midnight Atrium"),
+        2=>L("물결 전차역","Tide Station"),_=>L("등불 정비창","Lantern Works")};
     static int Wrap(int i,int n)=>(i%n+n)%n;
     static int Change(int i,int d,int max)=>Mathf.Clamp(i+d,1,max);
     bool testing=>lab || PeerCheck.Active || RunCheck.Arg("-jdRound")!=null || Application.isBatchMode;
@@ -73,7 +74,7 @@ public partial class Drift {
     async void OpenRoom(bool host,string id=null) {
         if(pwd.Length>0 && (pwd.Length<8 || pwd.Length>64)) {Alert(L("비밀번호는 8~64자입니다.","Password must be 8–64 characters."));return;}
         Go(Page.Connect);
-        var l=new Link{nick=nick,kit=prefs.kit,look=prefs.look,room=roomName,map=mapIndex,minutes=minutes,accent=accent};
+        var l=new Link{nick=nick,kit=prefs.kit,look=prefs.look,room=roomName,map=mapIndex,minutes=minutes,accent=accent,rule=(int)rule,withBots=fillSeats};
         await l.Open(host,join,localRoom,pwd,hidden,id);
         pwd="";
         if(!this) {await l.Close();return;}

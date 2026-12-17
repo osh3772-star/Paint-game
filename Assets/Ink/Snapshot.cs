@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.IO.Compression;
 
-// The two immutable court masks are the same on all peers. Validate them before
+// The immutable court masks are the same on all peers. Validate them before
 // replacing the live field, then rebuild scores from the accepted surface cells.
 public sealed partial class InkField {
     public const int MaxPacked=Size*Size+8192;

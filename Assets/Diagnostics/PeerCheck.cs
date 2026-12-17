@@ -28,7 +28,8 @@ public class PeerCheck : MonoBehaviour {
     }
     async Task Begin(Drift g) {
         try {
-            var link=new Link{kit=RunCheck.Arg("-jdMix")=="1"?Index%8:0,nick="QA"+Index,delay=int.Parse(RunCheck.Arg("-jdDelay","0")),loss=int.Parse(RunCheck.Arg("-jdLoss","0"))};
+            var link=new Link{map=int.Parse(RunCheck.Arg("-jdMap","0")),rule=int.Parse(RunCheck.Arg("-jdRule","0")),withBots=RunCheck.Arg("-jdBots")=="1",kit=RunCheck.Arg("-jdMix")=="1"?Index%8:0,nick="QA"+Index,delay=int.Parse(RunCheck.Arg("-jdDelay","0")),loss=int.Parse(RunCheck.Arg("-jdLoss","0"))};
+            if(Cloud) await Link.Login();
             if(Index==0) {
                 await link.Open(true,null,!Cloud,RunCheck.Arg("-jdPassword"));
                 if(link.error==null) File.WriteAllText(FileName,Cloud?link.code:"127.0.0.1");

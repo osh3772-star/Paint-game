@@ -13,7 +13,7 @@ Shader "Drift/Glaze" {
  CBUFFER_START(UnityPerMaterial)
  float4 _A, _B;
  CBUFFER_END
- float _Night, _Economy, _Coast;
+ float _Night, _Economy, _Coast, _Zone;
  float4 _Riders[8];
  struct V {float4 p:POSITION; float2 uv:TEXCOORD1; half4 c:COLOR; float3 n:NORMAL;};
  struct F {float4 p:SV_POSITION; float2 uv:TEXCOORD0; half4 c:COLOR; float3 n:TEXCOORD1;float3 w:TEXCOORD2;};
@@ -106,6 +106,14 @@ Shader "Drift/Glaze" {
     gel+=smoothstep(.776,.81,abs(sin(uv.x*2.23+uv.y)+cos(uv.y*2.56-uv.x*4)*.27))*.021;
     gel*=1-.23*(1-smoothstep(.36,.82,wet));
     base=lerp(base,gel,mask);
+    if(_Zone>.5 && i.n.y>.6) {
+        float d=max(abs(p.x),abs(p.z));
+        float3 borderInk=_Zone<1.5?float3(.83,1,.07):(_Zone<2.5?_A.rgb:_B.rgb);
+        if(d<5) base=lerp(base,borderInk,(1-mask)*.13);
+        if(abs(d-5)<.17) base=float3(.022,.035,.068);
+        if(abs(d-5)<.10) base=borderInk+.2;
+        if(abs(d-4.73)<.035 && frac((p.x+p.z)*1.4)<.6) base=1;
+    }
     float shadow=0;
     [unroll] for(int j=0;j<8;j++) {
         float3 delta=p-_Riders[j].xyz;

@@ -16,10 +16,10 @@ public class Seat {
     public int id,team,kit,look;
     public ulong peer;
     public string name,ticket;
-    public bool ready,loaded,left;
+    public bool ready,loaded,left,bot;
 }
 public sealed class Link {
-    const int Version=1003;
+    const int Version=1011;
     public string reason;
     public bool retryable;
     string invitation,password,roomId,ticket=Guid.NewGuid().ToString("N");
@@ -29,7 +29,7 @@ public sealed class Link {
     float traceAt;
     public Link Fresh()=>new Link{invitation=invitation,password=password,roomId=roomId,direct=direct,ticket=ticket,
         nick=nick,kit=kit,look=look,delay=delay,loss=loss,room=room};
-    public Task Reopen()=>Open(false,invitation,direct,password,true,roomId);
+    public Task Reopen()=>Open(false,invitation,direct,password,true,string.IsNullOrEmpty(invitation)?roomId:null);
     public NetworkManager net;
     UnityTransport transport;
     public ISession session;
@@ -38,20 +38,22 @@ public sealed class Link {
     public bool Connected=>net && net.IsListening && net.IsConnectedClient && !closed;
     public readonly Seat[] seats=new Seat[10];
     public int local=-1;
-    public int total {get {int n=0;foreach(var s in seats) if(s!=null&&!s.left)n++;return n;}}
+    public int total {get {int n=0;foreach(var s in seats) if(s!=null&&!s.left&&!s.bot)n++;return n;}}
     public int kbps,delay,loss;
     public int Rtt=>Connected && !host?(int)transport.GetCurrentRtt(0)+delay:0;
     public Action<Op,Seat,BinaryReader> receive;
     public Action<Seat> leaving;
     public string nick;
-    public int kit,look,map,minutes=3,accent;
+    public int kit,look,map,minutes=3,accent,rule;
+    public bool withBots;
     public bool playing;
     int bytes;
     float marker,lastHello;
     readonly Queue<(float when,byte[] data,ulong target,bool reliable)> pending=new();
     static Task signing;
     public static Task Login() {
-        if(signing==null || signing.IsFaulted || signing.IsCanceled) signing=Sign();
+        if(signing==null || signing.IsFaulted || signing.IsCanceled ||
+            signing.IsCompletedSuccessfully && !AuthenticationService.Instance.IsSignedIn) signing=Sign();
         return signing;
     }
     static async Task Sign() {
@@ -87,22 +89,25 @@ public sealed class Link {
                 if(!(create?net.StartHost():net.StartClient())) throw new Exception("Transport unavailable");
                 code="LAN";
             } else {
+                var relay=new RelayTransport(net,transport,create);
                 if(create) {
                     var opts=new SessionOptions {Name=room,IsPrivate=hidden,MaxPlayers=10,Password=string.IsNullOrEmpty(password)?null:password};
-                    session=await MultiplayerService.Instance.CreateSessionAsync(opts.WithRelayNetwork(),limit.Token);
+                    session=await MultiplayerService.Instance.CreateSessionAsync(opts.WithRelayNetwork().WithNetworkHandler(relay),limit.Token);
                 } else {
                     var opts=new JoinSessionOptions {Password=string.IsNullOrEmpty(password)?null:password};
+                    opts.WithNetworkHandler(relay);
                     session=roomId==null?await MultiplayerService.Instance.JoinSessionByCodeAsync(key.Trim().ToUpperInvariant(),opts,limit.Token):
                         await MultiplayerService.Instance.JoinSessionByIdAsync(roomId,opts,limit.Token);
                 }
                 code=session.Code;room=session.Name;this.roomId=session.Id;
+                if(!string.IsNullOrWhiteSpace(code)) invitation=code;
             }
             if(closed) {await Cleanup();return;}
             if(net.CustomMessagingManager==null) throw new Exception("Network not started");
             net.CustomMessagingManager.OnUnnamedMessage+=Read;
             joined=true;opened=lastRx=Time.realtimeSinceStartup;
         } catch(Exception e) {
-            Debug.LogWarning("Room: "+e.GetType().Name);
+            Debug.LogWarning("Room: "+e.GetType().Name+(e is SessionException se?" ("+se.Error+")":""));
             Fault(create?"create":"join");
             await Close();
         } finally {busy=false;}
@@ -163,7 +168,7 @@ public sealed class Link {
         if(net) {
             net.OnClientDisconnectCallback-=Lost;net.OnTransportFailure-=Fail;
             if(net.CustomMessagingManager!=null) net.CustomMessagingManager.OnUnnamedMessage-=Read;
-            if(net.IsListening) net.Shutdown();
+            if(net.IsListening && !net.ShutdownInProgress) net.Shutdown();
             for(int i=0;i<50 && net && net.ShutdownInProgress;i++) await Task.Delay(16);
             UnityEngine.Object.Destroy(net.gameObject);
         }
@@ -258,15 +263,15 @@ public sealed class Link {
                 if(type==Op.Bye) {Fault(r.ReadString());return;}
                 if(type==Op.Roster) {
                     Array.Clear(seats,0,10);
-                    map=r.ReadByte();minutes=r.ReadByte();accent=r.ReadByte();
+                    map=r.ReadByte();minutes=r.ReadByte();accent=r.ReadByte();rule=r.ReadByte();withBots=r.ReadBoolean();
                     int n=r.ReadByte();
-                    if(map>1 || minutes<1 || minutes>5 || accent>4 || n>10) throw new InvalidDataException();
+                    if(map>3 || rule>2 || minutes<1 || minutes>5 || accent>4 || n>10) throw new InvalidDataException();
                     for(int i=0;i<n;i++) {
                         var s=new Seat{id=r.ReadByte(),peer=r.ReadUInt64(),name=r.ReadString(),
-                            team=r.ReadByte(),kit=r.ReadByte(),look=r.ReadInt32(),ready=r.ReadBoolean(),left=r.ReadBoolean()};
-                        if(s.kit>=8 || s.team>2 || s.id>=10 || (s.id>=8)!=(s.team==0)) throw new InvalidDataException();
+                            team=r.ReadByte(),kit=r.ReadByte(),look=r.ReadInt32(),ready=r.ReadBoolean(),left=r.ReadBoolean(),bot=r.ReadBoolean()};
+                        if(s.kit>=8 || s.team>2 || s.id>=10 || seats[s.id]!=null || (s.id>=8)!=(s.team==0)) throw new InvalidDataException();
                         seats[s.id]=s;
-                        if(s.peer==net.LocalClientId) local=s.id;
+                        if(!s.bot && s.peer==net.LocalClientId) local=s.id;
                     }
                     return;
                 }
@@ -302,12 +307,12 @@ public sealed class Link {
     public void Roster() {
         if(!host) return;
         Write(Op.Roster,w=>{
-            w.Write((byte)map);w.Write((byte)minutes);w.Write((byte)accent);
+            w.Write((byte)map);w.Write((byte)minutes);w.Write((byte)accent);w.Write((byte)rule);w.Write(withBots);
             w.Write((byte)Array.FindAll(seats,s=>s!=null).Length);
             foreach(var s in seats) {
                 if(s==null) continue;
                 w.Write((byte)s.id);w.Write(s.peer);w.Write(s.name);w.Write((byte)s.team);
-                w.Write((byte)s.kit);w.Write(s.look);w.Write(s.ready);w.Write(s.left);
+                w.Write((byte)s.kit);w.Write(s.look);w.Write(s.ready);w.Write(s.left);w.Write(s.bot);
             }
         });
     }

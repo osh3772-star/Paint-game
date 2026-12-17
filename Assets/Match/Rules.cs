@@ -10,5 +10,6 @@ using System;
     public float regeneration,recovery,shieldTime,protectedZ,spawnZ,dropY;
     public float seedCost,seedRadius,seedPower,seedTravel,seedReach,burstCells,burstRadius,burstPower,burstSpan,flyTime,flyHeight;
     public int burstCount;
+    public float carryWalk,carryShield,carryDamage;
     public Kit[] kits;
 }

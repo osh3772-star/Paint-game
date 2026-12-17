@@ -38,6 +38,7 @@ public partial class Drift {
             var s=link?.seats[i];
             if(Online && (s==null || s.team==0)) continue;
             var p=AddPilot(i,s?.team??(1+i%2));
+            if(!Online && i>0 && !lab) {p.kit=BotKit(i);p.name=BotName(i);}
             if(s!=null) {p.name=s.name;p.kit=Mathf.Clamp(s.kit,0,cfg.kits.Length-1);}
             if(i==(link?.local??0)) {me=p;p.name=nick;if(!Online) p.kit=prefs.kit;}
             Respawn(p);
@@ -50,6 +51,7 @@ public partial class Drift {
             }
         }
         Physics.SyncTransforms();
+        PlaceObjectives();ResetBrains();
         shoulder.Follow(cam,me,1);
         phase=Phase.Countdown;remaining=cfg.countdown;
         noticeTime=0;
@@ -94,38 +96,22 @@ public partial class Drift {
                 continue;
             }
             if(practice && p!=me) {p.hurt-=dt;p.hit-=dt;p.flash-=dt;continue;}
-            Orders o=lab?lab.Sample(p):p==me?Local():Online?(Time.realtimeSinceStartup-p.lastMove>.4f?default:remote[p.id]):Dummy(p);
+            Orders o=lab?lab.Sample(p):p==me?Local():Online && !Bot(p)?(Time.realtimeSinceStartup-p.lastMove>.4f?default:remote[p.id]):Dummy(p);
             TickPilot(p,o,dt);
             remote[p.id]=new Orders{shoot=o.shoot};
         }
         Resolve(dt);
-    }
-    Orders Dummy(Pilot p) {
-        float t=cfg.duration-remaining;
-        float sign=p.team==1?1:-1;
-        Vector3 goal=new Vector3(Mathf.Sin(t*.46f+p.id*1.74f)*14,0,sign*(1+14*Mathf.Sin(.28f*t+p.id)));
-        var toward=goal-p.Pos;toward.y=0;
-        Vector3 dir=toward;
-        float best=12;
-        foreach(var target in crew) {
-            if(target.left || target.team==p.team || !target.Alive || target.Hidden) continue;
-            Vector3 v=target.Eye-p.Eye;
-            if(v.magnitude>=best || Physics.Linecast(p.Eye,target.Eye,1)) continue;
-            best=v.magnitude;
-            dir=v;
+        if(ObjectiveTick(dt)) {
+            phase=Phase.End;remaining=1.6f;audioBank.Play(Cue.End);
+            foreach(var q in crew) q.firing=false;
         }
-        float yaw=Mathf.Atan2(dir.x,dir.z)*Mathf.Rad2Deg;
-        p.yaw=Mathf.MoveTowardsAngle(p.yaw,yaw,260*Time.deltaTime);
-        p.pitch=best<12?Mathf.Atan2(.8f-dir.y,best)*Mathf.Rad2Deg:17+11*Mathf.Sin(t*2+p.id);
-        var walk=Quaternion.Inverse(p.Facing)*toward.normalized;
-        bool dive=p.tank<12 || p.Diving && p.tank<78 && p.ground==p.team;
-        return new Orders {move=new Vector2(walk.x,walk.z),jump=(t+p.id*.47f)%1.9f<.12f,shoot=!dive,dive=dive};
     }
     void TickPilot(Pilot p,Orders o,float dt) {
         Travel(p,o.travel);
         if(p.flight>0) {Fly(p,dt);return;}
+        p.carrying=!AtSea && activeRule==Rule.Courier && p.id==holder;
         var previous=p.form;
-        if(!Online || p==me) p.Move(o,field,cfg,dt);
+        if(!Online || p==me || Bot(p)) p.Move(o,field,cfg,dt);
         float side=p.team==1?1:-1;
         if(!AtSea && p.Pos.z*side>cfg.protectedZ) p.body.Move(Vector3.forward*(side*cfg.protectedZ-p.Pos.z));
         if(p.Pos.y<cfg.dropY) {Out(p,null);return;}
@@ -143,6 +129,7 @@ public partial class Drift {
             if(target==me && easy) amount*=.5f;
             if(target!=me && !EnemyVulnerable(target)) return;
         }
+        if(!AtSea && activeRule==Rule.Courier && target.id==holder) amount*=cfg.carryDamage;
         target.hp-=amount;target.hurt=cfg.recovery;
         if(source!=null) {
             target.recent[source.id]=remaining;

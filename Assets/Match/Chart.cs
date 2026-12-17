@@ -34,6 +34,15 @@ public partial class Drift {
         ui.Box(333,28,614,658,Glass);
         ui.Picture(454,75,372,558,chart);
         ui.Label(343,30,594,45,L("경로 선택","Travel map"),23,Lime);
+        if(activeRule==Rule.Zone) {
+            for(int side=-1;side<=1;side+=2) {
+                ui.Rect(588,353+side*52,104,3,Lime);
+                ui.Rect(639+side*52,302,3,104,Lime);
+            }
+        } else if(activeRule==Rule.Courier) {
+            ui.Circle(640+buoy.x*10.33f,354-buoy.z*10.33f,12,Amber);
+            for(int side=1;side<=2;side++) ui.Box(616,348-CargoGoal(side).z*10.33f,48,11,ColorOf(side));
+        }
         foreach(var q in crew) if(q.team==me.team && !q.left && q.Alive) {
             float x=640+q.Pos.x*10.33f,y=354-q.Pos.z*10.33f;
             ui.Box(x-9,y-9,18,18,q==me?Paper:Navy);

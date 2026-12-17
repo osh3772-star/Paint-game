@@ -26,19 +26,22 @@ public partial class Drift {
         page=Page.Room;lastPacket=Time.realtimeSinceStartup;
     }
     bool Startable() {
-        if(!Host || link.total<2) return false;
+        if(!Host || !link.withBots && link.total<2) return false;
         int a=0,b=0;
         foreach(var s in link.seats) if(s!=null && s.team>0 && !s.left) {
             if(!s.ready && s.id!=0) return false;
             if(s.team==1) a++;else b++;
         }
-        return a>0 && b>0;
+        return link.withBots || a>0 && b>0;
     }
     void BeginMatch() {
         ResetTransfers();link.playing=true;page=Page.Sync;overlay=Page.None;
         if(!PeerCheck.Active) cfg.duration=link.minutes*60;
+        if(link.withBots) FillRoom();
+        rule=(Rule)link.rule;
+        link.Roster();
         mapIndex=link.map;accent=link.accent;field.Colors(Tint(1),Tint(2));
-        foreach(var s in link.seats) if(s!=null) s.loaded=s.id==0;
+        foreach(var s in link.seats) if(s!=null) s.loaded=s.id==0 || s.bot;
         link.Write(Op.Start,w=>{w.Write(cfg.duration);w.Write(false);});
         StartRound();
         loadDeadline=Time.realtimeSinceStartup+10;
@@ -87,7 +90,7 @@ public partial class Drift {
         }
         switch(op) {
             case Op.Start:
-                cfg.duration=r.ReadSingle();mapIndex=link.map;accent=link.accent;field.Colors(Tint(1),Tint(2));
+                cfg.duration=r.ReadSingle();rule=(Rule)link.rule;mapIndex=link.map;accent=link.accent;field.Colors(Tint(1),Tint(2));
                 ResetTransfers();needsField=r.ReadBoolean();
                 page=Page.Sync;overlay=Page.None;link.playing=true;loadDeadline=Time.realtimeSinceStartup+12;
                 StartRound();
@@ -131,7 +134,7 @@ public partial class Drift {
         foreach(var p in crew) p.root.gameObject.SetActive(false);
         if(Host) {
             foreach(var s in link.seats) if(s!=null) {
-                if(s.left) link.seats[s.id]=null;
+                if(s.left || s.bot) link.seats[s.id]=null;
                 else s.ready=s.loaded=false;
             }
             link.Write(Op.Back);link.Roster();
@@ -140,7 +143,7 @@ public partial class Drift {
     static Vector3 Vec(BinaryReader r)=>new Vector3(r.ReadSingle(),r.ReadSingle(),r.ReadSingle());
     static void Vec(BinaryWriter w,Vector3 v) {w.Write(v.x);w.Write(v.y);w.Write(v.z);}
     void WriteWorld(BinaryWriter w) {
-        w.Write((byte)phase);w.Write(remaining);w.Write((byte)crew.Count);
+        w.Write((byte)phase);w.Write(remaining);WriteObjective(w);w.Write((byte)crew.Count);
         foreach(var p in crew) {
             w.Write((byte)p.id);Vec(w,p.Pos);
             w.Write(p.yaw);w.Write(p.pitch);w.Write((byte)p.form);
@@ -156,7 +159,7 @@ public partial class Drift {
     void ReadWorld(BinaryReader r) {
         var before=phase;
         int lastSecond=Mathf.CeilToInt(remaining);
-        phase=(Phase)r.ReadByte();remaining=r.ReadSingle();
+        phase=(Phase)r.ReadByte();remaining=r.ReadSingle();ReadObjective(r);
         int second=Mathf.CeilToInt(remaining);
         if(!needsField && second<lastSecond) {
             if(phase==Phase.Countdown || phase==Phase.Live && second<=10) audioBank.Play(Cue.Clock);
@@ -253,6 +256,7 @@ public partial class Drift {
             var o=Local();
             if(o.travel!=0 || o.sub || o.special || o.ping!=0)
                 link.Write(Op.Signal,w=>{w.Write((byte)o.ping);w.Write((byte)o.travel);w.Write(o.sub);w.Write(o.special);});
+            me.carrying=activeRule==Rule.Courier && holder==me.id;
             me.Move(o,field,cfg,dt);
             float side=me.team==1?1:-1;
             if(me.Pos.z*side>cfg.protectedZ) me.body.Move(Vector3.forward*(side*cfg.protectedZ-me.Pos.z));

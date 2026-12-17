@@ -10,6 +10,12 @@ public sealed partial class Court {
         field=new InkField(a,b);island=passage;arena=layout;
         if(passage!=null) {BuildIsland(passage);return;}
         Box(0,0,36,1,54,0,true,0);
+        if(layout>0) OtherArena(layout);
+        else BaseLayout();
+        Physics.SyncTransforms();
+        field.Seal(blocked);
+    }
+    void BaseLayout() {
         for(int sign=-1;sign<=1;sign+=2) {
             Box(0,sign*11,8,2.5f,4);
             Ramp(0,sign*15.5f,6,2.5f,5,sign);
@@ -22,8 +28,6 @@ public sealed partial class Court {
             for(int i=0;i<5;i++) Box(sign*5.75f,sign*(12.45f-i*.6f),2.5f,(i+1)*.25f,.6f);
         }
         Box(0,0,4,1.7f,4);
-        Physics.SyncTransforms();
-        field.Seal(blocked);
     }
     void Ramp(float x,float z,float w,float rise,float run,float sign) {
         float angle=Mathf.Atan2(rise,run)*Mathf.Rad2Deg*sign;

@@ -32,7 +32,6 @@ public sealed partial class Court {
 }
 public partial class Drift {
     bool AtSea=>court?.island!=null;
-    int RelativeScore(int team)=>field.count[team]-field.count[3-team];
     void ChangeStage(Passage to) {
         if(fitting!=null) fitting.root.gameObject.SetActive(false);
         DropPodium();crew.Clear();me=null;opened=false;destination=0;

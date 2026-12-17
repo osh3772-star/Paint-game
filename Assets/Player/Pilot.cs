@@ -34,7 +34,7 @@ public class Pilot {
     public float dead,shield,hurt,hit,flash;
     public float[] recent=new float[8];
     public bool Alive=>dead<=0;
-    public bool firing,showingWarning;
+    public bool firing,showingWarning,carrying;
     public Performer art;
     public Pilot(int seat,int t,Transform parent,Color color,Rules rules,int style=0,bool companion=false,bool machine=false) {
         id=seat;team=t;name="P"+(id+1);
@@ -98,6 +98,7 @@ public class Pilot {
         float speed=form switch {
             Form.Flow=>r.swim, Form.Skim=>r.crawl,Form.Slowed=>r.slow,
             Form.Climb=>r.climb,_=>input.shoot?r.strafe:r.walk};
+        if(carrying && !Diving) speed=Mathf.Max(speed,r.carryWalk);
         velocity=Vector3.MoveTowards(velocity,wish*speed,dt*(grounded||form==Form.Climb?r.accel:r.airAccel));
         body.Move((velocity+Vector3.up*vertical)*dt);
     }

@@ -35,11 +35,12 @@ public partial class Drift {
             lobby.position=new Vector3(0,40,0);lobby.rotation=Quaternion.Euler(0,180,0);
         }
         Shader.SetGlobalFloat("_Coast",AtSea?1:0);
+        ObjectiveView(Time.deltaTime);
         if(!AtSea && mapIndex!=current) {
             current=mapIndex;
             if(skyline) Destroy(skyline.gameObject);
-            skyline=Pico.Model(current==0?"MAP_SunPier_A":"MAP_Atrium_A",court.root.transform,Color.white);
-            Shader.SetGlobalFloat("_Night",current);
+            skyline=IslandArt.Arena(current,court.root.transform,field.a,field.b);
+            Shader.SetGlobalFloat("_Night",current switch {1=>1,2=>.18f,3=>.76f,_=>0});
         }
         for(int i=0;i<8;i++) shadows[i]=Vector4.zero;
         foreach(var p in crew) {

@@ -63,7 +63,7 @@ public partial class Drift {
         reported=true;
         uint hash=2166136261;
         unchecked {foreach(var c in field.cells) hash=(hash^c)*16777619;}
-        string result=$"RESULT {crew.Count} {field.count[1]} {field.count[2]} {hash:X8}";
+        string result=$"RESULT {crew.Count} {mapIndex}-{(int)activeRule} zone={tally[1]}/{tally[2]} lead={RelativeScore(1)} {field.count[1]} {field.count[2]} {hash:X8}";
         foreach(var p in crew) result+=$" {p.id}:{p.points}/{p.outs}/{p.downs}/{p.assists}/{p.uses}/{(p.left?1:0)}";
         if(PeerCheck.Drop>0 && roundIndex==0 && crew.FindAll(p=>p.left).Count!=1) {
             Debug.LogError("Expected one departed player. Result "+result);PeerCheck.Exit(5);return;

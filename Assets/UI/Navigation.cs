@@ -45,10 +45,10 @@ public partial class Drift {
                 RulesRows();
                 Row(L("장비","Kits"),()=>Choose(Page.Kit),L(cfg.kits[prefs.kit].title,cfg.kits[prefs.kit].en));
                 ui.Box(94,531,463,96,Slate);
-                ui.Label(102,537,447,78,L("움직이는 상대와 함께하는 4 대 4 연습 경기\n가장 넓게 칠한 팀이 승리합니다.","A 4 vs 4 scrimmage with moving dummies.\nCover the most ground to win."),18,Paper);
+                ui.Label(102,537,447,78,PlayHint(),18,Paper);
                 break;
             case Page.Setup:
-                Panel(L("방 만들기","New room"));
+                Panel(L("방 만들기","New room"),66,54,520,46,10);
                 Row(L("방 이름","Room name"),()=>Edit(L("방 이름","Room name"),roomName,20,v=>roomName=v.Length>0?v:"Drift Club"),roomName);
                 Check(L("LAN 직접 연결","LAN only"),localRoom,()=>localRoom=!localRoom);
                 if(!localRoom) {
@@ -176,16 +176,17 @@ public partial class Drift {
     int titleStroke=-1;
     void Password()=>Row(L("비밀번호","Password"),()=>Edit(L("비밀번호","Password"),pwd,64,v=>pwd=v),pwd.Length==0?L("없음","None"):"••••••••");
     void RulesRows() {
-        Row(L("경기 방식","Rules"),null,ModeName);
-        Choice(L("경기장","Map"),MapName(mapIndex),d=>{mapIndex=1-mapIndex;UpdateRules();});
+        Choice(L("경기 방식","Rules"),ModeName,d=>{rule=(Rule)Wrap((int)rule+d,3);UpdateRules();});
+        Choice(L("경기장","Map"),MapName(mapIndex),d=>{mapIndex=Wrap(mapIndex+d,4);UpdateRules();});
         Choice(L("제한 시간","Minutes"),minutes+L("분"," min"),d=>{minutes=1+Wrap(minutes-1+d,5);UpdateRules();});
         Choice(L("색 조합","Colors"),PaletteName(accent),d=>{accent=Wrap(accent+d,5);UpdateRules();});
+        if(Shown==Page.Setup || Shown==Page.Room) Check(L("빈자리 봇 채우기","Fill with bots"),fillSeats,()=>{fillSeats=!fillSeats;UpdateRules();});
     }
     string PaletteName(int p)=>new[]{L("귤과 바다","Citrus"),L("딸기와 민트","Mint"),L("레몬과 포도","Lemon"),L("색각 보조","Accessible"),L("산호와 청록","Lagoon")}[p];
     void UpdateRules() {
         field.Colors(Tint(1),Tint(2));
         if(!Host) return;
-        link.map=mapIndex;link.minutes=minutes;link.accent=accent;
+        link.map=mapIndex;link.minutes=minutes;link.accent=accent;link.rule=(int)rule;link.withBots=fillSeats;
         foreach(var s in link.seats) if(s!=null) s.ready=false;
         link.Roster();
     }
@@ -200,8 +201,8 @@ public partial class Drift {
     void WaitingRoom() {
         if(link.local<0) {ui.Label(300,300,680,120,L("좌석 배정 중","Assigning seats"),28,Paper);return;}
         var mine=link.seats[link.local];
-        accent=link.accent;mapIndex=link.map;minutes=link.minutes;
-        Panel(L("대기실","Lobby"),58,52,402,45,10);
+        accent=link.accent;mapIndex=link.map;minutes=link.minutes;rule=(Rule)link.rule;fillSeats=link.withBots;
+        Panel(L("대기실","Lobby"),58,52,402,42,11);
         if(Host) Row(Startable()?L("경기 시작","Start"):L("상대와 준비를 기다리는 중","Waiting for players"),()=>{if(Startable()) BeginMatch();});
         else if(mine.team>0) Row(mine.ready?L("준비 취소","Unready"):L("준비 완료","Ready"),()=>link.Write(Op.Ready,w=>w.Write(!mine.ready)));
         Choice(L("팀 선택","Team"),mine.team==0?L("관전","Watch"):mine.team==1?"A":"B",d=>UpdateSeat(Host?3-mine.team:Wrap(mine.team+d,3)));
@@ -214,7 +215,7 @@ public partial class Drift {
         }
         ui.Box(480,52,746,610,Glass);
         ui.Label(508,75,680,50,link.room+"    /    "+link.code,28,Lime,MiddleLeft);
-        ui.Label(508,121,680,42,$"{ModeName}    /    {MapName(mapIndex)}    /    {minutes}:00",19,Paper,MiddleLeft);
+        ui.Label(508,121,680,42,$"{ModeName}    /    {MapName(mapIndex)}    /    {minutes}:00"+(fillSeats?"    + CPU":""),19,Paper,MiddleLeft);
         int[] index={0,0,0};
         for(int col=0;col<2;col++) {
             float x=508+col*353;
