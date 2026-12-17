@@ -17,7 +17,9 @@ public partial class Drift {
             Sheet(300,221,680,265,Glass,"panel_soft");
             float drop=ui.Has("ribbon_win")?Drop(PhaseAge):0;
             bool ribbon=Ribbon(true,410,262-drop,460,62);
-            ui.Stamp(302,237-drop,676,102,"TIME UP!",ribbon?58:70,ribbon?Navy:Lime,4);
+            string finish=ObjectiveTargetReached?L("목표 달성!","TARGET MET!"):L("시간 종료!","TIME UP!");
+            var title=ui.Stamp(302,237-drop,676,102,finish,ribbon?58:70,ribbon?Navy:Lime,4);
+            if(!prefs.english) title.font=ui.BodyFont;
             AreaBar(345,395,590,18,r);
             ui.Label(354,333,572,57,SpecialRule?ModeName+"   "+SummaryScore():$"{field.Percent(1)*r:0.00}%      /      {field.Percent(2)*r:0.00}%",30,Paper);
             ui.Label(345,419,590,51,MapName(mapIndex),19,Soft);
@@ -156,6 +158,9 @@ public partial class Drift {
         ui.Art(lead>=0 || Spectating?"slash_win":"slash_lose",800,50,360,140,new Color(1,1,1,.85f));
         ui.Stamp(769,80,425,56,SummaryScore(),29,Paper);
         AreaBar(423,155,778,16);
+        // Objective points tie: RelativeScore compares exact painted cells, not rounded percentages.
+        if(SpecialRule && tally[1]==tally[2])
+            ui.Label(423,171,778,24,L("동점 판정 · 칠한 칸 수","Tiebreak · Painted cells")+$"    A {field.count[1]}   /   B {field.count[2]}",16,Soft);
         Pilot best=null;int merit=-1;
         foreach(var p in crew) {
             int score=p.points/144+30*p.outs+15*p.assists;

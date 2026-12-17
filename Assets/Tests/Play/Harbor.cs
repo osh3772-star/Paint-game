@@ -135,6 +135,47 @@ public class Harbor {
         Launch(me,picked);
         Assert.Greater((float)Get(me,"flight"),0f,"An ally can be targeted again after landing");
     }
+    [UnityTest] public IEnumerator ScoreboardExplainsObjectiveFinishes() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var g=GameObject.Find("Harbor").GetComponent("Drift");
+        var t=g.GetType();
+        Set(g,"soloTest",true);t.GetMethod("LocalGame").Invoke(g,null);
+        const System.Reflection.BindingFlags priv=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+        var rule=t.GetField("rule",priv);var phase=t.GetField("phase");
+        var prefs=t.GetField("prefs",priv).GetValue(g);var ui=t.GetField("ui",priv).GetValue(g);
+        var tally=(int[])Get(g,"tally");var cells=(int[])Get(Get(g,"field"),"count");
+        var oldRule=rule.GetValue(g);var oldPhase=phase.GetValue(g);var oldLanguage=Get(prefs,"english");
+        int ca=cells[1],cb=cells[2],ta=tally[1],tb=tally[2];
+        string[] Frame(string mode,string state,int a,int b,bool english=true) {
+            rule.SetValue(g,Enum.Parse(rule.FieldType,mode));phase.SetValue(g,Enum.Parse(phase.FieldType,state));
+            Set(prefs,"english",english);tally[1]=a;tally[2]=b;
+            ui.GetType().GetMethod("Begin").Invoke(ui,null);
+            t.GetMethod("DrawHUD",priv).Invoke(g,null);
+            ui.GetType().GetMethod("End").Invoke(ui,null);
+            return g.GetComponentsInChildren<UnityEngine.UI.Text>().Where(v=>v.enabled).Select(v=>v.text).ToArray();
+        }
+        try {
+            CollectionAssert.Contains(Frame("Courier","End",0,200),"TARGET MET!");
+            rule.SetValue(g,Enum.Parse(rule.FieldType,"Zone"));
+            int target=(int)t.GetProperty("goalScore",priv).GetValue(g);
+            CollectionAssert.Contains(Frame("Zone","End",target,0,false),"목표 달성!");
+            CollectionAssert.Contains(Frame("Zone","End",target-1,0),"TIME UP!");
+            CollectionAssert.Contains(Frame("Turf","End",0,0,false),"시간 종료!");
+            cells[1]=1000;cells[2]=1001;
+            var lost=Frame("Courier","Score",21,21);
+            CollectionAssert.Contains(lost,"Defeat");
+            CollectionAssert.Contains(lost,"Tiebreak · Painted cells    A 1000   /   B 1001");
+            cells[1]=1001;
+            var draw=Frame("Zone","Score",7,7,false);
+            CollectionAssert.Contains(draw,"무승부");
+            CollectionAssert.Contains(draw,"동점 판정 · 칠한 칸 수    A 1001   /   B 1001");
+            Assert.IsFalse(Frame("Courier","Score",4,3).Any(s=>s.StartsWith("Tiebreak")));
+            Assert.IsFalse(Frame("Turf","Score",0,0).Any(s=>s.StartsWith("Tiebreak")));
+        } finally {
+            cells[1]=ca;cells[2]=cb;tally[1]=ta;tally[2]=tb;
+            Set(prefs,"english",oldLanguage);phase.SetValue(g,oldPhase);rule.SetValue(g,oldRule);
+        }
+    }
     [UnityTest] public IEnumerator OnlyPaintDueByTheBuzzerCounts() {
         yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
         var g=GameObject.Find("Harbor").GetComponent("Drift");

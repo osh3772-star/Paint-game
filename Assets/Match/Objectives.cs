@@ -25,6 +25,7 @@ public partial class Drift {
     readonly float[] pickupGuard=new float[8];
     int goalScore=>activeRule==Rule.Courier?200:Mathf.Clamp(Mathf.RoundToInt(cfg.duration*.5f),20,90);
     bool SpecialRule=>activeRule!=Rule.Turf && !AtSea;
+    bool ObjectiveTargetReached=>SpecialRule && (tally[1]>=goalScore || tally[2]>=goalScore);
     int RelativeScore(int team) {
         if(SpecialRule && tally[team]!=tally[3-team]) return tally[team]-tally[3-team];
         return field.count[team]-field.count[3-team];
@@ -137,7 +138,7 @@ public partial class Drift {
                 }
             }
         }
-        return tally[1]>=goalScore || tally[2]>=goalScore;
+        return ObjectiveTargetReached;
     }
     void GoalNotice(int team) {
         Announce((team==1?"TEAM A":"TEAM B")+L("   득점!","   SCORES!"),1.4f);
