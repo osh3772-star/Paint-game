@@ -137,6 +137,35 @@ public class MenuPlay {
             Assert.AreEqual("Play",Where());
         } finally {InputSystem.RemoveDevice(pad);}
     }
+    [UnityTest] public IEnumerator HotPluggedKeyboardEntersText() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var game=(Behaviour)GameObject.Find("Harbor").GetComponent("Drift");
+        const BindingFlags priv=BindingFlags.NonPublic|BindingFlags.Instance;
+        var t=game.GetType();string submitted=null;
+        t.GetMethod("Edit",priv).Invoke(game,new object[]{"Name","",12,(System.Action<string>)(s=>submitted=s)});
+        var editing=t.GetField("editing",priv);var typed=t.GetField("typed",priv);
+        var keyboard=InputSystem.AddDevice<Keyboard>(); // the text field is already open
+        Keyboard second=null;
+        try {
+            InputSystem.QueueTextEvent(keyboard,'한');yield return null;yield return null;
+            Assert.AreEqual("한",editing.GetValue(game),"The first character after connection must reach the open field");
+            second=InputSystem.AddDevice<Keyboard>();
+            game.enabled=false; // the first keyboard is no longer current
+            InputSystem.QueueTextEvent(keyboard,'X');yield return null;yield return null;
+            Assert.AreEqual("",typed.GetValue(game),"Disabled text entry must not receive events on an older keyboard");
+            game.enabled=true;
+            InputSystem.RemoveDevice(keyboard);InputSystem.AddDevice(keyboard);
+            InputSystem.QueueTextEvent(keyboard,'글');yield return null;yield return null;
+            Assert.AreEqual("한글",editing.GetValue(game),"Reconnecting must not drop or duplicate characters");
+            InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.Enter));
+            yield return null;yield return null;
+            Assert.AreEqual("한글",submitted);
+        } finally {
+            if(second!=null && second.added) InputSystem.RemoveDevice(second);
+            if(keyboard.added) InputSystem.RemoveDevice(keyboard);
+            if(!game.enabled) game.enabled=true;
+        }
+    }
     [UnityTest] public IEnumerator KeyboardGridPreservesColumnAtDone() {
         yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
         var game=GameObject.Find("Harbor").GetComponent("Drift");

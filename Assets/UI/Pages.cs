@@ -61,7 +61,7 @@ public partial class Drift {
         if(!testing) prefs.Store();
     }
     void Go(Page to) {
-        Keyboard.current?.SetIMEEnabled(to==Page.Input);
+        if(Shown==Page.Input || to==Page.Input) SetTypingIME(to==Page.Input);
         capture=-1;
         if(fitting!=null) fitting.root.gameObject.SetActive(false);
         if(InMatch && to!=Page.Main && to!=Page.Room && to!=Page.Play) overlay=to;
@@ -101,8 +101,27 @@ public partial class Drift {
             Go(Page.Browse);
         } catch(Exception) {Alert(L("목록을 불러오지 못했습니다.","Room list unavailable."));}
     }
-    void OnEnable() {if(Keyboard.current!=null) Keyboard.current.onTextInput+=TextKey;}
-    void OnDisable() {if(Keyboard.current!=null) Keyboard.current.onTextInput-=TextKey;}
+    void SetTypingIME(bool active) {
+        foreach(var device in InputSystem.devices)
+            if(device is Keyboard keyboard) keyboard.SetIMEEnabled(active);
+    }
+    // Keyboard.current can change after scene load. Track text callbacks per attached device.
+    void TextDeviceChanged(InputDevice device,InputDeviceChange change) {
+        if(device is not Keyboard keyboard) return;
+        if(change==InputDeviceChange.Added) {
+            keyboard.onTextInput+=TextKey;
+            if(Shown==Page.Input) keyboard.SetIMEEnabled(true);
+        } else if(change==InputDeviceChange.Removed) keyboard.onTextInput-=TextKey;
+    }
+    void OnEnable() {
+        InputSystem.onDeviceChange+=TextDeviceChanged;
+        foreach(var device in InputSystem.devices) TextDeviceChanged(device,InputDeviceChange.Added);
+    }
+    void OnDisable() {
+        InputSystem.onDeviceChange-=TextDeviceChanged;
+        if(Shown==Page.Input) SetTypingIME(false);
+        foreach(var device in InputSystem.devices) TextDeviceChanged(device,InputDeviceChange.Removed);
+    }
     void TextKey(char c) {if(Shown==Page.Input && !char.IsControl(c) && typed.Length<64) typed+=c;}
     void Edit(string title,string value,int limit,Action<string> apply) {
         writingPage=Shown;prompt=title;editing=value;commit=apply;maxLength=limit;Go(Page.Input);
