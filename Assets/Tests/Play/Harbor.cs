@@ -87,6 +87,41 @@ public class Harbor {
         Assert.AreEqual(0f,Get(p,"flight"));
         Debug.Log("DRIFT 8 kits, special and return flight");
     }
+    [UnityTest] public IEnumerator RespawnHudDistinguishesEnemyInkFromFalling() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var g=GameObject.Find("Harbor").GetComponent("Drift");var t=g.GetType();
+        t.GetMethod("LocalGame").Invoke(g,null);
+        const System.Reflection.BindingFlags priv=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+        var me=Get(g,"me");int team=(int)Get(me,"team");
+        var enemy=((IList)Get(g,"crew")).Cast<object>().First(p=>(int)Get(p,"team")!=team);
+        var respawn=t.GetMethod("Respawn",priv);var tick=t.GetMethod("TickPilot",priv);
+        var warp=me.GetType().GetMethod("Warp");var orders=Activator.CreateInstance(t.Assembly.GetType("Orders"));
+        var prefs=t.GetField("prefs",priv).GetValue(g);var language=Get(prefs,"english");
+        var ui=t.GetField("ui",priv).GetValue(g);var phase=t.GetField("phase");
+        phase.SetValue(g,Enum.Parse(phase.FieldType,"Live"));
+        void Expect(bool en,string cause) {
+            Set(prefs,"english",en);ui.GetType().GetMethod("Begin").Invoke(ui,null);
+            t.GetMethod("DrawHUD",priv).Invoke(g,null);ui.GetType().GetMethod("End").Invoke(ui,null);
+            Assert.Greater((float)Get(me,"dead"),0f);
+            CollectionAssert.Contains(g.GetComponentsInChildren<UnityEngine.UI.Text>().Where(l=>l.enabled).Select(l=>l.text).ToArray(),cause);
+        }
+        try {
+            var field=Get(g,"field");var at=new Vector3(0,.02f,-4);
+            Assert.IsTrue(Physics.Raycast(at+Vector3.up,Vector3.down,out var floor,3,1));
+            field.GetType().GetMethod("Splat",new[]{typeof(RaycastHit),typeof(int),typeof(float)})
+                .Invoke(field,new object[]{floor,3-team,1f});
+            warp.Invoke(me,new object[]{at});Set(me,"hp",.1f);Set(me,"shield",0f);
+            tick.Invoke(g,new object[]{me,orders,.1f});
+            Expect(true,"Downed by enemy ink");Expect(false,"상대 잉크에 쓰러짐");
+            respawn.Invoke(g,new[]{me});Assert.AreEqual(-1,Get(me,"killer"));
+            warp.Invoke(me,new object[]{Vector3.down*5});tick.Invoke(g,new object[]{me,orders,.1f});
+            Expect(true,"Out of bounds");Expect(false,"경기장 이탈");
+            respawn.Invoke(g,new[]{me});Set(me,"shield",0f);
+            t.GetMethod("Hurt",priv).Invoke(g,new object[]{me,enemy,150f});
+            Expect(true,"Tagged by  /  "+Get(enemy,"name"));
+            Assert.AreEqual(Get(enemy,"id"),Get(me,"killer"));
+        } finally {Set(prefs,"english",language);}
+    }
     [UnityTest] public IEnumerator RoundTrip() {
         yield return SceneManager.LoadSceneAsync("Harbor");
         yield return null;

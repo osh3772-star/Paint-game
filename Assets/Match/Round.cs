@@ -124,6 +124,8 @@ public partial class Drift {
         Tools(p,o,dt);
         p.Show(dt);
     }
+    // Nonnegative killer values identify pilots in world snapshots. Keep -1 for falls.
+    const int EnemyInkOut=-2;
     void Hurt(Pilot target,Pilot source,float amount) {
         if(!target.Alive || target.shield>0 || target==me && invulnerable) return;
         if(AtSea) {
@@ -138,11 +140,12 @@ public partial class Drift {
             target.flash=.21f;
             if(source==me || target==me) audioBank.Play(Cue.Hit);
         }
-        if(target.hp<=0) Out(target,source);
+        // Hostile ground is the only health damage without an attacking pilot.
+        if(target.hp<=0) Out(target,source,EnemyInkOut);
     }
-    void Out(Pilot p,Pilot source) {
+    void Out(Pilot p,Pilot source,int environment=-1) {
         p.meter*=.58f;p.charge=0;p.rounds=0;p.held=false;
-        p.dead=cfg.respawn;p.hp=0;p.downs++;p.killer=source?.id??-1;
+        p.dead=cfg.respawn;p.hp=0;p.downs++;p.killer=source?.id??environment;
         audioBank.Play(Cue.Out,p.Pos);
         if(source!=null) {
             source.outs++;

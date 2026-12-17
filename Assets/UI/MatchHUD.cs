@@ -48,7 +48,9 @@ public partial class Drift {
         } else if(!me.Alive) {
             var last=FindPilot(me.killer);
             Sheet(421,110,438,114,Glass,"panel_soft");
-            ui.Label(431,122,418,36,last!=null?L("상대  /  ","Tagged by  /  ")+last.name:L("경기장 이탈","Out of bounds"),18,Soft);
+            string cause=last!=null?L("상대  /  ","Tagged by  /  ")+last.name:
+                me.killer==EnemyInkOut?L("상대 잉크에 쓰러짐","Downed by enemy ink"):L("경기장 이탈","Out of bounds");
+            ui.Label(431,122,418,36,cause,18,Soft);
             ui.Label(431,157,418,54,L("복귀까지  ","Respawn in  ")+me.dead.ToString("0.0"),29,Lime);
         } else if(noticeTime>0) {
             var plate=Sheet(448,110,384,64,Navy,"panel_soft");
