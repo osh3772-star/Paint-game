@@ -96,10 +96,12 @@ public sealed class StormLab : MonoBehaviour {
     }
     static double P(double[] data,int count,double fraction)=>count==0?0:data[Math.Min(count-1,(int)(count*fraction))];
     void Summary(int run) {
-        int floor=10000,head=0,over=0,slow=0;
-        double budget=specials?20:1000.0/60;
+        const double budget60=1000.0/60;
+        int floor=10000,head=0,over=0,over60=0,slow=0;
+        double budget=specials?20:budget60; // Keep the original over field comparable with earlier runs.
         for(int i=0;i<n;i++) {
             if(deltas[i]>budget) over++;
+            if(deltas[i]>budget60) over60++;
             if(deltas[i]>33.33) slow++;
             while(times[i]-times[head]>1) head++;
             if(times[i]>=1) floor=Math.Min(floor,i-head+1);
@@ -115,7 +117,11 @@ public sealed class StormLab : MonoBehaviour {
         }
         Array.Sort(deltas,0,n);Array.Sort(gpu,0,gpuCount);Array.Sort(cpu,0,n);Array.Sort(main,0,n);
         double elapsed=times[n-1];
-        Debug.Log(FormattableString.Invariant($"RESULT STORM run={run+1} height={height} fx={specials} pilots={game.crew.Count} waves={cycles} uses={fullWaves} frames={n} fps={n/elapsed:F2} low1s={floor} avg={elapsed*1000/n:F2} p95={P(deltas,n,.95):F2} p99={P(deltas,n,.99):F2} max={deltas[n-1]:F2} over={over} slow={slow} gc={collections} timing={gpuCount} cpu95={P(cpu,n,.95):F2} main95={P(main,n,.95):F2} gpu95={P(gpu,gpuCount,.95):F2}"));
+        var target=lens?lens.targetTexture:null;
+        string renderPath=target?"offscreen":(lens?"backbuffer":"none");
+        int outputWidth=target?target.width:(lens?Screen.width:0);
+        int outputHeight=target?target.height:(lens?Screen.height:0);
+        Debug.Log(FormattableString.Invariant($"RESULT STORM run={run+1} height={height} fx={specials} pilots={game.crew.Count} waves={cycles} uses={fullWaves} frames={n} fps={n/elapsed:F2} low1s={floor} avg={elapsed*1000/n:F2} p95={P(deltas,n,.95):F2} p99={P(deltas,n,.99):F2} max={deltas[n-1]:F2} over={over} slow={slow} gc={collections} timing={gpuCount} cpu95={P(cpu,n,.95):F2} main95={P(main,n,.95):F2} gpu95={P(gpu,gpuCount,.95):F2} over60={over60} renderPath={renderPath} outputWidth={outputWidth} outputHeight={outputHeight}"));
         if(specials && (cycles<1 || fullWaves!=cycles*8)) Debug.LogError("Incomplete burst series");
     }
 }
