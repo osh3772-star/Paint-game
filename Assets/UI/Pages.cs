@@ -66,7 +66,7 @@ public partial class Drift {
         if(fitting!=null) fitting.root.gameObject.SetActive(false);
         if(InMatch && to!=Page.Main && to!=Page.Room && to!=Page.Play) overlay=to;
         else {page=to;overlay=Page.None;}
-        focus=0;optionsLast=0;entryFrame=Time.frameCount;
+        focus=to==Page.Workshop?gearCursor:0;optionsLast=0;entryFrame=Time.frameCount;
         typed="";action=null;
         audioBank.Play(Cue.Button);
     }
@@ -281,10 +281,15 @@ public partial class Drift {
         if(Shown==Page.Hub && change!=0) {
             if(dir!=0) focus=focus<2?1-focus:2+Wrap(focus-2+dir,6);
             else focus=focus<2?(focus==0?2:5):(focus<5?0:1);
-        } else if(Math.Abs(change)==1 && optionsLast>0) focus=Wrap(focus+change*(Shown==Page.Input?10:1),optionsLast);
+        } else if(Shown==Page.Workshop && change!=0) MoveWorkshopFocus(change);
+        else if(Math.Abs(change)==1 && optionsLast>0) focus=Wrap(focus+change*(Shown==Page.Input?10:1),optionsLast);
         if(Shown==Page.Input) optionsLast=41;
-        else if(m!=null && optionsLast>1 && Mathf.Abs(m.scroll.ReadValue().y)>.1f)
-            focus=Mathf.Clamp(focus-(int)Mathf.Sign(m.scroll.ReadValue().y),0,optionsLast-1);
+        else if(m!=null && optionsLast>1 && Mathf.Abs(m.scroll.ReadValue().y)>.1f) {
+            int wheel=-(int)Mathf.Sign(m.scroll.ReadValue().y);
+            if(Shown==Page.Workshop) {
+                if(focus<3 && wheel>0 || focus>=3 && wheel<0) MoveWorkshopFocus(wheel);
+            } else focus=Mathf.Clamp(focus+wheel,0,optionsLast-1);
+        }
         if(change!=0) audioBank.Play(Cue.Button,null,.38f);
         action=null;
         ui.fade=ui.Has("panel")?Mathf.Clamp01(PageAge/.16f):1;

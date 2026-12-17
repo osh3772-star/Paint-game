@@ -65,6 +65,46 @@ public class MenuPlay {
             InputSystem.RemoveDevice(pad);InputSystem.RemoveDevice(mouse);
         }
     }
+    [UnityTest] public IEnumerator WorkshopUpgradesTheChosenGadget() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var game=GameObject.Find("Harbor").GetComponent("Drift");
+        const BindingFlags priv=BindingFlags.NonPublic|BindingFlags.Instance;
+        var t=game.GetType();var log=t.GetField("logbook",priv);var health=t.GetField("saveHealth",priv);
+        var oldBook=log.GetValue(game);var oldHealth=health.GetValue(game);
+        var book=System.Activator.CreateInstance(log.FieldType);var fields=book.GetType();
+        var parts=fields.GetField("parts");var equipped=fields.GetField("gadget");
+        var levels=(int[])fields.GetField("tuning").GetValue(book);
+        int Focus()=>(int)t.GetField("focus",priv).GetValue(game);
+        bool NamesTarget(string ko,string en)=>game.GetComponentsInChildren<Text>().Any(v=>v.enabled &&
+            (v.text.StartsWith("강화  "+ko) || v.text.StartsWith("Upgrade  "+en)));
+        pad=InputSystem.AddDevice<Gamepad>();
+        try {
+            // Isolate both the balance and actual player save in an interactive Editor run.
+            health.SetValue(game,"newer");log.SetValue(game,book);
+            parts.SetValue(book,6);equipped.SetValue(book,1);
+            var go=t.GetMethod("Go",priv);
+            go.Invoke(game,new[]{System.Enum.Parse(go.GetParameters()[0].ParameterType,"Chart")});
+            yield return null;yield return null;
+            yield return Tap(GamepadButton.DpadDown);yield return Tap(GamepadButton.South);
+            Assert.AreEqual("Workshop",t.GetProperty("Shown",priv).GetValue(game).ToString());
+            Assert.AreEqual(1,Focus(),"Start on the equipped shield, not the first card");
+            yield return Tap(GamepadButton.DpadDown);
+            Assert.AreEqual(3,Focus());Assert.IsTrue(NamesTarget("조개 방패","Shell shield"));
+            yield return Tap(GamepadButton.South);
+            CollectionAssert.AreEqual(new[]{0,1,0},levels);Assert.AreEqual(3,parts.GetValue(book));
+
+            yield return Tap(GamepadButton.DpadUp);Assert.AreEqual(1,Focus());
+            yield return Tap(GamepadButton.DpadLeft);Assert.AreEqual(0,Focus());
+            yield return Tap(GamepadButton.DpadDown);
+            yield return Tap(GamepadButton.DpadRight);Assert.AreEqual(4,Focus());
+            yield return Tap(GamepadButton.DpadLeft);Assert.AreEqual(3,Focus());
+            Assert.IsTrue(NamesTarget("청음기","Sonar"));yield return Tap(GamepadButton.South);
+            CollectionAssert.AreEqual(new[]{1,1,0},levels);Assert.AreEqual(0,parts.GetValue(book));
+            Assert.AreEqual(1,equipped.GetValue(book),"Inspecting/upgrading does not equip another gadget");
+        } finally {
+            log.SetValue(game,oldBook);health.SetValue(game,oldHealth);InputSystem.RemoveDevice(pad);
+        }
+    }
     [UnityTest] public IEnumerator MovementDoesNotNavigateMenus() {
         yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
         var game=GameObject.Find("Harbor").GetComponent("Drift");

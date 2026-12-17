@@ -119,12 +119,19 @@ public partial class Drift {
         Footer(easy?L("느긋하게    받는 피해 절반 · 무제한 구조","Relaxed    Half damage · Unlimited rescue"):L("보통    피코가 두 번까지 구조할 수 있습니다.","Normal    Pico can rescue you twice."));
     }
     readonly Texture2D[] gearArt=new Texture2D[3];
+    // The three cards select a gadget; the separate action row must not change that choice.
+    void MoveWorkshopFocus(int change) {
+        if(Mathf.Abs(change)==1) {
+            if(focus<3) {gearCursor=focus;focus=3;} else focus=gearCursor;
+        } else {
+            int start=focus<3?0:3;
+            focus=start+Wrap(focus-start+change/2,3);
+        }
+    }
     void WorkshopMenu() {
         Backdrop(Amber);
         Headline(L("피코의 작업대","Pico's workshop"),"WORKSHOP   /   "+L("보유 부품   ","PARTS   ")+logbook.parts,Amber);
         optionsLast=6;
-        if(focus<3) gearCursor=focus;
-        if(dir!=0) focus=gearCursor=Wrap(gearCursor+dir,3);
         for(int i=0;i<3;i++) {
             int id=i;float x=68+i*389;
             Sheet(x,140,366,300,Navy,logbook.gadget==i?"rivet_glow":"rivet_panel");
@@ -138,10 +145,12 @@ public partial class Drift {
             for(int k=0;k<4;k++) ui.Box(x+22+k*81,296,74,10,k<=logbook.tuning[i]?Amber:Slate);
             if(Tile(i,x+20,343,326,65,logbook.gadget==i?L("장착 중","Equipped"):L("장착","Equip"),20)) action=()=>{logbook.gadget=gearCursor=id;StoreJournal();};
         }
+        if(focus<3) gearCursor=focus; // Includes a newly hovered card.
         int g=gearCursor,cost=logbook.Cost(g);
         ui.Label(75,454,1132,48,Gadget(g)+"    /    "+Benefit(g),20,Paper,MiddleLeft);
         ui.Label(75,492,1132,38,L("사용 대기시간   ","Cooldown   ")+GadgetDelay(g).ToString("0.0")+" s"+(cost==0?"":"       →       "+(GadgetDelay(g)-1).ToString("0.0")+" s"),17,Soft,MiddleLeft);
-        string pay=cost==0?L("최대 레벨","Maximum level"):L("강화    부품 ","Upgrade    Parts ")+cost+(cost>logbook.parts?L("   부족","   needed"):"");
+        string pay=cost==0?Gadget(g)+"  ·  "+L("최대 레벨","Maximum level"):
+            L("강화  ","Upgrade  ")+Gadget(g)+"  ·  "+L("부품 ","Parts ")+cost+(cost>logbook.parts?L(" 부족"," needed"):"");
         if(Tile(3,68,555,475,61,pay,19,false,cost==0 || cost>logbook.parts)) action=()=>{if(logbook.Upgrade(g)) {StoreJournal();audioBank.Play(Cue.Upgrade);}};
         if(Tile(4,562,555,315,61,L("조작 안내","Field guide"),19)) action=OpenGuide;
         if(Tile(5,896,555,316,61,L("돌아가기","Back"),19)) action=Back;
