@@ -23,13 +23,59 @@ public class LogbookTests {
         Assert.AreEqual(3,Int(b,"parts"));
         Assert.AreEqual(67,((int[])Book.GetField("times").GetValue(b))[2]);
     }
+    static void WithSavePath(Action<string> test) {
+        var folder=Path.Combine(Path.GetTempPath(),"jd-recovery-"+Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        try {test(Path.Combine(folder,"voyages.json"));}
+        finally {Directory.Delete(folder,true);}
+    }
+    static object ReadAt(string path,string expectedStatus) {
+        object[] args={path,null};
+        var b=Invoke(null,"Load",args);
+        Assert.AreEqual(expectedStatus,args[1]);
+        return b;
+    }
+    [TestCase(false)]
+    [TestCase(true)]
+    public void SavingAfterTempRecoveryKeepsTheRecoveredGeneration(bool corruptPrimary) {
+        WithSavePath(path=>{
+            var b=ReadAt(path,"");
+            Invoke(b,"Record",0,2,52,2,true);
+            Assert.IsTrue((bool)Invoke(b,"Write",path));
+            var original=File.ReadAllBytes(path);
+            File.Move(path,path+".tmp");
+            if(corruptPrimary) File.WriteAllText(path,"{");
+
+            var recovered=ReadAt(path,"restored");
+            Assert.AreEqual(1,Int(recovered,"cleared"));
+            Invoke(recovered,"Record",1,3,65,3,true);
+            Assert.IsTrue((bool)Invoke(recovered,"Write",path));
+            Assert.AreEqual(2,Int(ReadAt(path,""),"cleared"));
+            Assert.IsTrue(File.Exists(path+".bak"));
+            CollectionAssert.AreEqual(original,File.ReadAllBytes(path+".bak"));
+
+            // A second interruption must still leave the recovered generation.
+            File.WriteAllText(path,"{");
+            Assert.AreEqual(1,Int(ReadAt(path,"restored"),"cleared"));
+        });
+    }
+    [TestCase(".tmp")]
+    [TestCase(".bak")]
+    public void WriteDoesNotOverwriteOrShadowNewerRecoveryData(string extension) {
+        WithSavePath(path=>{
+            const string future="{\"version\":77}";
+            File.WriteAllText(path,"{");
+            File.WriteAllText(path+extension,future);
+            var b=ReadAt(path,"newer");
+            Assert.IsFalse((bool)Invoke(b,"Write",path));
+            Assert.AreEqual("{",File.ReadAllText(path));
+            Assert.AreEqual(future,File.ReadAllText(path+extension));
+        });
+    }
     [Test] public void DiskRoundTripAndRecovery() {
         var folder=Path.Combine(Path.GetTempPath(),"jd-progress-"+Guid.NewGuid().ToString("N"));
         string path=Path.Combine(folder,"voyages.json");
-        object Read(string expected) {
-            object[] args={path,null};
-            var b=Invoke(null,"Load",args);Assert.AreEqual(expected,args[1]);return b;
-        }
+        object Read(string expected)=>ReadAt(path,expected);
         try {
             var prog=Read("");
             Invoke(prog,"Record",0,2,52,2,true);

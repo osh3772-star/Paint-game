@@ -54,20 +54,26 @@ using UnityEngine;
     }
     [Serializable] class Envelope { public int version;public string data,digest; }
     public static Logbook Load(string path,out string status) {
-        status="";
-        if(string.IsNullOrEmpty(path)) return new Logbook();
+        FindRecord(path,out var book,out status);
+        return book??new Logbook();
+    }
+    // Readers and writers must agree on which generation is authoritative.
+    static string FindRecord(string path,out Logbook book,out string status) {
+        book=null;status="";
+        if(string.IsNullOrEmpty(path)) return null;
         bool present=false;
         foreach(string file in new[]{path,path+".tmp",path+".bak"}) {
             if(!File.Exists(file)) continue;
             present=true;
             if(TryRead(file,out var item,out bool future)) {
                 if(file!=path) status="restored";
-                return item;
+                book=item;
+                return file;
             }
-            if(future) {status="newer";return new Logbook();}
+            if(future) {status="newer";return null;}
         }
         if(present) status="invalid";
-        return new Logbook();
+        return null;
     }
     static bool TryRead(string path,out Logbook book,out bool future) {
         book=null;future=false;
@@ -81,13 +87,24 @@ using UnityEngine;
             return book!=null && book.Valid();
         } catch(Exception) {return false;}
     }
+    static void Publish(string temp,string path,bool keepBackup) {
+        if(File.Exists(path)) File.Replace(temp,path,keepBackup?path+".bak":path+".damaged."+DateTime.UtcNow.Ticks);
+        else File.Move(temp,path);
+    }
     public bool Write(string path) {
         if(string.IsNullOrEmpty(path) || !Valid()) return false;
         string temp=path+".tmp";
         try {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));
-            bool good=TryRead(path,out _,out bool future);
-            if(future) return false;
+            string source=FindRecord(path,out _,out var status);
+            if(status=="newer") return false;
+            bool good=source==path;
+            // Recovery may have selected .tmp as the only valid save. Move it
+            // to the primary slot before reusing .tmp for the next generation.
+            if(source==temp) {
+                Publish(temp,path,false);
+                good=true;
+            }
             string data=JsonUtility.ToJson(this);
             var payload=new Envelope {version=1,data=data,digest=Hash128.Compute(data).ToString()};
             var content=Encoding.UTF8.GetBytes(JsonUtility.ToJson(payload));
@@ -95,8 +112,7 @@ using UnityEngine;
                 output.Write(content,0,content.Length);output.Flush(true);
             }
             if(!TryRead(temp,out _,out _)) return false;
-            if(File.Exists(path)) File.Replace(temp,path,good?path+".bak":path+".damaged."+DateTime.UtcNow.Ticks);
-            else File.Move(temp,path);
+            Publish(temp,path,good);
             return true;
         } catch(Exception) {return false;}
     }
