@@ -60,13 +60,32 @@ public partial class Drift {
             ui.Circle(640+buoy.x*10.33f,354-buoy.z*10.33f,12,Amber);
             for(int side=1;side<=2;side++) ui.Box(616,348-CargoGoal(side).z*10.33f,48,11,ColorOf(side));
         }
-        foreach(var q in crew) if(q.team==me.team && !q.left && q.Alive) {
-            float x=640+q.Pos.x*10.33f,y=354-q.Pos.z*10.33f;
-            ui.Box(x-9,y-9,18,18,q==me?Paper:Navy);
-            if(q.id+1==destination) ui.Label(x-60,y-37,120,27,q.name,17,Lime);
-        }
         var point=destination==0?Pad(me):FindPilot(destination-1)?.Pos??Pad(me);
-        ui.Label(612+point.x*10.33f,324-point.z*10.33f,56,60,"◎",41,Lime);
+        if(taped) {
+            // The chosen destination pulses in a lime ring; teammates are team-colour squids, the chosen one named on a tape.
+            float px=640+point.x*10.33f,py=354-point.z*10.33f,pulse=1+.18f*Mathf.Sin(Time.unscaledTime*7);
+            ui.Circle(px,py,22*pulse,Lime);
+            ui.Circle(px,py,17*pulse,new Color32(16,16,20,255));
+            foreach(var q in crew) if(q.team==me.team && !q.left && q.Alive) {
+                float x=640+q.Pos.x*10.33f,y=354-q.Pos.z*10.33f;
+                // A white disc keeps each squid readable on its own team's ink; mine has a lime rim.
+                if(q==me) ui.Circle(x,y,19,Lime);
+                ui.Circle(x,y,16,Paper);
+                if(!ui.Art("squid",x-14,y-13,28,26,null,ColorOf(q.team))) ui.Box(x-9,y-9,18,18,q==me?Paper:Navy);
+                if(q.id+1==destination) {
+                    float nw=ui.Measure(q.name,14,true)+44;
+                    ui.Art("tape_dark",x-nw/2,y-52,nw,32);
+                    ui.Title(x-nw/2,y-52,nw,32,q.name,14,Lime,TextAnchor.MiddleCenter,1.4f,TapeTilt(nw,32));
+                }
+            }
+        } else {
+            foreach(var q in crew) if(q.team==me.team && !q.left && q.Alive) {
+                float x=640+q.Pos.x*10.33f,y=354-q.Pos.z*10.33f;
+                ui.Box(x-9,y-9,18,18,q==me?Paper:Navy);
+                if(q.id+1==destination) ui.Label(x-60,y-37,120,27,q.name,17,Lime);
+            }
+            ui.Label(612+point.x*10.33f,324-point.z*10.33f,56,60,"◎",41,Lime);
+        }
         if(taped) {
             bool pad=Gamepad.current!=null;
             string[] caps={"← →",pad?"A":KeyName(prefs.bindings[0]),pad?"LB":KeyName(prefs.bindings[4])};

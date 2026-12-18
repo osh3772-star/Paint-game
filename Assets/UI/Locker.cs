@@ -136,7 +136,7 @@ public partial class Drift {
         if(!Tape(622,432,52,L(kit.title,kit.en),24,Lime,300)) ui.Label(672,466,490,40,L(kit.title,kit.en),24,Paper,MiddleLeft);
         string hint=kit.kind switch {1=>L("누르고 이동","Hold and roll"),2=>L("모은 뒤 놓기","Charge and release"),
             3=>L("포물선","Arc"),4=>L("모은 뒤 연사","Charge for a volley"),5=>L("범위 확산","Area bursts"),_=>L("누르고 연속 칠","Hold to spray")};
-        ui.Label(878,468,285,37,hint,16,Lime,MiddleRight);
+        ui.Label(878,468,285,37,hint,16,Soft,MiddleRight);
         Meter(506,L("거리","Range"),kit.range/40);
         Meter(534,L("연사","Rate"),.09f/kit.period);
         Meter(562,L("면적","Paint"),kit.radius/2);
@@ -144,7 +144,8 @@ public partial class Drift {
     }
     void Meter(int y,string label,float ratio) {
         ui.Label(672,y,170,30,label,18,Paper,MiddleLeft);
-        if(Bar(802,y+4,365,22,ratio)) return;
+        // Stats fill white: lime stays reserved for focus.
+        if(Bar(802,y+4,365,22,ratio,Paper)) return;
         ui.Box(802,y+9,365,12,Slate);
         ui.Box(802,y+9,365*Mathf.Clamp01(ratio),12,Lime);
     }

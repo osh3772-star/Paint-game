@@ -56,13 +56,19 @@ public partial class Drift {
             if(logbook.grade[i]!=0 && art && ui.Has("star")) {
                 ui.Label(890,y,110,44,ClockText(logbook.times[i]),18,Soft,MiddleRight);
                 string grade=Rank(logbook.grade[i]);
-                ui.Title(1010,y-2,52,48,grade,30,grade=="S"?Orchid:grade=="A"?Amber:Lagoon,MiddleCenter,3);
+                // The same graffiti grade badge as the expedition result, small and tilted.
+                string badge="rank_"+grade.ToLowerInvariant();
+                var mark=ui.Has(badge)?ui.Art(badge,1012,y-6,ui.Wide(badge,54),54):null;
+                if(mark) mark.rectTransform.localRotation=Quaternion.Euler(0,0,-6);
+                else ui.Title(1010,y-2,52,48,grade,30,grade=="S"?Orchid:grade=="A"?Amber:Lagoon,MiddleCenter,3);
                 Icons("star",1078,y+10,24,logbook.stars[i],3,2);
             } else ui.Label(982,y,198,44,logbook.grade[i]==0?"—":$"{Rank(logbook.grade[i])}     {ClockText(logbook.times[i])}     {logbook.stars[i]}/3",18,Soft,MiddleRight);
         }
         optionsLast=1;
         if(Tile(0,1004,56,204,51,L("돌아가기","Back"),19)) action=Back;
-        Footer(saveHealth!=""?SaveMessage():pages>1?L("←  →  장비 목록     ESC · B  뒤로","←  →  Kits     ESC · B  Back"):null);
+        if(saveHealth!="") Footer(SaveMessage());
+        else if(pages>1 && !ui.Has("box")) Footer(L("←  →  장비 목록     ESC · B  뒤로","←  →  Kits     ESC · B  Back"));
+        else Footer(null,pages>1?L("장비 목록","Kits"):null);
     }
     int journalSheet;
     static string Rank(int n)=>n==3?"S":n==2?"A":"B";

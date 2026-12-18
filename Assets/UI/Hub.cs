@@ -45,8 +45,8 @@ public partial class Drift {
         if(ui.Has("box")) ui.Title(98,94,743,25,kicker,15,tint,MiddleLeft,1.8f);
         else ui.Label(95,85,743,25,kicker,15,tint,MiddleLeft);
     }
-    void Footer(string msg=null) {
-        if(PromptBar(msg,true)) return;
+    void Footer(string msg=null,string side=null) {
+        if(PromptBar(msg,true,side)) return;
         bool pad=Gamepad.current!=null;
         if(ui.Has("box")) ui.Rect(-20,650,1320,80,new Color(0,0,0,.72f));
         else ui.Rect(68,647,1144,2,Slate);

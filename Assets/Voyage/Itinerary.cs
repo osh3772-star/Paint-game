@@ -64,14 +64,18 @@ public partial class Drift {
             bool current=chosen==i,open=i<=logbook.cleared;
             if(ui.Has("ring_open")) {
                 // Island nodes from the sheets' ring sockets: locked, open, cleared and selected.
-                string ring=current?"ring_selected":i<logbook.cleared?"ring_cleared":open?"ring_open":"ring_locked";
-                float rs=current?98+3*Mathf.Sin(Now*3):i<logbook.cleared?88:80;
+                // A locked island never wears the glowing selected ring; focus on it is a pale rim instead.
+                // The next island to sail to breathes in a cyan halo.
+                string ring=current && open?"ring_selected":i<logbook.cleared?"ring_cleared":open?"ring_open":"ring_locked";
+                float rs=current && open?98+3*Mathf.Sin(Now*3):i<logbook.cleared?88:80;
+                if(current && !open) ui.Circle(p.x,p.y,rs*.56f,Soft);
+                if(open && i==logbook.cleared && !current) {var halo=Lagoon;halo.a=.28f+.14f*Mathf.Sin(Now*3.4f);ui.Circle(p.x,p.y,rs*.62f,halo);}
                 ui.Art(ring,p.x-rs/2+5,p.y-rs/2+7,rs,rs,new Color(0,0,0,.85f));
                 ui.Art(ring,p.x-rs/2,p.y-rs/2,rs,rs);
-                ui.Title(p.x-35,p.y-23,70,44,(i+1).ToString("00"),24,current?Lime:open?Paper:Soft,MiddleCenter,3);
+                ui.Title(p.x-35,p.y-23,70,44,(i+1).ToString("00"),24,current && open?Lime:open?Paper:Soft,MiddleCenter,3);
                 if(i<logbook.cleared && !Icons("star",p.x-25,p.y+30,16,logbook.stars[i],3,1))
                     for(int j=0;j<3;j++) ui.Circle(p.x+13*j-13,p.y+32,5.1f,logbook.stars[i]>j?Amber:Navy);
-                var badge=open?null:ui.Art("mystery",p.x+18,p.y-50,26,28);
+                var badge=open || current?null:ui.Art("mystery",p.x+18,p.y-50,26,28);
                 if(badge) badge.rectTransform.localRotation=Quaternion.Euler(0,0,7*Mathf.Sin(Now*2.2f+i));
                 if(current) {
                     float hop=Drop(Now-pinAt,40),bob=3.5f*Mathf.Sin(Now*3.1f);
@@ -114,7 +118,9 @@ public partial class Drift {
         if(Tile(2,424,548,342,70,L("장비 선택","Loadout"),20)) action=()=>Choose(Page.Kit);
         if(Tile(3,790,548,204,70,L("탐사 안내","Field guide"),19)) action=OpenGuide;
         if(Tile(4,1008,548,204,70,L("모드 선택","Switch game"),19)) action=Back;
-        Footer(saveHealth!=""?SaveMessage():L("←  →   섬 선택       ↑  ↓   메뉴 이동       ENTER · A   선택       ESC · B   뒤로","←  →   Island       ↑  ↓   Menu       ENTER · A   Select       ESC · B   Back"));
+        if(saveHealth!="") Footer(SaveMessage());
+        else if(ui.Has("box")) Footer(null,L("섬 선택","Island"));
+        else Footer(L("←  →   섬 선택       ↑  ↓   메뉴 이동       ENTER · A   선택       ESC · B   뒤로","←  →   Island       ↑  ↓   Menu       ENTER · A   Select       ESC · B   Back"));
     }
     void Briefing() {
         optionsLast=4;

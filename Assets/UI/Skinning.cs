@@ -142,12 +142,12 @@ public partial class Drift {
     // The ribbon face leans a little more than its outline's mean slope; lettering follows the face.
     static float RibbonTilt(float w,float h)=>1.3f*Mathf.Atan2(.062f*h/118f,w/610f)*Mathf.Rad2Deg;
     // One prompt bar for every screen: an opaque strip under a lime rule, hints from x 100, the version at the right.
-    bool PromptBar(string msg,bool version) {
+    bool PromptBar(string msg,bool version,string side=null) {
         if(!ui.Has("box")) return false;
         ui.Rect(-20,664,1320,72,new Color32(14,14,18,242));
         ui.Rect(-20,664,1320,3,Lime);
         if(msg!=null) ui.Label(100,670,900,46,msg,17,Paper,MiddleLeft);
-        else if(!PadHints(100,675,34,17,Paper)) KeyHints(100,673,38);
+        else if(!PadHints(100,675,34,17,Paper)) KeyHints(100,673,38,side);
         if(version) ui.Label(860,670,360,46,L("비공식 팬 프로젝트","UNOFFICIAL FAN PROJECT")+"   /   "+Application.version,14,new Color(1,1,1,.5f),MiddleRight);
         return true;
     }
@@ -169,9 +169,10 @@ public partial class Drift {
         }
     }
     // Keyboard hints as keycaps.
-    void KeyHints(float x,float y,float h) {
-        string[] caps={"↑↓","ENTER","ESC"};
-        string[] words={L("이동","Move"),L("선택","Select"),L("뒤로","Back")};
+    // side, when given, adds a ← → keycap first for screens where left and right do something of their own.
+    void KeyHints(float x,float y,float h,string side=null) {
+        string[] caps=side!=null?new[]{"← →","↑↓","ENTER","ESC"}:new[]{"↑↓","ENTER","ESC"};
+        string[] words=side!=null?new[]{side,L("이동","Move"),L("선택","Select"),L("뒤로","Back")}:new[]{L("이동","Move"),L("선택","Select"),L("뒤로","Back")};
         for(int i=0;i<caps.Length;i++) {
             float cw=Mathf.Max(h*1.5f,ui.Measure(caps[i],14,true)+26);
             ui.Box(x,y+2,cw,h-4,Slate);
