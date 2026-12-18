@@ -3640,6 +3640,83 @@
    ]
   },
   {
+   "file": "Derived/pill_ink.png",
+   "size": [
+    240,
+    80
+   ]
+  },
+  {
+   "file": "Derived/fade_h.png",
+   "size": [
+    256,
+    8
+   ]
+  },
+  {
+   "file": "Derived/wave_white.png",
+   "size": [
+    788,
+    156
+   ]
+  },
+  {
+   "file": "Derived/button_focus_hard.png",
+   "size": [
+    548,
+    164
+   ]
+  },
+  {
+   "file": "Derived/icon_squid.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_scroll.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_gear.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_rosette.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_style.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_exit.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/ribbon_white.png",
+   "size": [
+    1160,
+    300
+   ]
+  },
+  {
    "file": "Derived/splat_white.png",
    "size": [
     172,

@@ -4,7 +4,10 @@ using System.Collections.Generic;
 
 public class Readout {
     readonly Canvas root;
-    readonly Font font;
+    // Body text is Noto Sans KR Bold, display lettering Noto Sans KR Black (Resources/Fonts, OFL).
+    readonly Font font,display;
+    readonly FontStyle bodyStyle;
+    readonly Dictionary<Text,InkText> inks=new();
     public Font BodyFont=>font;
     sealed class Group<T> where T:Graphic {
         public readonly List<T> elements=new();
@@ -31,8 +34,12 @@ public class Readout {
         s.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
         s.referenceResolution=new Vector2(1280,720);
         s.screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
-        font=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Arial"},32);
+        font=Resources.Load<Font>("Fonts/NotoSansKR-Bold");
+        bodyStyle=font?FontStyle.Normal:FontStyle.Bold;
+        if(!font) font=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Arial"},32);
         if(!font) font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        display=Resources.Load<Font>("Fonts/NotoSansKR-Black");
+        if(!display) display=font;
         var set=Resources.Load<UISkin>("UISkin");
         if(set) foreach(var e in set.entries) if(e.sprite && !string.IsNullOrEmpty(e.key)) skin[e.key]=e;
         swapShader=Resources.Load<Shader>("UITeamSwap");
@@ -45,8 +52,8 @@ public class Readout {
     public bool Has(string key)=>skin.ContainsKey(key);
     readonly TextGenerator measure=new();
     // Width a Label of this size would take, for fitting art around text before the text is drawn.
-    public float Measure(string msg,int size) {
-        var s=new TextGenerationSettings{font=font,fontSize=size,fontStyle=FontStyle.Bold,scaleFactor=1,lineSpacing=1,richText=false,
+    public float Measure(string msg,int size,bool title=false) {
+        var s=new TextGenerationSettings{font=title?display:font,fontSize=size,fontStyle=title?FontStyle.Normal:bodyStyle,scaleFactor=1,lineSpacing=1,richText=false,
             textAnchor=TextAnchor.MiddleLeft,horizontalOverflow=HorizontalWrapMode.Overflow,verticalOverflow=VerticalWrapMode.Overflow,
             generationExtents=new Vector2(4000,400),pivot=new Vector2(.5f,.5f),color=Color.white,updateBounds=true};
         return measure.GetPreferredWidth(msg??"",s);
@@ -121,7 +128,8 @@ public class Readout {
     }
     public Text Label(float x,float y,float w,float h,string msg,int size,Color c,TextAnchor align=TextAnchor.MiddleCenter,bool stamp=false) {
         var txt=Item(words,x,y,w,h,c);
-        txt.resizeTextForBestFit=false;txt.lineSpacing=1;txt.font=stamp?heavy:font;txt.fontStyle=stamp?FontStyle.Normal:FontStyle.Bold;txt.fontSize=size;
+        txt.resizeTextForBestFit=false;txt.lineSpacing=1;txt.font=stamp?heavy:font;txt.fontStyle=stamp?FontStyle.Normal:bodyStyle;txt.fontSize=size;
+        if(inks.TryGetValue(txt,out var plain) && plain.enabled) plain.enabled=false;
         txt.alignment=align;txt.horizontalOverflow=HorizontalWrapMode.Overflow;
         txt.verticalOverflow=VerticalWrapMode.Overflow;txt.supportRichText=false;
         txt.text=msg;
@@ -173,10 +181,26 @@ public class Readout {
         g.sprite=Rounded(true);g.type=Image.Type.Simple;
         return g;
     }
-    public Text Stamp(float x,float y,float w,float h,string msg,int size,Color tint,float tilt=0) {
+    public Text Stamp(float x,float y,float w,float h,string msg,int size,Color tint,float tilt=0,float outline=0) {
         if(!heavy) heavy=Font.CreateDynamicFontFromOSFont(new[]{"Impact","Segoe UI Black","Arial Black"},100);
         var t=Label(x,y,w,h,msg,size,tint,TextAnchor.MiddleCenter,true);
         t.rectTransform.localRotation=Quaternion.Euler(0,0,tilt);
+        if(outline>0) Ink(t,outline,new Vector2(0,-outline*1.4f),.1f);
         return t;
+    }
+    // Display lettering: Noto Sans KR Black with a black outline, a hard drop shadow and a slant.
+    public Text Title(float x,float y,float w,float h,string msg,int size,Color fill,TextAnchor align=TextAnchor.MiddleCenter,float outline=3,float tilt=0,float slant=.14f) {
+        var t=Label(x,y,w,h,msg,size,fill,align);
+        t.font=display;t.fontStyle=FontStyle.Normal;
+        t.rectTransform.localRotation=Quaternion.Euler(0,0,tilt);
+        if(outline>0) Ink(t,outline,new Vector2(0,-Mathf.Max(2,outline*1.3f)),slant);
+        return t;
+    }
+    public InkText Ink(Text t,float outline,Vector2 shadow,float slant=.14f,float shade=.22f) {
+        if(!inks.TryGetValue(t,out var ink)) {ink=t.gameObject.AddComponent<InkText>();inks[t]=ink;}
+        ink.outline=outline;ink.shadow=shadow;ink.slant=slant;ink.shade=shade;
+        if(!ink.enabled) ink.enabled=true;
+        t.SetVerticesDirty();
+        return ink;
     }
 }

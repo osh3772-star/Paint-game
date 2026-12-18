@@ -24,6 +24,7 @@ public partial class Drift {
     void VoyageHud() {
         if(phase==Phase.End || phase==Phase.Score) {VoyageResult();return;}
         if(phase==Phase.Countdown) {
+            if(IntroArt()) return;
             Sheet(344,416,592,155,Glass,"panel_soft");
             ui.Label(352,424,576,36,"ISLAND   /   0"+(chosen+1),17,Lagoon);
             ui.Label(352,461,576,62,IslandName(chosen),36,Paper);
@@ -31,10 +32,21 @@ public partial class Drift {
             return;
         }
         if(opened && me.Alive) {SeaMap();return;}
-        Sheet(39,32,329,91,Glass,"hazard_panel");
-        ui.Label(57,39,294,35,"0"+(chosen+1)+"     "+IslandName(chosen),17,Soft,MiddleLeft);
-        ui.Label(57,70,294,42,MissionCounter(),22,Lagoon,MiddleLeft);
-        Sheet(976,32,265,91,Glass,"hazard_panel");
+        if(ui.Has("tape_cyan") && ui.Has("box")) {
+            // The island's name rides a cyan tape across the top of the mission box.
+            Sheet(39,44,329,80,Glass);
+            string isle="0"+(chosen+1)+"   "+IslandName(chosen);
+            float iw=Mathf.Min(300,ui.Measure(isle,15,true)+64);
+            ui.Art("tape_cyan",26+5,22+6,iw,38,new Color(0,0,0,.85f));
+            ui.Art("tape_cyan",26,22,iw,38);
+            ui.Title(26,22,iw,38,isle,15,Ink,MiddleCenter,0,TapeTilt(iw,38));
+            ui.Title(57,66,294,46,MissionCounter(),23,Lagoon,MiddleLeft,2.2f);
+        } else {
+            Sheet(39,32,329,91,Glass);
+            ui.Label(57,39,294,35,"0"+(chosen+1)+"     "+IslandName(chosen),17,Soft,MiddleLeft);
+            ui.Title(57,70,294,42,MissionCounter(),21,Lagoon,MiddleLeft,2);
+        }
+        Sheet(976,32,265,91,Glass);
         if(ui.Has("star") && ui.Has("chest")) {
             ui.Label(992,39,90,36,L("조각","Stars"),18,Amber,MiddleLeft);
             Icons("star",992+ui.Measure(L("조각","Stars"),18)+10,44,26,collected,3,2);
@@ -94,20 +106,46 @@ public partial class Drift {
         if(chosen==1 && closest!=null && !complete && nearest>70) GuideTo(closest.p.Eye+Vector3.up*1.53f,L("경비대","TARGET"),Amber);
         if(chosen==5 && activated>=2 && !complete && (guardian.p.Pos-me.Pos).sqrMagnitude>260) GuideTo(guardian.p.Eye+Vector3.up*2.5f,L("수호자","BOSS"),Amber);
         if(noticeTime>0) {
-            var plate=Sheet(364,111,552,51,Glass,"panel_soft");
-            var line=ui.Label(367,111,546,51,notice,20,Lime);
+            bool art=ui.Has("box");
+            float nx=art?410:364,ny=art?128:111,nw=art?460:552;
+            var plate=Sheet(nx,ny,nw,51,Glass,"panel_soft");
+            var line=ui.Title(nx+3,ny,nw-6,51,notice,20,Lime,MiddleCenter,2);
             if(plate) PopIn(Now-noticeAt,plate,line);
+        }
+        string shield=L("방어막    ","Shield    ")+me.shield.ToString("0.0")+" s";
+        bool pad=Gamepad.current!=null;
+        string key=pad?"↑":KeyName(prefs.bindings[6]);
+        string status=support>0?support.ToString("0.0")+" s":L("사용 가능","READY");
+        if(ui.Has("tape_cyan") && ui.Has("box")) {
+            // Shield time on a cyan tape rising off the ink tank; the gadget docks above the special ring.
+            if(me.shield>.05f) {
+                float sw=ui.Measure(shield,17,true)+80;
+                ui.Art("tape_cyan",40+5,526+7,sw,50,new Color(0,0,0,.85f));
+                ui.Art("tape_cyan",40,526,sw,50);
+                ui.Title(40,526,sw,50,shield,17,Ink,MiddleCenter,0,TapeTilt(sw,50));
+            }
+            Sheet(930,514,290,62,Glass);
+            int g=logbook.gadget;
+            if(!gearArt[g]) gearArt[g]=Resources.Load<Texture2D>("Covers/Gear"+g);
+            if(gearArt[g]) {ui.Box(938,518,54,54,Slate);ui.Picture(941,521,48,48,gearArt[g]);}
+            ui.Title(1002,516,210,32,Gadget(g),17,Paper,MiddleLeft,1.6f);
+            ui.Title(1002,544,210,28,key+"   /   "+status,14,support>0?Soft:Lagoon,MiddleLeft,1.4f);
+            // The chart key on a keycap under the mission box.
+            string mapKey=pad?"LB":KeyName(prefs.bindings[4]);
+            float kw=Mathf.Max(40,ui.Measure(mapKey,13,true)+20);
+            ui.Box(44+3,136+4,kw,28,new Color(0,0,0,.85f));
+            ui.Box(44,136,kw,28,new Color32(70,70,80,255));
+            ui.Title(44,135,kw,28,mapKey,13,Paper,MiddleCenter,0);
+            ui.Title(44+kw+8,135,200,28,L("지도 보기","View chart"),14,Paper,MiddleLeft,1.6f);
+            return;
         }
         if(me.shield>.05f) {
             Sheet(42,556,262,39,Navy,"panel_soft");
-            ui.Label(43,556,260,39,L("방어막    ","Shield    ")+me.shield.ToString("0.0")+" s",17,Lagoon);
+            ui.Label(43,556,260,39,shield,17,Lagoon);
         }
-        bool pad=Gamepad.current!=null;
-        Sheet(429,613,422,69,Glass,"hazard_panel");
-        string key=pad?"↑":prefs.bindings[6].ToUpperInvariant();
-        string status=support>0?support.ToString("0.0")+" s":L("사용 가능","READY");
+        Sheet(429,613,422,69,Glass);
         ui.Label(437,616,406,32,key+"    "+Gadget(logbook.gadget)+"     /     "+status,17,support>0?Soft:Lagoon);
-        ui.Label(437,645,406,32,(pad?"LB":prefs.bindings[4].ToUpperInvariant())+L("    지도 보기","    View chart"),15,Paper);
+        ui.Label(437,645,406,32,(pad?"LB":KeyName(prefs.bindings[4]))+L("    지도 보기","    View chart"),15,Paper);
     }
     void GuideTo(Vector3 dest,string name,Color c) {
         var v=dest-me.Pos;int meters=Mathf.RoundToInt(new Vector2(v.x,v.z).magnitude);
@@ -125,63 +163,111 @@ public partial class Drift {
         ui.Circle(x,y+23,5,c);
     }
     void SeaMap() {
+        // The bright sea is dimmed so the chart reads on its own.
+        Scrim(.58f);
         Sheet(252,42,776,636,Glass,"blueprint");
         ui.Label(728,87,265,45,IslandName(chosen),24,Lagoon,MiddleLeft);
         ui.Label(728,137,263,42,MissionCounter(),18,Paper,MiddleLeft);
         const int wx=492,wy=361;
         Vector2 ScreenPoint(Vector3 p)=>new(wx+10.6f*p.x,wy-10.6f*p.z);
         var sea=court.island;
+        // Decks as outlined teal slabs, markers as the sheets' icons, when the art is mapped.
+        bool deck=ui.Has("box") && ui.Has("star") && ui.Has("chest");
+        Color floor=new Color32(58,104,112,255);
         foreach(var lane in sea.lanes) {
             var ends=sea.DeckEnds(lane.a,lane.b);
             Vector2 a=ScreenPoint(ends.a),b=ScreenPoint(ends.b);
             float w=Mathf.Max(40,Mathf.Abs(b.x-a.x)+1),d=Mathf.Max(40,Mathf.Abs(b.y-a.y)+1);
-            ui.Rect((a.x+b.x-w)*.5f,(a.y+b.y-d)*.5f,w,d,Soft);
+            if(deck) ui.Box((a.x+b.x-w)*.5f,(a.y+b.y-d)*.5f,w,d,floor);
+            else ui.Rect((a.x+b.x-w)*.5f,(a.y+b.y-d)*.5f,w,d,Soft);
         }
         foreach(var tile in sea.piers) {
             var p=ScreenPoint(tile.at);
-            ui.Rect(p.x-tile.w*5.3f,p.y-tile.d*5.3f,tile.w*10.6f,tile.d*10.6f,Soft);
+            if(deck) ui.Box(p.x-tile.w*5.3f,p.y-tile.d*5.3f,tile.w*10.6f,tile.d*10.6f,floor);
+            else ui.Rect(p.x-tile.w*5.3f,p.y-tile.d*5.3f,tile.w*10.6f,tile.d*10.6f,Soft);
         }
         Color Icon(SiteType kind)=>kind switch {SiteType.Relay=>Lagoon,SiteType.Health=>Lime,SiteType.Exit=>Paper,SiteType.Vault=>Orchid,_=>Amber};
+        string Mark(SiteType kind)=>kind switch {SiteType.Relay=>"ring_open",SiteType.Health=>"ring",SiteType.Exit=>"pin_anchor",SiteType.Vault=>"chest",_=>"star"};
         foreach(var s in sites) if(!s.taken) {
             var p=ScreenPoint(s.pos);
-            ui.Circle(p.x,p.y,10,Navy);ui.Circle(p.x,p.y,7,Icon(s.kind));
+            string key=Mark(s.kind);
+            if(deck && ui.Has(key)) {float h=s.kind==SiteType.Exit?36:28,w2=ui.Wide(key,h);ui.Art(key,p.x-w2/2,p.y-h/2-(s.kind==SiteType.Exit?12:0),w2,h);}
+            else {ui.Circle(p.x,p.y,10,Navy);ui.Circle(p.x,p.y,7,Icon(s.kind));}
         }
         foreach(var w in sentries) if(w.p.Alive) {
-            var p=ScreenPoint(w.p.Pos);ui.Circle(p.x,p.y,6,field.b);
+            var p=ScreenPoint(w.p.Pos);
+            if(!(deck && ui.Art("danger",p.x-11,p.y-11,22,22))) ui.Circle(p.x,p.y,6,field.b);
         }
-        var m=ScreenPoint(me.Pos);ui.Circle(m.x,m.y,12,Navy);ui.Circle(m.x,m.y,9,field.a);
-        ui.Label(m.x-12,m.y-13,24,26,"▲",14,Navy).rectTransform.localRotation=Quaternion.Euler(0,0,-me.yaw);
+        var m=ScreenPoint(me.Pos);
+        if(deck && ui.Has("squid")) {ui.Circle(m.x,m.y,17,Lime);ui.Art("squid",m.x-14,m.y-13,28,26,null,field.a);}
+        else {
+            ui.Circle(m.x,m.y,12,Navy);ui.Circle(m.x,m.y,9,field.a);
+            ui.Label(m.x-12,m.y-13,24,26,"▲",14,Navy).rectTransform.localRotation=Quaternion.Euler(0,0,-me.yaw);
+        }
         string[] legends={L("나","Player"),L("적","Patrol"),L("신호","Relay"),L("항로 조각","Star"),L("금고","Vault"),L("회복","Health"),L("탈출","Exit")};
         Color[] inks={field.a,field.b,Lagoon,Amber,Orchid,Lime,Paper};
+        string[] marks={"squid","danger","ring_open","star","chest","ring","pin_anchor"};
         for(int i=0;i<7;i++) {
-            ui.Circle(744,228+i*49,8,inks[i]);
+            if(deck && ui.Has(marks[i])) {float w2=ui.Wide(marks[i],28);ui.Art(marks[i],744-w2/2,214+i*49,w2,28,null,i==0?field.a:(Color?)null);}
+            else ui.Circle(744,228+i*49,8,inks[i]);
             ui.Label(776,209+i*49,196,39,legends[i],18,Paper,MiddleLeft);
         }
         ui.Label(723,586,283,44,L("지도 키를 놓으면 닫힙니다.","Release map to close."),16,Soft,MiddleLeft);
     }
     void VoyageResult() {
         if(phase==Phase.End) {
-            Sheet(337,271,606,151,Glass,"panel_soft");
-            float drop=ui.Has(escaped?"ribbon_win":"ribbon_lose")?Drop(PhaseAge):0;
-            bool ribbon=Ribbon(escaped,420,310-drop,440,74);
-            ui.Stamp(345,276-drop,590,135,escaped?"ALL ABOARD!":"SIGNAL LOST",ribbon?54:68,ribbon?(escaped?Navy:Paper):escaped?Lime:Amber,3);
+            bool art=ui.Has(escaped?"ribbon_win":"ribbon_lose") && ui.Has("box");
+            if(art) Scrim(.25f); else Sheet(337,271,606,151,Glass,"panel_soft");
+            float drop=art?Drop(PhaseAge):0;
+            if(art && escaped) for(int k=0;k<4;k++) {
+                float t=PhaseAge-.3f-.07f*k;
+                if(t<0) continue;
+                float s=Mathf.LerpUnclamped(0,1,OutBack(t/.26f))*(46+14*(k%2));
+                float px=k==0?330:k==1?950:k==2?400:880,py=k==0?250:k==1?262:k==2?420:410;
+                ui.Art("splat_team",px-s/2,py-s/2,ui.Wide("splat_team",s),s,k%2==0?Lime:Lagoon);
+            }
+            // Upper third, so the character stays clear below; the run's time and stars on a tape under it.
+            bool ribbon=Ribbon(escaped,380,150-drop,520,86);
+            ui.Stamp(320,116-drop,640,154,escaped?"ALL ABOARD!":"SIGNAL LOST",ribbon?64:68,ribbon?Paper:escaped?Lime:Amber,ribbon?RibbonTilt(520,86):3,ribbon?5:0);
+            if(ribbon && ui.Has("tape_dark")) {
+                string run=ClockText(Mathf.CeilToInt(finishTime))+"   ·   "+L("조각  ","Stars  ")+collected+" / 3";
+                // Pinned under the ribbon's right tail, clear of the character's face.
+                float tw=ui.Measure(run,18,true)+90,rise=Drop(PhaseAge-.25f,-30),tx=380+520-tw+70,ty=150+86+10-drop-rise;
+                ui.Art("tape_dark",tx+5,ty+7,tw,48,new Color(0,0,0,.85f));
+                ui.Art("tape_dark",tx,ty,tw,48);
+                ui.Title(tx,ty,tw,48,run,18,Lime,MiddleCenter,1.8f,TapeTilt(tw,48));
+            }
             return;
         }
         bool last=chosen==Logbook.Count-1 && escaped;
         Backdrop(escaped?Lagoon:Amber);
-        Headline(escaped?(last?L("항로를 되찾았습니다","Passage restored"):L("탐사 완료","Mission complete")):L("구조 신호 끊김","Signal lost"),
-            "ISLAND    0"+(chosen+1)+"    /    "+IslandName(chosen),escaped?Lagoon:Amber);
+        string verdict=escaped?(last?L("항로를 되찾았습니다","Passage restored"):L("탐사 완료","Mission complete")):L("구조 신호 끊김","Signal lost");
+        string where="ISLAND    0"+(chosen+1)+"    /    "+IslandName(chosen);
+        bool banner=escaped && ui.Has("ribbon_win") && ui.Has("tape_dark");
+        if(!banner) Headline(verdict,where,escaped?Lagoon:Amber);
         Sheet(68,139,524,385,Navy,"rivet_panel");
         Sheet(621,139,591,385,Navy,"rivet_panel");
-        if(!escaped || !Emblem(Rank(gradeEarned),331,278,236))
+        if(banner) {
+            // A clear gets the celebration ribbon across the top, in front of the panels' top edges and fully on screen;
+            // the island rides a dark tape off its right tail.
+            const float rh=60,rw=rh/118f*610,rx=640-rw/2,ry=52;
+            float fall=Drop(PhaseAge,80);
+            Ribbon(true,rx,ry-fall,rw,rh);
+            ui.Title(rx-30,ry-5-fall,rw+60,rh+10,verdict+"!",last?28:40,Paper,MiddleCenter,4.5f,RibbonTilt(rw,rh),.18f);
+            float tw=ui.Measure(where,15,true)+70;
+            ui.Art("tape_dark",rx+rw+30+5,ry+40-fall+7,tw,40,new Color(0,0,0,.85f));
+            ui.Art("tape_dark",rx+rw+30,ry+40-fall,tw,40);
+            ui.Title(rx+rw+30,ry+40-fall,tw,40,where,15,Lagoon,MiddleCenter,1.6f,TapeTilt(tw,40));
+        }
+        if(!escaped || !Emblem(Rank(gradeEarned),331,236,248))
             ui.Stamp(94,160,474,237,escaped?Rank(gradeEarned):"RETRY",escaped?175:89,escaped?Amber:Soft,5);
-        ui.Label(88,402,484,57,escaped?L("부품 획득  +","Parts  +")+partsWon:L("귀환하면 보상이 저장됩니다.","Extract to save your rewards."),22,Paper);
+        ui.Title(88,402,484,57,escaped?L("부품 획득  +","Parts  +")+partsWon:L("귀환하면 보상이 저장됩니다.","Extract to save your rewards."),22,escaped?Amber:Paper,MiddleCenter,escaped?2.5f:0);
         ui.Label(88,460,484,39,L("보유 부품   ","Balance   ")+logbook.parts,17,Soft);
         string[] captions={L("소요 시간","Time"),L("항로 조각","Stars"),L("금고","Vault"),L("격파","Tags"),L("다운","Downs")};
         string[] values={ClockText(Mathf.CeilToInt(finishTime)),collected+" / 3",tookVault?L("회수","Recovered"):"—",me.outs.ToString(),me.downs.ToString()};
         for(int i=0;i<5;i++) {
             ui.Label(650,167+i*51,525,46,captions[i],20,Soft,MiddleLeft);
-            ui.Label(650,167+i*51,525,46,values[i],21,Paper,MiddleRight);
+            ui.Title(650,167+i*51,525,46,values[i],21,Paper,MiddleRight,2);
         }
         ui.Label(650,435,528,72,last?L("피코의 무전    여섯 불빛이 다시 이어졌어!\n이제 길 잃은 배들도 집에 돌아올 수 있어.","Pico    All six lights are shining!\nThe lost fleet can sail home."):
             escaped?L("S 등급    조각 3개 · 금고 회수 · 다운 없음","S rank    3 stars, vault, no downs"):L("피코의 방패를 장착하고 다시 도전해 보세요.","Try equipping Pico's shield."),17,Lagoon,MiddleLeft);

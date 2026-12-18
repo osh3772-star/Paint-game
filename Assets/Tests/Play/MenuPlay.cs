@@ -34,7 +34,9 @@ public class MenuPlay {
         var oldSens=sens.GetValue(prefs);var oldFx=fx.GetValue(prefs);
         var ui=type.GetField("ui",priv).GetValue(game);
         var skin=(IDictionary)ui.GetType().GetField("skin",priv).GetValue(ui);
-        var stepper=skin["stepper"];
+        var stepper=skin["stepper"];var row=skin["row"];
+        RectTransform Segment(string ko,string en)=>game.GetComponentsInChildren<Text>().First(v=>v.enabled &&
+            (v.text==ko || v.text==en)).rectTransform;
         int Tab()=>(int)type.GetField("tab",priv).GetValue(game);
         RectTransform TopArt(string name)=>game.GetComponentsInChildren<Image>()
             .Where(v=>v.enabled && v.sprite && v.sprite.name==name).OrderByDescending(v=>v.transform.position.y).First().rectTransform;
@@ -47,6 +49,11 @@ public class MenuPlay {
             yield return Click(mouse,TopArt("slider_track"),.04f);Assert.AreEqual(1,sens.GetValue(prefs));
             yield return Click(mouse,TopArt("slider_track"),.5f); Assert.AreEqual(13,sens.GetValue(prefs));
             yield return Click(mouse,TopArt("slider_track"),.96f);Assert.AreEqual(25,sens.GetValue(prefs));
+            // Current skin shows one four-segment strip. Click the item, not its position in an old stepper.
+            yield return Click(mouse,Segment("키","Keys"),.5f);Assert.AreEqual(3,Tab());
+            yield return Click(mouse,Segment("조작","Controls"),.5f);Assert.AreEqual(0,Tab());
+            // Also exercise the legacy skinned stepper and plain arrows.
+            skin.Remove("row");yield return null;yield return null;
             yield return Click(mouse,TopArt("stepper_blank"),.1f);Assert.AreEqual(3,Tab());
             yield return Tap(GamepadButton.South);Assert.AreEqual(0,Tab(),"A advances even with the mouse over the left arrow");
             yield return Click(mouse,TopArt("stepper_blank"),.9f);Assert.AreEqual(1,Tab());
@@ -60,6 +67,7 @@ public class MenuPlay {
                 .OrderByDescending(v=>v.transform.position.y).First();
             yield return Click(mouse,plainLeft.rectTransform,.5f);Assert.AreEqual(1,Tab());
         } finally {
+            if(row!=null) skin["row"]=row;
             if(stepper!=null) skin["stepper"]=stepper;
             sens.SetValue(prefs,oldSens);fx.SetValue(prefs,oldFx);
             InputSystem.RemoveDevice(pad);InputSystem.RemoveDevice(mouse);

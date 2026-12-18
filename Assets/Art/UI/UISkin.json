@@ -20,8 +20,8 @@
   },
   {
    "key": "button_focus",
-   "file": "02_Lobby_Menu_Panels_Buttons/02_Lobby_Menu_Panels_Buttons_10.png",
-   "note": "메뉴 행·버튼 선택됨 (라임 글로우 알약)",
+   "file": "Derived/button_focus_hard.png",
+   "note": "메뉴 행·버튼 선택됨 (02_10의 바깥 번짐을 잘라내고 단단한 검은 그림자를 깐 라임 알약, UILibrary.py 생성)",
    "border": [
     86,
     0,
@@ -254,7 +254,7 @@
     7,
     4
    ],
-   "scale": 1.4,
+   "scale": 2.2,
    "team": true
   },
   {
@@ -639,6 +639,167 @@
     3
    ],
    "team": true
+  },
+  {
+   "key": "ribbon_team",
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_01.png",
+   "note": "결과 리본(승리·무승부), 라임이 결과 색으로 바뀜",
+   "outset": [
+    279,
+    93,
+    271,
+    89
+   ],
+   "team": true
+  },
+  {
+   "key": "ribbon_team_lose",
+   "file": "05_Result_Victory_Banners/05_Result_Victory_Banners_02.png",
+   "note": "결과 리본(패배), 핑크가 가라앉은 팀 색으로 바뀜",
+   "outset": [
+    279,
+    92,
+    271,
+    88
+   ],
+   "team": true
+  },
+  {
+   "key": "row",
+   "file": "Derived/pill_ink.png",
+   "note": "메뉴 행 기본 알약 (생성, 시트 알약의 끝 광택이 괄호처럼 보여 교체)",
+   "border": [
+    44,
+    0,
+    48,
+    0
+   ],
+   "outset": [
+    3,
+    3,
+    8,
+    9
+   ]
+  },
+  {
+   "key": "nameplate_avatar",
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_09.png",
+   "note": "허브 플레이어 명판 (왼쪽 원에 오징어)"
+  },
+  {
+   "key": "ring_locked",
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_05.png",
+   "note": "항해 지도 잠긴 섬",
+   "outset": [
+    6,
+    10,
+    7,
+    7
+   ]
+  },
+  {
+   "key": "ring_open",
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_06.png",
+   "note": "항해 지도 열린 섬",
+   "outset": [
+    6,
+    6,
+    11,
+    5
+   ]
+  },
+  {
+   "key": "ring_selected",
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_07.png",
+   "note": "항해 지도 고른 섬",
+   "outset": [
+    7,
+    8,
+    5,
+    5
+   ]
+  },
+  {
+   "key": "ring_cleared",
+   "file": "11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_08.png",
+   "note": "항해 지도 완료한 섬",
+   "outset": [
+    8,
+    7,
+    6,
+    5
+   ]
+  },
+  {
+   "key": "drone",
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_10.png",
+   "note": "탐사 안내의 피코(동료 로봇)"
+  },
+  {
+   "key": "scroll",
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_11.png",
+   "note": "허브 기록 탭 아이콘"
+  },
+  {
+   "key": "gear",
+   "file": "09_Raiders_Map_Icons_Markers/09_Raiders_Map_Icons_Markers_12.png",
+   "note": "허브 설정 탭 아이콘"
+  },
+  {
+   "key": "rosette",
+   "file": "12_Dialogue_Event_Voting_UI/12_Dialogue_Event_Voting_UI_11.png",
+   "note": "허브 제작 정보 탭 아이콘"
+  },
+  {
+   "key": "fade_h",
+   "file": "Derived/fade_h.png",
+   "note": "메뉴 왼쪽 그라데이션 막 (생성)"
+  },
+  {
+   "key": "ribbon_white",
+   "file": "Derived/ribbon_white.png",
+   "note": "결과 리본, 흰색에 결과 색을 곱함 (05_01을 흰색으로)",
+   "outset": [
+    279,
+    93,
+    271,
+    89
+   ]
+  },
+  {
+   "key": "icon_squid",
+   "file": "Derived/icon_squid.png",
+   "note": "허브 장비 탭 아이콘 (시트 아이콘을 흰·회·검 세 톤과 굵은 외곽선으로 통일, UILibrary.py 생성)"
+  },
+  {
+   "key": "icon_style",
+   "file": "Derived/icon_style.png",
+   "note": "허브 꾸미기 탭 아이콘 (시트 아이콘을 흰·회·검 세 톤과 굵은 외곽선으로 통일, UILibrary.py 생성)"
+  },
+  {
+   "key": "icon_scroll",
+   "file": "Derived/icon_scroll.png",
+   "note": "허브 기록 탭 아이콘 (시트 아이콘을 흰·회·검 세 톤과 굵은 외곽선으로 통일, UILibrary.py 생성)"
+  },
+  {
+   "key": "icon_gear",
+   "file": "Derived/icon_gear.png",
+   "note": "허브 설정 탭 아이콘 (시트 아이콘을 흰·회·검 세 톤과 굵은 외곽선으로 통일, UILibrary.py 생성)"
+  },
+  {
+   "key": "icon_rosette",
+   "file": "Derived/icon_rosette.png",
+   "note": "허브 제작 정보 탭 아이콘 (시트 아이콘을 흰·회·검 세 톤과 굵은 외곽선으로 통일, UILibrary.py 생성)"
+  },
+  {
+   "key": "icon_exit",
+   "file": "Derived/icon_exit.png",
+   "note": "허브 게임 종료 탭 아이콘 (시트 아이콘을 흰·회·검 세 톤과 굵은 외곽선으로 통일, UILibrary.py 생성)"
+  },
+  {
+   "key": "wave_white",
+   "file": "Derived/wave_white.png",
+   "note": "허브 카드 그림 아래를 카드 몸체로 녹이는 잉크 물결 (11_20을 흰 실루엣으로, UILibrary.py 생성)"
   }
  ]
 }

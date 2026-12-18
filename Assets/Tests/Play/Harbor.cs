@@ -22,7 +22,8 @@ public class Harbor {
             foreach(bool english in new[]{false,true}) {
                 Set(prefs,"english",english);
                 go.Invoke(curtain,new object[]{(Action)(()=>{})});
-                Assert.That(label.text,Does.StartWith(Application.productName));
+                var captions=label.transform.parent.GetComponentsInChildren<UnityEngine.UI.Text>().Select(t=>t.text);
+                Assert.IsTrue(captions.Any(s=>s.StartsWith(Application.productName)));
                 Assert.That(label.text,Does.EndWith(english?"LOADING":"불러오는 중"));
                 float deadline=Time.realtimeSinceStartup+3;
                 while((bool)busy.GetValue(curtain) && Time.realtimeSinceStartup<deadline) yield return null;
@@ -259,7 +260,11 @@ public class Harbor {
         var tally=(int[])Get(g,"tally");var cells=(int[])Get(Get(g,"field"),"count");
         var oldRule=rule.GetValue(g);var oldPhase=phase.GetValue(g);var oldLanguage=Get(prefs,"english");
         int total=cells[0],ca=cells[1],cb=cells[2],ta=tally[1],tb=tally[2];
+        var age=t.GetField("phaseAt",priv);var oldAt=age.GetValue(g);
+        var skin=(IDictionary)ui.GetType().GetField("skin",priv).GetValue(ui);
+        var savedWin=skin["ribbon_team"];var savedEnd=skin["ribbon_win"];
         string[] Frame(string mode,string state,int a,int b,bool english=true) {
+            age.SetValue(g,Time.unscaledTime-2f); // Draw the settled values, not their entrance animation.
             rule.SetValue(g,Enum.Parse(rule.FieldType,mode));phase.SetValue(g,Enum.Parse(phase.FieldType,state));
             Set(prefs,"english",english);tally[1]=a;tally[2]=b;
             ui.GetType().GetMethod("Begin").Invoke(ui,null);
@@ -268,6 +273,8 @@ public class Harbor {
             return g.GetComponentsInChildren<UnityEngine.UI.Text>().Where(v=>v.enabled).Select(v=>v.text).ToArray();
         }
         try {
+            for(int pass=0;pass<2;pass++) {
+            if(pass==1) {skin.Remove("ribbon_team");skin.Remove("ribbon_win");} // Exercise fallback as well.
             CollectionAssert.Contains(Frame("Courier","End",0,200),"TARGET MET!");
             rule.SetValue(g,Enum.Parse(rule.FieldType,"Zone"));
             int target=(int)t.GetProperty("goalScore",priv).GetValue(g);
@@ -287,8 +294,9 @@ public class Harbor {
             cells[0]=100000;cells[1]=12342;cells[2]=12341;
             var close=Frame("Turf","Score",0,0);
             string rounded=12.34f.ToString("0.00")+"%";
-            CollectionAssert.Contains(close,rounded+"    /    "+rounded);
-            CollectionAssert.Contains(close,"Victory");
+            Assert.IsTrue(close.Contains(rounded+"    /    "+rounded) || close.Count(s=>s==rounded)>=2,
+                "Both teams must show their settled percentages");
+            Assert.IsTrue(close.Contains("Victory") || close.Contains("Victory!"));
             CollectionAssert.Contains(close,"Painted cells    A 12342   /   B 12341");
             cells[2]=12343;
             var closeKo=Frame("Turf","Score",0,0,false);
@@ -300,7 +308,11 @@ public class Harbor {
             Assert.IsFalse(exactDraw.Any(s=>s.Contains("Painted cells")));
             cells[2]=22000;
             Assert.IsFalse(Frame("Turf","Score",0,0).Any(s=>s.Contains("Painted cells")));
+            }
         } finally {
+            if(savedWin!=null) skin["ribbon_team"]=savedWin;
+            if(savedEnd!=null) skin["ribbon_win"]=savedEnd;
+            age.SetValue(g,oldAt);
             cells[0]=total;cells[1]=ca;cells[2]=cb;tally[1]=ta;tally[2]=tb;
             Set(prefs,"english",oldLanguage);phase.SetValue(g,oldPhase);rule.SetValue(g,oldRule);
         }

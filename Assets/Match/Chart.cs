@@ -25,17 +25,32 @@ public partial class Drift {
         if(Time.unscaledTime>chartRefresh) {
             chartRefresh=Time.unscaledTime+.17f;
             Color32 a=field.a,b=field.b;
+            bool art=ui.Has("box");
+            Color32 wall=art?new Color32(206,208,216,255):(Color32)Navy,floor=art?new Color32(52,56,64,255):(Color32)Soft;
             for(int i=0;i<sources.Length;i++) {
                 int value=sources[i]==0?255:field.cells[sources[i]];
-                mapPixels[i]=value==1?a:value==2?b:value==255?Navy:Soft;
+                mapPixels[i]=value==1?a:value==2?b:value==255?wall:floor;
             }
             chart.SetPixels32(mapPixels);chart.Apply(false,false);
         }
+        Scrim(.4f);
         bool framed=MapFrame();
         if(!framed) ui.Box(333,28,614,658,Glass);
+        bool taped=framed && ui.Has("tape_lime") && ui.Has("box");
+        if(taped) {
+            // The stage plate is outlined and casts the same hard shadow as the panels.
+            ui.Rect(454+6,75+8,372,558,new Color(0,0,0,.85f));
+            ui.Rect(454-3,75-3,378,564,Color.black);
+        }
         ui.Picture(454,75,372,558,chart);
-        if(framed) Backing(640,33,40,L("경로 선택","Travel map"),23);
-        ui.Label(343,30,594,45,L("경로 선택","Travel map"),23,Lime);
+        if(taped) {
+            string head=L("경로 선택","Travel map");
+            float hw=ui.Measure(head,22,true)+90;
+            Tape(640-hw/2,14,50,head,22,Lime,hw);
+        } else {
+            if(framed) Backing(640,33,40,L("경로 선택","Travel map"),23);
+            ui.Label(343,30,594,45,L("경로 선택","Travel map"),23,Lime);
+        }
         if(activeRule==Rule.Zone) {
             for(int side=-1;side<=1;side+=2) {
                 ui.Rect(588,353+side*52,104,3,Lime);
@@ -47,19 +62,47 @@ public partial class Drift {
         }
         var target=destination>0?FindPilot(destination-1):null;
         bool selected=destination==0 || LandingAlly(me,target);
-        foreach(var q in crew) if(q.team==me.team && !q.left && q.Alive) {
-            float x=640+q.Pos.x*10.33f,y=354-q.Pos.z*10.33f;
-            ui.Box(x-9,y-9,18,18,q==me?Paper:Navy);
-            if(selected && q==target) ui.Label(x-60,y-37,120,27,q.name,17,Lime);
+        var point=target==null?Pad(me):target.Pos;
+        if(taped) {
+            // The chosen destination pulses in a lime ring; teammates are team-colour squids, the chosen one named on a tape.
+            float px=640+point.x*10.33f,py=354-point.z*10.33f,pulse=1+.18f*Mathf.Sin(Time.unscaledTime*7);
+            if(selected) {ui.Circle(px,py,22*pulse,Lime);ui.Circle(px,py,17*pulse,new Color32(16,16,20,255));}
+            foreach(var q in crew) if(q.team==me.team && !q.left && q.Alive) {
+                float x=640+q.Pos.x*10.33f,y=354-q.Pos.z*10.33f;
+                // A white disc keeps each squid readable on its own team's ink; mine has a lime rim.
+                if(q==me) ui.Circle(x,y,19,Lime);
+                ui.Circle(x,y,16,Paper);
+                if(!ui.Art("squid",x-14,y-13,28,26,null,ColorOf(q.team))) ui.Box(x-9,y-9,18,18,q==me?Paper:Navy);
+                if(selected && q==target) {
+                    float nw=ui.Measure(q.name,14,true)+44;
+                    ui.Art("tape_dark",x-nw/2,y-52,nw,32);
+                    ui.Title(x-nw/2,y-52,nw,32,q.name,14,Lime,TextAnchor.MiddleCenter,1.4f,TapeTilt(nw,32));
+                }
+            }
+        } else {
+            foreach(var q in crew) if(q.team==me.team && !q.left && q.Alive) {
+                float x=640+q.Pos.x*10.33f,y=354-q.Pos.z*10.33f;
+                ui.Box(x-9,y-9,18,18,q==me?Paper:Navy);
+                if(selected && q==target) ui.Label(x-60,y-37,120,27,q.name,17,Lime);
+            }
+            if(selected) ui.Label(612+point.x*10.33f,324-point.z*10.33f,56,60,"◎",41,Lime);
         }
-        if(selected) {
-            var point=target==null?Pad(me):target.Pos;
-            ui.Label(612+point.x*10.33f,324-point.z*10.33f,56,60,"◎",41,Lime);
+        if(!selected) {
+            string hint=L("목적지가 사라졌습니다.  ← →  다시 선택","Destination unavailable. Use ← → to choose again.");
+            if(framed) Backing(640,636,38,hint,17);
+            ui.Label(337,634,606,43,hint,17,Paper);
+        } else if(taped) {
+            bool pad=Gamepad.current!=null;
+            string[] caps={"← →",pad?"A":KeyName(prefs.bindings[0]),pad?"LB":KeyName(prefs.bindings[4])};
+            string[] words={L("목적지","Destination"),L("출발","Launch"),L("떼면 취소","Release to cancel")};
+            float hw=HintsWidth(caps,words,34)+48;
+            ui.Box(640-hw/2+6,640+8,hw,50,new Color(0,0,0,.85f));
+            ui.Box(640-hw/2,640,hw,50,Charcoal);
+            Hints(640-hw/2+24,648,34,caps,words);
+        } else {
+            if(framed) Backing(640,636,38,L("← →  목적지     점프  출발     지도 닫기  취소","← → Destination    Jump to launch    Release to cancel"),17);
+            ui.Label(337,634,606,43,L("← →  목적지     점프  출발     지도 닫기  취소","← → Destination    Jump to launch    Release to cancel"),17,Paper);
         }
-        string hint=selected?L("← →  목적지     점프  출발     지도 닫기  취소","← → Destination    Jump to launch    Release to cancel")
-            :L("목적지가 사라졌습니다.  ← →  다시 선택","Destination unavailable. Use ← → to choose again.");
-        if(framed) Backing(640,636,38,hint,17);
-        ui.Label(337,634,606,43,hint,17,Paper);
     }
     int[] choices=new int[6];
     Orders Local() {

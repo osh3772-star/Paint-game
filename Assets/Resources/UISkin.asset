@@ -19,7 +19,7 @@ MonoBehaviour:
     team: 0
     outset: {x: 6, y: 6, z: 6, w: 6}
   - key: button_focus
-    sprite: {fileID: 21300000, guid: 721b557ff0dca2d448dc41b71d7ac981, type: 3}
+    sprite: {fileID: 21300000, guid: a9c5eaa1f6ddb0a43b5d16716049f5f5, type: 3}
     scale: 0
     team: 0
     outset: {x: 24, y: 24, z: 20, w: 24}
@@ -125,7 +125,7 @@ MonoBehaviour:
     outset: {x: 0, y: 0, z: 0, w: 0}
   - key: minimap_frame
     sprite: {fileID: 21300000, guid: 7a78d0a03ff5b4940a8e2a9f66a55328, type: 3}
-    scale: 1.4
+    scale: 2.2
     team: 1
     outset: {x: 6, y: 6, z: 7, w: 4}
   - key: ribbon_win
@@ -348,3 +348,108 @@ MonoBehaviour:
     scale: 0
     team: 1
     outset: {x: 6, y: 6, z: 4, w: 3}
+  - key: ribbon_team
+    sprite: {fileID: 21300000, guid: 8f877c14b8eaa254ba0006be2564ec43, type: 3}
+    scale: 0
+    team: 1
+    outset: {x: 279, y: 93, z: 271, w: 89}
+  - key: ribbon_team_lose
+    sprite: {fileID: 21300000, guid: e20c6a30c00983945a5abb2fb4f67329, type: 3}
+    scale: 0
+    team: 1
+    outset: {x: 279, y: 92, z: 271, w: 88}
+  - key: row
+    sprite: {fileID: 21300000, guid: 97582c06f8b105c4f90a3ca5268455eb, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 3, y: 3, z: 8, w: 9}
+  - key: nameplate_avatar
+    sprite: {fileID: 21300000, guid: ab5c0aaf57a38674fb58f0896a244f3e, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: ring_locked
+    sprite: {fileID: 21300000, guid: 29f488e8163504d4e955b55edc5df96a, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 6, y: 10, z: 7, w: 7}
+  - key: ring_open
+    sprite: {fileID: 21300000, guid: 08dd4c3e700377d418f79fac540df352, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 6, y: 6, z: 11, w: 5}
+  - key: ring_selected
+    sprite: {fileID: 21300000, guid: 5d55f70e38b076245be1526f1397c855, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 7, y: 8, z: 5, w: 5}
+  - key: ring_cleared
+    sprite: {fileID: 21300000, guid: 72b95e960e4043544b12f55853abf050, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 8, y: 7, z: 6, w: 5}
+  - key: drone
+    sprite: {fileID: 21300000, guid: 07743bb79cded954397600fb7a615971, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: scroll
+    sprite: {fileID: 21300000, guid: 968a74ffd72648c42aeb37399b36fc6d, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: gear
+    sprite: {fileID: 21300000, guid: b8c8e38f3cbc49c439aea0777deb795b, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: rosette
+    sprite: {fileID: 21300000, guid: f569138b9c266064eb2b903a9c093b49, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: fade_h
+    sprite: {fileID: 21300000, guid: b2853e4937cf6754392a556cd3190e18, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: ribbon_white
+    sprite: {fileID: 21300000, guid: 816a2a9b61f9e6641875fbec7ad4a3ac, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 279, y: 93, z: 271, w: 89}
+  - key: icon_squid
+    sprite: {fileID: 21300000, guid: 64c7d8b7d9c02e54ba9bc1497b023d51, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_style
+    sprite: {fileID: 21300000, guid: 4068d3649d5f05245b76cc3efc3195eb, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_scroll
+    sprite: {fileID: 21300000, guid: 95947a8773d0dc44287e25af094e9bf1, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_gear
+    sprite: {fileID: 21300000, guid: 36750d8558725f24095dfe3acf835593, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_rosette
+    sprite: {fileID: 21300000, guid: 1d05bcecb5777f14fab1e032048aa14a, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_exit
+    sprite: {fileID: 21300000, guid: d840e2a498298c34dab7e0965d92c249, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: wave_white
+    sprite: {fileID: 21300000, guid: b017a7955b5e66b49b7ccdce456adc23, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}

@@ -25,10 +25,10 @@ public partial class Drift {
         if(la>.5f) {ui.Rect(left-la,top,la,tall,field.a);ui.Rect(left-la,BarPy(100),la,11*BarK,Color.Lerp(field.a,Color.white,.35f));}
         if(lb>.5f) {ui.Rect(right,top,lb,tall,field.b);ui.Rect(right,BarPy(100),lb,11*BarK,Color.Lerp(field.b,Color.white,.35f));}
         string sa=SpecialRule?tally[1].ToString():$"{field.Percent(1):0.0}%",sb=SpecialRule?tally[2].ToString():$"{field.Percent(2):0.0}%";
-        ui.Label(BarPx(130)+1,top+1,120,tall,sa,15,Navy,MiddleLeft);ui.Label(BarPx(130),top,120,tall,sa,15,Paper,MiddleLeft);
-        ui.Label(BarPx(1522)-119,top+1,120,tall,sb,15,Navy,MiddleRight);ui.Label(BarPx(1522)-120,top,120,tall,sb,15,Paper,MiddleRight);
+        ui.Title(BarPx(130),top-1,120,tall,sa,14,Paper,MiddleLeft,1.6f);
+        ui.Title(BarPx(1522)-120,top-1,120,tall,sb,14,Paper,MiddleRight,1.6f);
         string clock=lab?"8 × SP":practice?"LAB":$"{t/60}:{t%60:00}";
-        var stamp=ui.Stamp(BarPx(718),BarPy(67),214*BarK,105*BarK,clock,clock.Length>4?20:30,rush?Lime:Paper);
+        var stamp=ui.Title(BarPx(718),BarPy(67)-2,214*BarK,105*BarK,clock,clock.Length>4?18:28,rush?Lime:Paper,MiddleCenter,2.5f);
         // The last ten seconds beat once a second.
         if(rush && phase==Phase.Live) {float beat=1+.28f*Mathf.Pow(remaining-Mathf.Floor(remaining),8);Scale(new Vector3(beat,beat,1),stamp);}
         if(SpecialRule) ui.Label(BarPx(718),BarPy(176),214*BarK,22,"/ "+goalScore,14,Soft);
@@ -62,11 +62,15 @@ public partial class Drift {
     bool SpecialArt(bool ready) {
         if(!ui.Has("special_base") || !ui.Has("special_fill") || !ui.Has("special_ready")) return false;
         const float size=137,cx=1182,cy=642;
-        string key=Gamepad.current!=null?"R3":prefs.bindings[3].ToUpperInvariant();
+        string key=Gamepad.current!=null?"R3":KeyName(prefs.bindings[3]);
         string text=ready?key+L("  소나기 준비","  DOWNPOUR"):$"SP  {me.meter*100:F0}%";
-        float tw=ui.Measure(text,19)+30;
-        var tag=ui.Box(cx-size*.42f-tw,cy-24,tw+16,48,ready?Lime:Glass);
-        var words=ui.Label(cx-size*.42f-tw+8,cy-24,tw-8,48,text,19,ready?Navy:Paper,MiddleLeft);
+        float tw=ui.Measure(text,19,true)+30;
+        // Charging: the percentage sits in the ring's hub. Ready: the call to fire rides a lime tag.
+        UnityEngine.UI.Graphic tag=null,words=null;
+        if(ready) {
+            tag=ui.Box(cx-size*.42f-tw,cy-24,tw+16,48,Lime);
+            words=ui.Title(cx-size*.42f-tw+8,cy-24,tw-8,48,text,19,Navy,MiddleLeft,0);
+        }
         if(ready) {
             // Full: bursts in oversized, then breathes gently.
             float age=Now-readyAt,s=size*(age<.36f?Mathf.LerpUnclamped(1.4f,1,OutBack(age/.32f)):1+.035f*Mathf.Sin(Now*8));
@@ -75,15 +79,21 @@ public partial class Drift {
         } else {
             ui.Art("special_base",cx-size/2,cy-size/2,size,size);
             ui.Gauge("special_fill",cx-size/2,cy-size/2,size,size,spShown,Image.FillMethod.Radial360,null,null,ColorOf(me.team),(int)Image.Origin360.Top);
+            ui.Title(cx-40,cy-24,80,40,$"{me.meter*100:F0}",24,Paper,MiddleCenter,2.4f);
+            ui.Title(cx-40,cy+8,80,20,"SP",12,Soft,MiddleCenter,1.4f);
         }
         return true;
     }
     // Map overlay frame; lime and pink corners take the two team colors.
     bool MapFrame() {
-        return ui.Art("minimap_frame",333,28,614,658,null,field.a,field.b);
+        // Sized to the stage plate (372 × 558 at 454, 75) with the frame's rails just outside it.
+        return ui.Art("minimap_frame",400,28,480,646,null,field.a,field.b);
     }
     // A ribbon behind a stamp or heading; the rect is where the text sits.
     bool Ribbon(bool win,float x,float y,float w,float h) {
-        return ui.Art(win?"ribbon_win":"ribbon_lose",x,y,w,h);
+        string key=win?"ribbon_win":"ribbon_lose";
+        if(!ui.Has(key)) return false;
+        ui.Art(key,x+9,y+11,w,h,new Color(0,0,0,.85f));
+        return ui.Art(key,x,y,w,h);
     }
 }

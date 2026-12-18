@@ -40,7 +40,7 @@ public partial class Drift {
         Go(Page.Brief);yield return Shot("brief");
         Go(Page.HowTo);yield return Shot("guide");
         Go(Page.Main);
-        curtain.Go(()=>{});yield return Shot("loading",.12f);
+        curtain.Go(()=>{});yield return Shot("loading",.06f);
         yield return Until(()=>!curtain.Busy,3);
 
         StartPractice();yield return Until(()=>!curtain.Busy && phase==Phase.Live,8);
@@ -51,6 +51,7 @@ public partial class Drift {
         Go(Page.None);
 
         practice=soloTest=false;LocalGame();
+        invulnerable=true;
         yield return Shot("lineup",.3f);
         yield return Until(()=>phase==Phase.Live,8);
         forced=new Orders{shoot=true,move=Vector2.up};
@@ -81,6 +82,34 @@ public partial class Drift {
         yield return Shot("voyage-score",.6f);
         Go(Page.Journal);yield return Shot("journal-after");
         Debug.Log("RESULT SKIN shots done");
+        Application.Quit(0);
+    }
+    // -jdReview 7: only the match result, mid-animation and settled, for quick design passes.
+    public IEnumerator SkinQuick(FrameGrab grab,string prefix) {
+        IEnumerator Shot(string label,float wait) {
+            yield return new WaitForSecondsRealtime(wait);
+            grab.Grab(prefix+"-"+label+".png");
+            yield return new WaitUntil(()=>!grab.saving);
+        }
+        float end=Time.realtimeSinceStartup+12;
+        practice=soloTest=false;LocalGame();
+        while(phase!=Phase.Live && Time.realtimeSinceStartup<end) yield return null;
+        forced=new Orders{shoot=true,move=Vector2.up};
+        yield return new WaitForSeconds(3);
+        forced=null;
+        // -jdOutcome win|lose paints a share of every face for one side so both verdicts can be reviewed.
+        string outcome=RunCheck.Arg("-jdOutcome");
+        if(outcome!=null) {
+            int side=outcome=="lose"?3-me.team:me.team;
+            foreach(var f in field.faces) for(float u=.1f;u<.9f;u+=.2f) for(float v=.1f;v<.9f;v+=.25f) field.Splat(f,f.Point(f.w*u,f.h*v),side,2.4f);
+            yield return null;
+        }
+        remaining=.05f;
+        end=Time.realtimeSinceStartup+10;
+        while(phase!=Phase.Score && Time.realtimeSinceStartup<end) yield return null;
+        yield return Shot("q-results-early",.45f);
+        yield return Shot("q-results",1.2f);
+        Debug.Log("RESULT SKIN quick done");
         Application.Quit(0);
     }
 }

@@ -15,8 +15,10 @@ public partial class Drift {
     }
     void OpenSettings() {settingsFrom=Shown;tab=0;Go(Page.Settings);}
     void Settings() {
-        Panel(L("설정","Options"),66,54,534,48);
-        Choice(L("분류","Page"),new[]{L("조작","Controls"),L("화면","Display"),L("소리와 언어","Audio & language"),L("키 설정","Keyboard")}[tab],d=>{tab=Wrap(tab+d,4);focus=0;});
+        Panel(L("설정","Options"),66,54,534,48,9,false);
+        string[] pages={L("조작","Controls"),L("화면","Display"),L("소리·언어","Audio"),L("키","Keys")};
+        if(!Segments(pages,tab,d=>{tab=Wrap(tab+d,4);focus=0;}))
+            Choice(L("분류","Page"),new[]{L("조작","Controls"),L("화면","Display"),L("소리와 언어","Audio & language"),L("키 설정","Keyboard")}[tab],d=>{tab=Wrap(tab+d,4);focus=0;});
         if(tab==0) {
             Slide(L("마우스 감도","Mouse"),prefs.mouse,1,25,d=>prefs.mouse=Change(prefs.mouse,d,25));
             Slide(L("스틱 감도","Stick"),prefs.stick,1,25,d=>prefs.stick=Change(prefs.stick,d,25));
@@ -27,7 +29,8 @@ public partial class Drift {
             Slide(L("효과음","Effects"),prefs.fx,0,10,d=>prefs.fx=Mathf.Clamp(prefs.fx+d,0,10));
             Slide(L("음악","Music"),prefs.music,0,10,d=>prefs.music=Mathf.Clamp(prefs.music+d,0,10));
             Slide(L("메뉴 소리","Interface"),prefs.menu,0,10,d=>prefs.menu=Mathf.Clamp(prefs.menu+d,0,10));
-            Check("English",prefs.english,()=>prefs.english=!prefs.english);
+            if(ui.Has("stepper")) Choice(L("언어","Language"),prefs.english?"English":"한국어",d=>prefs.english=!prefs.english);
+            else Check("English",prefs.english,()=>prefs.english=!prefs.english);
         } else if(tab==1) {
             Choice(L("해상도","Resolution"),new[]{"1280 × 720","1600 × 900","1920 × 1080","2560 × 1440"}[prefs.res],d=>prefs.res=Wrap(prefs.res+d,4));
             Check(L("전체 화면","Fullscreen"),prefs.wide,()=>prefs.wide=!prefs.wide);
@@ -39,7 +42,7 @@ public partial class Drift {
             string[] actions={L("점프","Jump"),L("잠수","Dive"),L("보조","Sub"),L("스페셜","Special"),L("지도","Map"),L("정면","Center"),L("이쪽","Here"),L("좋아","Nice")};
             for(int i=0;i<actions.Length;i++) {
                 int idx=i;
-                Row(actions[i],()=>capture=idx,capture==i?L("키를 누르세요","Press a key"):prefs.bindings[i]);
+                Row(actions[i],()=>capture=idx,capture==i?L("키를 누르세요","Press a key"):KeyName(prefs.bindings[i]));
             }
             if(capture>=0 && Keyboard.current!=null) foreach(var key in Keyboard.current.allKeys) {
                 if(!key.wasPressedThisFrame || key.keyCode is Key.Enter or Key.Escape or Key.F3 or Key.W or Key.A or Key.S or Key.D) continue;
@@ -48,12 +51,13 @@ public partial class Drift {
                 prefs.bindings[capture]=key.name;capture=-1;break;
             }
         }
-        if(tab!=3) Row(L("저장 후 돌아가기","Save and return"),Back);
+        if(tab!=3) Row(L("저장 후 돌아가기","Save and return"),Back,null,null,true);
+        if((tab==1 || tab==2) && SettingHelp()) return;
         Sheet(642,54,564,610,Glass);
-        ui.Label(680,86,486,60,L("기본 조작","Default controls"),29,Lime,MiddleLeft);
+        if(!Tape(620,30,60,L("기본 조작","Default controls"),28,Lagoon,420)) ui.Label(680,86,486,60,L("기본 조작","Default controls"),29,Lime,MiddleLeft);
         string guide=L("이동     WASD   /   왼쪽 스틱\n조준     마우스   /   오른쪽 스틱\n칠하기     좌클릭   /   RT\n잠수·충전     우클릭·Shift   /   LT\n점프     Space   /   A\n보조     E   /   RB\n스페셜     Q   /   오른쪽 스틱 클릭\n지도     Tab   /   LB\n정면     R   /   Y\n신호     1·2   /   십자키 위·아래",
             "Walk     WASD   /   Left stick\nAim     Mouse   /   Right stick\nPaint     Left click   /   RT\nDive & refill     Right click · Shift   /   LT\nJump     Space   /   A\nSub     E   /   RB\nSpecial     Q   /   R3\nMap     Tab   /   LB\nReset     R   /   Y\nSignal     1 · 2   /   D-pad up · down");
-        ui.Label(680,164,486,416,guide,21,Paper,UpperLeft).lineSpacing=1.45f;
+        if(!ControlsTable(guide)) ui.Label(680,164,486,416,guide,21,Paper,UpperLeft).lineSpacing=1.45f;
     }
     int capture=-1;
     void Choose(Page target) {
@@ -79,7 +83,7 @@ public partial class Drift {
         Choice(L("무기 표시","Show weapon"),showWeapon?L("켜기","On"):L("끄기","Off"),d=>showWeapon=!showWeapon);
         if(!Online) Choice(L("팀 색","Palette"),PaletteName(prefs.palette),d=>{accent=prefs.palette=Wrap(prefs.palette+d,5);UpdateRules();},Tint(1),Tint(2));
         Choice(L("회전","Rotate"),((int)angle)+"°",d=>angle=Mathf.Repeat(angle+30*d,360));
-        Row(L("저장","Save"),Back);
+        Row(L("저장","Save"),Back,null,null,true);
         TryOn();
     }
     void TryOn() {
@@ -125,14 +129,14 @@ public partial class Drift {
             Row(L(cfg.kits[i].title,cfg.kits[i].en),()=>{prefs.kit=index;if(practice) {me.kit=index;me.charge=0;me.rounds=0;me.tank=cfg.capacity;me.cooldown=0;}Save();},radio?null:prefs.kit==i?"●":null);
             if(radio && rowShown>=0) {float s=rowStep-18;ui.Art(prefs.kit==i?"radio_on":"radio_off",rowX+rowW-s-(rowStep-6)*.35f,rowShown+6,s,s);}
         }
-        Row(L("저장 후 돌아가기","Save and return"),Back);
+        Row(L("저장 후 돌아가기","Save and return"),Back,null,null,true);
         var kit=cfg.kits[prefs.kit];
         TryOn();
         Sheet(644,457,569,208,Glass);
-        ui.Label(672,466,490,40,L(kit.title,kit.en),24,Paper,MiddleLeft);
+        if(!Tape(622,432,52,L(kit.title,kit.en),24,Lime,300)) ui.Label(672,466,490,40,L(kit.title,kit.en),24,Paper,MiddleLeft);
         string hint=kit.kind switch {1=>L("누르고 이동","Hold and roll"),2=>L("모은 뒤 놓기","Charge and release"),
             3=>L("포물선","Arc"),4=>L("모은 뒤 연사","Charge for a volley"),5=>L("범위 확산","Area bursts"),_=>L("누르고 연속 칠","Hold to spray")};
-        ui.Label(878,468,285,37,hint,16,Lime,MiddleRight);
+        ui.Label(878,468,285,37,hint,16,Soft,MiddleRight);
         Meter(506,L("거리","Range"),kit.range/40);
         Meter(534,L("연사","Rate"),.09f/kit.period);
         Meter(562,L("면적","Paint"),kit.radius/2);
@@ -140,7 +144,8 @@ public partial class Drift {
     }
     void Meter(int y,string label,float ratio) {
         ui.Label(672,y,170,30,label,18,Paper,MiddleLeft);
-        if(Bar(802,y+4,365,22,ratio)) return;
+        // Stats fill white: lime stays reserved for focus.
+        if(Bar(802,y+4,365,22,ratio,Paper)) return;
         ui.Box(802,y+9,365,12,Slate);
         ui.Box(802,y+9,365*Mathf.Clamp01(ratio),12,Lime);
     }

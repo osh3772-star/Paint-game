@@ -19,7 +19,7 @@ public partial class Drift : MonoBehaviour {
     public Pilot me;
     public List<Pilot> crew=new();
     public Orders? forced;
-    public static readonly Color Navy=new Color32(24,37,59,255), Lime=new Color32(209,255,72,255);
+    public static readonly Color Navy=new Color32(26,26,30,255), Lime=new Color32(209,255,72,255);
     public Color ColorOf(int team)=>team==1?field.a:field.b;
     void Start() {
         if(!lab && RunCheck.Arg("-jdStress")!=null) {
@@ -27,7 +27,7 @@ public partial class Drift : MonoBehaviour {
         }
         cfg=JsonUtility.FromJson<Rules>(Resources.Load<TextAsset>("Rules").text);
         ui=new Readout(transform);
-        curtain=new Curtain(transform,ui.BodyFont,()=>Application.productName+"   /   "+L("불러오는 중","LOADING"));
+        curtain=new Curtain(transform,ui.BodyFont,()=>L("불러오는 중","LOADING"));
         cam=Camera.main;cam.nearClipPlane=.055f;
         if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
             splashes=new Splashes();
