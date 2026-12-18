@@ -56,7 +56,7 @@ public partial class Drift {
         if(leader!=0 && age>.9f) {
             float pop=Mathf.LerpUnclamped(.3f,1,OutBack((age-.9f)/.3f));
             // Hung on the leader's score, overlapping its corner.
-            var crown=ui.Art("crown",leader==1?bx-148:bx+bw+112,by-28,40,28);
+            var crown=ui.Art("crown",leader==1?bx-148:bx+bw-2,by-28,40,28);
             if(crown) {Scale(new Vector3(pop,pop,1),crown);crown.rectTransform.localRotation=Quaternion.Euler(0,0,leader==1?-18:18);}
         }
 

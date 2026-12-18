@@ -21,7 +21,7 @@ public partial class Drift {
             ui.Art("halftone",-160,380,420,420,new Color(1,1,1,.04f));
             // The title tape lands on a fresh splat; a second, Raiders-cyan one peeks from behind the lower right.
             ui.Art(BigSplat,-96,-104,ui.Wide(BigSplat,210),210,accentColor);
-            if(accentColor==Lime) ui.Art(BigSplat,1150,320,ui.Wide(BigSplat,210),210,Lagoon);
+
             return;
         }
         ui.Circle(1085,-79,386,Navy);
@@ -118,16 +118,22 @@ public partial class Drift {
             ui.Label(x+28,y+342,460,32,detail,16,Soft,MiddleLeft);
             if(art && ui.Has("button_focus")) {
                 // Only the focused card shows its start button.
+                // Both cards keep their start slot; it lights up on the focused one.
                 if(hot) {
                     var go=ui.Art("button_focus",x+392,y+296,140,52);
                     var word=ui.Title(x+392,y+295,140,52,L("시작  ▶","GO  ▶"),18,Ink,MiddleCenter,0);
                     float k=1+.04f*Wobble(Now-focusAt);Scale(new Vector3(k,k,1),go,word);
+                } else {
+                    ui.Art("row",x+392,y+296,140,52,new Color32(60,60,68,255));
+                    ui.Title(x+392,y+295,140,52,L("시작  ▶","GO  ▶"),18,Soft,MiddleCenter,0);
                 }
             } else {
                 ui.Circle(x+496,y+323,30,hot?pop:Slate);
                 ui.Label(x+465,y+287,62,68,"→",31,hot?Ink:Paper);
             }
         }
+        // The Raiders card's own accent: a cyan splat over its lower-right corner, in front of the frame.
+        if(ui.Has("box")) ui.Art(BigSplat,1172,486,ui.Wide(BigSplat,92),92,Lagoon);
         string[] tabs={L("장비","Loadout"),L("꾸미기","Style"),L("기록","Journal"),L("설정","Options"),L("제작 정보","Credits"),L("게임 종료","Exit")};
         // Each tab carries a sheet icon at its left; exit keeps none so it reads apart from the others.
         string[] glyphs={"icon_squid","icon_style","icon_scroll","icon_gear","icon_rosette","icon_exit"};

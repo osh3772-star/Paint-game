@@ -197,9 +197,12 @@ public partial class Drift {
         rowGap+=lead;
         float y=rowY+(rowIndex-scroll)*rowStep+rowGap;
         rowGap+=31;
-        float w=ui.Measure(label,16,true)+48;
-        ui.Art("tape_dark",rowX-10,y-4,w,30);
-        ui.Title(rowX-10,y-4,w,30,label,16,tint,MiddleCenter,1.4f,TapeTilt(w,30));
+        // A solid lime tag with dark lettering, so each section break shows against the dark panel.
+        float w=ui.Measure(label,16,true)+52;
+        bool lime=ui.Has("tape_lime");
+        ui.Art(lime?"tape_lime":"tape_dark",rowX-10+4,y-4+5,w,30,Shade);
+        ui.Art(lime?"tape_lime":"tape_dark",rowX-10,y-4,w,30);
+        ui.Title(rowX-10,y-4,w,30,label,16,lime?Ink:tint,MiddleCenter,lime?0:1.4f,TapeTilt(w,30));
     }
     int rowIndex,scroll;
     // fit sizes the panel to last frame's row count; pages with content below the rows pass false.

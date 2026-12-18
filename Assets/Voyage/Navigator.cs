@@ -183,30 +183,37 @@ public partial class Drift {
         var sea=court.island;
         // Decks as outlined teal slabs, markers as the sheets' icons, when the art is mapped.
         bool deck=ui.Has("box") && ui.Has("star") && ui.Has("chest");
-        Color floor=new Color32(58,104,112,255);
+        Color floor=new Color32(78,140,150,255);
+        var slabs=new System.Collections.Generic.List<Rect>();
         foreach(var lane in sea.lanes) {
             var ends=sea.DeckEnds(lane.a,lane.b);
             Vector2 a=ScreenPoint(ends.a),b=ScreenPoint(ends.b);
             float w=Mathf.Max(40,Mathf.Abs(b.x-a.x)+1),d=Mathf.Max(40,Mathf.Abs(b.y-a.y)+1);
-            if(deck) ui.Box((a.x+b.x-w)*.5f,(a.y+b.y-d)*.5f,w,d,floor);
-            else ui.Rect((a.x+b.x-w)*.5f,(a.y+b.y-d)*.5f,w,d,Soft);
+            slabs.Add(new Rect((a.x+b.x-w)*.5f,(a.y+b.y-d)*.5f,w,d));
         }
         foreach(var tile in sea.piers) {
             var p=ScreenPoint(tile.at);
-            if(deck) ui.Box(p.x-tile.w*5.3f,p.y-tile.d*5.3f,tile.w*10.6f,tile.d*10.6f,floor);
-            else ui.Rect(p.x-tile.w*5.3f,p.y-tile.d*5.3f,tile.w*10.6f,tile.d*10.6f,Soft);
+            slabs.Add(new Rect(p.x-tile.w*5.3f,p.y-tile.d*5.3f,tile.w*10.6f,tile.d*10.6f));
+        }
+        // All decks cast one hard shadow first, then the lighter teal slabs go on top, so joined decks read as one island.
+        if(deck) foreach(var r in slabs) ui.Box(r.x+6,r.y+8,r.width,r.height,Shade);
+        foreach(var r in slabs) {
+            if(deck) ui.Box(r.x,r.y,r.width,r.height,floor);
+            else ui.Rect(r.x,r.y,r.width,r.height,Soft);
         }
         Color Icon(SiteType kind)=>kind switch {SiteType.Relay=>Lagoon,SiteType.Health=>Lime,SiteType.Exit=>Paper,SiteType.Vault=>Orchid,_=>Amber};
         string Mark(SiteType kind)=>kind switch {SiteType.Relay=>"ring_open",SiteType.Health=>"ring",SiteType.Exit=>"pin_anchor",SiteType.Vault=>"chest",_=>"star"};
         foreach(var s in sites) if(!s.taken) {
             var p=ScreenPoint(s.pos);
             string key=Mark(s.kind);
-            if(deck && ui.Has(key)) {float h=s.kind==SiteType.Exit?36:28,w2=ui.Wide(key,h);ui.Art(key,p.x-w2/2,p.y-h/2-(s.kind==SiteType.Exit?12:0),w2,h);}
+            if(deck && s.kind==SiteType.Relay) {ui.Circle(p.x,p.y,15,Color.black);ui.Circle(p.x,p.y,12,Lagoon);ui.Circle(p.x,p.y,5,Paper);}
+            else if(deck && ui.Has(key)) {float h=s.kind==SiteType.Exit?40:34,w2=ui.Wide(key,h);ui.Art(key,p.x-w2/2,p.y-h/2-(s.kind==SiteType.Exit?12:0),w2,h);}
             else {ui.Circle(p.x,p.y,10,Navy);ui.Circle(p.x,p.y,7,Icon(s.kind));}
         }
         foreach(var w in sentries) if(w.p.Alive) {
             var p=ScreenPoint(w.p.Pos);
-            if(!(deck && ui.Art("danger",p.x-11,p.y-11,22,22))) ui.Circle(p.x,p.y,6,field.b);
+            if(deck && ui.Has("danger")) {ui.Circle(p.x,p.y,16,Paper);ui.Art("danger",p.x-14,p.y-14,28,28);}
+            else ui.Circle(p.x,p.y,6,field.b);
         }
         var m=ScreenPoint(me.Pos);
         if(deck && ui.Has("squid")) {ui.Circle(m.x,m.y,17,Lime);ui.Art("squid",m.x-14,m.y-13,28,26,null,field.a);}
@@ -218,7 +225,10 @@ public partial class Drift {
         Color[] inks={field.a,field.b,Lagoon,Amber,Orchid,Lime,Paper};
         string[] marks={"squid","danger","ring_open","star","chest","ring","pin_anchor"};
         for(int i=0;i<7;i++) {
-            if(deck && ui.Has(marks[i])) {float w2=ui.Wide(marks[i],28);ui.Art(marks[i],744-w2/2,214+i*49,w2,28,null,i==0?field.a:(Color?)null);}
+            // The legend draws each marker exactly as the map does.
+            if(deck && i==2) {ui.Circle(744,228+i*49,15,Color.black);ui.Circle(744,228+i*49,12,Lagoon);ui.Circle(744,228+i*49,5,Paper);}
+            else if(deck && i==1 && ui.Has("danger")) {ui.Circle(744,228+i*49,16,Paper);ui.Art("danger",730,214+i*49,28,28);}
+            else if(deck && ui.Has(marks[i])) {float w2=ui.Wide(marks[i],30);ui.Art(marks[i],744-w2/2,213+i*49,w2,30,null,i==0?field.a:(Color?)null);}
             else ui.Circle(744,228+i*49,8,inks[i]);
             ui.Label(776,209+i*49,196,39,legends[i],18,Paper,MiddleLeft);
         }

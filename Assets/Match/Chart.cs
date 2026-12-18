@@ -4,6 +4,7 @@ public partial class Drift {
     Texture2D chart;
     int[] sources;
     Color32[] mapPixels;
+    byte[] cls;
     const int W=144,H=216;
     float chartRefresh;
     int destination;
@@ -27,7 +28,21 @@ public partial class Drift {
             Color32 a=field.a,b=field.b;
             bool art=ui.Has("box");
             Color32 wall=art?new Color32(206,208,216,255):(Color32)Navy,floor=art?new Color32(52,56,64,255):(Color32)Soft;
-            for(int i=0;i<sources.Length;i++) {
+            if(art) {
+                // Drawn like a printed stage plan: a mid-grey floor, dark raised blocks with a black edge and a lit
+                // top lip, and ink patches rimmed a shade darker so they read as shapes, not noise.
+                cls??=new byte[W*H];
+                for(int i=0;i<sources.Length;i++) {int v=sources[i]==0?255:field.cells[sources[i]];cls[i]=(byte)(v==255?3:v==1?1:v==2?2:0);}
+                Color32 ground=new(80,86,100,255),block=new(44,47,57,255),lip=new(78,82,96,255),edge=new(12,12,16,255);
+                Color32 rimA=Color32.Lerp(a,new Color32(0,0,0,255),.35f),rimB=Color32.Lerp(b,new Color32(0,0,0,255),.35f);
+                for(int w=0;w<H;w++) for(int u=0;u<W;u++) {
+                    int i=u+w*W;byte c=cls[i];
+                    bool Differs(int du,int dw) {int x=u+du,y=w+dw;return x>=0 && y>=0 && x<W && y<H && cls[x+y*W]!=c;}
+                    bool rim=Differs(1,0) || Differs(-1,0) || Differs(0,1) || Differs(0,-1);
+                    mapPixels[i]=c==3?(rim?edge:w+2<H && cls[i+2*W]!=3?lip:block):c==1?(rim?rimA:a):c==2?(rim?rimB:b):ground;
+                }
+                chart.filterMode=FilterMode.Bilinear;
+            } else for(int i=0;i<sources.Length;i++) {
                 int value=sources[i]==0?255:field.cells[sources[i]];
                 mapPixels[i]=value==1?a:value==2?b:value==255?wall:floor;
             }
