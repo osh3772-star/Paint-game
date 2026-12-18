@@ -49,7 +49,9 @@ public sealed class Footpaths {
     public bool Find(Vector3 start,Vector3 destination,out Vector3 next) {
         int u=Snap(start),v=Snap(destination);next=destination;
         if(u<0 || v<0) return false;
-        if(u==v) return true;
+        // On the last replan, keep an unsafe request on its sampled landing cell.
+        Vector3 endpoint=safe[Cell(destination)]?destination:Point(v);
+        if(u==v) {next=endpoint;return true;}
         Array.Fill(from,-1);
         int head=0,tail=0;
         queue[tail++]=v;from[v]=v;
@@ -69,7 +71,7 @@ public sealed class Footpaths {
             if(j>0 && !Clear(start,Point(step))) break;
             at=step;
         }
-        next=at==v && safe[Cell(destination)]?destination:Point(at);
+        next=at==v?endpoint:Point(at);
         return true;
     }
     bool Clear(Vector3 a,Vector3 b) {

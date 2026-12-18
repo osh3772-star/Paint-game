@@ -151,6 +151,27 @@ public class Harbor {
             Assert.Less((float)Get(me,"tank"),full,"A fresh pilot must be able to use the seed immediately");
         } finally {Set(g,"forced",null);}
     }
+    [UnityTest] public IEnumerator CpuRouteStopsAtLastSafeCell() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var game=GameObject.Find("Harbor").GetComponent("Drift");
+        var t=game.GetType();t.GetMethod("LocalGame").Invoke(game,null);
+        const System.Reflection.BindingFlags priv=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+        var paths=t.GetField("walkways",priv).GetValue(game);
+        Assert.IsNotNull(paths);
+        var nearest=paths.GetType().GetMethod("Nearest");var find=paths.GetType().GetMethod("Find");
+        Vector3 Next(Vector3 start,Vector3 goal) {
+            object[] args={start,goal,Vector3.zero};
+            Assert.AreEqual(true,find.Invoke(paths,args));
+            return (Vector3)args[2];
+        }
+        // The navigation grid's outer rim isn't walkable. Replan from the closest safe cell.
+        var outside=new Vector3(18,0,26.5f);
+        var safe=(Vector3)nearest.Invoke(paths,new object[]{outside});
+        Assert.Greater((outside-safe).sqrMagnitude,.01f);
+        Assert.AreEqual(safe,Next(safe,outside),"Reaching the safe edge must not redirect the bot off the walkway");
+        var fine=safe+Vector3.right*.05f;
+        Assert.AreEqual(fine,Next(safe,fine),"A reachable point inside the cell keeps its exact position");
+    }
     [UnityTest] public IEnumerator RoundTrip() {
         yield return SceneManager.LoadSceneAsync("Harbor");
         yield return null;
