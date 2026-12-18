@@ -89,11 +89,14 @@ public partial class Drift {
         if(practice) {
             string lab=L("연습장   /   ESC · START  장비 변경","Practice   /   ESC · START  Switch kit");
             if(ui.Has("tape_dark") && ui.Has("box")) {
-                // Practice note hangs under the turf bar like a strip of tape.
-                float lw=ui.Measure(lab,16,true)+90;
-                ui.Art("tape_dark",640-lw/2+5,106+7,lw,46,Shade);
-                ui.Art("tape_dark",640-lw/2,106,lw,46);
-                ui.Title(640-lw/2,106,lw,46,lab,16,Lime,TextAnchor.MiddleCenter,1.6f,TapeTilt(lw,46));
+                // Practice note: a slim strip at the bottom centre, the kit key on a keycap, out of the play view.
+                string[] caps={Gamepad.current!=null?"START":"ESC"};
+                string[] words={L("장비 변경","Switch kit")};
+                string tag=L("연습장","PRACTICE");
+                float tw=ui.Measure(tag,15,true)+20,hw=HintsWidth(caps,words,30),lw=tw+hw+40,lx=640-lw/2;
+                ui.Box(lx,666,lw,40,new Color32(16,16,20,220));
+                ui.Title(lx+14,666,tw,40,tag,15,Lime,TextAnchor.MiddleLeft,1.6f);
+                Hints(lx+20+tw,671,30,caps,words);
             } else {
                 Sheet(434,632,412,48,Glass,"panel_soft");
                 ui.Label(434,632,412,48,lab,17,Paper);
@@ -173,13 +176,14 @@ public partial class Drift {
         if(low && me.Alive) {
             string warn=L("잉크 부족   /   아군 색에 잠수","Low ink   /   Dive in your color");
             if(tanked && ui.Has("tape_pink")) {
-                // A short pink tag hangs off the tank beside the INK tab and pulses.
+                // A short pink tag pulses under the crosshair; the INK tab on the tank turns pink as well.
                 string tag=L("잠수해서 충전!","Dive to refill!");
                 float ww=ui.Measure(tag,15,true)+60,wob=1+.05f*Mathf.Sin(Now*7);
-                float tx=30+ui.Measure("INK  "+Mathf.FloorToInt(me.tank),17,true)+56+8;
-                ui.Art("tape_pink",tx+4,556+6,ww,38,Shade);
-                var tape=ui.Art("tape_pink",tx,556,ww,38);
-                var words=ui.Title(tx,556,ww,38,tag,15,Paper,TextAnchor.MiddleCenter,2,TapeTilt(ww,38));
+                // Shown under the crosshair, where the eye already is.
+                float tx=640-ww/2,ty=414;
+                ui.Art("tape_pink",tx+4,ty+6,ww,38,Shade);
+                var tape=ui.Art("tape_pink",tx,ty,ww,38);
+                var words=ui.Title(tx,ty,ww,38,tag,15,Paper,TextAnchor.MiddleCenter,2,TapeTilt(ww,38));
                 Scale(new Vector3(wob,wob,1),tape,words);
             } else if(ui.Has("tape_pink")) {
                 float ww=ui.Measure(warn,20,true)+90,wob=1+.04f*Mathf.Sin(Now*7);

@@ -68,7 +68,8 @@ public partial class Drift {
             const float px=948,py=36,ph=72;
             float pw=ui.Wide("nameplate_avatar",ph);
             ui.Art("nameplate_avatar",px+6,py+8,pw,ph,Shade);
-            ui.Art("nameplate_avatar",px,py,pw,ph);
+            // The chrome plate is darkened to the panels' graphite so it is not the one metal object on screen.
+            ui.Art("nameplate_avatar",px,py,pw,ph,new Color(.42f,.42f,.47f));
             ui.Art("squid",px+ph*.13f,py+ph*.2f,ph*.6f,ph*.56f,null,Tint(1));
             ui.Title(px+pw*.27f,py+ph*.3f,pw*.6f,ph*.36f,nick,22,Paper,MiddleLeft,2);
         } else {
