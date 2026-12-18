@@ -129,6 +129,33 @@ public class MenuPlay : IsolatedHarborFixture {
             InputSystem.RemoveDevice(mouse);InputSystem.RemoveDevice(kb);InputSystem.RemoveDevice(pad);
         }
     }
+    [UnityTest] public IEnumerator ClosingFieldGuideRestoresItsLauncher() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var game=GameObject.Find("Harbor").GetComponent("Drift");var t=game.GetType();
+        const BindingFlags priv=BindingFlags.NonPublic|BindingFlags.Instance;
+        var go=t.GetMethod("Go",priv);
+        string PageName()=>t.GetProperty("Shown",priv).GetValue(game).ToString();
+        int Focus()=>(int)t.GetField("focus",priv).GetValue(game);
+        pad=InputSystem.AddDevice<Gamepad>();
+        try {
+            foreach(string page in new[]{"Chart","Workshop"}) {
+                go.Invoke(game,new[]{System.Enum.Parse(go.GetParameters()[0].ParameterType,page)});
+                yield return null;yield return null;
+                if(page=="Chart") {
+                    for(int i=0;i<3;i++) yield return Tap(GamepadButton.DpadDown);
+                } else {
+                    yield return Tap(GamepadButton.DpadDown);yield return Tap(GamepadButton.DpadRight);
+                }
+                int launcher=page=="Chart"?3:4;
+                Assert.AreEqual(launcher,Focus());
+                foreach(var close in new[]{GamepadButton.East,GamepadButton.South}) {
+                    yield return Tap(GamepadButton.South);Assert.AreEqual("HowTo",PageName());
+                    yield return Tap(close);Assert.AreEqual(page,PageName());
+                    Assert.AreEqual(launcher,Focus(),"Returning must not select a different action");
+                }
+            }
+        } finally {InputSystem.RemoveDevice(pad);}
+    }
     [UnityTest] public IEnumerator WorkshopUpgradesTheChosenGadget() {
         yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
         var game=GameObject.Find("Harbor").GetComponent("Drift");

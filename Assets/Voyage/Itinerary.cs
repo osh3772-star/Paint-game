@@ -214,7 +214,8 @@ public partial class Drift {
     }
     float GadgetDelay(int i)=>(i==0?7:i==1?13:9)-logbook.tuning[i];
     Page guideBefore;
-    void OpenGuide() {guideBefore=Shown;Go(Page.HowTo);}
+    int guideFocus;
+    void OpenGuide() {guideBefore=Shown;guideFocus=focus;Go(Page.HowTo);}
     void Guide() {
         Backdrop(Lagoon);
         Headline(L("탐사 안내","Field guide"),"PICO    /    FIELD NOTES",Lagoon);

@@ -337,7 +337,7 @@ public partial class Drift {
             case Page.Main:case Page.Credits:case Page.Journal:Go(Page.Hub);return;
             case Page.Chart:Go(Page.Hub);focus=1;return;
             case Page.Workshop:case Page.Brief:Go(Page.Chart);return;
-            case Page.HowTo:Go(guideBefore);return;
+            case Page.HowTo:Go(guideBefore);focus=guideFocus;return;
             case Page.Input:ReturnFromTextField();return;
             case Page.Room:Leave();return;
             case Page.Play:if(phase!=Phase.Score) Go(Page.Pause);else Leave();return;
