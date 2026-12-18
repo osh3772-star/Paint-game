@@ -42,7 +42,7 @@ public partial class Drift {
             string[] actions={L("점프","Jump"),L("잠수","Dive"),L("보조","Sub"),L("스페셜","Special"),L("지도","Map"),L("정면","Center"),L("이쪽","Here"),L("좋아","Nice")};
             for(int i=0;i<actions.Length;i++) {
                 int idx=i;
-                Row(actions[i],()=>capture=idx,capture==i?L("키를 누르세요","Press a key"):KeyName(prefs.bindings[i]));
+                Row(actions[i],()=>capture=idx,capture==i?L("키 입력 · Esc/B 취소","Press key · Esc/B cancels"):KeyName(prefs.bindings[i]));
             }
             if(capture>=0 && Keyboard.current!=null) foreach(var key in Keyboard.current.allKeys) {
                 if(!key.wasPressedThisFrame || key.keyCode is Key.Enter or Key.Escape or Key.F3 or Key.W or Key.A or Key.S or Key.D) continue;

@@ -379,8 +379,12 @@ public partial class Drift {
         // Render the HUD-only page (including the connection meter or client wait text)
         // without routing movement and map controls through menu focus or button audio.
         if(passive) {DrawPage();return;}
-        clicked=m?.leftButton.wasPressedThisFrame==true;
-        accept=k?.enterKey.wasPressedThisFrame==true || pad?.buttonSouth.wasPressedThisFrame==true;
+        // The Keys page owns input while waiting for a binding. Draw it normally, but don't
+        // also move menu focus, click a different tab, or start repeat from the captured arrow.
+        bool rebinding=Shown==Page.Settings && capture>=0;
+        if(rebinding) {lastPointer=pointer;playDirection=direction;heldDir=0;}
+        clicked=!rebinding && m?.leftButton.wasPressedThisFrame==true;
+        accept=!rebinding && (k?.enterKey.wasPressedThisFrame==true || pad?.buttonSouth.wasPressedThisFrame==true);
         // A direction held across gameplay and a menu is not a new navigation press.
         if(direction!=playDirection) playDirection=0;
         int change=Repeat(direction==playDirection?0:direction);
@@ -393,7 +397,7 @@ public partial class Drift {
         // The two result actions sit side by side. Passive client scores returned above.
         else if(Shown==Page.Play && phase==Phase.Score && dir!=0) focus=Wrap(focus+dir,2);
         else if(Math.Abs(change)==1 && optionsLast>0) focus=Wrap(focus+change,optionsLast);
-        if(Shown!=Page.Input && m!=null && optionsLast>1 && Mathf.Abs(m.scroll.ReadValue().y)>.1f) {
+        if(!rebinding && Shown!=Page.Input && m!=null && optionsLast>1 && Mathf.Abs(m.scroll.ReadValue().y)>.1f) {
             int wheel=-(int)Mathf.Sign(m.scroll.ReadValue().y);
             if(Shown==Page.Workshop) {
                 if(focus<3 && wheel>0 || focus>=3 && wheel<0) MoveWorkshopFocus(wheel);

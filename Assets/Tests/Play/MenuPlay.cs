@@ -73,6 +73,41 @@ public class MenuPlay {
             InputSystem.RemoveDevice(pad);InputSystem.RemoveDevice(mouse);
         }
     }
+    [UnityTest] public IEnumerator BindingAKeyDoesNotAlsoNavigate() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var game=GameObject.Find("Harbor").GetComponent("Drift");var t=game.GetType();
+        const BindingFlags priv=BindingFlags.NonPublic|BindingFlags.Instance;
+        int State(string name)=>(int)t.GetField(name,priv).GetValue(game);
+        var prefs=t.GetField("prefs",priv).GetValue(game);
+        var binds=(string[])prefs.GetType().GetField("bindings").GetValue(prefs);
+        var original=(string[])binds.Clone();
+        pad=InputSystem.AddDevice<Gamepad>();
+        var kb=InputSystem.AddDevice<Keyboard>();var mouse=InputSystem.AddDevice<Mouse>();
+        try {
+            t.GetMethod("OpenSettings",priv).Invoke(game,null);
+            yield return new WaitForSecondsRealtime(.3f);
+            yield return Tap(GamepadButton.DpadLeft);Assert.AreEqual(3,State("tab"));
+            yield return Tap(GamepadButton.DpadDown);yield return Tap(GamepadButton.South);
+            Assert.AreEqual(0,State("capture")); // Jump binding
+            var controls=game.GetComponentsInChildren<Text>().First(v=>v.enabled && (v.text=="조작" || v.text=="Controls"));
+            yield return Click(mouse,controls.rectTransform,.5f);
+            Assert.AreEqual(3,State("tab"),"A click outside the binding cannot hide an armed capture");
+            Assert.AreEqual(1,State("focus"));
+            InputSystem.QueueStateEvent(kb,new KeyboardState(Key.DownArrow));
+            yield return new WaitForSecondsRealtime(.55f);
+            Assert.AreEqual(kb.downArrowKey.name,binds[0]);Assert.AreEqual(-1,State("capture"));
+            Assert.AreEqual(1,State("focus"),"The captured arrow is not also a menu movement, even held");
+            InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;yield return null;
+            yield return Tap(GamepadButton.DpadDown);Assert.AreEqual(2,State("focus"));
+            yield return Tap(GamepadButton.South);Assert.AreEqual(1,State("capture"));
+            yield return Tap(GamepadButton.East);
+            Assert.AreEqual(-1,State("capture"));Assert.AreEqual(3,State("tab"));
+            Assert.AreEqual("Settings",t.GetProperty("Shown",priv).GetValue(game).ToString());
+        } finally {
+            original.CopyTo(binds,0);
+            InputSystem.RemoveDevice(mouse);InputSystem.RemoveDevice(kb);InputSystem.RemoveDevice(pad);
+        }
+    }
     [UnityTest] public IEnumerator WorkshopUpgradesTheChosenGadget() {
         yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
         var game=GameObject.Find("Harbor").GetComponent("Drift");
