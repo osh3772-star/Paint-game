@@ -192,6 +192,9 @@ public partial class Drift {
     // A small tape label that opens a group of rows; the rows after it move down to make room.
     void Group(string label,Color tint) {
         if(!ui.Has("tape_dark") || scroll>0) return;
+        // Sections after the first get breathing room above their tag.
+        float lead=rowIndex>0?8:0;
+        rowGap+=lead;
         float y=rowY+(rowIndex-scroll)*rowStep+rowGap;
         rowGap+=31;
         float w=ui.Measure(label,16,true)+48;
@@ -231,7 +234,7 @@ public partial class Drift {
         tileIcon=icon;
         bool fire=Tile(id,rowX,y,rowW,rowStep-6,caption,20,true,false,primary);
         float edge=ui.Has("button")?(rowStep-6)*.45f:20;
-        if(value!=null) ui.Label(rowX+16,y,rowW-16-edge,rowStep-6,value,18,focus==id?Navy:Soft,MiddleRight);
+        if(value!=null) ui.Label(rowX+16,y,rowW-16-edge,rowStep-6,value,18,focus==id?Navy:new Color32(200,200,212,255),MiddleRight);
         if(focus==id && cycle!=null && dir!=0) action=()=>cycle(dir);
         if(fire) action=run;
     }

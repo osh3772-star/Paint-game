@@ -21,7 +21,7 @@ public partial class Drift {
                 Row(L("입장하기","Enter"),()=>{prefs.nick=nick;Save();Go(Page.Hub);},null,null,true);
                 break;
             case Page.Main:
-                Panel(L("스플래툰 4   /   대전","SPLATOON 4   /   BATTLE"),66,54,520,39,10);
+                Panel(L("스플래툰 4   /   대전","SPLATOON 4   /   BATTLE"),66,54,520,36,10);
                 Group(L("온라인","ONLINE"),Lime);
                 rowIcon="icon_host";Row(L("방 만들기","Host a room"),()=>{localRoom=false;pwd="";Go(Page.Setup);});
                 rowIcon="icon_code";Row(L("코드로 참가","Join by code"),()=>{localRoom=false;targetId=null;pwd="";Go(Page.Join);});

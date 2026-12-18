@@ -87,13 +87,15 @@ public sealed class Curtain {
         return t;
     }
     public void Go(System.Action action) {next=action;progress=.01f;}
+    // Screenshot review only: keeps the curtain fully shown instead of running its action straight away.
+    public bool hold;
     public void Tick() {
         if(!Busy) return;
         progress=Mathf.MoveTowards(progress,next!=null?1:0,Time.unscaledDeltaTime*6);
         group.alpha=progress;
         if(spinner) spinner.localRotation=Quaternion.Euler(0,0,-Time.unscaledTime*300);
         if(tag) {float s=1+.03f*Mathf.Sin(Time.unscaledTime*6);tag.localScale=new Vector3(s,s,1);}
-        if(progress==1 && next!=null) {
+        if(progress==1 && next!=null && !hold) {
             var callback=next;
             next=null;
             callback();

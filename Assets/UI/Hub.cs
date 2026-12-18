@@ -21,7 +21,7 @@ public partial class Drift {
             ui.Art("halftone",-160,380,420,420,new Color(1,1,1,.04f));
             // The title tape lands on a fresh splat; a second, Raiders-cyan one peeks from behind the lower right.
             ui.Art("splat_team",-96,-104,ui.Wide("splat_team",210),210,accentColor);
-            if(accentColor==Lime) ui.Art("splat_team",1080,446,ui.Wide("splat_team",250),250,Lagoon);
+            if(accentColor==Lime) ui.Art("splat_team",1150,320,ui.Wide("splat_team",210),210,Lagoon);
             return;
         }
         ui.Circle(1085,-79,386,Navy);

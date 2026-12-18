@@ -40,7 +40,7 @@ public partial class Drift {
         Go(Page.Brief);yield return Shot("brief");
         Go(Page.HowTo);yield return Shot("guide");
         Go(Page.Main);
-        curtain.Go(()=>{});yield return Shot("loading",.06f);
+        curtain.hold=true;curtain.Go(()=>{});yield return Shot("loading",.4f);curtain.hold=false;
         yield return Until(()=>!curtain.Busy,3);
 
         StartPractice();yield return Until(()=>!curtain.Busy && phase==Phase.Live,8);

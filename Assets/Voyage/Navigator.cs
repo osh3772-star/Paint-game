@@ -158,9 +158,19 @@ public partial class Drift {
         string msg=(x<125?"←  ":"")+name+"   "+meters+" m"+(x>1155?"  →":"");
         x=Mathf.Clamp(x,125,1155);y=Mathf.Clamp(y,189,545);
         if(Mathf.Abs(x-640)<108 && Mathf.Abs(y-360)<75) y=279;
-        ui.Box(x-80,y-19,160,38,Glass);
-        ui.Label(x-80,y-20,160,38,msg,16,c);
-        ui.Circle(x,y+23,5,c);
+        if(ui.Has("tape_dark")) {
+            // A dark tape label with a pin dot under it pointing at the target.
+            float tw=ui.Measure(msg,15,true)+50;
+            ui.Art("tape_dark",x-tw/2+4,y-19+6,tw,38,new Color(0,0,0,.85f));
+            ui.Art("tape_dark",x-tw/2,y-19,tw,38);
+            ui.Title(x-tw/2,y-20,tw,38,msg,15,c,MiddleCenter,1.6f,TapeTilt(tw,38));
+            ui.Circle(x,y+27,7,Color.black);
+            ui.Circle(x,y+27,5,c);
+        } else {
+            ui.Box(x-80,y-19,160,38,Glass);
+            ui.Label(x-80,y-20,160,38,msg,16,c);
+            ui.Circle(x,y+23,5,c);
+        }
     }
     void SeaMap() {
         // The bright sea is dimmed so the chart reads on its own.
