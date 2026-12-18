@@ -93,7 +93,7 @@ public partial class Drift {
                 if(rooms!=null) foreach(var info in rooms) {
                     if(info.IsLocked || info.AvailableSlots<=0) continue;
                     Row(info.Name,()=>{targetId=info.Id;localRoom=false;pwd="";if(info.HasPassword) Go(Page.Join);else OpenRoom(false,info.Id);},
-                        ModeName+"    "+(info.MaxPlayers-info.AvailableSlots)+"/"+info.MaxPlayers);
+                        RoomListingDetails(info.HasPassword,info.MaxPlayers,info.AvailableSlots));
                 }
                 if(rowIndex==1) ui.Label(108,243,560,48,L("열린 방이 없습니다.","No rooms available."),22,Soft,MiddleLeft);
                 break;
@@ -158,6 +158,9 @@ public partial class Drift {
             }
         }
     }
+    // The query reports access and seats, but not the host's selected rule.
+    string RoomListingDetails(bool hasPassword,int capacity,int available) =>
+        (hasPassword?L("비밀번호 필요","Password required"):L("비밀번호 없음","No password"))+"    "+(capacity-available)+"/"+capacity;
     void ConnectionMeter() {
         int ping=(int)link.Rtt;
         float top=ClockSkinned?78:24;

@@ -24,6 +24,27 @@ public class MenuPlay {
         InputSystem.QueueStateEvent(mouse,new MouseState{position=point});
         yield return null;yield return null;
     }
+    [UnityTest] public IEnumerator RoomListingShowsSessionAccessAndOccupancy() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var game=GameObject.Find("Harbor").GetComponent("Drift");
+        const BindingFlags priv=BindingFlags.NonPublic|BindingFlags.Instance;
+        var t=game.GetType();var prefs=t.GetField("prefs",priv).GetValue(game);
+        var language=prefs.GetType().GetField("english");var rule=t.GetField("rule",priv);
+        var oldLanguage=language.GetValue(prefs);var oldRule=rule.GetValue(game);
+        var method=t.GetMethod("RoomListingDetails",priv);
+        string Details(bool password,int capacity,int free)=>(string)method.Invoke(game,new object[]{password,capacity,free});
+        try {
+            foreach(var localRule in System.Enum.GetValues(rule.FieldType)) {
+                rule.SetValue(game,localRule);
+                language.SetValue(prefs,true);
+                Assert.AreEqual("Password required    2/10",Details(true,10,8));
+                Assert.AreEqual("No password    3/4",Details(false,4,1));
+                language.SetValue(prefs,false);
+                Assert.AreEqual("비밀번호 필요    2/10",Details(true,10,8));
+                Assert.AreEqual("비밀번호 없음    3/4",Details(false,4,1));
+            }
+        } finally {language.SetValue(prefs,oldLanguage);rule.SetValue(game,oldRule);}
+    }
     [UnityTest] public IEnumerator SettingsPointerTargets() {
         yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
         var game=GameObject.Find("Harbor").GetComponent("Drift");
