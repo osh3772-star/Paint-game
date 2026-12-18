@@ -42,7 +42,11 @@ public partial class Drift {
             var k=cfg.kits[i];
             // Faint stripes on every other row tie each name to its numbers.
             if(art && j%2==0) ui.Rect(84,348+j*32,522,32,new Color(1,1,1,.024f));
-            ui.Label(96,348+j*32,498,32,L(k.title,k.en),17,Paper,MiddleLeft);
+            // Each kit carries its class icon, the same one as in the loadout list.
+            string icon="icon_k"+k.kind;
+            bool iconed=art && ui.Has(icon);
+            if(iconed) ui.Art(icon,94,348+j*32+2,28,28);
+            ui.Label(iconed?128:96,348+j*32,iconed?466:498,32,L(k.title,k.en),17,Paper,MiddleLeft);
             ui.Label(96,348+j*32,498,32,$"{logbook.wins[i]}   /   {logbook.played[i]}",17,Soft,MiddleRight);
         }
         if(!Tape(638,118,56,L("탐사","Expedition")+"   "+logbook.cleared+" / 6",26,Lagoon,400))

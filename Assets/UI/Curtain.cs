@@ -55,10 +55,9 @@ public sealed class Curtain {
         }
         float Wide(string key,float h) {var s=Find(key);return s?h*s.rect.width/s.rect.height:h;}
         Art("halftone",820,-140,600,600,new Color(1,1,1,.07f));
-        Art("halftone",-200,380,460,460,new Color(1,1,1,.04f));
-        // A broad lime ink wave sweeps across the lower third behind the black one, so the screen is a composition, not a corner.
-        Art("wave_white",-80,430,1460,250,new Color(.83f,.94f,0,.2f),-5);
-        Art("ink_wave",-40,560,1360,200,new Color(0,0,0,.6f));
+        // A solid lime ink wave rises behind the black one: only its crest shows, a clean two-tone edge in the sheets' lime.
+        Art("wave_white",-80,500,1460,230,new Color32(212,239,1,255),-3);
+        Art("ink_wave",-40,560,1360,200,new Color(.06f,.06f,.08f,1));
         Art("splat_team",48,368,Wide("splat_team",200),200,new Color32(212,239,1,255));
         Art("tape_lime",98,454,460,74,new Color(.04f,.04f,.06f,1),3);
         Art("tape_lime",90,446,460,74,Color.white,3);

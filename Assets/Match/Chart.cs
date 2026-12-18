@@ -3,8 +3,9 @@ using UnityEngine.InputSystem;
 public partial class Drift {
     Texture2D chart;
     int[] sources;
-    Color32[] mapPixels;
-    byte[] cls;
+    Color32[] mapPixels,hiPixels;
+    byte[] cls,cls2;
+    Texture2D chartHi;
     const int W=144,H=216;
     float chartRefresh;
     int destination;
@@ -29,19 +30,32 @@ public partial class Drift {
             bool art=ui.Has("box");
             Color32 wall=art?new Color32(206,208,216,255):(Color32)Navy,floor=art?new Color32(52,56,64,255):(Color32)Soft;
             if(art) {
-                // Drawn like a printed stage plan: a mid-grey floor, dark raised blocks with a black edge and a lit
-                // top lip, and ink patches rimmed a shade darker so they read as shapes, not noise.
-                cls??=new byte[W*H];
+                // Drawn like a printed stage plan at twice the sample grid: the class map is upscaled with EPX so ink
+                // and block edges come out smooth rather than stair-stepped, then coloured: a mid-grey floor with a
+                // faint grid, dark raised blocks with a black edge and a lit top lip, ink rimmed a shade darker.
+                const int W2=W*2,H2=H*2;
+                cls??=new byte[W*H];cls2??=new byte[W2*H2];hiPixels??=new Color32[W2*H2];
+                if(!chartHi) chartHi=new Texture2D(W2,H2,TextureFormat.RGBA32,false){filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};
                 for(int i=0;i<sources.Length;i++) {int v=sources[i]==0?255:field.cells[sources[i]];cls[i]=(byte)(v==255?3:v==1?1:v==2?2:0);}
-                Color32 ground=new(80,86,100,255),block=new(44,47,57,255),lip=new(78,82,96,255),edge=new(12,12,16,255);
-                Color32 rimA=Color32.Lerp(a,new Color32(0,0,0,255),.35f),rimB=Color32.Lerp(b,new Color32(0,0,0,255),.35f);
+                byte At(int u,int w)=>cls[Mathf.Clamp(u,0,W-1)+Mathf.Clamp(w,0,H-1)*W];
                 for(int w=0;w<H;w++) for(int u=0;u<W;u++) {
-                    int i=u+w*W;byte c=cls[i];
-                    bool Differs(int du,int dw) {int x=u+du,y=w+dw;return x>=0 && y>=0 && x<W && y<H && cls[x+y*W]!=c;}
-                    bool rim=Differs(1,0) || Differs(-1,0) || Differs(0,1) || Differs(0,-1);
-                    mapPixels[i]=c==3?(rim?edge:w+2<H && cls[i+2*W]!=3?lip:block):c==1?(rim?rimA:a):c==2?(rim?rimB:b):ground;
+                    byte P=At(u,w),A=At(u,w+1),B=At(u+1,w),C=At(u-1,w),D=At(u,w-1);
+                    byte p1=P,p2=P,p3=P,p4=P;
+                    if(C==A && C!=D && A!=B) p1=A;
+                    if(A==B && A!=C && B!=D) p2=B;
+                    if(D==C && D!=B && C!=A) p3=C;
+                    if(B==D && B!=A && D!=C) p4=D;
+                    int o=2*u+(2*w+1)*W2;
+                    cls2[o]=p1;cls2[o+1]=p2;cls2[o-W2]=p3;cls2[o-W2+1]=p4;
                 }
-                chart.filterMode=FilterMode.Bilinear;
+                Color32 ground=new(80,86,100,255),grid=new(90,96,112,255),block=new(44,47,57,255),lip=new(84,88,104,255),edge=new(12,12,16,255);
+                Color32 rimA=Color32.Lerp(a,new Color32(0,0,0,255),.35f),rimB=Color32.Lerp(b,new Color32(0,0,0,255),.35f);
+                for(int w=0;w<H2;w++) for(int u=0;u<W2;u++) {
+                    int i=u+w*W2;byte c=cls2[i];
+                    bool rim=(u+1<W2 && cls2[i+1]!=c) || (u>0 && cls2[i-1]!=c) || (w+1<H2 && cls2[i+W2]!=c) || (w>0 && cls2[i-W2]!=c);
+                    hiPixels[i]=c==3?(rim?edge:w+3<H2 && cls2[i+3*W2]!=3?lip:block):c==1?(rim?rimA:a):c==2?(rim?rimB:b):(u%24==0 || w%24==0?grid:ground);
+                }
+                chartHi.SetPixels32(hiPixels);chartHi.Apply(false,false);
             } else for(int i=0;i<sources.Length;i++) {
                 int value=sources[i]==0?255:field.cells[sources[i]];
                 mapPixels[i]=value==1?a:value==2?b:value==255?wall:floor;
@@ -57,7 +71,7 @@ public partial class Drift {
             ui.Rect(454+6,75+8,372,558,Shade);
             ui.Rect(454-3,75-3,378,564,Color.black);
         }
-        ui.Picture(454,75,372,558,chart);
+        ui.Picture(454,75,372,558,chartHi && ui.Has("box")?chartHi:chart);
         if(taped) {
             string head=L("경로 선택","Travel map");
             float hw=ui.Measure(head,22,true)+90;

@@ -176,14 +176,15 @@ public partial class Drift {
         // The bright sea is dimmed so the chart reads on its own.
         Scrim(.58f);
         Sheet(252,42,776,636,Glass,"blueprint");
-        ui.Label(728,87,265,45,IslandName(chosen),24,Lagoon,MiddleLeft);
+        if(ui.Has("tape_cyan")) Tape(716,74,46,IslandName(chosen),22,Lagoon,290);
+        else ui.Label(728,87,265,45,IslandName(chosen),24,Lagoon,MiddleLeft);
         ui.Label(728,137,263,42,MissionCounter(),18,Paper,MiddleLeft);
         const int wx=492,wy=361;
         Vector2 ScreenPoint(Vector3 p)=>new(wx+10.6f*p.x,wy-10.6f*p.z);
         var sea=court.island;
         // Decks as outlined teal slabs, markers as the sheets' icons, when the art is mapped.
         bool deck=ui.Has("box") && ui.Has("star") && ui.Has("chest");
-        Color floor=new Color32(78,140,150,255);
+        Color floor=new Color32(124,200,208,255);
         var slabs=new System.Collections.Generic.List<Rect>();
         foreach(var lane in sea.lanes) {
             var ends=sea.DeckEnds(lane.a,lane.b);

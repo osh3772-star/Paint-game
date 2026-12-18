@@ -56,8 +56,11 @@ public partial class Drift {
         if(leader!=0 && age>.9f) {
             float pop=Mathf.LerpUnclamped(.3f,1,OutBack((age-.9f)/.3f));
             // Hung on the leader's score, overlapping its corner.
-            var crown=ui.Art("crown",leader==1?bx-148:bx+bw-2,by-28,40,28);
-            if(crown) {Scale(new Vector3(pop,pop,1),crown);crown.rectTransform.localRotation=Quaternion.Euler(0,0,leader==1?-18:18);}
+            float cx=leader==1?bx-148:bx+bw-2,tilt=leader==1?-18:18;
+            // A black cut-out behind the crown gives the glossy sprite the sheets' thick outline.
+            var rim=ui.Art("crown",cx-3,by-31,46,34,Color.black);
+            var crown=ui.Art("crown",cx,by-28,40,28);
+            if(crown) {Scale(new Vector3(pop,pop,1),crown,rim);crown.rectTransform.localRotation=rim.rectTransform.localRotation=Quaternion.Euler(0,0,tilt);}
         }
 
         // Table: team-tinted rows, my row ringed in lime, splat badge on the edge, MVP crown.
@@ -85,21 +88,23 @@ public partial class Drift {
             // Neutral charcoal rows; the team shows as a stripe down the row's left edge.
             ui.Box(x,y,388,58,new Color32(36,36,42,255));
             // The team shows as its squid, overlapping the row's left edge.
-            if(!ui.Art("squid",x-18,y+11,40,37,null,ColorOf(p.team))) ui.Art("splat_team",x-20,y+9,ui.Wide("splat_team",40),40,ColorOf(p.team));
+            if(!ui.Art("squid",x+6,y+11,40,37,null,ColorOf(p.team))) ui.Art("splat_team",x+4,y+9,ui.Wide("splat_team",40),40,ColorOf(p.team));
             bool badge=p==best || p.left;
             // Bots show their name with a small CPU chip instead of '· CPU' in display type.
             bool bot=p.name.EndsWith(" · CPU");
             string shown=bot?p.name.Substring(0,p.name.Length-6):p.name;
-            var name=ui.Title(x+30,y+(badge?3:9),bot?100:150,40,shown,18,self?Lime:Paper,MiddleLeft,1.6f);
+            var name=ui.Title(x+52,y+(badge?3:9),bot?84:132,40,shown,18,self?Lime:Paper,MiddleLeft,1.6f);
             Fit(name,12);
             if(bot) {
-                float nw=Mathf.Min(100,ui.Measure(shown,18,true)+10);
-                ui.Rect(x+30+nw,y+(badge?14:20),34,18,new Color32(60,60,68,255));
-                ui.Label(x+30+nw,y+(badge?13:19),34,20,"CPU",11,Soft);
+                // A small outlined, tilted chip, like a mini tape.
+                float nw=Mathf.Min(84,ui.Measure(shown,18,true)+10),cy=y+(badge?13:19);
+                ui.Rect(x+52+nw-2,cy-2,40,24,Color.black,-4);
+                ui.Rect(x+52+nw,cy,36,20,new Color32(70,70,80,255),-4);
+                ui.Title(x+52+nw,cy-1,36,22,"CPU",11,Paper,MiddleCenter,0,-4);
             }
             if(badge) {
-                bool crown=!p.left && ui.Art("crown",x+30,y+36,22,15);
-                ui.Title(x+(crown?56:30),y+31,110,24,p.left?L("이탈","LEFT"):"MVP",13,Lime,MiddleLeft,1.6f);
+                bool crown=!p.left && ui.Art("crown",x+52,y+36,22,15);
+                ui.Title(x+(crown?78:52),y+31,100,24,p.left?L("이탈","LEFT"):"MVP",13,Lime,MiddleLeft,1.6f);
             }
             ui.Title(x+186,y,66,58,(p.points/144f).ToString("0.0"),20,Paper,MiddleCenter,2);
             // Zero counts recede so the numbers that happened stand out.
