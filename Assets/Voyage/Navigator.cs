@@ -199,11 +199,17 @@ public partial class Drift {
             if(!(deck && ui.Art("danger",p.x-11,p.y-11,22,22))) ui.Circle(p.x,p.y,6,field.b);
         }
         var m=ScreenPoint(me.Pos);
-        if(deck && ui.Has("squid")) {ui.Circle(m.x,m.y,17,Lime);ui.Art("squid",m.x-14,m.y-13,28,26,null,field.a);}
-        else {
+        var arrow=m;
+        bool squid=deck && ui.Has("squid");
+        if(squid) {
+            ui.Circle(m.x,m.y,17,Lime);ui.Art("squid",m.x-14,m.y-13,28,26,null,field.a);
+            // Keep the mascot upright; put a high-contrast compass tip on its facing edge.
+            arrow=ScreenPoint(me.Pos+me.Facing*(Vector3.forward*2));
+            ui.Circle(arrow.x,arrow.y,9,Navy);
+        } else {
             ui.Circle(m.x,m.y,12,Navy);ui.Circle(m.x,m.y,9,field.a);
-            ui.Label(m.x-12,m.y-13,24,26,"▲",14,Navy).rectTransform.localRotation=Quaternion.Euler(0,0,-me.yaw);
         }
+        ui.Label(arrow.x-12,arrow.y-13,24,26,"▲",14,squid?Lime:Navy).rectTransform.localRotation=Quaternion.Euler(0,0,-me.yaw);
         string[] legends={L("나","Player"),L("적","Patrol"),L("신호","Relay"),L("항로 조각","Star"),L("금고","Vault"),L("회복","Health"),L("탈출","Exit")};
         Color[] inks={field.a,field.b,Lagoon,Amber,Orchid,Lime,Paper};
         string[] marks={"squid","danger","ring_open","star","chest","ring","pin_anchor"};

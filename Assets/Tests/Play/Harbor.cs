@@ -42,6 +42,31 @@ public class Harbor : IsolatedHarborFixture {
         Assert.IsNull(Field("bookPath"),"No path to a real journal should be assigned");
         Assert.IsNull(Field("signIn"),"Boot must skip interactive sign-in");
     }
+    [UnityTest] public IEnumerator VoyageMapShowsHeadingWithAndWithoutSquidArt() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var g=GameObject.Find("Harbor").GetComponent("Drift");var t=g.GetType();
+        const System.Reflection.BindingFlags priv=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+        t.GetMethod("Embark",priv).Invoke(g,null);
+        var me=Get(g,"me");var ui=t.GetField("ui",priv).GetValue(g);var ut=ui.GetType();
+        var skin=(IDictionary)ut.GetField("skin",priv).GetValue(ui);
+        Assert.IsTrue(skin.Contains("box") && skin.Contains("star") && skin.Contains("chest") && skin.Contains("squid"));
+        var sprite=skin["squid"];var originalYaw=Get(me,"yaw");
+        try {
+            foreach(bool art in new[]{true,false}) {
+                if(!art) skin.Remove("squid");
+                foreach(float yaw in new[]{0f,90f,180f,270f}) {
+                    Set(me,"yaw",yaw);
+                    ut.GetMethod("Begin").Invoke(ui,null);t.GetMethod("SeaMap",priv).Invoke(g,null);ut.GetMethod("End").Invoke(ui,null);
+                    var pointer=g.GetComponentsInChildren<UnityEngine.UI.Text>().Single(l=>l.enabled && l.text=="▲").rectTransform;
+                    Assert.That(Mathf.Abs(Mathf.DeltaAngle(-yaw,pointer.localEulerAngles.z)),Is.LessThan(.1f));
+                    var pos=(Vector3)me.GetType().GetProperty("Pos").GetValue(me);
+                    var center=new Vector2(492+10.6f*pos.x-640,360-361+10.6f*pos.z);
+                    var facing=new Vector2(Mathf.Sin(yaw*Mathf.Deg2Rad),Mathf.Cos(yaw*Mathf.Deg2Rad));
+                    Assert.That(Vector2.Distance(pointer.anchoredPosition,center+(art?21.2f:0f)*facing),Is.LessThan(.1f));
+                }
+            }
+        } finally {skin["squid"]=sprite;Set(me,"yaw",originalYaw);}
+    }
     [UnityTest] public IEnumerator LoadingUsesCurrentLanguage() {
         yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
         var g=GameObject.Find("Harbor").GetComponent("Drift");
