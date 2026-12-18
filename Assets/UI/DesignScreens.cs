@@ -96,13 +96,15 @@ public partial class Drift {
     }
     // Lineup: each player gets a plate of their own, team ink at its left, slid up from the bottom in turn.
     void LineupPlates() {
+        // Two groups with a clear gap between them and a VS stamp in it.
+        ui.Title(604,594,72,52,"VS",24,Paper,MiddleCenter,3,-4);
         for(int i=0;i<2;i++) {
-            float x=i==0?79:650;
+            float x=i==0?56:690;
             int idx=0,count=0;
             foreach(var p in crew) if(p.team==i+1) count++;
             // The team tape is pinned over the group's first plate.
             TeamTape(x+86,556,i+1,18);
-            float gap=10,w=(551-gap*(Mathf.Max(1,count)-1))/Mathf.Max(1,count);
+            float gap=10,w=(534-gap*(Mathf.Max(1,count)-1))/Mathf.Max(1,count);
             foreach(var p in crew) if(p.team==i+1) {
                 // One baseline and one tilt for every plate; they still rise in one after another.
                 float px=x+(w+gap)*idx,rise=Drop(PhaseAge-.08f*idx-.1f*i,-60),py=588+rise;

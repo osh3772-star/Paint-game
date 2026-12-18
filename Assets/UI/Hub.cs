@@ -20,7 +20,7 @@ public partial class Drift {
             ui.Art("halftone",860,-120,560,560,new Color(1,1,1,.07f));
             ui.Art("halftone",-160,380,420,420,new Color(1,1,1,.04f));
             // The title tape lands on a fresh splat; a second, Raiders-cyan one peeks from behind the lower right.
-            ui.Art("splat_team",-70,-66,ui.Wide("splat_team",230),230,accentColor);
+            ui.Art("splat_team",-96,-104,ui.Wide("splat_team",210),210,accentColor);
             if(accentColor==Lime) ui.Art("splat_team",1080,446,ui.Wide("splat_team",250),250,Lagoon);
             return;
         }
@@ -81,8 +81,8 @@ public partial class Drift {
             if(Hover(i,x,144,554,402)) action=()=>Go(expedition?Page.Chart:Page.Main);
             bool hot=focus==i;
             bool art=ui.Has("box");
-            // The focused card lifts a little and wears a thick rim in its mode colour.
-            float y=art?(hot?140:148):hot?134:148;
+            // The focused card wears a thick rim in its mode colour; both cards share one baseline.
+            float y=art?148:hot?134:148;
             Color pop=expedition?Lagoon:Lime;
             if(art) ui.Box(x+11,y+13,554,390,new Color(0,0,0,.85f));
             else ui.Box(x+3,y+8,554,390,Color.black);

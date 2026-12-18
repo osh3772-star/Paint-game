@@ -33,7 +33,7 @@ public partial class Drift {
             }
             chart.SetPixels32(mapPixels);chart.Apply(false,false);
         }
-        Scrim(.4f);
+        Scrim(.58f);
         bool framed=MapFrame();
         if(!framed) ui.Box(333,28,614,658,Glass);
         bool taped=framed && ui.Has("tape_lime") && ui.Has("box");

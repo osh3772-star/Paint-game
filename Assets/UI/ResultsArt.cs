@@ -10,8 +10,8 @@ public partial class Drift {
         int lead=RelativeScore(me.team);
         bool draw=lead==0,won=lead>0 || Spectating && !draw;
         int side=Spectating?(RelativeScore(1)>=0?1:2):me.team;
-        // A loss keeps a washed-out trace of my team colour, so the ribbon still reads against the near-black band.
-        Color mine=ColorOf(side),dull=Color.Lerp(mine,new Color32(112,112,124,255),.72f);
+        // A loss is a cool grey ribbon: neutral, still readable against the near-black band, and never a muddy recolour.
+        Color mine=ColorOf(side),dull=new Color32(142,144,160,255);
         string verdict=lead==0?L("무승부","Draw"):Spectating?(RelativeScore(1)>0?"TEAM A":"TEAM B")+L(" 승리"," wins"):lead>0?L("승리!","Victory!"):L("패배","Defeat");
         float age=PhaseAge,count=OutCubic((age-.35f)/.7f);
 
@@ -46,13 +46,15 @@ public partial class Drift {
 
         // Scores sit under the ribbon, either side of VS, each in its team colour; the leader's wears the crown.
         for(int t=1;t<=2;t++) {
-            float cx=t==1?650:974;
+            // Kept clear of the ribbon's tails; the crown sits on the leader's outer side.
+            float cx=t==1?506:1118;
             ui.Title(cx-110,108,220,54,Show(t==1?pa:pb),t==leader?38:32,ColorOf(t),MiddleCenter,3.5f);
             ui.Label(cx-80,156,160,22,t==1?"TEAM  A":"TEAM  B",13,Soft);
             if(t==leader && age>.9f) {
                 float pop=Mathf.LerpUnclamped(.3f,1,OutBack((age-.9f)/.3f));
-                var crown=ui.Art("crown",cx-122,104,40,28);
-                if(crown) {Scale(new Vector3(pop,pop,1),crown);crown.rectTransform.localRotation=Quaternion.Euler(0,0,18);}
+                float kx=t==1?cx-104:cx+66;
+                var crown=ui.Art("crown",kx,104,40,28);
+                if(crown) {Scale(new Vector3(pop,pop,1),crown);crown.rectTransform.localRotation=Quaternion.Euler(0,0,t==1?-18:18);}
             }
         }
         ui.Title(790,116,44,40,"VS",18,Soft,MiddleCenter,2);
@@ -84,8 +86,11 @@ public partial class Drift {
             ui.fade=enter;
             float x=416+(p.team-1)*404+28*(1-enter),y=258+(p.team==1?rowsA++:rowsB++)*66;
             bool self=p==me && !Spectating;
-            if(self) ui.Box(x-4,y-4,396,66,Lime);
-            ui.Box(x,y,388,58,Color.Lerp(Navy,ColorOf(p.team),.1f));
+            // My rim appears once the row has landed, so a half-faded lime never shows as olive.
+            if(self && enter>=.99f) ui.Box(x-4,y-4,396,66,Lime);
+            // Neutral charcoal rows; the team shows as a stripe down the row's left edge.
+            ui.Box(x,y,388,58,new Color32(36,36,42,255));
+            ui.Rect(x+6,y+8,5,42,ColorOf(p.team));
             ui.Art("splat_team",x-20,y+9,ui.Wide("splat_team",40),40,ColorOf(p.team));
             bool badge=p==best || p.left;
             var name=ui.Label(x+30,y+(badge?3:9),150,40,p.name,18,self?Lime:Paper,MiddleLeft);
@@ -101,17 +106,17 @@ public partial class Drift {
         }
         ui.fade=1;
 
-        // Stage name on a strip of dark tape under the podium.
+        // Stage name on a strip of dark tape across the panel's bottom-left corner, the rule on a dark tag beside it.
         string stage=MapName(mapIndex);
-        float sw=ui.Measure(stage,22,true)+90;
+        float sw=ui.Measure(stage,20,true)+80;
         if(ui.Has("tape_dark")) {
-            ui.Art("tape_dark",48+5,598+7,sw,56,new Color(0,0,0,.85f));
-            ui.Art("tape_dark",48,598,sw,56);
-            ui.Title(48,598,sw,56,stage,22,Lime,MiddleCenter,2.5f,2.5f);
-            // The rule rides on a small lime tag pinned to the stage tape's corner.
-            float mw=ui.Measure(ModeName,13,true)+50;
-            if(ui.Art("tape_lime",40,574,mw,32)) ui.Title(40,574,mw,32,ModeName,13,Ink,MiddleCenter,0,TapeTilt(mw,32));
-            else ui.Label(56,566,300,30,ModeName,15,Soft,MiddleLeft);
+            const float sx=372,sy=512;
+            ui.Art("tape_dark",sx+5,sy+7,sw,50,new Color(0,0,0,.85f));
+            ui.Art("tape_dark",sx,sy,sw,50);
+            ui.Title(sx,sy,sw,50,stage,20,Lime,MiddleCenter,2.2f,TapeTilt(sw,50));
+            float mw=ui.Measure(ModeName,13,true)+44;
+            ui.Art("tape_dark",sx+sw+6,sy+10,mw,32);
+            ui.Title(sx+sw+6,sy+10,mw,32,ModeName,13,Soft,MiddleCenter,1.4f,TapeTilt(mw,32));
         } else {
             ui.Box(43,590,309,60,Navy);ui.Label(52,590,291,60,stage,21,Paper);
             ui.Label(56,566,300,30,ModeName,15,Soft,MiddleLeft);

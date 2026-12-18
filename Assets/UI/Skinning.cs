@@ -205,8 +205,12 @@ public partial class Drift {
         return ui.Art(key,x,y,w,h);
     }
     // Dims the game or menu behind a modal.
+    // Drawn at full strength straight away, not with the page fade, so a menu never opens over the bright scene.
     void Scrim(float alpha=.62f) {
-        if(ui.Has("box")) ui.Rect(-2600,-1600,6500,3900,new Color(0,0,0,alpha));
+        if(!ui.Has("box")) return;
+        float fade=ui.fade;ui.fade=1;
+        ui.Rect(-2600,-1600,6500,3900,new Color(0,0,0,alpha));
+        ui.fade=fade;
     }
     // Readable names for Input System key paths shown in hints.
     static string KeyName(string k) {
