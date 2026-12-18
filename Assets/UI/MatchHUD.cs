@@ -31,7 +31,7 @@ public partial class Drift {
                 string stage=MapName(mapIndex);
                 float sw=ui.Measure(stage,17,true)+70;
                 if(ui.Has("tape_dark")) {
-                    ui.Art("tape_dark",640-sw/2+5,418+7,sw,40,new Color(0,0,0,.85f));
+                    ui.Art("tape_dark",640-sw/2+5,418+7,sw,40,Shade);
                     ui.Art("tape_dark",640-sw/2,418,sw,40);
                     ui.Title(640-sw/2,418,sw,40,stage,17,Lime,TextAnchor.MiddleCenter,1.6f,TapeTilt(sw,40));
                 } else ui.Title(440,424,400,40,stage,18,Paper,TextAnchor.MiddleCenter,2);
@@ -91,7 +91,7 @@ public partial class Drift {
             if(ui.Has("tape_dark") && ui.Has("box")) {
                 // Practice note hangs under the turf bar like a strip of tape.
                 float lw=ui.Measure(lab,16,true)+90;
-                ui.Art("tape_dark",640-lw/2+5,106+7,lw,46,new Color(0,0,0,.85f));
+                ui.Art("tape_dark",640-lw/2+5,106+7,lw,46,Shade);
                 ui.Art("tape_dark",640-lw/2,106,lw,46);
                 ui.Title(640-lw/2,106,lw,46,lab,16,Lime,TextAnchor.MiddleCenter,1.6f,TapeTilt(lw,46));
             } else {
@@ -138,14 +138,14 @@ public partial class Drift {
         bool low=me.tank<cfg.kits[me.kit].cost;
         bool ready=me.meter>=1;
         bool tanked=ui.Has("box") && ui.Has("tape_dark") && ui.Has("bar_track");
-        if(ui.Has("box")) ui.Box(50,614,263,82,new Color(0,0,0,.85f));
+        if(ui.Has("box")) ui.Box(50,614,263,82,Shade);
         ui.Box(42,604,263,82,Charcoal);
         if(tanked) {
             // INK on a dark tape tab over the tank's top edge, in my team's colour (pink and pulsing when low).
             string ink="INK  "+Mathf.FloorToInt(me.tank);
             float iw=ui.Measure(ink,17,true)+56;
             Color word=low?Color.Lerp(Orchid,Paper,.5f+.5f*Mathf.Sin(Now*9)):ColorOf(me.team);
-            ui.Art("tape_dark",30+4,586+6,iw,38,new Color(0,0,0,.85f));
+            ui.Art("tape_dark",30+4,586+6,iw,38,Shade);
             ui.Art("tape_dark",30,586,iw,38);
             ui.Title(30,586,iw,38,ink,17,word,TextAnchor.MiddleCenter,2,TapeTilt(iw,38));
             ui.Title(160,604,100,32,$"{me.hp:0}",17,Paper,TextAnchor.MiddleRight,1.8f);
@@ -177,14 +177,14 @@ public partial class Drift {
                 string tag=L("잠수해서 충전!","Dive to refill!");
                 float ww=ui.Measure(tag,15,true)+60,wob=1+.05f*Mathf.Sin(Now*7);
                 float tx=30+ui.Measure("INK  "+Mathf.FloorToInt(me.tank),17,true)+56+8;
-                ui.Art("tape_pink",tx+4,556+6,ww,38,new Color(0,0,0,.85f));
+                ui.Art("tape_pink",tx+4,556+6,ww,38,Shade);
                 var tape=ui.Art("tape_pink",tx,556,ww,38);
                 var words=ui.Title(tx,556,ww,38,tag,15,Paper,TextAnchor.MiddleCenter,2,TapeTilt(ww,38));
                 Scale(new Vector3(wob,wob,1),tape,words);
             } else if(ui.Has("tape_pink")) {
                 float ww=ui.Measure(warn,20,true)+90,wob=1+.04f*Mathf.Sin(Now*7);
                 // The warning rises off the ink tank it is about.
-                ui.Art("tape_pink",38+5,524+7,ww,56,new Color(0,0,0,.85f));
+                ui.Art("tape_pink",38+5,524+7,ww,56,Shade);
                 var tape=ui.Art("tape_pink",38,524,ww,56);
                 var words=ui.Title(38,524,ww,56,warn,20,Paper,TextAnchor.MiddleCenter,2.5f,TapeTilt(ww,56));
                 Scale(new Vector3(wob,wob,1),tape,words);
@@ -212,7 +212,7 @@ public partial class Drift {
             Ribbon(true,450,52-fall,380,64);
             ui.Title(450,48-fall,380,72,MapName(mapIndex),38,Paper,TextAnchor.MiddleCenter,4,RibbonTilt(380,64),.18f);
             float rw=ui.Measure(rules,16,true)+70;
-            ui.Art("tape_dark",364+5,116-fall+7,rw,42,new Color(0,0,0,.85f));
+            ui.Art("tape_dark",364+5,116-fall+7,rw,42,Shade);
             ui.Art("tape_dark",364,116-fall,rw,42);
             ui.Title(364,116-fall,rw,42,rules,16,Lime,TextAnchor.MiddleCenter,1.6f,2.5f);
         } else {

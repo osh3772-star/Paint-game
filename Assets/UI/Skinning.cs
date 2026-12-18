@@ -15,7 +15,7 @@ public partial class Drift {
         size=Mathf.Min(size,Mathf.RoundToInt(h*.45f));
         // The torn ends and their ink splats take about 13% of the strip at each side.
         float tw=ui.Measure(text,size,true),w=Mathf.Min(max,Mathf.Max(tw+1.24f*h,tw/.74f)),pad=Mathf.Max(0,(w-tw)/2);
-        var shade=ui.Art(key,x+6,y+8,w,h,new Color(0,0,0,.85f));
+        var shade=ui.Art(key,x+6,y+8,w,h,Shade);
         var strip=ui.Art(key,x,y,w,h);
         var label=ui.Title(x+pad,y,w-2*pad,h,text,size,key=="tape_dark"?tint:Ink,MiddleCenter,key=="tape_dark"?2:0);
         label.rectTransform.localRotation=Quaternion.Euler(0,0,TapeTilt(w,h));
@@ -131,7 +131,7 @@ public partial class Drift {
         if(!ui.Has("tape_team")) return false;
         string text=team==1?"TEAM  A":"TEAM  B";
         float h=size*2.2f,w=ui.Measure(text,size,true)+h*1.4f;
-        ui.Art("tape_team",cx-w/2+4,y+6,w,h,new Color(0,0,0,.85f));
+        ui.Art("tape_team",cx-w/2+4,y+6,w,h,Shade);
         ui.Art("tape_team",cx-w/2,y,w,h,null,ColorOf(team));
         var label=ui.Title(cx-w/2,y,w,h,text,size,Paper,MiddleCenter,1.8f);
         label.rectTransform.localRotation=Quaternion.Euler(0,0,TapeTilt(w,h));
@@ -151,6 +151,8 @@ public partial class Drift {
         if(version) ui.Label(860,670,360,46,L("비공식 팬 프로젝트","UNOFFICIAL FAN PROJECT")+"   /   "+Application.version,14,new Color(1,1,1,.5f),MiddleRight);
         return true;
     }
+    // Every hard drop shadow: opaque near-black, so it never turns into a grey smudge over the bright scene.
+    static readonly Color Shade=new Color(.04f,.04f,.06f,1);
     // Large splats use the 4x re-cut copy so their edges stay sharp.
     string BigSplat=>ui.Has("splat_big")?"splat_big":"splat_team";
     // Any row of keycaps and their words, and its width for centring.
@@ -195,7 +197,7 @@ public partial class Drift {
     // always with the sheets' hard offset shadow under it.
     Image Sheet(float x,float y,float w,float h,Color fallback,string key="panel") {
         if((key=="panel" || key=="panel_soft") && ui.Has("box")) {
-            ui.Box(x+8,y+10,w,h,new Color(0,0,0,.85f));
+            ui.Box(x+8,y+10,w,h,Shade);
             var box=ui.Box(x,y,w,h,Charcoal);
             // A small halftone patch in the top-right corner only, clear of the rows.
             float s=Mathf.Min(140,Mathf.Min(w,h)*.38f);
@@ -203,7 +205,7 @@ public partial class Drift {
             return box;
         }
         if(!ui.Has(key)) {ui.Box(x,y,w,h,fallback);return null;}
-        ui.Art(key,x+8,y+10,w,h,new Color(0,0,0,.85f));
+        ui.Art(key,x+8,y+10,w,h,Shade);
         return ui.Art(key,x,y,w,h);
     }
     // Dims the game or menu behind a modal.

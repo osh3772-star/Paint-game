@@ -67,7 +67,7 @@ public partial class Drift {
             // Player nameplate: squid in the ring, name on the band.
             const float px=948,py=36,ph=72;
             float pw=ui.Wide("nameplate_avatar",ph);
-            ui.Art("nameplate_avatar",px+6,py+8,pw,ph,new Color(0,0,0,.85f));
+            ui.Art("nameplate_avatar",px+6,py+8,pw,ph,Shade);
             ui.Art("nameplate_avatar",px,py,pw,ph);
             ui.Art("squid",px+ph*.13f,py+ph*.2f,ph*.6f,ph*.56f,null,Tint(1));
             ui.Title(px+pw*.27f,py+ph*.3f,pw*.6f,ph*.36f,nick,22,Paper,MiddleLeft,2);
@@ -84,7 +84,7 @@ public partial class Drift {
             // The focused card wears a thick rim in its mode colour; both cards share one baseline.
             float y=art?148:hot?134:148;
             Color pop=expedition?Lagoon:Lime;
-            if(art) ui.Box(x+11,y+13,554,390,new Color(0,0,0,.85f));
+            if(art) ui.Box(x+11,y+13,554,390,Shade);
             else ui.Box(x+3,y+8,554,390,Color.black);
             if(art) ui.Box(x-7,y-7,568,403,hot?pop:Slate);
             else ui.Box(x-4,y-4,562,397,hot?pop:Slate);
@@ -101,7 +101,7 @@ public partial class Drift {
             string chip=expedition?"01  /  SOLO":"4 vs 4  /  TEAM";
             if(art && ui.Has("tape_dark")) {
                 float cw=ui.Measure(chip,16,true)+64;
-                ui.Art("tape_dark",x-14+5,y+16+7,cw,46,new Color(0,0,0,.85f));
+                ui.Art("tape_dark",x-14+5,y+16+7,cw,46,Shade);
                 ui.Art("tape_dark",x-14,y+16,cw,46);
                 ui.Title(x-14,y+16,cw,46,chip,16,pop,MiddleCenter,1.6f,2.5f);
             } else {

@@ -26,7 +26,7 @@ public partial class Drift {
         float pw=ui.Measure(prompt,24,true)+120;
         if(ui.Has("tape_lime")) {
             float s=1+.03f*pulse;
-            var shade=ui.Art("tape_lime",80+6,py+8,pw,62,new Color(0,0,0,.85f));
+            var shade=ui.Art("tape_lime",80+6,py+8,pw,62,Shade);
             var strip=ui.Art("tape_lime",80,py,pw,62);
             var go=ui.Title(80,py-2,pw,62,prompt,24,Ink,MiddleCenter,0,TapeTilt(pw,62));
             go.color=new Color(Ink.r,Ink.g,Ink.b,.7f+.3f*pulse);
@@ -50,7 +50,7 @@ public partial class Drift {
         float beat=1+.25f*Mathf.Pow(left-Mathf.Floor(left),8);Scale(new Vector3(beat,beat,1),n);
         string who=last!=null?L("당함  ","Splatted by  ")+last.name:L("경기장 이탈","Out of bounds");
         float tw=ui.Measure(who,18,true)+96;
-        ui.Art("tape_dark",cx-tw/2+5,cy+size/2+8+7,tw,48,new Color(0,0,0,.85f));
+        ui.Art("tape_dark",cx-tw/2+5,cy+size/2+8+7,tw,48,Shade);
         ui.Art("tape_dark",cx-tw/2,cy+size/2+8,tw,48);
         if(last!=null) ui.Art("squid",cx-tw/2+22,cy+size/2+17,32,30,null,ColorOf(last.team));
         ui.Title(cx-tw/2+(last!=null?30:0),cy+size/2+8,tw-(last!=null?30:0),48,who,18,Paper,MiddleCenter,2,TapeTilt(tw,48));
@@ -64,13 +64,13 @@ public partial class Drift {
         // A light dim keeps the cyan ribbon from melting into the cyan sea.
         Scrim(.32f);
         string sash=ui.Has("ribbon_white")?"ribbon_white":"ribbon_team";
-        ui.Art(sash,440+9,120-fall+11,400,76,new Color(0,0,0,.85f));
+        ui.Art(sash,440+9,120-fall+11,400,76,Shade);
         if(sash=="ribbon_white") ui.Art(sash,440,120-fall,400,76,Lagoon);
         else ui.Art(sash,440,120-fall,400,76,null,Lagoon,Lagoon);
         ui.Title(440,116-fall,400,84,IslandName(chosen),44,Paper,MiddleCenter,4.5f,RibbonTilt(400,76),.18f);
         string number="ISLAND  0"+(chosen+1);
         float nw=ui.Measure(number,18,true)+70;
-        ui.Art("tape_dark",344+5,88-fall+7,nw,44,new Color(0,0,0,.85f));
+        ui.Art("tape_dark",344+5,88-fall+7,nw,44,Shade);
         ui.Art("tape_dark",344,88-fall,nw,44);
         ui.Title(344,88-fall,nw,44,number,18,Lagoon,MiddleCenter,1.8f,TapeTilt(nw,44));
         float rise=Drop(PhaseAge-.2f,-40);
@@ -109,7 +109,7 @@ public partial class Drift {
                 float px=x+(w+gap)*idx,rise=Drop(PhaseAge-.08f*idx-.1f*i,-60),py=588+rise;
                 const float tilt=-2;
                 Color team=ColorOf(i+1);
-                ui.Box(px+5,py+7,w,58,new Color(0,0,0,.85f)).rectTransform.localRotation=Quaternion.Euler(0,0,tilt);
+                ui.Box(px+5,py+7,w,58,Shade).rectTransform.localRotation=Quaternion.Euler(0,0,tilt);
                 // My plate wears a lime rim, like the focused row in the menus.
                 if(p==me) ui.Box(px-5,py-5,w+10,68,Lime).rectTransform.localRotation=Quaternion.Euler(0,0,tilt);
                 ui.Box(px,py,w,58,Charcoal).rectTransform.localRotation=Quaternion.Euler(0,0,tilt);
@@ -143,7 +143,7 @@ public partial class Drift {
             foreach(var part in keys.Split(new[]{"·"," · "},System.StringSplitOptions.RemoveEmptyEntries)) {
                 string cap=part.Trim();
                 float cw=Mathf.Max(56,ui.Measure(cap,14,true)+22);
-                ui.Box(x+3,y+6,cw,34,new Color(0,0,0,.85f));
+                ui.Box(x+3,y+6,cw,34,Shade);
                 ui.Box(x,y+3,cw,34,new Color32(70,70,80,255));
                 ui.Title(x,y+2,cw,34,cap,14,Paper,MiddleCenter,0);
                 x+=cw+6;

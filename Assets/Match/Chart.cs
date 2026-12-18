@@ -39,7 +39,7 @@ public partial class Drift {
         bool taped=framed && ui.Has("tape_lime") && ui.Has("box");
         if(taped) {
             // The stage plate is outlined and casts the same hard shadow as the panels.
-            ui.Rect(454+6,75+8,372,558,new Color(0,0,0,.85f));
+            ui.Rect(454+6,75+8,372,558,Shade);
             ui.Rect(454-3,75-3,378,564,Color.black);
         }
         ui.Picture(454,75,372,558,chart);
@@ -91,7 +91,7 @@ public partial class Drift {
             string[] caps={"← →",pad?"A":KeyName(prefs.bindings[0]),pad?"LB":KeyName(prefs.bindings[4])};
             string[] words={L("목적지","Destination"),L("출발","Launch"),L("떼면 취소","Release to cancel")};
             float hw=HintsWidth(caps,words,34)+48;
-            ui.Box(640-hw/2+6,640+8,hw,50,new Color(0,0,0,.85f));
+            ui.Box(640-hw/2+6,640+8,hw,50,Shade);
             ui.Box(640-hw/2,640,hw,50,Charcoal);
             Hints(640-hw/2+24,648,34,caps,words);
         } else {

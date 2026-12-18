@@ -70,7 +70,7 @@ public partial class Drift {
                 float rs=current && open?98+3*Mathf.Sin(Now*3):i<logbook.cleared?88:80;
                 if(current && !open) ui.Circle(p.x,p.y,rs*.56f,Soft);
                 if(open && i==logbook.cleared && !current) {var halo=Lagoon;halo.a=.28f+.14f*Mathf.Sin(Now*3.4f);ui.Circle(p.x,p.y,rs*.62f,halo);}
-                ui.Art(ring,p.x-rs/2+5,p.y-rs/2+7,rs,rs,new Color(0,0,0,.85f));
+                ui.Art(ring,p.x-rs/2+5,p.y-rs/2+7,rs,rs,Shade);
                 ui.Art(ring,p.x-rs/2,p.y-rs/2,rs,rs);
                 ui.Title(p.x-35,p.y-23,70,44,(i+1).ToString("00"),24,current && open?Lime:open?Paper:Soft,MiddleCenter,3);
                 if(i<logbook.cleared && !Icons("star",p.x-25,p.y+30,16,logbook.stars[i],3,1))

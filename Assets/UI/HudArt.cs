@@ -93,7 +93,7 @@ public partial class Drift {
     bool Ribbon(bool win,float x,float y,float w,float h) {
         string key=win?"ribbon_win":"ribbon_lose";
         if(!ui.Has(key)) return false;
-        ui.Art(key,x+9,y+11,w,h,new Color(0,0,0,.85f));
+        ui.Art(key,x+9,y+11,w,h,Shade);
         return ui.Art(key,x,y,w,h);
     }
 }

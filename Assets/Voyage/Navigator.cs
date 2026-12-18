@@ -37,7 +37,7 @@ public partial class Drift {
             Sheet(39,44,329,80,Glass);
             string isle="0"+(chosen+1)+"   "+IslandName(chosen);
             float iw=Mathf.Min(300,ui.Measure(isle,15,true)+64);
-            ui.Art("tape_cyan",26+5,22+6,iw,38,new Color(0,0,0,.85f));
+            ui.Art("tape_cyan",26+5,22+6,iw,38,Shade);
             ui.Art("tape_cyan",26,22,iw,38);
             ui.Title(26,22,iw,38,isle,15,Ink,MiddleCenter,0,TapeTilt(iw,38));
             ui.Title(57,66,294,46,MissionCounter(),23,Lagoon,MiddleLeft,2.2f);
@@ -120,7 +120,7 @@ public partial class Drift {
             // Shield time on a cyan tape rising off the ink tank; the gadget docks above the special ring.
             if(me.shield>.05f) {
                 float sw=ui.Measure(shield,17,true)+80;
-                ui.Art("tape_cyan",40+5,526+7,sw,50,new Color(0,0,0,.85f));
+                ui.Art("tape_cyan",40+5,526+7,sw,50,Shade);
                 ui.Art("tape_cyan",40,526,sw,50);
                 ui.Title(40,526,sw,50,shield,17,Ink,MiddleCenter,0,TapeTilt(sw,50));
             }
@@ -133,7 +133,7 @@ public partial class Drift {
             // The chart key on a keycap under the mission box.
             string mapKey=pad?"LB":KeyName(prefs.bindings[4]);
             float kw=Mathf.Max(40,ui.Measure(mapKey,13,true)+20);
-            ui.Box(44+3,136+4,kw,28,new Color(0,0,0,.85f));
+            ui.Box(44+3,136+4,kw,28,Shade);
             ui.Box(44,136,kw,28,new Color32(70,70,80,255));
             ui.Title(44,135,kw,28,mapKey,13,Paper,MiddleCenter,0);
             ui.Title(44+kw+8,135,200,28,L("지도 보기","View chart"),14,Paper,MiddleLeft,1.6f);
@@ -161,7 +161,7 @@ public partial class Drift {
         if(ui.Has("tape_dark")) {
             // A dark tape label with a pin dot under it pointing at the target.
             float tw=ui.Measure(msg,15,true)+50;
-            ui.Art("tape_dark",x-tw/2+4,y-19+6,tw,38,new Color(0,0,0,.85f));
+            ui.Art("tape_dark",x-tw/2+4,y-19+6,tw,38,Shade);
             ui.Art("tape_dark",x-tw/2,y-19,tw,38);
             ui.Title(x-tw/2,y-20,tw,38,msg,15,c,MiddleCenter,1.6f,TapeTilt(tw,38));
             ui.Circle(x,y+27,7,Color.black);
@@ -243,7 +243,7 @@ public partial class Drift {
                 string run=ClockText(Mathf.CeilToInt(finishTime))+"   ·   "+L("조각  ","Stars  ")+collected+" / 3";
                 // Pinned under the ribbon's right tail, clear of the character's face.
                 float tw=ui.Measure(run,18,true)+90,rise=Drop(PhaseAge-.25f,-30),tx=380+520-tw+70,ty=150+86+10-drop-rise;
-                ui.Art("tape_dark",tx+5,ty+7,tw,48,new Color(0,0,0,.85f));
+                ui.Art("tape_dark",tx+5,ty+7,tw,48,Shade);
                 ui.Art("tape_dark",tx,ty,tw,48);
                 ui.Title(tx,ty,tw,48,run,18,Lime,MiddleCenter,1.8f,TapeTilt(tw,48));
             }
@@ -265,7 +265,7 @@ public partial class Drift {
             Ribbon(true,rx,ry-fall,rw,rh);
             ui.Title(rx-30,ry-5-fall,rw+60,rh+10,verdict+"!",last?28:40,Paper,MiddleCenter,4.5f,RibbonTilt(rw,rh),.18f);
             float tw=ui.Measure(where,15,true)+70;
-            ui.Art("tape_dark",rx+rw+30+5,ry+40-fall+7,tw,40,new Color(0,0,0,.85f));
+            ui.Art("tape_dark",rx+rw+30+5,ry+40-fall+7,tw,40,Shade);
             ui.Art("tape_dark",rx+rw+30,ry+40-fall,tw,40);
             ui.Title(rx+rw+30,ry+40-fall,tw,40,where,15,Lagoon,MiddleCenter,1.6f,TapeTilt(tw,40));
         }

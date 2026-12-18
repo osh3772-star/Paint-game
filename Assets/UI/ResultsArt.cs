@@ -15,9 +15,7 @@ public partial class Drift {
         string verdict=lead==0?L("무승부","Draw"):Spectating?(RelativeScore(1)>0?"TEAM A":"TEAM B")+L(" 승리"," wins"):lead>0?L("승리!","Victory!"):L("패배","Defeat");
         float age=PhaseAge,count=OutCubic((age-.35f)/.7f);
 
-        Sheet(396,51,832,506,Glass);
-        // Header band stays near-black so the ribbon is the one warm shape.
-        ui.Box(410,62,804,142,new Color32(21,21,26,255));
+        Sheet(396,51,832,464,Glass);
 
         // Scoreboard: both teams count up in their colours; the leader wears the crown.
         float pa=SpecialRule?tally[1]:field.Percent(1),pb=SpecialRule?tally[2]:field.Percent(2);
@@ -26,11 +24,11 @@ public partial class Drift {
         // Ribbon: the panel's header. It spans the panel with its tails hanging past both sides (the band stretches,
         // the tails and splats keep their shape), straddles the top edge, and stays fully on screen.
         // Drawn white and multiplied by the result colour, so its details keep that hue.
-        const float rh=52,rw=640,rx=812-rw/2,ry=40;
+        const float rh=52,rw=560,rx=812-rw/2,ry=40;
         float drop=age<.1f?900:Drop(age-.1f,90);
         Color sash=draw?Soft:won?mine:dull;
         string sashKey=ui.Has("ribbon_white")?"ribbon_white":won || draw?"ribbon_team":"ribbon_team_lose";
-        ui.Art(sashKey,rx+9,ry-drop+11,rw,rh,new Color(0,0,0,.85f));
+        ui.Art(sashKey,rx+9,ry-drop+11,rw,rh,Shade);
         if(sashKey=="ribbon_white") ui.Art(sashKey,rx,ry-drop,rw,rh,sash);
         else ui.Art(sashKey,rx,ry-drop,rw,rh,null,sash,sash);
         ui.Title(rx,ry-5-drop,rw,rh+10,verdict,won?46:42,Paper,MiddleCenter,5,RibbonTilt(rh/118f*610,rh),.18f);
@@ -43,27 +41,22 @@ public partial class Drift {
             ui.Art("splat_team",px-s/2,py-s/2,ui.Wide("splat_team",s),s,mine);
         }
 
-        // Scores sit under the ribbon, either side of VS, each in its team colour; the leader's wears the crown.
-        for(int t=1;t<=2;t++) {
-            // Kept clear of the ribbon's tails; the crown sits on the leader's outer side.
-            float cx=t==1?600:1024;
-            ui.Title(cx-110,140,220,52,Show(t==1?pa:pb),t==leader?38:32,ColorOf(t),MiddleCenter,3.5f);
-            ui.Label(cx-80,184,160,20,t==1?"TEAM  A":"TEAM  B",13,Soft);
-            if(t==leader && age>.9f) {
-                float pop=Mathf.LerpUnclamped(.3f,1,OutBack((age-.9f)/.3f));
-                float kx=t==1?cx-104:cx+66;
-                var crown=ui.Art("crown",kx,136,40,28);
-                if(crown) {Scale(new Vector3(pop,pop,1),crown);crown.rectTransform.localRotation=Quaternion.Euler(0,0,t==1?-18:18);}
-            }
-        }
-        ui.Title(790,148,44,40,"VS",18,Soft,MiddleCenter,2);
-
-        // Turf bar: the two teams' shares meet where they split, growing in from both ends with the count.
+        // Under the ribbon, a tug-of-war meter: each team's share grows in from its own end and the counts
+        // sit at the two ends in team colours. The leader's end wears the crown.
         float total=pa+pb,share=total>0?pa/total:.5f;
-        ui.Box(410,214,804,24,Slate);
-        float la=804*share*count,lb=804*(1-share)*count;
-        if(la>24) ui.Box(410,214,la,24,field.a);
-        if(lb>24) ui.Box(410+804-lb,214,lb,24,field.b);
+        const float bx=566,bw=492,by=150,bh=28;
+        ui.Box(bx,by,bw,bh,Slate);
+        float la=bw*share*count,lb=bw*(1-share)*count;
+        if(la>bh) ui.Box(bx,by,la,bh,field.a);
+        if(lb>bh) ui.Box(bx+bw-lb,by,lb,bh,field.b);
+        ui.Rect(bx+la-1.5f,by-6,3,bh+12,count>=1?Paper:new Color(1,1,1,0));
+        ui.Title(408,by-14,150,56,Show(pa),leader==1?36:30,field.a,MiddleRight,3.5f);
+        ui.Title(1066,by-14,150,56,Show(pb),leader==2?36:30,field.b,MiddleLeft,3.5f);
+        if(leader!=0 && age>.9f) {
+            float pop=Mathf.LerpUnclamped(.3f,1,OutBack((age-.9f)/.3f));
+            var crown=ui.Art("crown",leader==1?bx-12:bx+bw-28,by-30,40,28);
+            if(crown) {Scale(new Vector3(pop,pop,1),crown);crown.rectTransform.localRotation=Quaternion.Euler(0,0,leader==1?-18:18);}
+        }
 
         // Table: team-tinted rows, my row ringed in lime, splat badge on the edge, MVP crown.
         Pilot best=null;int merit=-1;
@@ -73,17 +66,17 @@ public partial class Drift {
         }
         for(int i=0;i<2;i++) {
             float x=416+i*404;
-            TeamTape(x+60,244,i+1,17);
-            ui.Label(x+190,248,66,30,L("칠 ㎡","Area"),13,Soft);
-            ui.Label(x+256,248,44,30,L("처치","KO"),13,Soft);
-            ui.Label(x+300,248,44,30,L("도움","AST"),13,Soft);
-            ui.Label(x+344,248,44,30,L("특수","SP"),13,Soft);
+            TeamTape(x+60,200,i+1,17);
+            ui.Label(x+190,204,66,30,L("칠 ㎡","Area"),13,Soft);
+            ui.Label(x+256,204,44,30,L("처치","KO"),13,Soft);
+            ui.Label(x+300,204,44,30,L("도움","AST"),13,Soft);
+            ui.Label(x+344,204,44,30,L("특수","SP"),13,Soft);
         }
         int rowsA=0,rowsB=0;
         foreach(var p in crew) {
             float enter=OutCubic((age-.3f-.06f*(rowsA+rowsB))/.26f);
             ui.fade=enter;
-            float x=416+(p.team-1)*404+28*(1-enter),y=284+(p.team==1?rowsA++:rowsB++)*66;
+            float x=416+(p.team-1)*404+28*(1-enter),y=240+(p.team==1?rowsA++:rowsB++)*66;
             bool self=p==me && !Spectating;
             // My rim appears once the row has landed, so a half-faded lime never shows as olive.
             if(self && enter>=.99f) ui.Box(x-6,y-6,400,70,Lime);
@@ -92,30 +85,27 @@ public partial class Drift {
             ui.Rect(x+6,y+8,5,42,ColorOf(p.team));
             ui.Art("splat_team",x-20,y+9,ui.Wide("splat_team",40),40,ColorOf(p.team));
             bool badge=p==best || p.left;
-            var name=ui.Label(x+30,y+(badge?3:9),150,40,p.name,18,self?Lime:Paper,MiddleLeft);
+            var name=ui.Title(x+30,y+(badge?3:9),150,40,p.name,18,self?Lime:Paper,MiddleLeft,1.6f);
             Fit(name,12);
             if(badge) {
                 bool crown=!p.left && ui.Art("crown",x+30,y+36,22,15);
                 ui.Title(x+(crown?56:30),y+31,110,24,p.left?L("이탈","LEFT"):"MVP",13,Lime,MiddleLeft,1.6f);
             }
             ui.Title(x+186,y,66,58,(p.points/144f).ToString("0.0"),20,Paper,MiddleCenter,2);
-            ui.Title(x+252,y,44,58,p.outs.ToString(),20,Paper,MiddleCenter,2);
-            ui.Title(x+296,y,44,58,p.assists.ToString(),20,Paper,MiddleCenter,2);
-            ui.Title(x+340,y,44,58,p.uses.ToString(),20,Paper,MiddleCenter,2);
+            // Zero counts recede so the numbers that happened stand out.
+            void Stat(float sx,int v) {if(v==0) ui.Label(x+sx,y,44,58,"0",18,new Color(1,1,1,.32f));else ui.Title(x+sx,y,44,58,v.ToString(),20,Paper,MiddleCenter,2);}
+            Stat(252,p.outs);Stat(296,p.assists);Stat(340,p.uses);
         }
         ui.fade=1;
 
-        // Stage name on a strip of dark tape across the panel's bottom-left corner, the rule on a dark tag beside it.
+        // Stage and rule on one dark tape hanging off the ribbon's right tail, the way the lineup and voyage do it.
         string stage=MapName(mapIndex);
-        float sw=ui.Measure(stage,20,true)+80;
         if(ui.Has("tape_dark")) {
-            const float sx=372,sy=532;
-            ui.Art("tape_dark",sx+5,sy+7,sw,50,new Color(0,0,0,.85f));
-            ui.Art("tape_dark",sx,sy,sw,50);
-            ui.Title(sx,sy,sw,50,stage,20,Lime,MiddleCenter,2.2f,TapeTilt(sw,50));
-            float mw=ui.Measure(ModeName,13,true)+44;
-            ui.Art("tape_dark",sx+sw+6,sy+10,mw,32);
-            ui.Title(sx+sw+6,sy+10,mw,32,ModeName,14,Paper,MiddleCenter,1.4f,TapeTilt(mw,32));
+            string where=stage+"   ·   "+ModeName;
+            float sw=ui.Measure(where,15,true)+64,sx=rx+rw-sw+70,sy=ry+rh+4-drop;
+            ui.Art("tape_dark",sx+5,sy+7,sw,38,Shade);
+            ui.Art("tape_dark",sx,sy,sw,38);
+            ui.Title(sx,sy,sw,38,where,15,Lime,MiddleCenter,1.6f,TapeTilt(sw,38));
         } else {
             ui.Box(43,590,309,60,Navy);ui.Label(52,590,291,60,stage,21,Paper);
             ui.Label(56,566,300,30,ModeName,15,Soft,MiddleLeft);

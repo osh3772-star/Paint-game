@@ -39,13 +39,13 @@ public partial class Drift {
                 if(ui.Has("nameplate_avatar")) {
                     // The player's nameplate hangs top-right, clear of the character on the stage.
                     const float ph=70;float pw=ui.Wide("nameplate_avatar",ph),px=1232-pw,py=52;
-                    ui.Art("nameplate_avatar",px+7,py+9,pw,ph,new Color(0,0,0,.85f));
+                    ui.Art("nameplate_avatar",px+7,py+9,pw,ph,Shade);
                     ui.Art("nameplate_avatar",px,py,pw,ph);
                     ui.Art("squid",px+ph*.13f,py+ph*.2f,ph*.6f,ph*.56f,null,Tint(1));
                     ui.Title(px+pw*.27f,py+ph*.28f,pw*.62f,ph*.4f,nick+"   ·   "+L(cfg.kits[prefs.kit].title,cfg.kits[prefs.kit].en),18,Paper,TextAnchor.MiddleLeft,2);
                     if(ui.Has("tape_lime")) {
                         float sw=ui.Measure(status,14,true)+56;
-                        ui.Art("tape_lime",px+30+4,py-22+6,sw,34,new Color(0,0,0,.85f));
+                        ui.Art("tape_lime",px+30+4,py-22+6,sw,34,Shade);
                         ui.Art("tape_lime",px+30,py-22,sw,34);
                         ui.Title(px+30,py-22,sw,34,status,14,Ink,TextAnchor.MiddleCenter,0,TapeTilt(sw,34));
                     } else ui.Title(px+pw*.3f,py-24,pw*.6f,26,status,14,Lime,TextAnchor.MiddleLeft,1.6f);
