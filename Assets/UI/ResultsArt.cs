@@ -1,8 +1,8 @@
 using UnityEngine;
 using static UnityEngine.TextAnchor;
 
-// The match result as one composition: a header band in the result's colour that the ribbon wraps over,
-// a scoreboard that counts up beside it, a turf bar that fills with the count, and team-tinted rows.
+// The match result as one composition: the ribbon as the panel's header, centred on its top edge,
+// a scoreboard that counts up under it, a turf bar that fills with the count, and team-tinted rows.
 // Falls back to the plain Results() when the art is not mapped.
 public partial class Drift {
     bool ResultsArt() {
@@ -16,7 +16,6 @@ public partial class Drift {
         float age=PhaseAge,count=OutCubic((age-.35f)/.7f);
 
         Sheet(396,51,832,486,Glass);
-        // Header band: the result's colour, halftone fading in from the right.
         // Header band stays near-black so the ribbon is the one warm shape; the result colour shows only as halftone.
         ui.Box(410,62,804,116,new Color32(21,21,26,255));
         Color dots=draw?Soft:won?mine:Soft;dots.a=.32f;
@@ -26,35 +25,37 @@ public partial class Drift {
         float pa=SpecialRule?tally[1]:field.Percent(1),pb=SpecialRule?tally[2]:field.Percent(2);
         int leader=RelativeScore(1)>0?1:RelativeScore(1)<0?2:0;
         string Show(float v)=>SpecialRule?Mathf.RoundToInt(v*count).ToString():(v*count).ToString("0.0")+"%";
-        for(int t=1;t<=2;t++) {
-            float cx=t==1?905:1100;
-            if(t==leader && age>.9f) {
-                float pop=Mathf.LerpUnclamped(.3f,1,OutBack((age-.9f)/.3f));
-                var crown=ui.Art("crown",cx-20,68,40,28);
-                if(crown) Scale(new Vector3(pop,pop,1),crown);
-            }
-            ui.Title(cx-95,88,190,60,Show(t==1?pa:pb),t==leader?38:32,ColorOf(t),MiddleCenter,3.5f);
-            ui.Label(cx-80,144,160,24,t==1?"TEAM  A":"TEAM  B",13,Soft);
-        }
-        ui.Title(980,96,46,40,"VS",18,Soft,MiddleCenter,2);
-
-        // Ribbon: wraps over the band's left edge in the result's colour; the verdict follows its tilt.
+        // Ribbon: the panel's header, centred on its top edge so it belongs to the panel rather than sitting on it.
+        // Sized so its splats stay on screen. Drawn white and multiplied by the result colour, so its details keep that hue.
+        const float rh=50,rw=rh/118f*610,rx=812-rw/2,ry=41;
         float drop=age<.1f?900:Drop(age-.1f,90);
         Color sash=draw?Soft:won?mine:dull;
-        // The ribbon is drawn white and multiplied by the result colour, so its splat details stay that hue.
         string sashKey=ui.Has("ribbon_white")?"ribbon_white":won || draw?"ribbon_team":"ribbon_team_lose";
-        ui.Art(sashKey,440+9,88-drop+11,262,60,new Color(0,0,0,.85f));
-        if(sashKey=="ribbon_white") ui.Art(sashKey,440,88-drop,262,60,sash);
-        else ui.Art(sashKey,440,88-drop,262,60,null,sash,sash);
-        ui.Title(440,84-drop,262,68,verdict,won?44:40,Paper,MiddleCenter,4,RibbonTilt(262,60),.18f);
+        ui.Art(sashKey,rx+9,ry-drop+11,rw,rh,new Color(0,0,0,.85f));
+        if(sashKey=="ribbon_white") ui.Art(sashKey,rx,ry-drop,rw,rh,sash);
+        else ui.Art(sashKey,rx,ry-drop,rw,rh,null,sash,sash);
+        ui.Title(rx-20,ry-5-drop,rw+40,rh+10,verdict,won?44:40,Paper,MiddleCenter,5,RibbonTilt(rw,rh),.18f);
         // Two splats burst from the ribbon's tails on a win.
         if(won) for(int k=0;k<2;k++) {
             float t=age-.5f-.1f*k;
             if(t<0) continue;
-            float s=Mathf.LerpUnclamped(0,1,OutBack(t/.28f))*(k==0?46:38);
-            float px=k==0?330:806,py=k==0?132:96;
+            float s=Mathf.LerpUnclamped(0,1,OutBack(t/.28f))*(k==0?46:40);
+            float px=k==0?rx-120:rx+rw+120,py=k==0?ry+rh+6:ry-4;
             ui.Art("splat_team",px-s/2,py-s/2,ui.Wide("splat_team",s),s,mine);
         }
+
+        // Scores sit under the ribbon, either side of VS, each in its team colour; the leader's wears the crown.
+        for(int t=1;t<=2;t++) {
+            float cx=t==1?650:974;
+            ui.Title(cx-110,108,220,54,Show(t==1?pa:pb),t==leader?38:32,ColorOf(t),MiddleCenter,3.5f);
+            ui.Label(cx-80,156,160,22,t==1?"TEAM  A":"TEAM  B",13,Soft);
+            if(t==leader && age>.9f) {
+                float pop=Mathf.LerpUnclamped(.3f,1,OutBack((age-.9f)/.3f));
+                var crown=ui.Art("crown",cx-122,104,40,28);
+                if(crown) {Scale(new Vector3(pop,pop,1),crown);crown.rectTransform.localRotation=Quaternion.Euler(0,0,18);}
+            }
+        }
+        ui.Title(790,116,44,40,"VS",18,Soft,MiddleCenter,2);
 
         // Turf bar: the two teams' shares meet where they split, growing in from both ends with the count.
         float total=pa+pb,share=total>0?pa/total:.5f;

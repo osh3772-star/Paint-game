@@ -232,8 +232,10 @@ public partial class Drift {
         float h=rowStep-14,gap=6,w=(rowW-2*h*.3f-gap*(options.Length-1))/options.Length,x=rowX+h*.3f,y=rowShown+4;
         for(int i=0;i<options.Length;i++) {
             bool on=i==index;
-            ui.Art(on?"button_focus":"row",x,y,w,h,on?(hot?(Color?)null:new Color(.8f,.84f,.7f)):new Color32(52,52,58,255));
-            ui.Title(x,y-1,w,h,options[i],16,on?Navy:Soft,MiddleCenter,0);
+            // The active tab is lime only while the strip has focus; otherwise it is underlined in lime.
+            ui.Art(on && hot?"button_focus":"row",x,y,w,h,on && hot?(Color?)null:(Color)(on?new Color32(60,60,68,255):new Color32(52,52,58,255)));
+            if(on && !hot) ui.Rect(x+w*.22f,y+h-7,w*.56f,4,Lime);
+            ui.Title(x,y-1,w,h,options[i],16,on?(hot?Navy:Lime):Soft,MiddleCenter,0);
             x+=w+gap;
         }
         return true;

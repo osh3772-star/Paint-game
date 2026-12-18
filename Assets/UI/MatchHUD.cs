@@ -27,7 +27,14 @@ public partial class Drift {
                 string sa=SpecialRule?Mathf.RoundToInt(pa*r).ToString():$"{pa*r:0.0}%",sb=SpecialRule?Mathf.RoundToInt(pb*r).ToString():$"{pb*r:0.0}%";
                 ui.Title(250,374,104,50,sa,26,field.a,TextAnchor.MiddleRight,3);
                 ui.Title(926,374,104,50,sb,26,field.b,TextAnchor.MiddleLeft,3);
-                ui.Title(440,424,400,40,MapName(mapIndex),18,Paper,TextAnchor.MiddleCenter,2);
+                // The stage name hangs from the bar on a strip of dark tape.
+                string stage=MapName(mapIndex);
+                float sw=ui.Measure(stage,17,true)+70;
+                if(ui.Has("tape_dark")) {
+                    ui.Art("tape_dark",640-sw/2+5,418+7,sw,40,new Color(0,0,0,.85f));
+                    ui.Art("tape_dark",640-sw/2,418,sw,40);
+                    ui.Title(640-sw/2,418,sw,40,stage,17,Lime,TextAnchor.MiddleCenter,1.6f,TapeTilt(sw,40));
+                } else ui.Title(440,424,400,40,stage,18,Paper,TextAnchor.MiddleCenter,2);
                 return;
             }
             Sheet(300,221,680,265,Glass,"panel_soft");

@@ -231,10 +231,11 @@ public partial class Drift {
             ui.Stamp(320,116-drop,640,154,escaped?"ALL ABOARD!":"SIGNAL LOST",ribbon?64:68,ribbon?Paper:escaped?Lime:Amber,ribbon?RibbonTilt(520,86):3,ribbon?5:0);
             if(ribbon && ui.Has("tape_dark")) {
                 string run=ClockText(Mathf.CeilToInt(finishTime))+"   ·   "+L("조각  ","Stars  ")+collected+" / 3";
-                float tw=ui.Measure(run,18,true)+90,rise=Drop(PhaseAge-.25f,-30);
-                ui.Art("tape_dark",640-tw/2+5,292-rise+7,tw,48,new Color(0,0,0,.85f));
-                ui.Art("tape_dark",640-tw/2,292-rise,tw,48);
-                ui.Title(640-tw/2,292-rise,tw,48,run,18,Lime,MiddleCenter,1.8f,TapeTilt(tw,48));
+                // Pinned under the ribbon's right tail, clear of the character's face.
+                float tw=ui.Measure(run,18,true)+90,rise=Drop(PhaseAge-.25f,-30),tx=380+520-tw+70,ty=150+86+10-drop-rise;
+                ui.Art("tape_dark",tx+5,ty+7,tw,48,new Color(0,0,0,.85f));
+                ui.Art("tape_dark",tx,ty,tw,48);
+                ui.Title(tx,ty,tw,48,run,18,Lime,MiddleCenter,1.8f,TapeTilt(tw,48));
             }
             return;
         }
@@ -242,18 +243,22 @@ public partial class Drift {
         Backdrop(escaped?Lagoon:Amber);
         string verdict=escaped?(last?L("항로를 되찾았습니다","Passage restored"):L("탐사 완료","Mission complete")):L("구조 신호 끊김","Signal lost");
         string where="ISLAND    0"+(chosen+1)+"    /    "+IslandName(chosen);
-        if(escaped && ui.Has("ribbon_win") && ui.Has("tape_dark")) {
-            // A clear gets the celebration ribbon across the top, the island on a dark tape under its right tail.
-            float fall=Drop(PhaseAge,80);
-            Ribbon(true,400,30-fall,480,78);
-            ui.Title(400,26-fall,480,86,verdict+"!",last?30:40,Paper,MiddleCenter,4.5f,RibbonTilt(480,78),.18f);
-            float tw=ui.Measure(where,15,true)+70;
-            ui.Art("tape_dark",880-tw+5,104-fall+7,tw,40,new Color(0,0,0,.85f));
-            ui.Art("tape_dark",880-tw,104-fall,tw,40);
-            ui.Title(880-tw,104-fall,tw,40,where,15,Lagoon,MiddleCenter,1.6f,TapeTilt(tw,40));
-        } else Headline(verdict,where,escaped?Lagoon:Amber);
+        bool banner=escaped && ui.Has("ribbon_win") && ui.Has("tape_dark");
+        if(!banner) Headline(verdict,where,escaped?Lagoon:Amber);
         Sheet(68,139,524,385,Navy,"rivet_panel");
         Sheet(621,139,591,385,Navy,"rivet_panel");
+        if(banner) {
+            // A clear gets the celebration ribbon across the top, in front of the panels' top edges and fully on screen;
+            // the island rides a dark tape off its right tail.
+            const float rh=60,rw=rh/118f*610,rx=640-rw/2,ry=52;
+            float fall=Drop(PhaseAge,80);
+            Ribbon(true,rx,ry-fall,rw,rh);
+            ui.Title(rx-30,ry-5-fall,rw+60,rh+10,verdict+"!",last?28:40,Paper,MiddleCenter,4.5f,RibbonTilt(rw,rh),.18f);
+            float tw=ui.Measure(where,15,true)+70;
+            ui.Art("tape_dark",rx+rw+30+5,ry+40-fall+7,tw,40,new Color(0,0,0,.85f));
+            ui.Art("tape_dark",rx+rw+30,ry+40-fall,tw,40);
+            ui.Title(rx+rw+30,ry+40-fall,tw,40,where,15,Lagoon,MiddleCenter,1.6f,TapeTilt(tw,40));
+        }
         if(!escaped || !Emblem(Rank(gradeEarned),331,236,248))
             ui.Stamp(94,160,474,237,escaped?Rank(gradeEarned):"RETRY",escaped?175:89,escaped?Amber:Soft,5);
         ui.Title(88,402,484,57,escaped?L("부품 획득  +","Parts  +")+partsWon:L("귀환하면 보상이 저장됩니다.","Extract to save your rewards."),22,escaped?Amber:Paper,MiddleCenter,escaped?2.5f:0);

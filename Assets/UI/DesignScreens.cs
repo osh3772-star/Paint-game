@@ -100,11 +100,13 @@ public partial class Drift {
             float x=i==0?79:650;
             int idx=0,count=0;
             foreach(var p in crew) if(p.team==i+1) count++;
-            TeamTape(x+275,532,i+1,19);
+            // The team tape is pinned over the group's first plate.
+            TeamTape(x+86,556,i+1,18);
             float gap=10,w=(551-gap*(Mathf.Max(1,count)-1))/Mathf.Max(1,count);
             foreach(var p in crew) if(p.team==i+1) {
-                float px=x+(w+gap)*idx,rise=Drop(PhaseAge-.08f*idx-.1f*i,-60),py=584+rise+(idx%2==0?0:6);
-                float tilt=idx%2==0?1.5f:-1.5f;
+                // One baseline and one tilt for every plate; they still rise in one after another.
+                float px=x+(w+gap)*idx,rise=Drop(PhaseAge-.08f*idx-.1f*i,-60),py=588+rise;
+                const float tilt=-2;
                 Color team=ColorOf(i+1);
                 ui.Box(px+5,py+7,w,58,new Color(0,0,0,.85f)).rectTransform.localRotation=Quaternion.Euler(0,0,tilt);
                 // My plate wears a lime rim, like the focused row in the menus.

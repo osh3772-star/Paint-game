@@ -153,20 +153,21 @@ public partial class Drift {
         if(over && (clicked || (pointer-lastPointer).sqrMagnitude>1)) focus=id;
         bool hot=focus==id;
         bool dim=off && ui.Has("button_off");
-        // Lime fill means focus. The screen's forward action (the CTA) is always a lime pill with its key inside:
-        // dimmed while focus is elsewhere, full when focused.
+        // Lime fill means focus and nothing else. The screen's forward action (the CTA) carries its confirm key
+        // inside; at rest it is a dark pill ringed in lime with lime lettering.
         // A disabled tile never lights up: focus shows as a pale rim around the dashed grey pill.
-        bool lit=hot && !dim,cta=primary && !dim && ui.Has("button_focus") && ui.Has("row"),ring=false;
+        bool lit=hot && !dim,cta=primary && !dim && ui.Has("button_focus") && ui.Has("row"),ring=cta && !hot;
         if(hot && dim && ui.Has("row")) ui.Art("row",x-5,y-5,w+10,h+10,Soft);
-        string key=lit || cta?"button_focus":dim?"button_off":ui.Has("row")?"row":"button";
-        Color? tint=key=="row"?new Color32(68,68,76,255):cta && !hot?new Color(.8f,.84f,.7f):(Color?)null;
+        if(ring) ui.Art("row",x-4,y-4,w+8,h+8,Lime);
+        string key=lit?"button_focus":dim?"button_off":ui.Has("row")?"row":"button";
+        Color? tint=key=="row"?new Color32(68,68,76,255):(Color?)null;
         // Small square tiles (the on-screen keyboard) are keycaps, not pills.
         bool cap=w<=64 && ui.Has("box");
         var pill=cap?ui.Box(x,y,w,h,hot?Lime:new Color32(68,68,76,255)):ui.Art(key,x,y,w,h,tint);
         bool art=pill;
         if(!art) ui.Box(x,y,w,h,hot?Lime:Slate);
         float inset=art?(left?Mathf.Max(24,h*.6f):Mathf.Max(16,h*.45f)):14;
-        var caption=art?ui.Title(x+inset,y-1,w-2*inset,h,text,size,lit || cta?Navy:dim?Soft:ring?Lime:Paper,left?MiddleLeft:MiddleCenter,0):
+        var caption=art?ui.Title(x+inset,y-1,w-2*inset,h,text,size,lit?Navy:dim?Soft:ring?Lime:Paper,left?MiddleLeft:MiddleCenter,0):
             ui.Label(x+inset,y,w-2*inset,h,text,size,hot?Navy:Paper,left?MiddleLeft:MiddleCenter);
         if(cta && art && !cap) CtaKey(x+w-inset,y,h);
         if(hot && art) {float k=Wobble(Now-focusAt);Scale(new Vector3(1+.045f*k,1-.08f*k,1),pill,caption);}
