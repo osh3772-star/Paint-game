@@ -29,7 +29,6 @@ public partial class Drift {
             var shade=ui.Art("tape_lime",80+6,py+8,pw,62,Shade);
             var strip=ui.Art("tape_lime",80,py,pw,62);
             var go=ui.Title(80,py-2,pw,62,prompt,24,Ink,MiddleCenter,0,TapeTilt(pw,62));
-            go.color=new Color(Ink.r,Ink.g,Ink.b,.7f+.3f*pulse);
             Scale(new Vector3(s,s,1),shade,strip,go);
         } else {
             ui.Art("button_focus",116,py,380,62,new Color(1,1,1,.86f+.14f*pulse));

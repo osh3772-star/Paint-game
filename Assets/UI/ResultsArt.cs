@@ -24,14 +24,15 @@ public partial class Drift {
         // Ribbon: the panel's header. It spans the panel with its tails hanging past both sides (the band stretches,
         // the tails and splats keep their shape), straddles the top edge, and stays fully on screen.
         // Drawn white and multiplied by the result colour, so its details keep that hue.
-        const float rh=52,rw=560,rx=812-rw/2,ry=40;
+        const float rh=52,rw=690,rx=812-rw/2,ry=40;
         float drop=age<.1f?900:Drop(age-.1f,90);
         Color sash=draw?Soft:won?mine:dull;
         string sashKey=ui.Has("ribbon_white")?"ribbon_white":won || draw?"ribbon_team":"ribbon_team_lose";
-        ui.Art(sashKey,rx+9,ry-drop+11,rw,rh,Shade);
-        if(sashKey=="ribbon_white") ui.Art(sashKey,rx,ry-drop,rw,rh,sash);
-        else ui.Art(sashKey,rx,ry-drop,rw,rh,null,sash,sash);
-        ui.Title(rx,ry-5-drop,rw,rh+10,verdict,won?46:42,Paper,MiddleCenter,5,RibbonTilt(rh/118f*610,rh),.18f);
+        var sashShade=ui.Art(sashKey,rx+9,ry-drop+11,rw,rh,Shade);
+        var sashArt=sashKey=="ribbon_white"?ui.Art(sashKey,rx,ry-drop,rw,rh,sash):ui.Art(sashKey,rx,ry-drop,rw,rh,null,sash,sash);
+        var sashWord=ui.Title(rx,ry-6-drop,rw,rh+12,verdict,won?54:48,Paper,MiddleCenter,5,RibbonTilt(rh/118f*610,rh),.18f);
+        // It slams in oversized and settles, its own beat before the scores count up.
+        if(age<.6f) {float k=Mathf.LerpUnclamped(1.22f,1,OutBack((age-.1f)/.32f));Scale(new Vector3(k,k,1),sashShade,sashArt,sashWord);}
         // Two splats burst from the ribbon's tails on a win.
         if(won) for(int k=0;k<2;k++) {
             float t=age-.5f-.1f*k;
@@ -54,7 +55,8 @@ public partial class Drift {
         ui.Title(1066,by-14,150,56,Show(pb),leader==2?36:30,field.b,MiddleLeft,3.5f);
         if(leader!=0 && age>.9f) {
             float pop=Mathf.LerpUnclamped(.3f,1,OutBack((age-.9f)/.3f));
-            var crown=ui.Art("crown",leader==1?bx-12:bx+bw-28,by-30,40,28);
+            // Hung on the leader's score, overlapping its corner.
+            var crown=ui.Art("crown",leader==1?bx-148:bx+bw+112,by-28,40,28);
             if(crown) {Scale(new Vector3(pop,pop,1),crown);crown.rectTransform.localRotation=Quaternion.Euler(0,0,leader==1?-18:18);}
         }
 
@@ -82,11 +84,19 @@ public partial class Drift {
             if(self && enter>=.99f) ui.Box(x-6,y-6,400,70,Lime);
             // Neutral charcoal rows; the team shows as a stripe down the row's left edge.
             ui.Box(x,y,388,58,new Color32(36,36,42,255));
-            ui.Rect(x+6,y+8,5,42,ColorOf(p.team));
-            ui.Art("splat_team",x-20,y+9,ui.Wide("splat_team",40),40,ColorOf(p.team));
+            // The team shows as its squid, overlapping the row's left edge.
+            if(!ui.Art("squid",x-18,y+11,40,37,null,ColorOf(p.team))) ui.Art("splat_team",x-20,y+9,ui.Wide("splat_team",40),40,ColorOf(p.team));
             bool badge=p==best || p.left;
-            var name=ui.Title(x+30,y+(badge?3:9),150,40,p.name,18,self?Lime:Paper,MiddleLeft,1.6f);
+            // Bots show their name with a small CPU chip instead of '· CPU' in display type.
+            bool bot=p.name.EndsWith(" · CPU");
+            string shown=bot?p.name.Substring(0,p.name.Length-6):p.name;
+            var name=ui.Title(x+30,y+(badge?3:9),bot?100:150,40,shown,18,self?Lime:Paper,MiddleLeft,1.6f);
             Fit(name,12);
+            if(bot) {
+                float nw=Mathf.Min(100,ui.Measure(shown,18,true)+10);
+                ui.Rect(x+30+nw,y+(badge?14:20),34,18,new Color32(60,60,68,255));
+                ui.Label(x+30+nw,y+(badge?13:19),34,20,"CPU",11,Soft);
+            }
             if(badge) {
                 bool crown=!p.left && ui.Art("crown",x+30,y+36,22,15);
                 ui.Title(x+(crown?56:30),y+31,110,24,p.left?L("이탈","LEFT"):"MVP",13,Lime,MiddleLeft,1.6f);

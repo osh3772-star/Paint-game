@@ -38,7 +38,7 @@ public sealed class Curtain {
         var display=Resources.Load<Font>("Fonts/NotoSansKR-Black");
         if(!Find("tape_lime") || !Find("tape_dark") || !display) {
             bg.color=new Color32(24,37,59,255);
-            var plain=Words(bg.transform,Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"),"SPLATOON   4   +   RAIDERS      /      LOADING",27,new Color32(209,255,72,255),0,0,450,100,0);
+            var plain=Words(bg.transform,Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"),"SPLATOON   4   +   RAIDERS      /      LOADING",27,new Color32(212,239,1,255),0,0,450,100,0);
             plain.fontStyle=FontStyle.BoldAndItalic;
             return;
         }
@@ -57,7 +57,7 @@ public sealed class Curtain {
         Art("halftone",820,-140,600,600,new Color(1,1,1,.07f));
         Art("halftone",-200,380,460,460,new Color(1,1,1,.04f));
         Art("ink_wave",-40,560,1360,200,new Color(0,0,0,.6f));
-        Art("splat_team",48,368,Wide("splat_team",200),200,new Color32(209,255,72,255));
+        Art("splat_team",48,368,Wide("splat_team",200),200,new Color32(212,239,1,255));
         Art("tape_lime",98,454,460,74,new Color(.04f,.04f,.06f,1),3);
         Art("tape_lime",90,446,460,74,Color.white,3);
         Words(bg.transform,display,"SPLATOON  4  +  RAIDERS",28,new Color32(13,13,16,255),320-640,360-483,400,70,3.5f);

@@ -19,7 +19,7 @@ public partial class Drift : MonoBehaviour {
     public Pilot me;
     public List<Pilot> crew=new();
     public Orders? forced;
-    public static readonly Color Navy=new Color32(26,26,30,255), Lime=new Color32(209,255,72,255);
+    public static readonly Color Navy=new Color32(26,26,30,255), Lime=new Color32(212,239,1,255);
     public Color ColorOf(int team)=>team==1?field.a:field.b;
     void Start() {
         if(!lab && RunCheck.Arg("-jdStress")!=null) {
