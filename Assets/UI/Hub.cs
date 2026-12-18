@@ -20,8 +20,8 @@ public partial class Drift {
             ui.Art("halftone",860,-120,560,560,new Color(1,1,1,.07f));
             ui.Art("halftone",-160,380,420,420,new Color(1,1,1,.04f));
             // The title tape lands on a fresh splat; a second, Raiders-cyan one peeks from behind the lower right.
-            ui.Art("splat_team",-96,-104,ui.Wide("splat_team",210),210,accentColor);
-            if(accentColor==Lime) ui.Art("splat_team",1150,320,ui.Wide("splat_team",210),210,Lagoon);
+            ui.Art(BigSplat,-96,-104,ui.Wide(BigSplat,210),210,accentColor);
+            if(accentColor==Lime) ui.Art(BigSplat,1150,320,ui.Wide(BigSplat,210),210,Lagoon);
             return;
         }
         ui.Circle(1085,-79,386,Navy);
@@ -156,7 +156,7 @@ public partial class Drift {
         Sheet(68,143,art?842:1144,399,Navy);
         if(art) {
             Sheet(938,143,274,399,Navy);
-            ui.Art("splat_team",958,190,ui.Wide("splat_team",230),230,Orchid);
+            ui.Art(BigSplat,958,190,ui.Wide(BigSplat,230),230,Orchid);
             float bob=4*Mathf.Sin(Now*2.2f);
             ui.Art("icon_squid",1000,220+bob,150,150);
             Tape(952,420,52,"FAN  EDITION",20,Orchid,240);

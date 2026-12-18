@@ -10,11 +10,10 @@ public partial class Drift {
         if(!ui.Has("splat_team") || !ui.Has("tape_pink") || !ui.Has("button_focus")) return false;
         // One black ink plate backs the whole lockup; a pink splat peeks from its top-left corner and a lime one
         // from its bottom-right, so the logo reads as a single badge on the bright sky.
-        ui.Art("splat_team",-10,130+bob,ui.Wide("splat_team",150),150,Orchid);
-        ui.Art("splat_team",420,330+bob,ui.Wide("splat_team",150),150,Lime);
-        float plate=ui.Wide("splat_team",360);
-        ui.Art("splat_team",300-plate/2+8,128+bob+10,plate,360,new Color(0,0,0,.5f));
-        ui.Art("splat_team",300-plate/2,128+bob,plate,360,new Color32(16,16,20,255));
+        ui.Art(BigSplat,-10,130+bob,ui.Wide(BigSplat,150),150,Orchid);
+        ui.Art(BigSplat,420,330+bob,ui.Wide(BigSplat,150),150,Lime);
+        float plate=ui.Wide(BigSplat,450);
+        ui.Art(BigSplat,300-plate/2,78+bob,plate,450,new Color32(16,16,20,255));
         string[] words={"SPLATOON","4 + RAIDERS"};
         for(int i=0;i<2;i++) {
             float x=37+17*i,y=179+i*92+bob;int size=i==0?102:83;

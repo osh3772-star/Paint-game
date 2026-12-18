@@ -151,6 +151,8 @@ public partial class Drift {
         if(version) ui.Label(860,670,360,46,L("비공식 팬 프로젝트","UNOFFICIAL FAN PROJECT")+"   /   "+Application.version,14,new Color(1,1,1,.5f),MiddleRight);
         return true;
     }
+    // Large splats use the 4x re-cut copy so their edges stay sharp.
+    string BigSplat=>ui.Has("splat_big")?"splat_big":"splat_team";
     // Any row of keycaps and their words, and its width for centring.
     float HintsWidth(string[] caps,string[] words,float h) {
         float w=0;

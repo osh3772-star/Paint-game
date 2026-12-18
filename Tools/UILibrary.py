@@ -526,6 +526,20 @@ def wave_white():
     return Image.fromarray(out.astype(np.uint8))
 
 
+def splat_big():
+    """The white splat at 4x with its edge re-cut sharp: bicubic upscale, then a narrow smoothstep on alpha,
+    so large splats (title plate, backdrops) stay crisp instead of blurring."""
+    a = np.asarray(Image.open(DEST / "Derived/splat_white.png").convert("RGBA"))
+    alpha = Image.fromarray(a[..., 3]).resize((a.shape[1] * 4, a.shape[0] * 4), Image.BICUBIC)
+    t = np.asarray(alpha).astype(float) / 255
+    t = np.clip((t - 0.42) / 0.16, 0, 1)
+    t = t * t * (3 - 2 * t)
+    out = np.zeros((t.shape[0], t.shape[1], 4), np.uint8)
+    out[..., :3] = 255
+    out[..., 3] = (t * 255).astype(np.uint8)
+    return Image.fromarray(out)
+
+
 def fade_h():
     """White fading to clear from left to right, for a scrim that separates a menu column from the 3D scene."""
     x = np.linspace(0, 1, 256)
@@ -579,6 +593,7 @@ def build_derived():
         ("pill_ink.png", ink_pill()),
         ("fade_h.png", fade_h()),
         ("wave_white.png", wave_white()),
+        ("splat_big.png", splat_big()),
         ("button_focus_hard.png", hard_focus_pill()),
         *((k + ".png", v) for k, v in icon_family().items()),
         *((k + ".png", v) for k, v in icon_more().items()),

@@ -866,6 +866,11 @@
    "key": "icon_k5",
    "file": "Derived/icon_k5.png",
    "note": "장비 목록 폭발 계열 아이콘 (허브 탭 아이콘과 같은 화풍, UILibrary.py가 도형으로 생성)"
+  },
+  {
+   "key": "splat_big",
+   "file": "Derived/splat_big.png",
+   "note": "큰 얼룩 (타이틀 받침, 배경). splat_white를 4배로 키우고 가장자리를 다시 또렷하게 자름, UILibrary.py 생성"
   }
  ]
 }

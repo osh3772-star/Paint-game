@@ -513,3 +513,8 @@ MonoBehaviour:
     scale: 0
     team: 0
     outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: splat_big
+    sprite: {fileID: 21300000, guid: 218b6890d0877ba41b8210c9e0e4f3f4, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
