@@ -323,6 +323,8 @@ public partial class Drift {
             else focus=focus<2?(focus==0?2:5):(focus<5?0:1);
         } else if(Shown==Page.Workshop && change!=0) MoveWorkshopFocus(change);
         else if(Shown==Page.Input && change!=0) MoveTypingFocus(change);
+        // The two result actions sit side by side. Passive client scores returned above.
+        else if(Shown==Page.Play && phase==Phase.Score && dir!=0) focus=Wrap(focus+dir,2);
         else if(Math.Abs(change)==1 && optionsLast>0) focus=Wrap(focus+change,optionsLast);
         if(Shown!=Page.Input && m!=null && optionsLast>1 && Mathf.Abs(m.scroll.ReadValue().y)>.1f) {
             int wheel=-(int)Mathf.Sign(m.scroll.ReadValue().y);

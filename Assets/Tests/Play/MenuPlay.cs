@@ -195,6 +195,34 @@ public class MenuPlay {
             Assert.AreEqual("Name",Where());Assert.AreEqual("B",nick.GetValue(game));
         } finally {nick.SetValue(game,oldNick);InputSystem.RemoveDevice(pad);}
     }
+    [UnityTest] public IEnumerator ScoreActionsFollowTheirVisibleRow() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var game=GameObject.Find("Harbor").GetComponent("Drift");var t=game.GetType();
+        const BindingFlags priv=BindingFlags.Instance|BindingFlags.NonPublic;
+        var phase=t.GetField("phase");
+        string Where()=>t.GetProperty("Shown",priv).GetValue(game).ToString();
+        int Focus()=>(int)t.GetField("focus",priv).GetValue(game);
+        void Score()=>phase.SetValue(game,System.Enum.Parse(phase.FieldType,"Score"));
+        pad=InputSystem.AddDevice<Gamepad>();
+        try {
+            t.GetField("soloTest").SetValue(game,true);
+            t.GetMethod("LocalGame").Invoke(game,null);
+            t.GetField("recorded",priv).SetValue(game,true); // Don't record this synthetic result.
+            Score();yield return null;yield return null;
+            yield return Tap(GamepadButton.DpadRight);Assert.AreEqual(1,Focus(),"Right selects Leave");
+            yield return Tap(GamepadButton.DpadLeft);Assert.AreEqual(0,Focus());
+            yield return Tap(GamepadButton.DpadDown);Assert.AreEqual(1,Focus(),"Vertical navigation still works");
+            yield return Tap(GamepadButton.South);Assert.AreEqual("Main",Where());
+
+            t.GetMethod("Embark",priv).Invoke(game,null);
+            Score();yield return null;yield return null; // Unsuccessful expedition: Retry | Return to chart.
+            yield return Tap(GamepadButton.DpadRight);Assert.AreEqual(1,Focus(),"Right must not leave Retry selected");
+            yield return Tap(GamepadButton.South);
+            float deadline=Time.realtimeSinceStartup+5;
+            while(Where()!="Chart" && Time.realtimeSinceStartup<deadline) yield return null;
+            Assert.AreEqual("Chart",Where());
+        } finally {InputSystem.RemoveDevice(pad);}
+    }
     [UnityTest] public IEnumerator GamepadWalkthrough() {
         yield return SceneManager.LoadSceneAsync("Harbor");
         yield return null;
