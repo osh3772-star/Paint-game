@@ -138,7 +138,13 @@ public partial class Drift {
         if(Tile(40,310,498,660,54,L("완료","Done"),23,false,false,true) || pad?.startButton.wasPressedThisFrame==true || k?.enterKey.wasPressedThisFrame==true)
             action=()=>{Go(writingPage);commit(editing.Trim());};
         if(!PadHints(442,566,32,17,Soft,new[]{"prompt_x","prompt_l","prompt_plus"},new[]{L("지우기","Delete"),L("대소문자","Case"),L("완료","Done")}))
-            ui.Label(270,564,740,36,L("X 지우기    LB 대소문자    START 완료","X Delete     LB Case     START Done"),17,Soft);
+            if(pad==null && ui.Has("box")) {
+                // Keyboard: the keys that actually work here, on keycaps.
+                string[] caps={"Backspace","Ctrl + V","Enter"};
+                string[] words={L("지우기","Delete"),L("붙여넣기","Paste"),L("완료","Done")};
+                float hw=HintsWidth(caps,words,32);
+                Hints(640-hw/2,566,32,caps,words);
+            } else ui.Label(270,564,740,36,L("X 지우기    LB 대소문자    START 완료","X Delete     LB Case     START Done"),17,Soft);
     }
     // off only changes the look (a dashed grey pill); the tile still fires as before.
     // primary marks the one forward action of a screen: it stays lime even when not focused.
@@ -147,31 +153,42 @@ public partial class Drift {
         if(over && (clicked || (pointer-lastPointer).sqrMagnitude>1)) focus=id;
         bool hot=focus==id;
         bool dim=off && ui.Has("button_off");
-        // Lime fill means focus. The screen's forward action, when not focused, is a dark pill ringed in lime.
-        bool lit=hot,ring=primary && !hot && !dim && ui.Has("row");
-        string key=lit?"button_focus":dim?"button_off":ui.Has("row")?"row":"button";
-        Color? tint=hot && dim?new Color(.72f,.72f,.72f):key=="row"?new Color32(68,68,76,255):(Color?)null;
-        if(ring) ui.Art("row",x-4,y-4,w+8,h+8,Lime);
+        // Lime fill means focus. The screen's forward action (the CTA) is always a lime pill with its key inside:
+        // dimmed while focus is elsewhere, full when focused.
+        // A disabled tile never lights up: focus shows as a pale rim around the dashed grey pill.
+        bool lit=hot && !dim,cta=primary && !dim && ui.Has("button_focus") && ui.Has("row"),ring=false;
+        if(hot && dim && ui.Has("row")) ui.Art("row",x-5,y-5,w+10,h+10,Soft);
+        string key=lit || cta?"button_focus":dim?"button_off":ui.Has("row")?"row":"button";
+        Color? tint=key=="row"?new Color32(68,68,76,255):cta && !hot?new Color(.8f,.84f,.7f):(Color?)null;
         // Small square tiles (the on-screen keyboard) are keycaps, not pills.
         bool cap=w<=64 && ui.Has("box");
         var pill=cap?ui.Box(x,y,w,h,hot?Lime:new Color32(68,68,76,255)):ui.Art(key,x,y,w,h,tint);
         bool art=pill;
         if(!art) ui.Box(x,y,w,h,hot?Lime:Slate);
-        float inset=art?Mathf.Max(16,h*.45f):14;
-        var caption=art?ui.Title(x+inset,y-1,w-2*inset,h,text,size,lit?Navy:dim?Soft:ring?Lime:Paper,left?MiddleLeft:MiddleCenter,0):
+        float inset=art?(left?Mathf.Max(24,h*.6f):Mathf.Max(16,h*.45f)):14;
+        var caption=art?ui.Title(x+inset,y-1,w-2*inset,h,text,size,lit || cta?Navy:dim?Soft:ring?Lime:Paper,left?MiddleLeft:MiddleCenter,0):
             ui.Label(x+inset,y,w-2*inset,h,text,size,hot?Navy:Paper,left?MiddleLeft:MiddleCenter);
+        if(cta && art && !cap) CtaKey(x+w-inset,y,h);
         if(hot && art) {float k=Wobble(Now-focusAt);Scale(new Vector3(1+.045f*k,1-.08f*k,1),pill,caption);}
         return over&&clicked || hot && accept;
+    }
+    // The confirm key drawn inside a CTA's right end: the pad's A button, or an ENTER keycap.
+    void CtaKey(float right,float y,float h) {
+        float kh=Mathf.Min(26,h*.5f);
+        if(Gamepad.current!=null && ui.Has("prompt_a")) {float kw=ui.Wide("prompt_a",kh);ui.Art("prompt_a",right-kw,y+(h-kh)/2,kw,kh);return;}
+        float cw=ui.Measure("ENTER",11,true)+16;
+        ui.Box(right-cw,y+(h-kh)/2,cw,kh,new Color32(20,20,24,255));
+        ui.Title(right-cw,y+(h-kh)/2-1,cw,kh,"ENTER",11,Lime,MiddleCenter,0);
     }
     float rowX,rowY,rowW,rowStep,rowShown,rowGap,gapLast;
     // A small tape label that opens a group of rows; the rows after it move down to make room.
     void Group(string label,Color tint) {
         if(!ui.Has("tape_dark") || scroll>0) return;
         float y=rowY+(rowIndex-scroll)*rowStep+rowGap;
-        rowGap+=29;
-        float w=ui.Measure(label,15,true)+46;
-        ui.Art("tape_dark",rowX-10,y-4,w,29);
-        ui.Title(rowX-10,y-4,w,29,label,15,tint,MiddleCenter,0,TapeTilt(w,29));
+        rowGap+=31;
+        float w=ui.Measure(label,16,true)+48;
+        ui.Art("tape_dark",rowX-10,y-4,w,30);
+        ui.Title(rowX-10,y-4,w,30,label,16,tint,MiddleCenter,1.4f,TapeTilt(w,30));
     }
     int rowIndex,scroll;
     // fit sizes the panel to last frame's row count; pages with content below the rows pass false.
@@ -213,10 +230,12 @@ public partial class Drift {
         int id=rowIndex;
         Row(caption,()=>{change(1);Step(id,1);},null,d=>{change(d);Step(id,d);});
         if(rowShown<0) return;
-        float h=rowStep-14,cap=h*1.05f,w=Mathf.Clamp(ui.Measure(value,17)+2*cap+12,h*4.2f,rowW*.6f);
+        float h=rowStep-14,cap=h*1.05f,w=Mathf.Clamp(Mathf.Max(ui.Measure(value,17)+2*cap+12,rowW*.4f),h*4.2f,rowW*.6f);
         float x=rowX+rowW-w-(rowStep-6)*.3f,y=rowShown+4;
         float slide=stepId==id?stepDir*16*(1-OutCubic((Now-stepAt)/.2f)):0;
         ui.Art("stepper",x,y,w,h);
+        if(clicked && pointer.x>=x && pointer.x<x+cap && pointer.y>=y && pointer.y<y+h)
+            action=()=>{change(-1);Step(id,-1);};
         var shown=ui.Label(x+cap+slide,y,w-2*cap,h,value,17,Paper);
         if(stepId==id) shown.color=new Color(1,1,1,Mathf.Lerp(.2f,1,OutCubic((Now-stepAt)/.2f)))*Paper;
         if(left.HasValue && ui.Has("swatch")) {

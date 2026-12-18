@@ -403,6 +403,15 @@ def icon_family():
     return out
 
 
+def wave_white():
+    """The ink wave 11_20 as a plain white silhouette (halftone specks kept as alpha), so any colour can be multiplied in."""
+    a = np.asarray(load("11_HeroMode_SkillTree_UI/11_HeroMode_SkillTree_UI_20.png")).astype(float)
+    out = np.zeros_like(a)
+    out[..., :3] = 255
+    out[..., 3] = a[..., 3]
+    return Image.fromarray(out.astype(np.uint8))
+
+
 def fade_h():
     """White fading to clear from left to right, for a scrim that separates a menu column from the 3D scene."""
     x = np.linspace(0, 1, 256)
@@ -455,6 +464,7 @@ def build_derived():
         ("halftone.png", halftone()),
         ("pill_ink.png", ink_pill()),
         ("fade_h.png", fade_h()),
+        ("wave_white.png", wave_white()),
         ("button_focus_hard.png", hard_focus_pill()),
         *((k + ".png", v) for k, v in icon_family().items()),
         ("ribbon_white.png", tint_base("05_Result_Victory_Banners/05_Result_Victory_Banners_01.png")),

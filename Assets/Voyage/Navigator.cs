@@ -163,6 +163,8 @@ public partial class Drift {
         ui.Circle(x,y+23,5,c);
     }
     void SeaMap() {
+        // The bright sea is dimmed so the chart reads on its own.
+        Scrim(.58f);
         Sheet(252,42,776,636,Glass,"blueprint");
         ui.Label(728,87,265,45,IslandName(chosen),24,Lagoon,MiddleLeft);
         ui.Label(728,137,263,42,MissionCounter(),18,Paper,MiddleLeft);
@@ -238,8 +240,18 @@ public partial class Drift {
         }
         bool last=chosen==Logbook.Count-1 && escaped;
         Backdrop(escaped?Lagoon:Amber);
-        Headline(escaped?(last?L("항로를 되찾았습니다","Passage restored"):L("탐사 완료","Mission complete")):L("구조 신호 끊김","Signal lost"),
-            "ISLAND    0"+(chosen+1)+"    /    "+IslandName(chosen),escaped?Lagoon:Amber);
+        string verdict=escaped?(last?L("항로를 되찾았습니다","Passage restored"):L("탐사 완료","Mission complete")):L("구조 신호 끊김","Signal lost");
+        string where="ISLAND    0"+(chosen+1)+"    /    "+IslandName(chosen);
+        if(escaped && ui.Has("ribbon_win") && ui.Has("tape_dark")) {
+            // A clear gets the celebration ribbon across the top, the island on a dark tape under its right tail.
+            float fall=Drop(PhaseAge,80);
+            Ribbon(true,400,30-fall,480,78);
+            ui.Title(400,26-fall,480,86,verdict+"!",last?30:40,Paper,MiddleCenter,4.5f,RibbonTilt(480,78),.18f);
+            float tw=ui.Measure(where,15,true)+70;
+            ui.Art("tape_dark",880-tw+5,104-fall+7,tw,40,new Color(0,0,0,.85f));
+            ui.Art("tape_dark",880-tw,104-fall,tw,40);
+            ui.Title(880-tw,104-fall,tw,40,where,15,Lagoon,MiddleCenter,1.6f,TapeTilt(tw,40));
+        } else Headline(verdict,where,escaped?Lagoon:Amber);
         Sheet(68,139,524,385,Navy,"rivet_panel");
         Sheet(621,139,591,385,Navy,"rivet_panel");
         if(!escaped || !Emblem(Rank(gradeEarned),331,236,248))

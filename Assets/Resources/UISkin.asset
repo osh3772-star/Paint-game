@@ -448,3 +448,8 @@ MonoBehaviour:
     scale: 0
     team: 0
     outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: wave_white
+    sprite: {fileID: 21300000, guid: b017a7955b5e66b49b7ccdce456adc23, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}

@@ -165,7 +165,16 @@ public partial class Drift {
         } else ui.Box(60,inkArt?674:672,225*Mathf.Clamp01(me.hp/100),4,Lime);
         if(low && me.Alive) {
             string warn=L("잉크 부족   /   아군 색에 잠수","Low ink   /   Dive in your color");
-            if(ui.Has("tape_pink")) {
+            if(tanked && ui.Has("tape_pink")) {
+                // A short pink tag hangs off the tank beside the INK tab and pulses.
+                string tag=L("잠수해서 충전!","Dive to refill!");
+                float ww=ui.Measure(tag,15,true)+60,wob=1+.05f*Mathf.Sin(Now*7);
+                float tx=30+ui.Measure("INK  "+Mathf.FloorToInt(me.tank),17,true)+56+8;
+                ui.Art("tape_pink",tx+4,556+6,ww,38,new Color(0,0,0,.85f));
+                var tape=ui.Art("tape_pink",tx,556,ww,38);
+                var words=ui.Title(tx,556,ww,38,tag,15,Paper,TextAnchor.MiddleCenter,2,TapeTilt(ww,38));
+                Scale(new Vector3(wob,wob,1),tape,words);
+            } else if(ui.Has("tape_pink")) {
                 float ww=ui.Measure(warn,20,true)+90,wob=1+.04f*Mathf.Sin(Now*7);
                 // The warning rises off the ink tank it is about.
                 ui.Art("tape_pink",38+5,524+7,ww,56,new Color(0,0,0,.85f));

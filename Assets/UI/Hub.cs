@@ -92,7 +92,12 @@ public partial class Drift {
             var cover=ui.Picture(x+9,y+10,536,237,CardArt(i));
             cover.uvRect=expedition?new Rect(.122f,.302f,.76f,.638f):new Rect(.02f,.432f,.851f,.565f);
             if(!hot) cover.color=new Color(.79f,.84f,.9f,ui.fade);
-            ui.Rect(x+9,y+242,536,5,pop);
+            if(art && ui.Has("wave_white")) {
+                // The art's bottom edge breaks into an ink wave: a mode-colour crest, then the card body swallowing it.
+                ui.Art("wave_white",x+9,y+196,536,58,pop);
+                ui.Art("wave_white",x+9,y+204,536,54,Navy);
+                ui.Rect(x+9,y+246,536,4,Navy);
+            } else ui.Rect(x+9,y+242,536,5,pop);
             string chip=expedition?"01  /  SOLO":"4 vs 4  /  TEAM";
             if(art && ui.Has("tape_dark")) {
                 float cw=ui.Measure(chip,16,true)+64;
@@ -144,23 +149,34 @@ public partial class Drift {
         Footer();
     }
     void Credits() {
-        Backdrop(Orchid);
-        Headline(L("제작 정보","Credits"),"SPLATOON    /    4 + RAIDERS    /    "+Application.version,Orchid);
-        Sheet(68,143,1144,399,Navy);
+        Backdrop(Lime);
+        Headline(L("제작 정보","Credits"),"SPLATOON    /    4 + RAIDERS    /    "+Application.version,Lime);
+        bool art=ui.Has("box") && ui.Has("icon_squid") && ui.Has("splat_team");
+        // With the art, the list narrows and a key-art block (pink splat, squid, edition tape) takes the right side.
+        Sheet(68,143,art?842:1144,399,Navy);
+        if(art) {
+            Sheet(938,143,274,399,Navy);
+            ui.Art("splat_team",958,190,ui.Wide("splat_team",230),230,Orchid);
+            float bob=4*Mathf.Sin(Now*2.2f);
+            ui.Art("icon_squid",1000,220+bob,150,150);
+            Tape(952,420,52,"FAN  EDITION",20,Orchid,240);
+        }
         string[] headings={L("프로젝트","Project"),L("제작 도구","Production"),L("제공 자료","Supplied art"),L("동작 환경","Runtime")};
         string[] details={
             L("비공식 개인용 팬 프로젝트 · 항구 리그, 사라진 항로","Private fan project · Harbor League and The Lost Passage"),
-            "Unity "+Application.unityVersion+"    /    Blender    /    SDL 3    /    Netcode for GameObjects    /    Google Flow Music",
+            "Unity "+Application.unityVersion+"    /    Blender    /    SDL 3"+(ui.Has("icon_squid")?"\n":"    /    ")+"Netcode for GameObjects    /    Google Flow Music",
             L("모드 선택 그림은 작업 폴더의 Nintendo 참고 자료를 사용했습니다.","Mode art uses Nintendo reference images supplied in the project folder."),
             SystemInfo.graphicsDeviceName+"    /    "+SystemInfo.graphicsDeviceType+"    /    "+Screen.width+" × "+Screen.height};
         for(int i=0;i<4;i++) {
-            if(ui.Has("box")) ui.Title(101,164+i*79,190,56,headings[i],20,Orchid,MiddleLeft,1.8f);
-            else ui.Label(101,164+i*79,190,56,headings[i],19,Orchid,MiddleLeft);
-            ui.Label(294,164+i*79,875,56,details[i],18,Paper,MiddleLeft);
+            // Rows sit on faint stripes so label and value read as one line.
+            if(art && i%2==0) ui.Rect(84,156+i*79,810,70,new Color(1,1,1,.022f));
+            if(ui.Has("box")) ui.Title(101,164+i*79,190,56,headings[i],20,Lime,MiddleLeft,1.8f);
+            else ui.Label(101,164+i*79,190,56,headings[i],19,Lime,MiddleLeft);
+            ui.Label(294,164+i*79,art?590:875,56,details[i],18,Paper,MiddleLeft).lineSpacing=1.1f;
         }
         ui.Label(101,476,1085,44,"Splatoon © Nintendo. This fan project is not affiliated with or endorsed by Nintendo.",17,Soft,MiddleLeft);
         optionsLast=1;
-        if(Tile(0,68,570,282,54,L("돌아가기","Back"),20)) action=Back;
+        if(Tile(0,art?910-282:68,570,282,54,L("돌아가기","Back"),20)) action=Back;
         Footer();
     }
 }

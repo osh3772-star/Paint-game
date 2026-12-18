@@ -21,8 +21,8 @@ public partial class Drift {
         "write"=>L("디스크에 저장할 수 없습니다. 저장 공간을 확인하세요.","Save failed. Check available space."),
         _=>""};
     void Journal() {
-        Backdrop(Amber);
-        Headline(L("플레이 기록","Logbook"),"PLAYER   /   "+nick,Amber);
+        Backdrop(Lime);
+        Headline(L("플레이 기록","Logbook"),"PLAYER   /   "+nick,Lime);
         bool art=ui.Has("box");
         Sheet(68,142,554,487,Navy);
         Sheet(658,142,554,487,Navy);
@@ -40,6 +40,8 @@ public partial class Drift {
             int i=journalSheet*8+j;
             if(i>=cfg.kits.Length) break;
             var k=cfg.kits[i];
+            // Faint stripes on every other row tie each name to its numbers.
+            if(art && j%2==0) ui.Rect(84,348+j*32,522,32,new Color(1,1,1,.024f));
             ui.Label(96,348+j*32,498,32,L(k.title,k.en),17,Paper,MiddleLeft);
             ui.Label(96,348+j*32,498,32,$"{logbook.wins[i]}   /   {logbook.played[i]}",17,Soft,MiddleRight);
         }
@@ -48,7 +50,9 @@ public partial class Drift {
         ui.Label(686,215,486,45,L("항로 조각  ","Stars  ")+logbook.Stars+" / 18        "+L("부품  ","Parts  ")+logbook.parts,20,Amber,MiddleLeft);
         for(int i=0;i<6;i++) {
             float y=281+i*50;
-            ui.Label(686,y,313,44,IslandName(i),18,i<=logbook.cleared?Paper:Soft,MiddleLeft);
+            if(art && i%2==0) ui.Rect(674,y-2,522,48,new Color(1,1,1,.024f));
+            ui.Title(686,y,313,44,(i+1).ToString("00"),15,i<=logbook.cleared?Lagoon:Slate,MiddleLeft,1.4f);
+            ui.Label(724,y,280,44,IslandName(i),18,i<=logbook.cleared?Paper:Soft,MiddleLeft);
             if(logbook.grade[i]!=0 && art && ui.Has("star")) {
                 ui.Label(890,y,110,44,ClockText(logbook.times[i]),18,Soft,MiddleRight);
                 string grade=Rank(logbook.grade[i]);

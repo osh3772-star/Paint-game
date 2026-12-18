@@ -13,6 +13,13 @@ public sealed class InkText : BaseMeshEffect {
     public Color edge=Color.black;
     static readonly List<UIVertex> source=new(),stack=new();
     static readonly Vector2[] ring={new(1,0),new(.71f,.71f),new(0,1),new(-.71f,.71f),new(-1,0),new(-.71f,-.71f),new(0,-1),new(.71f,-.71f)};
+    // Thick outlines need more directions, or the copies leave notches between them that read as stair-steps.
+    static readonly Vector2[] fine=Circle(16);
+    static Vector2[] Circle(int n) {
+        var a=new Vector2[n];
+        for(int i=0;i<n;i++) a[i]=new Vector2(Mathf.Cos(i*Mathf.PI*2/n),Mathf.Sin(i*Mathf.PI*2/n));
+        return a;
+    }
 
     public override void ModifyMesh(VertexHelper vh) {
         if(!IsActive() || vh.currentVertCount==0) return;
@@ -46,7 +53,10 @@ public sealed class InkText : BaseMeshEffect {
             Add(shadow,dark,false);
             foreach(var d in ring) Add(shadow+d*outline,dark,false);
         }
-        if(outline>0) foreach(var d in ring) Add(d*outline,dark,false);
+        if(outline>=3) {
+            foreach(var d in fine) Add(d*outline,dark,false);
+            if(outline>=5) foreach(var d in ring) Add(d*outline*.55f,dark,false);
+        } else if(outline>0) foreach(var d in ring) Add(d*outline,dark,false);
         Add(Vector2.zero,default,true);
         vh.Clear();
         vh.AddUIVertexTriangleStream(stack);

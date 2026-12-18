@@ -795,6 +795,11 @@
    "key": "icon_exit",
    "file": "Derived/icon_exit.png",
    "note": "허브 게임 종료 탭 아이콘 (시트 아이콘을 흰·회·검 세 톤과 굵은 외곽선으로 통일, UILibrary.py 생성)"
+  },
+  {
+   "key": "wave_white",
+   "file": "Derived/wave_white.png",
+   "note": "허브 카드 그림 아래를 카드 몸체로 녹이는 잉크 물결 (11_20을 흰 실루엣으로, UILibrary.py 생성)"
   }
  ]
 }

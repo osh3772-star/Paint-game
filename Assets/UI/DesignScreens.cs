@@ -8,25 +8,30 @@ public partial class Drift {
     // thick black outlines and hard shadows on the letters, and a glossy lime start pill that breathes.
     bool TitleArt(float bob,float t) {
         if(!ui.Has("splat_team") || !ui.Has("tape_pink") || !ui.Has("button_focus")) return false;
-        // Splats stay inside the logo's box, in the sheets' lime and pink, behind the letters.
-        ui.Art("splat_team",40,150+bob,ui.Wide("splat_team",220),220,Orchid);
-        ui.Art("splat_team",380,300+bob,ui.Wide("splat_team",200),200,Lime);
-        ui.Art("splat_team",470,150+bob,ui.Wide("splat_team",96),96,Lime);
+        // One black ink plate backs the whole lockup; a pink splat peeks from its top-left corner and a lime one
+        // from its bottom-right, so the logo reads as a single badge on the bright sky.
+        ui.Art("splat_team",-10,130+bob,ui.Wide("splat_team",150),150,Orchid);
+        ui.Art("splat_team",420,330+bob,ui.Wide("splat_team",150),150,Lime);
+        float plate=ui.Wide("splat_team",360);
+        ui.Art("splat_team",300-plate/2+8,128+bob+10,plate,360,new Color(0,0,0,.5f));
+        ui.Art("splat_team",300-plate/2,128+bob,plate,360,new Color32(16,16,20,255));
         string[] words={"SPLATOON","4 + RAIDERS"};
         for(int i=0;i<2;i++) {
             float x=37+17*i,y=179+i*92+bob;int size=i==0?102:83;
             ui.Stamp(x,y,520,155,words[i],size,i==0?Paper:Lime,8,7);
         }
         Tape(70,122+bob,50,"FAN  EDITION",22,Orchid);
-        // The prompt is a strip of dark tape, not a button: its lime lettering breathes.
-        float pulse=.5f+.5f*Mathf.Sin(t*4.2f),py=528+bob*.28f;
+        // The call to action is a lime tape stuck right under the lockup; it breathes.
+        float pulse=.5f+.5f*Mathf.Sin(t*4.2f),py=462+bob;
         string prompt=L("아무 키나 눌러 시작","PRESS ANY KEY");
         float pw=ui.Measure(prompt,24,true)+120;
-        if(ui.Has("tape_dark")) {
-            ui.Art("tape_dark",70+6,py+8,pw,62,new Color(0,0,0,.85f));
-            ui.Art("tape_dark",70,py,pw,62);
-            var go=ui.Title(70,py-2,pw,62,prompt,24,Lime,MiddleCenter,2.2f,TapeTilt(pw,62));
-            go.color=new Color(Lime.r,Lime.g,Lime.b,.62f+.38f*pulse);
+        if(ui.Has("tape_lime")) {
+            float s=1+.03f*pulse;
+            var shade=ui.Art("tape_lime",80+6,py+8,pw,62,new Color(0,0,0,.85f));
+            var strip=ui.Art("tape_lime",80,py,pw,62);
+            var go=ui.Title(80,py-2,pw,62,prompt,24,Ink,MiddleCenter,0,TapeTilt(pw,62));
+            go.color=new Color(Ink.r,Ink.g,Ink.b,.7f+.3f*pulse);
+            Scale(new Vector3(s,s,1),shade,strip,go);
         } else {
             ui.Art("button_focus",116,py,380,62,new Color(1,1,1,.86f+.14f*pulse));
             ui.Title(116,py-2,380,62,prompt,24,Navy,MiddleCenter,0);
@@ -57,14 +62,18 @@ public partial class Drift {
     bool IntroArt() {
         if(!ui.Has("ribbon_team") || !ui.Has("tape_dark") || !ui.Has("warning_panel")) return false;
         float fall=Drop(PhaseAge,110);
-        ui.Art("ribbon_team",440+9,120-fall+11,400,76,new Color(0,0,0,.85f));
-        ui.Art("ribbon_team",440,120-fall,400,76,null,Lagoon,Lagoon);
+        // A light dim keeps the cyan ribbon from melting into the cyan sea.
+        Scrim(.32f);
+        string sash=ui.Has("ribbon_white")?"ribbon_white":"ribbon_team";
+        ui.Art(sash,440+9,120-fall+11,400,76,new Color(0,0,0,.85f));
+        if(sash=="ribbon_white") ui.Art(sash,440,120-fall,400,76,Lagoon);
+        else ui.Art(sash,440,120-fall,400,76,null,Lagoon,Lagoon);
         ui.Title(440,116-fall,400,84,IslandName(chosen),44,Paper,MiddleCenter,4.5f,RibbonTilt(400,76),.18f);
         string number="ISLAND  0"+(chosen+1);
         float nw=ui.Measure(number,18,true)+70;
         ui.Art("tape_dark",344+5,88-fall+7,nw,44,new Color(0,0,0,.85f));
         ui.Art("tape_dark",344,88-fall,nw,44);
-        ui.Title(344,88-fall,nw,44,number,18,Lagoon,MiddleCenter,1.8f,2.5f);
+        ui.Title(344,88-fall,nw,44,number,18,Lagoon,MiddleCenter,1.8f,TapeTilt(nw,44));
         float rise=Drop(PhaseAge-.2f,-40);
         string aim=AimText(chosen);
         float aw=Mathf.Max(420,ui.Measure(aim,20)+120);
@@ -146,7 +155,7 @@ public partial class Drift {
         }
         return true;
     }
-    // Display and audio tabs: the right panel explains the focused option instead of listing the controls.
+    // Display and audio tabs: a caption in the left panel explains the focused option; no controls list on the right.
     bool SettingHelp() {
         if(!ui.Has("box") || !ui.Has("tape_cyan")) return false;
         string[][] names={null,
@@ -168,12 +177,12 @@ public partial class Drift {
                 L("메뉴와 안내 문구의 언어입니다.","Language of menus and hints."),
                 L("바꾼 설정을 저장하고\n이전 화면으로 돌아갑니다.","Saves your changes and\ngoes back.")}};
         int i=Mathf.Clamp(focus,0,names[tab].Length-1);
-        Sheet(642,54,564,276,Glass);
-        Tape(620,30,60,L("도움말","Help"),28,Lagoon,300);
+        // A caption block in the left panel's free lower part, under a thin cyan rule; the scene stays open on the right.
         float pop=Mathf.LerpUnclamped(14,0,OutCubic((Now-focusAt)/.22f));
-        ui.Title(678+pop,112,500,52,names[tab][i],28,Paper,MiddleLeft,2.4f);
-        ui.Rect(680,168,72,5,Lagoon);
-        ui.Label(680,184,500,120,notes[tab][i],19,Soft,UpperLeft).lineSpacing=1.25f;
+        ui.Rect(92,536,482,2,new Color(1,1,1,.12f));
+        ui.Rect(92,535,64,5,Lagoon);
+        ui.Title(92+pop,546,482,36,names[tab][i],20,Lagoon,MiddleLeft,1.8f);
+        ui.Label(92,584,482,70,notes[tab][i],16,Paper,UpperLeft).lineSpacing=1.2f;
         return true;
     }
 }

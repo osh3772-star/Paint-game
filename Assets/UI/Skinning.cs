@@ -194,7 +194,8 @@ public partial class Drift {
         if((key=="panel" || key=="panel_soft") && ui.Has("box")) {
             ui.Box(x+8,y+10,w,h,new Color(0,0,0,.85f));
             var box=ui.Box(x,y,w,h,Charcoal);
-            float s=Mathf.Min(w,h)*.75f;
+            // A small halftone patch in the top-right corner only, clear of the rows.
+            float s=Mathf.Min(140,Mathf.Min(w,h)*.38f);
             ui.Art("halftone",x+w-s-10,y+10,s,s,new Color(1,1,1,.05f));
             return box;
         }
@@ -225,10 +226,13 @@ public partial class Drift {
         Row("",()=>change(1),null,d=>{change(d);Step(id,d);});
         if(rowShown<0) return true;
         bool hot=focus==id;
+        // The strip's own container stays dark; focus shows as a white rim, and only the active tab is lime.
+        if(hot) ui.Art("row",rowX-4,rowShown-4,rowW+8,rowStep-6+8,Paper);
+        ui.Art("row",rowX,rowShown,rowW,rowStep-6,new Color32(30,30,34,255));
         float h=rowStep-14,gap=6,w=(rowW-2*h*.3f-gap*(options.Length-1))/options.Length,x=rowX+h*.3f,y=rowShown+4;
         for(int i=0;i<options.Length;i++) {
             bool on=i==index;
-            ui.Art(on?"button_focus":"row",x,y,w,h,on?(hot?(Color?)null:new Color(.85f,.85f,.85f)):new Color32(48,48,54,255));
+            ui.Art(on?"button_focus":"row",x,y,w,h,on?(hot?(Color?)null:new Color(.8f,.84f,.7f)):new Color32(52,52,58,255));
             ui.Title(x,y-1,w,h,options[i],16,on?Navy:Soft,MiddleCenter,0);
             x+=w+gap;
         }

@@ -21,15 +21,15 @@ public partial class Drift {
                 Row(L("입장하기","Enter"),()=>{prefs.nick=nick;Save();Go(Page.Hub);},null,null,true);
                 break;
             case Page.Main:
-                Panel(L("스플래툰 4   /   대전","SPLATOON 4   /   BATTLE"),66,54,520,40,10);
+                Panel(L("스플래툰 4   /   대전","SPLATOON 4   /   BATTLE"),66,54,520,39,10);
                 Group(L("온라인","ONLINE"),Lime);
                 Row(L("방 만들기","Host a room"),()=>{localRoom=false;pwd="";Go(Page.Setup);});
                 Row(L("코드로 참가","Join by code"),()=>{localRoom=false;targetId=null;pwd="";Go(Page.Join);});
                 Row(L("공개 방 찾기","Browse rooms"),Browse);
-                Group(L("오프라인","OFFLINE"),Lagoon);
+                Group(L("오프라인","OFFLINE"),Lime);
                 Row(L("연습장","Practice"),StartPractice);
                 Row(L("혼자 대전","Solo match"),()=>Go(Page.Solo),"4  vs  4");
-                Group(L("준비","GEAR UP"),Orchid);
+                Group(L("준비","GEAR UP"),Lime);
                 Row(L("장비","Kits"),()=>Choose(Page.Kit),L(cfg.kits[prefs.kit].title,cfg.kits[prefs.kit].en));
                 Row(L("꾸미기","Style"),()=>Choose(Page.Style));
                 Row(L("설정","Options"),OpenSettings);
