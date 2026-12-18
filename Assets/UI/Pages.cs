@@ -214,6 +214,11 @@ public partial class Drift {
         gapLast=rowGap;rowGap=0;
         float tall=art && fit && optionsLast>0?Mathf.Clamp(96+Mathf.Min(optionsLast,visible)*step+20+gapLast,220,610):610;
         Sheet(x,y,width,tall,Glass);
+        // A darker header band with a rule under it: the slot the heading tape sits in, so the tape belongs to the panel.
+        if(art) {
+            ui.Rect(x+6,y+6,width-12,50,new Color32(19,19,23,255));
+            ui.Rect(x+6,y+56,width-12,3,new Color32(54,54,62,255));
+        }
         // The heading tape straddles the panel's top edge and hangs past its left side.
         bool taped=Tape(x-22,y-24,64,heading,30,Lime,width-4);
         if(!taped) {

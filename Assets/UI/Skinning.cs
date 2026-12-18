@@ -199,9 +199,10 @@ public partial class Drift {
         if((key=="panel" || key=="panel_soft") && ui.Has("box")) {
             ui.Box(x+8,y+10,w,h,Shade);
             var box=ui.Box(x,y,w,h,Charcoal);
-            // A small halftone patch in the top-right corner only, clear of the rows.
+            // A small halftone patch clear of the rows: top-right on short panels, bottom-left on tall ones.
             float s=Mathf.Min(140,Mathf.Min(w,h)*.38f);
-            ui.Art("halftone",x+w-s-10,y+10,s,s,new Color(1,1,1,.05f));
+            if(h>=320) ui.Art("halftone",x+10,y+h-s-10,s,s,new Color(1,1,1,.045f));
+            else ui.Art("halftone",x+w-s-10,y+10,s,s,new Color(1,1,1,.05f));
             return box;
         }
         if(!ui.Has(key)) {ui.Box(x,y,w,h,fallback);return null;}
