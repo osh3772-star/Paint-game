@@ -22,6 +22,19 @@ using UnityEngine.Rendering.Universal;
             return data;
         } catch(Exception) {return new Preferences();}
     }
+    // Limits stay in UTF-16 units for save/room compatibility. Never retain an orphan surrogate.
+    internal static string FieldPrefix(string text,int limit) {
+        text??="";
+        int n=Mathf.Min(text.Length,limit);
+        if(n>0 && n<text.Length && char.IsSurrogatePair(text,n-1)) n--;
+        string value=n==text.Length?text:text[..n];
+        for(int i=0;i<value.Length;i++) {
+            if(!char.IsSurrogate(value[i])) continue;
+            if(char.IsSurrogatePair(value,i)) {i++;continue;}
+            value=value.Remove(i--,1);
+        }
+        return value;
+    }
     public void Validate() {
         res=Mathf.Clamp(res,0,widths.Length-1);quality=Mathf.Clamp(quality,0,1);
         refresh=Mathf.Clamp(refresh,0,caps.Length-1);scale=Mathf.Clamp(scale,0,percents.Length-1);
@@ -29,7 +42,7 @@ using UnityEngine.Rendering.Universal;
         fx=Mathf.Clamp(fx,0,10);menu=Mathf.Clamp(menu,0,10);music=Mathf.Clamp(music,0,10);
         stick=Mathf.Clamp(stick,1,25);mouse=Mathf.Clamp(mouse,1,25);tilt=Mathf.Clamp(tilt,1,25);
         if(bindings==null || bindings.Length!=8 || Array.Exists(bindings,string.IsNullOrWhiteSpace)) bindings=new Preferences().bindings;
-        nick??="";if(nick.Length>12) nick=nick[..12];
+        nick=FieldPrefix(nick,12);
     }
     public void Store() {PlayerPrefs.SetString(Key,JsonUtility.ToJson(this));PlayerPrefs.Save();}
     public void Video(Camera cam,bool resize) {

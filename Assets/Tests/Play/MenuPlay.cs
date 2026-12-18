@@ -166,6 +166,33 @@ public class MenuPlay {
             if(!game.enabled) game.enabled=true;
         }
     }
+    [UnityTest] public IEnumerator TextFieldKeepsSupplementaryCharactersWhole() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var game=GameObject.Find("Harbor").GetComponent("Drift");var t=game.GetType();
+        const BindingFlags priv=BindingFlags.NonPublic|BindingFlags.Instance;
+        string submitted=null;
+        var editing=t.GetField("editing",priv);
+        var textKey=t.GetMethod("TextKey",priv);
+        t.GetMethod("Edit",priv).Invoke(game,new object[]{"Name","한",3,(System.Action<string>)(s=>submitted=s)});
+        var keyboard=InputSystem.AddDevice<Keyboard>();
+        try {
+            const string wave="\U0001F30A";
+            // Exercise the same char callback as Input System, splitting the pair over two game frames.
+            textKey.Invoke(game,new object[]{wave[0]});yield return null;yield return null;
+            Assert.AreEqual("한",editing.GetValue(game));
+            textKey.Invoke(game,new object[]{wave[1]});yield return null;yield return null;
+            Assert.AreEqual("한"+wave,editing.GetValue(game));
+            InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.Backspace));yield return null;yield return null;
+            Assert.AreEqual("한",editing.GetValue(game),"Delete one full supplementary character");
+            InputSystem.QueueStateEvent(keyboard,new KeyboardState());yield return null;yield return null;
+            InputSystem.QueueTextEvent(keyboard,'글');yield return null;yield return null;
+            textKey.Invoke(game,new object[]{wave[0]});textKey.Invoke(game,new object[]{wave[1]});
+            yield return null;yield return null;
+            Assert.AreEqual("한글",editing.GetValue(game),"Only one UTF-16 unit remains; reject the whole pair");
+            InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.Enter));yield return null;yield return null;
+            Assert.AreEqual("한글",submitted);
+        } finally {InputSystem.RemoveDevice(keyboard);}
+    }
     [UnityTest] public IEnumerator KeyboardGridPreservesColumnAtDone() {
         yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
         var game=GameObject.Find("Harbor").GetComponent("Drift");

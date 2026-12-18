@@ -23,6 +23,7 @@ public partial class Drift {
     string typed="",editing="",prompt="";
     string targetId;
     int maxLength;
+    char pendingHigh; // Unity delivers text as UTF-16 code units, sometimes across frames.
     Action<string> commit;
     Action action;
     IList<ISessionInfo> rooms;
@@ -67,7 +68,7 @@ public partial class Drift {
         if(InMatch && to!=Page.Main && to!=Page.Room && to!=Page.Play) overlay=to;
         else {page=to;overlay=Page.None;}
         focus=to==Page.Workshop?gearCursor:0;optionsLast=0;entryFrame=Time.frameCount;
-        typed="";action=null;
+        typed="";pendingHigh='\0';action=null;
         audioBank.Play(Cue.Button);
     }
     public void LocalGame() {page=Page.Play;overlay=Page.None;StartRound();}
@@ -118,13 +119,21 @@ public partial class Drift {
         foreach(var device in InputSystem.devices) TextDeviceChanged(device,InputDeviceChange.Added);
     }
     void OnDisable() {
+        pendingHigh='\0';
         InputSystem.onDeviceChange-=TextDeviceChanged;
         if(Shown==Page.Input) SetTypingIME(false);
         foreach(var device in InputSystem.devices) TextDeviceChanged(device,InputDeviceChange.Removed);
     }
-    void TextKey(char c) {if(Shown==Page.Input && !char.IsControl(c) && typed.Length<64) typed+=c;}
+    void TextKey(char c) {
+        if(Shown!=Page.Input) return;
+        if(char.IsHighSurrogate(c)) {pendingHigh=c;return;}
+        if(char.IsLowSurrogate(c)) {
+            if(pendingHigh!='\0' && typed.Length+2<=maxLength) typed+=new string(new[]{pendingHigh,c});
+        } else if(!char.IsControl(c) && typed.Length<maxLength) typed+=c;
+        pendingHigh='\0';
+    }
     void Edit(string title,string value,int limit,Action<string> apply) {
-        writingPage=Shown;prompt=title;editing=value;commit=apply;maxLength=limit;Go(Page.Input);
+        writingPage=Shown;prompt=title;editing=Preferences.FieldPrefix(value,limit);commit=apply;maxLength=limit;Go(Page.Input);
     }
     const string KeyCaps="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-_ ";
     const int KeyColumns=10;
@@ -149,14 +158,22 @@ public partial class Drift {
     void KeyboardPanel() {
         var k=Keyboard.current;var pad=Gamepad.current;
         bool back=k?.backspaceKey.wasPressedThisFrame==true || pad?.buttonWest.wasPressedThisFrame==true;
-        if(back && editing.Length>0) editing=editing[..^1];
+        if(back) {
+            pendingHigh='\0';
+            int n=editing.Length;
+            if(n>0) editing=editing[..(n>=2 && char.IsSurrogatePair(editing,n-2)?n-2:n-1)];
+        }
         if(pad?.leftShoulder.wasPressedThisFrame==true) upper=!upper;
         if(k?.ctrlKey.isPressed==true && k.vKey.wasPressedThisFrame) {
             string paste=GUIUtility.systemCopyBuffer;
-            if(paste!=null) foreach(char c in paste) if(!char.IsControl(c) && typed.Length<maxLength) typed+=c;
+            pendingHigh='\0';
+            if(paste!=null) foreach(char c in paste) {
+                if(typed.Length>=maxLength) break;
+                TextKey(c);
+            }
+            pendingHigh='\0';
         }
-        editing+=typed;typed="";
-        if(editing.Length>maxLength) editing=editing[..maxLength];
+        if(typed.Length>0) {editing=Preferences.FieldPrefix(editing+typed,maxLength);typed="";}
         Sheet(240,72,800,576,Glass);
         ui.Label(260,98,760,51,prompt,30,Lime);
         Sheet(310,162,660,61,Slate,"field");
