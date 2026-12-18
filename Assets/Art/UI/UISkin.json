@@ -800,6 +800,66 @@
    "key": "wave_white",
    "file": "Derived/wave_white.png",
    "note": "허브 카드 그림 아래를 카드 몸체로 녹이는 잉크 물결 (11_20을 흰 실루엣으로, UILibrary.py 생성)"
+  },
+  {
+   "key": "icon_host",
+   "file": "Derived/icon_host.png",
+   "note": "메인 메뉴 방 만들기 아이콘 (허브 탭 아이콘과 같은 화풍, UILibrary.py가 도형으로 생성)"
+  },
+  {
+   "key": "icon_code",
+   "file": "Derived/icon_code.png",
+   "note": "메인 메뉴 코드로 참가 아이콘 (허브 탭 아이콘과 같은 화풍, UILibrary.py가 도형으로 생성)"
+  },
+  {
+   "key": "icon_search",
+   "file": "Derived/icon_search.png",
+   "note": "메인 메뉴 공개 방 찾기 아이콘 (허브 탭 아이콘과 같은 화풍, UILibrary.py가 도형으로 생성)"
+  },
+  {
+   "key": "icon_target",
+   "file": "Derived/icon_target.png",
+   "note": "메인 메뉴 연습장 아이콘 (허브 탭 아이콘과 같은 화풍, UILibrary.py가 도형으로 생성)"
+  },
+  {
+   "key": "icon_pencil",
+   "file": "Derived/icon_pencil.png",
+   "note": "메인 메뉴 닉네임 아이콘 (허브 탭 아이콘과 같은 화풍, UILibrary.py가 도형으로 생성)"
+  },
+  {
+   "key": "icon_swap",
+   "file": "Derived/icon_swap.png",
+   "note": "메인 메뉴 모드 선택 아이콘 (허브 탭 아이콘과 같은 화풍, UILibrary.py가 도형으로 생성)"
+  },
+  {
+   "key": "icon_k0",
+   "file": "Derived/icon_k0.png",
+   "note": "장비 목록 연사 계열 아이콘 (허브 탭 아이콘과 같은 화풍, UILibrary.py가 도형으로 생성)"
+  },
+  {
+   "key": "icon_k1",
+   "file": "Derived/icon_k1.png",
+   "note": "장비 목록 굴림 계열 아이콘 (허브 탭 아이콘과 같은 화풍, UILibrary.py가 도형으로 생성)"
+  },
+  {
+   "key": "icon_k2",
+   "file": "Derived/icon_k2.png",
+   "note": "장비 목록 집중 계열 아이콘 (허브 탭 아이콘과 같은 화풍, UILibrary.py가 도형으로 생성)"
+  },
+  {
+   "key": "icon_k3",
+   "file": "Derived/icon_k3.png",
+   "note": "장비 목록 곡사 계열 아이콘 (허브 탭 아이콘과 같은 화풍, UILibrary.py가 도형으로 생성)"
+  },
+  {
+   "key": "icon_k4",
+   "file": "Derived/icon_k4.png",
+   "note": "장비 목록 회전 계열 아이콘 (허브 탭 아이콘과 같은 화풍, UILibrary.py가 도형으로 생성)"
+  },
+  {
+   "key": "icon_k5",
+   "file": "Derived/icon_k5.png",
+   "note": "장비 목록 폭발 계열 아이콘 (허브 탭 아이콘과 같은 화풍, UILibrary.py가 도형으로 생성)"
   }
  ]
 }

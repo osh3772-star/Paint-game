@@ -3710,6 +3710,90 @@
    ]
   },
   {
+   "file": "Derived/icon_host.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_code.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_search.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_target.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_pencil.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_swap.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_k0.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_k1.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_k2.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_k3.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_k4.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
+   "file": "Derived/icon_k5.png",
+   "size": [
+    160,
+    160
+   ]
+  },
+  {
    "file": "Derived/ribbon_white.png",
    "size": [
     1160,

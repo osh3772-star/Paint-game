@@ -105,7 +105,8 @@ public partial class Drift {
         bool allowed=chosen<=logbook.cleared;
         Sheet(790,137,422,389,Navy,"rivet_panel");
         ui.Label(819,150,375,41,"ISLAND   "+(chosen+1).ToString("00")+"    /    "+(chosen<logbook.cleared?"CLEAR":allowed?"OPEN":"LOCKED"),17,allowed?Lagoon:Soft,MiddleLeft);
-        ui.Label(818,187,374,53,IslandName(chosen),29,Paper,MiddleLeft);
+        if(ui.Has("box")) ui.Title(818,187,374,53,IslandName(chosen),28,allowed?Paper:Soft,MiddleLeft,2.4f);
+        else ui.Label(818,187,374,53,IslandName(chosen),29,Paper,MiddleLeft);
         ui.Label(818,242,375,52,AimText(chosen),17,Soft,MiddleLeft);
         ui.Rect(818,303,365,2,Slate);
         ui.Label(818,314,375,41,L("동료 장비    ","Buddy    ")+Gadget(logbook.gadget)+"    Lv."+(logbook.tuning[logbook.gadget]+1),18,Paper,MiddleLeft);
@@ -127,7 +128,13 @@ public partial class Drift {
         Backdrop(Lagoon);
         Headline(IslandName(chosen),"ISLAND    0"+(chosen+1)+"   /   06",Lagoon);
         Sheet(68,142,653,476,Navy,"rivet_panel");
+        // The transmission still has a black keyline, and its bottom breaks into the panel with an ink wave.
+        if(ui.Has("box")) ui.Rect(76,150,637,287,Color.black);
         var pic=ui.Picture(80,154,629,279,CardArt(2));pic.uvRect=new Rect(.01f,.24f,.98f,.697f);
+        if(ui.Has("wave_white")) {
+            ui.Art("wave_white",80,394,629,46,Lagoon);
+            ui.Art("wave_white",80,402,629,42,new Color32(24,44,52,255));
+        }
         if(!Plate(98,446,38,L("피코의 통신","Message from Pico"),19)) ui.Label(98,444,580,42,L("피코의 통신","Message from Pico"),19,Lagoon,MiddleLeft);
         ui.Label(98,493,596,91,MissionStory(chosen),20,Paper,UpperLeft).lineSpacing=1.32f;
         Sheet(744,142,468,476,Navy,"rivet_panel");
@@ -182,15 +189,16 @@ public partial class Drift {
         if(art) {
             // Aligned to the cards' edges; the cooldown change is set in display numerals with a lime arrow,
             // and the ways to earn parts sit on the right instead of in the footer.
-            Sheet(68,450,1144,88,Glass);
-            ui.Title(88,452,800,46,Gadget(g)+"    /    "+Benefit(g),19,Paper,MiddleLeft,1.6f);
-            ui.Label(88,494,150,36,L("사용 대기시간","Cooldown"),16,Soft,MiddleLeft);
-            ui.Title(228,492,90,40,GadgetDelay(g).ToString("0.0")+" s",19,Paper,MiddleLeft,1.8f);
+            // The same riveted plate as the cards above, so the whole workshop is one family.
+            Sheet(68,450,1144,88,Navy,"rivet_panel");
+            ui.Title(104,452,780,46,Gadget(g)+"    /    "+Benefit(g),19,Paper,MiddleLeft,1.6f);
+            ui.Label(104,494,150,36,L("사용 대기시간","Cooldown"),16,Soft,MiddleLeft);
+            ui.Title(244,492,90,40,GadgetDelay(g).ToString("0.0")+" s",19,Paper,MiddleLeft,1.8f);
             if(cost!=0) {
-                ui.Title(312,492,50,40,"→",20,Lime,MiddleCenter,1.8f);
-                ui.Title(362,492,90,40,(GadgetDelay(g)-1).ToString("0.0")+" s",19,Lime,MiddleLeft,1.8f);
+                ui.Title(328,492,50,40,"→",20,Lime,MiddleCenter,1.8f);
+                ui.Title(378,492,90,40,(GadgetDelay(g)-1).ToString("0.0")+" s",19,Lime,MiddleLeft,1.8f);
             }
-            ui.Label(560,494,632,36,rewards,14,Amber,MiddleRight);
+            ui.Label(560,494,616,36,rewards,14,Amber,MiddleRight);
         } else {
             ui.Label(75,454,1132,48,Gadget(g)+"    /    "+Benefit(g),20,Paper,MiddleLeft);
             ui.Label(75,492,1132,38,L("사용 대기시간   ","Cooldown   ")+GadgetDelay(g).ToString("0.0")+" s"+(cost==0?"":"       →       "+(GadgetDelay(g)-1).ToString("0.0")+" s"),17,Soft,MiddleLeft);

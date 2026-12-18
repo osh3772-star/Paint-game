@@ -390,6 +390,120 @@ def _exit_glyph() -> np.ndarray:
     return np.asarray(img).astype(float)
 
 
+def _glyph(draw_fn) -> np.ndarray:
+    """A 256px canvas drawn by draw_fn(d, W, K): W white fills, K dark inner lines."""
+    from PIL import ImageDraw
+    img = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    draw_fn(d, (255, 255, 255, 255), (30, 30, 30, 255))
+    return np.asarray(img).astype(float)
+
+
+def _g_host(d, W, K):
+    # A room card with a plus: make a room.
+    d.rounded_rectangle((34, 44, 222, 212), 30, fill=W)
+    d.rectangle((112, 76, 144, 180), fill=K)
+    d.rectangle((76, 112, 180, 144), fill=K)
+
+
+def _g_code(d, W, K):
+    # A hash sign: join by code.
+    for x in (82, 146):
+        d.polygon([(x + 18, 30), (x + 46, 30), (x + 12, 226), (x - 16, 226)], fill=W)
+    for y in (82, 146):
+        d.rectangle((28, y, 228, y + 30), fill=W)
+
+
+def _g_search(d, W, K):
+    # A magnifier: browse rooms.
+    d.line((150, 150, 222, 222), fill=W, width=42)
+    d.ellipse((24, 24, 176, 176), fill=W)
+    d.ellipse((58, 58, 142, 142), fill=K)
+
+
+def _g_target(d, W, K):
+    # A target: practice.
+    d.ellipse((20, 20, 236, 236), fill=W)
+    d.ellipse((54, 54, 202, 202), fill=K)
+    d.ellipse((84, 84, 172, 172), fill=W)
+    d.ellipse((112, 112, 144, 144), fill=K)
+
+
+def _g_pencil(d, W, K):
+    # A pencil: nickname.
+    d.polygon([(178, 22), (234, 78), (92, 220), (36, 164)], fill=W)
+    d.polygon([(36, 164), (92, 220), (22, 236)], fill=W)
+    d.line((60, 180, 194, 46), fill=K, width=10)
+
+
+def _g_swap(d, W, K):
+    # Two arrows passing: switch game.
+    d.polygon([(30, 70), (170, 70), (170, 34), (232, 96), (170, 158), (170, 122), (30, 122)], fill=W)
+    d.polygon([(226, 186), (86, 186), (86, 222), (24, 160), (86, 98), (86, 134), (226, 134)], fill=W)
+
+
+def _g_stream(d, W, K):
+    # A spray gun: body, tank, barrel and grip.
+    d.rounded_rectangle((40, 92, 200, 146), 18, fill=W)
+    d.rectangle((196, 104, 238, 132), fill=W)
+    d.polygon([(70, 140), (118, 140), (100, 220), (54, 220)], fill=W)
+    d.rounded_rectangle((92, 40, 168, 96), 14, fill=W)
+    d.rectangle((104, 54, 156, 82), fill=K)
+
+
+def _g_wheel(d, W, K):
+    # A roller: drum and handle.
+    d.rounded_rectangle((20, 120, 210, 196), 26, fill=W)
+    d.line((36, 158, 194, 158), fill=K, width=8)
+    d.line((206, 152, 236, 40), fill=W, width=28)
+    d.rounded_rectangle((210, 22, 248, 62), 10, fill=W)
+
+
+def _g_focus(d, W, K):
+    # A long charger: thin barrel, scope and stock.
+    d.rectangle((20, 120, 236, 146), fill=W)
+    d.polygon([(20, 112), (84, 112), (84, 198), (40, 198)], fill=W)
+    d.rounded_rectangle((110, 74, 196, 110), 12, fill=W)
+    d.ellipse((182, 78, 210, 106), fill=K)
+
+
+def _g_arc(d, W, K):
+    # A bucket that slings ink in an arc.
+    d.polygon([(48, 92), (208, 92), (186, 226), (70, 226)], fill=W)
+    d.rectangle((56, 120, 200, 132), fill=K)
+    d.arc((60, 10, 196, 150), 190, 350, fill=W, width=18)
+
+
+def _g_spin(d, W, K):
+    # A spinning gatling: drum with barrels.
+    d.ellipse((30, 70, 150, 190), fill=W)
+    for y in (88, 120, 152):
+        d.rounded_rectangle((120, y, 238, y + 22), 8, fill=W)
+    d.ellipse((66, 106, 114, 154), fill=K)
+
+
+def _g_burst(d, W, K):
+    # A blaster: round nozzle that bursts.
+    d.rounded_rectangle((36, 96, 160, 156), 20, fill=W)
+    d.polygon([(66, 150), (112, 150), (96, 226), (50, 226)], fill=W)
+    pts = []
+    for i in range(16):
+        r = 62 if i % 2 == 0 else 34
+        a = i * np.pi / 8
+        pts.append((190 + r * np.cos(a), 126 + r * np.sin(a)))
+    d.polygon(pts, fill=W)
+    d.ellipse((172, 108, 208, 144), fill=K)
+
+
+def icon_more():
+    """Menu and weapon-class icons in the same flat family as the hub tabs, drawn from simple shapes."""
+    shapes = {"icon_host": _g_host, "icon_code": _g_code, "icon_search": _g_search, "icon_target": _g_target,
+              "icon_pencil": _g_pencil, "icon_swap": _g_swap,
+              "icon_k0": _g_stream, "icon_k1": _g_wheel, "icon_k2": _g_focus, "icon_k3": _g_arc,
+              "icon_k4": _g_spin, "icon_k5": _g_burst}
+    return {k: _icon_flat(_glyph(f)) for k, f in shapes.items()}
+
+
 def icon_family():
     sources = {
         "icon_squid": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_06.png",
@@ -467,6 +581,7 @@ def build_derived():
         ("wave_white.png", wave_white()),
         ("button_focus_hard.png", hard_focus_pill()),
         *((k + ".png", v) for k, v in icon_family().items()),
+        *((k + ".png", v) for k, v in icon_more().items()),
         ("ribbon_white.png", tint_base("05_Result_Victory_Banners/05_Result_Victory_Banners_01.png")),
         ("splat_white.png", tint_base("05_Result_Victory_Banners/05_Result_Victory_Banners_23.png")),
     ]

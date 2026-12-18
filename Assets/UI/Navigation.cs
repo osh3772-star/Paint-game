@@ -23,18 +23,18 @@ public partial class Drift {
             case Page.Main:
                 Panel(L("스플래툰 4   /   대전","SPLATOON 4   /   BATTLE"),66,54,520,39,10);
                 Group(L("온라인","ONLINE"),Lime);
-                Row(L("방 만들기","Host a room"),()=>{localRoom=false;pwd="";Go(Page.Setup);});
-                Row(L("코드로 참가","Join by code"),()=>{localRoom=false;targetId=null;pwd="";Go(Page.Join);});
-                Row(L("공개 방 찾기","Browse rooms"),Browse);
+                rowIcon="icon_host";Row(L("방 만들기","Host a room"),()=>{localRoom=false;pwd="";Go(Page.Setup);});
+                rowIcon="icon_code";Row(L("코드로 참가","Join by code"),()=>{localRoom=false;targetId=null;pwd="";Go(Page.Join);});
+                rowIcon="icon_search";Row(L("공개 방 찾기","Browse rooms"),Browse);
                 Group(L("오프라인","OFFLINE"),Lime);
-                Row(L("연습장","Practice"),StartPractice);
-                Row(L("혼자 대전","Solo match"),()=>Go(Page.Solo),"4  vs  4");
+                rowIcon="icon_target";Row(L("연습장","Practice"),StartPractice);
+                rowIcon="icon_squid";Row(L("혼자 대전","Solo match"),()=>Go(Page.Solo),"4  vs  4");
                 Group(L("준비","GEAR UP"),Lime);
-                Row(L("장비","Kits"),()=>Choose(Page.Kit),L(cfg.kits[prefs.kit].title,cfg.kits[prefs.kit].en));
-                Row(L("꾸미기","Style"),()=>Choose(Page.Style));
-                Row(L("설정","Options"),OpenSettings);
-                Row(L("닉네임","Name"),()=>Edit(L("닉네임","Name"),nick,12,v=>{if(v.Length>0) {prefs.nick=nick=v;Save();}}),nick);
-                Row(L("모드 선택","Switch game"),()=>Go(Page.Hub));
+                rowIcon="icon_k"+cfg.kits[prefs.kit].kind;Row(L("장비","Kits"),()=>Choose(Page.Kit),L(cfg.kits[prefs.kit].title,cfg.kits[prefs.kit].en));
+                rowIcon="icon_style";Row(L("꾸미기","Style"),()=>Choose(Page.Style));
+                rowIcon="icon_gear";Row(L("설정","Options"),OpenSettings);
+                rowIcon="icon_pencil";Row(L("닉네임","Name"),()=>Edit(L("닉네임","Name"),nick,12,v=>{if(v.Length>0) {prefs.nick=nick=v;Save();}}),nick);
+                rowIcon="icon_swap";Row(L("모드 선택","Switch game"),()=>Go(Page.Hub));
                 string status=signIn?.IsFaulted==true?"OFFLINE":signIn?.IsCompletedSuccessfully==true?"ONLINE":"BATTLE";
                 if(ui.Has("nameplate_avatar")) {
                     // The player's nameplate hangs top-right, clear of the character on the stage.

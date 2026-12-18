@@ -167,10 +167,17 @@ public partial class Drift {
         bool art=pill;
         if(!art) ui.Box(x,y,w,h,hot?Lime:Slate);
         float inset=art?(left?Mathf.Max(24,h*.6f):Mathf.Max(16,h*.45f)):14;
+        string icon=tileIcon;tileIcon=null;
+        UnityEngine.UI.Graphic glyph=null;
+        if(icon!=null && art && left && ui.Has(icon)) {
+            float ih=h*.86f;
+            glyph=ui.Art(icon,x+inset-6,y+(h-ih)/2-1,ih,ih);
+            inset+=ih+4;
+        }
         var caption=art?ui.Title(x+inset,y-1,w-2*inset,h,text,size,lit?Navy:dim?Soft:ring?Lime:Paper,left?MiddleLeft:MiddleCenter,0):
             ui.Label(x+inset,y,w-2*inset,h,text,size,hot?Navy:Paper,left?MiddleLeft:MiddleCenter);
         if(cta && art && !cap) CtaKey(x+w-inset,y,h);
-        if(hot && art) {float k=Wobble(Now-focusAt);Scale(new Vector3(1+.045f*k,1-.08f*k,1),pill,caption);}
+        if(hot && art) {float k=Wobble(Now-focusAt);Scale(new Vector3(1+.045f*k,1-.08f*k,1),pill,caption,glyph);}
         return over&&clicked || hot && accept;
     }
     // The confirm key drawn inside a CTA's right end: the pad's A button, or an ENTER keycap.
@@ -211,13 +218,17 @@ public partial class Drift {
         scroll=Mathf.Max(0,focus-visible+1);
         if(scroll>0) ui.Label(x+width-85,y+38,55,58,"↑",23,Lime);
     }
+    // rowIcon, set just before a Row call, puts that icon at the row's left; it applies to that one row only.
+    string rowIcon,tileIcon;
     void Row(string caption,Action run,string value=null,Action<int> cycle=null,bool primary=false) {
+        string icon=rowIcon;rowIcon=null;
         int id=rowIndex++;
         optionsLast=rowIndex;
         float y=rowY+(id-scroll)*rowStep+rowGap;
         rowShown=-1;
         if(id<scroll || y-rowGap+rowStep>rowY+472) return;
         rowShown=y;
+        tileIcon=icon;
         bool fire=Tile(id,rowX,y,rowW,rowStep-6,caption,20,true,false,primary);
         float edge=ui.Has("button")?(rowStep-6)*.45f:20;
         if(value!=null) ui.Label(rowX+16,y,rowW-16-edge,rowStep-6,value,18,focus==id?Navy:Soft,MiddleRight);

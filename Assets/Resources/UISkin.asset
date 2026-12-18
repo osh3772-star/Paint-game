@@ -453,3 +453,63 @@ MonoBehaviour:
     scale: 0
     team: 0
     outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_host
+    sprite: {fileID: 21300000, guid: bbe5b3077a8f8f24994c6c9bdfeaa084, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_code
+    sprite: {fileID: 21300000, guid: cbd31efcde53e8f4a8b6469935a3bfe1, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_search
+    sprite: {fileID: 21300000, guid: bd2343deef0cd5d4b8efded009fe0a78, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_target
+    sprite: {fileID: 21300000, guid: 91a52e1c642def24bac421dc5d5249e1, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_pencil
+    sprite: {fileID: 21300000, guid: ab6354072abce0943bfdf6828d433681, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_swap
+    sprite: {fileID: 21300000, guid: 142fa1ea418759d44a8dd57207b7c85c, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_k0
+    sprite: {fileID: 21300000, guid: e7b162315338aff429c1ee446659eb69, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_k1
+    sprite: {fileID: 21300000, guid: 20c3ad0b258205348ae222a4c876cb9c, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_k2
+    sprite: {fileID: 21300000, guid: 88621fc518880dc43968de94659fba23, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_k3
+    sprite: {fileID: 21300000, guid: 21b7b619664b71942b30fee041e43ab0, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_k4
+    sprite: {fileID: 21300000, guid: b91a2276ee1ba6c40aae30ebddaaa516, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: icon_k5
+    sprite: {fileID: 21300000, guid: b5de3e3378e7b6c459981ef5ebe3516c, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}

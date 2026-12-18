@@ -126,6 +126,7 @@ public partial class Drift {
             if(filter!=0 && filter!=cfg.kits[i].kind+1) continue;
             int index=i;
             bool radio=ui.Has("radio_on") && ui.Has("radio_off");
+            rowIcon="icon_k"+cfg.kits[i].kind;
             Row(L(cfg.kits[i].title,cfg.kits[i].en),()=>{prefs.kit=index;if(practice) {me.kit=index;me.charge=0;me.rounds=0;me.tank=cfg.capacity;me.cooldown=0;}Save();},radio?null:prefs.kit==i?"●":null);
             if(radio && rowShown>=0) {float s=rowStep-18;ui.Art(prefs.kit==i?"radio_on":"radio_off",rowX+rowW-s-(rowStep-6)*.35f,rowShown+6,s,s);}
         }
