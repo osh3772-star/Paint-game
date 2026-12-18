@@ -272,9 +272,43 @@ public class Harbor {
             ui.GetType().GetMethod("End").Invoke(ui,null);
             return g.GetComponentsInChildren<UnityEngine.UI.Text>().Where(v=>v.enabled).Select(v=>v.text).ToArray();
         }
+        // Check the actual rectangles produced by DrawHUD. Disable only the decorative border
+        // sprite during measurement so its transparent outset doesn't inflate the body bounds.
+        void CheckBars(string mode,int scoreA,int scoreB,float fractionA,float fractionB) {
+            var border=skin["bar_box"];skin.Remove("bar_box");
+            var time=Get(g,"remaining");Set(g,"remaining",0f);
+            try {
+                foreach(bool end in new[]{true,false}) {
+                    bool styled=end ? skin.Contains("ribbon_win") && skin.Contains("box") :
+                        skin.Contains("ribbon_team") && skin.Contains("ribbon_team_lose") && skin.Contains("box") && skin.Contains("splat_team");
+                    Frame(mode,end?"End":"Score",scoreA,scoreB);
+                    float x=end?(styled?360:345):(styled?410:423),y=end?(styled?386:395):(styled?188:155);
+                    float w=end?(styled?560:590):(styled?804:778),h=end?(styled?26:18):(styled?24:16);
+                    var bars=g.GetComponentsInChildren<UnityEngine.UI.Image>().Where(i=>i.enabled)
+                        .Select(i=>i.rectTransform).Where(rt=>Mathf.Abs(rt.anchoredPosition.y-(360-y-h/2))<.01f &&
+                            Mathf.Abs(rt.sizeDelta.y-h)<.01f).OrderBy(rt=>rt.GetSiblingIndex()).ToArray();
+                    Assert.AreEqual(1+(fractionA>0?1:0)+(fractionB>0?1:0),bars.Length,mode+" "+(end?"end":"result"));
+                    int n=0;
+                    void Segment(float left,float width) {
+                        var rt=bars[n++];
+                        Assert.That(rt.sizeDelta.x,Is.EqualTo(width).Within(.01f));
+                        Assert.That(rt.anchoredPosition.x,Is.EqualTo(left+width/2-640).Within(.01f));
+                    }
+                    Segment(x,w);
+                    if(fractionA>0) Segment(x,w*fractionA);
+                    if(fractionB>0) Segment(x+w-w*fractionB,w*fractionB);
+                }
+            } finally {Set(g,"remaining",time);if(border!=null) skin["bar_box"]=border;}
+        }
         try {
             for(int pass=0;pass<2;pass++) {
             if(pass==1) {skin.Remove("ribbon_team");skin.Remove("ribbon_win");} // Exercise fallback as well.
+            CheckBars("Courier",0,0,0,0);
+            CheckBars("Courier",10,2,.05f,.01f);  // relative to the 200-point goal, not to 12
+            CheckBars("Courier",180,120,.6f,.4f); // combined score above goal: no overlap
+            cells[0]=1000;cells[1]=100;cells[2]=50;
+            CheckBars("Turf",0,0,.1f,.05f);       // 85% unpainted
+
             CollectionAssert.Contains(Frame("Courier","End",0,200),"TARGET MET!");
             rule.SetValue(g,Enum.Parse(rule.FieldType,"Zone"));
             int target=(int)t.GetProperty("goalScore",priv).GetValue(g);

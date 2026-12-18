@@ -28,11 +28,8 @@ public partial class Drift {
                 Ribbon(true,400,236-fall,480,70);
                 var stamp=ui.Stamp(300,214-fall,680,112,FinishReason,66,Paper,RibbonTilt(480,70),4.5f);
                 if(!prefs.english) stamp.font=ui.BodyFont;
-                float pa=SpecialRule?tally[1]:field.Percent(1),pb=SpecialRule?tally[2]:field.Percent(2),all=pa+pb,cut=all>0?pa/all:.5f;
-                ui.Box(360,386,560,26,Slate);
-                float la=560*cut*r,lb=560*(1-cut)*r;
-                if(la>26) ui.Box(360,386,la,26,field.a);
-                if(lb>26) ui.Box(360+560-lb,386,lb,26,field.b);
+                float pa=SpecialRule?tally[1]:field.Percent(1),pb=SpecialRule?tally[2]:field.Percent(2);
+                AreaBar(360,386,560,26,r);
                 string sa=SpecialRule?Mathf.RoundToInt(pa*r).ToString():$"{pa*r:0.0}%",sb=SpecialRule?Mathf.RoundToInt(pb*r).ToString():$"{pb*r:0.0}%";
                 ui.Title(250,374,104,50,sa,26,field.a,TextAnchor.MiddleRight,3);
                 ui.Title(926,374,104,50,sb,26,field.b,TextAnchor.MiddleLeft,3);

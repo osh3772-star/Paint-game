@@ -61,12 +61,8 @@ public partial class Drift {
         string evidence=CellEvidence(sameDisplay,lead);
         if(evidence!=null) ui.Label(445,171,734,17,evidence,14,Soft);
 
-        // Turf bar: the two teams' shares meet where they split, growing in from both ends with the count.
-        float total=pa+pb,share=total>0?pa/total:.5f;
-        ui.Box(410,188,804,24,Slate);
-        float la=804*share*count,lb=804*(1-share)*count;
-        if(la>24) ui.Box(410,188,la,24,field.a);
-        if(lb>24) ui.Box(410+804-lb,188,lb,24,field.b);
+        // Use the live HUD's scale; leave neutral territory or unfinished objective progress visible.
+        AreaBar(410,188,804,24,count);
 
         // Table: team-tinted rows, my row ringed in lime, splat badge on the edge, MVP crown.
         Pilot best=null;int merit=-1;
