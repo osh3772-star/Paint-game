@@ -8,7 +8,7 @@ using System.Collections;
 using System.Reflection;
 using System.Linq;
 using UnityEngine.UI;
-public class MenuPlay {
+public class MenuPlay : IsolatedHarborFixture {
     Gamepad pad;
     IEnumerator Tap(GamepadButton key) {
         InputSystem.QueueStateEvent(pad,new GamepadState().WithButton(key));

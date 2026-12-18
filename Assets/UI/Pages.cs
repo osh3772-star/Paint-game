@@ -41,7 +41,8 @@ public partial class Drift {
         2=>L("물결 전차역","Tide Station"),_=>L("등불 정비창","Lantern Works")};
     static int Wrap(int i,int n)=>(i%n+n)%n;
     static int Change(int i,int d,int max)=>Mathf.Clamp(i+d,1,max);
-    bool testing=>lab || PeerCheck.Active || RunCheck.Arg("-jdRound")!=null || Application.isBatchMode;
+    [System.NonSerialized] internal bool fixtureProfile = false;
+    bool testing=>fixtureProfile || lab || PeerCheck.Active || RunCheck.Arg("-jdRound")!=null || Application.isBatchMode;
     Task signIn;
     void Boot() {
         prefs=testing?new Preferences():Preferences.Load();

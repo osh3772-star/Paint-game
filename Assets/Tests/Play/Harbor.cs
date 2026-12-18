@@ -5,9 +5,43 @@ using System.Collections;
 using UnityEngine.SceneManagement;
 using System.Linq;
 using System;
-public class Harbor {
+// SceneManager.sceneLoaded runs after OnEnable and before Start/Boot. Only
+// the Drift in a Harbor scene opened by this fixture gets an in-memory profile.
+// Keep the flag on that instance after teardown: a final Update can still run.
+public abstract class IsolatedHarborFixture {
+    [SetUp] public void IsolateLoadedHarbor() { SceneManager.sceneLoaded+=UseFixtureProfile; }
+    [TearDown] public void FinishHarborFixture() { SceneManager.sceneLoaded-=UseFixtureProfile; }
+    static void UseFixtureProfile(Scene scene,LoadSceneMode mode) {
+        if(scene.name!="Harbor") return;
+        int found=0;
+        foreach(var root in scene.GetRootGameObjects()) {
+            foreach(var g in root.GetComponentsInChildren<MonoBehaviour>(true)) {
+                if(!g || g.GetType().FullName!="Drift") continue;
+                // Fail closed if the test seam moves; never run Boot against the player profile.
+                try {
+                    var flag=g.GetType().GetField("fixtureProfile",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+                    Assert.NotNull(flag,"Missing fixture profile guard");
+                    flag.SetValue(g,true);found++;
+                } catch {g.enabled=false;throw;}
+            }
+        }
+        Assert.AreEqual(1,found,"Expected one isolated Drift in the loaded Harbor scene");
+    }
+}
+public class Harbor : IsolatedHarborFixture {
     static object Get(object target,string key)=>target.GetType().GetField(key).GetValue(target);
     static void Set(object target,string key,object val)=>target.GetType().GetField(key).SetValue(target,val);
+    [UnityTest] public IEnumerator FixtureBootUsesInMemoryProfile() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var g=GameObject.Find("Harbor").GetComponent("Drift");
+        const System.Reflection.BindingFlags priv=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+        object Field(string key)=>g.GetType().GetField(key,priv).GetValue(g);
+        Assert.AreEqual(true,Field("fixtureProfile"));
+        Assert.AreEqual("",Get(Field("prefs"),"nick"),"The fixture must start with a fresh nickname");
+        Assert.NotNull(Field("logbook"));
+        Assert.IsNull(Field("bookPath"),"No path to a real journal should be assigned");
+        Assert.IsNull(Field("signIn"),"Boot must skip interactive sign-in");
+    }
     [UnityTest] public IEnumerator LoadingUsesCurrentLanguage() {
         yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
         var g=GameObject.Find("Harbor").GetComponent("Drift");
