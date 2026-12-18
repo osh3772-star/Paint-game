@@ -122,6 +122,35 @@ public class Harbor {
             Assert.AreEqual(Get(enemy,"id"),Get(me,"killer"));
         } finally {Set(prefs,"english",language);}
     }
+    [UnityTest] public IEnumerator RespawnStartsWithFreshSignalsAndSeed() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var g=GameObject.Find("Harbor").GetComponent("Drift");var t=g.GetType();
+        Set(g,"soloTest",true);t.GetMethod("LocalGame").Invoke(g,null);
+        var me=Get(g,"me");var cfg=Get(g,"cfg");var phase=t.GetField("phase");
+        phase.SetValue(g,Enum.Parse(phase.FieldType,"Live"));Set(g,"remaining",60f);
+        var cmd=Activator.CreateInstance(t.Assembly.GetType("Orders"));
+        const System.Reflection.BindingFlags priv=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+        var tick=t.GetMethod("TickRound",priv);
+        void Tick(float dt)=>tick.Invoke(g,new object[]{dt});
+        void Input(int ping,bool seed) {Set(cmd,"ping",ping);Set(cmd,"sub",seed);Set(g,"forced",cmd);}
+        try {
+            Input(1,true);Tick(.02f);
+            Assert.AreEqual(1,Get(me,"signal"));Assert.Greater((float)Get(me,"signalTime"),1f);
+            Assert.Greater((float)Get(me,"subtime"),0f);
+            Set(me,"hit",.13f);Set(me,"flash",.21f);
+            Input(0,false);
+            me.GetType().GetMethod("Warp").Invoke(me,new object[]{Vector3.down*8});
+            Tick(.02f);Assert.Greater((float)Get(me,"dead"),0f);
+            Tick((float)Get(cfg,"respawn"));
+            Assert.AreEqual(0f,Get(me,"dead"));Assert.AreEqual(1,Get(me,"downs"));
+            Assert.AreEqual(0f,Get(me,"signalTime"),"A previous-life call must not be shown at spawn");
+            Assert.AreEqual(0f,Get(me,"hit"));Assert.AreEqual(0f,Get(me,"flash"));
+            float full=(float)Get(cfg,"capacity");Assert.AreEqual(full,Get(me,"tank"));
+            Input(2,true);Tick(.02f);
+            Assert.AreEqual(2,Get(me,"signal"),"First-frame ping must not be throttled by the old call");
+            Assert.Less((float)Get(me,"tank"),full,"A fresh pilot must be able to use the seed immediately");
+        } finally {Set(g,"forced",null);}
+    }
     [UnityTest] public IEnumerator RoundTrip() {
         yield return SceneManager.LoadSceneAsync("Harbor");
         yield return null;

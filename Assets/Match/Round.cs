@@ -21,6 +21,8 @@ public partial class Drift {
         p.shield=practice && p!=me?0:cfg.shieldTime;
         p.cooldown=0;p.lockout=0;p.correct=false;p.yaw=p.team==1?0:180;p.pitch=14;
         p.killer=-1;p.firing=false;
+        // These timers do not tick while down. Do not carry old inputs or hit cues into a new life.
+        p.signal=0;p.signalTime=p.subtime=p.hit=p.flash=0;
         System.Array.Clear(p.recent,0,p.recent.Length);
         p.Show(1);p.art?.Spawn();
     }
