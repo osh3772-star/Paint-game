@@ -134,6 +134,8 @@ public class MenuPlay : IsolatedHarborFixture {
         var game=GameObject.Find("Harbor").GetComponent("Drift");
         const BindingFlags priv=BindingFlags.NonPublic|BindingFlags.Instance;
         var t=game.GetType();var log=t.GetField("logbook",priv);var health=t.GetField("saveHealth",priv);
+        var prefs=t.GetField("prefs",priv).GetValue(game);var language=prefs.GetType().GetField("english");
+        var oldLanguage=language.GetValue(prefs);
         var oldBook=log.GetValue(game);var oldHealth=health.GetValue(game);
         var book=System.Activator.CreateInstance(log.FieldType);var fields=book.GetType();
         var parts=fields.GetField("parts");var equipped=fields.GetField("gadget");
@@ -156,6 +158,13 @@ public class MenuPlay : IsolatedHarborFixture {
             Assert.AreEqual(3,Focus());Assert.IsTrue(NamesTarget("조개 방패","Shell shield"));
             yield return Tap(GamepadButton.South);
             CollectionAssert.AreEqual(new[]{0,1,0},levels);Assert.AreEqual(3,parts.GetValue(book));
+            // The next upgrade costs five, but the player only needs two more parts.
+            language.SetValue(prefs,false);yield return null;yield return null;
+            Assert.IsTrue(game.GetComponentsInChildren<Text>().Any(v=>v.enabled && v.text=="강화  조개 방패  ·  부품 5 (2개 부족)"));
+            language.SetValue(prefs,true);yield return null;yield return null;
+            Assert.IsTrue(game.GetComponentsInChildren<Text>().Any(v=>v.enabled && v.text=="Upgrade  Shell shield  ·  Parts 5 (2 short)"));
+            yield return Tap(GamepadButton.South);
+            CollectionAssert.AreEqual(new[]{0,1,0},levels);Assert.AreEqual(3,parts.GetValue(book));
 
             yield return Tap(GamepadButton.DpadUp);Assert.AreEqual(1,Focus());
             yield return Tap(GamepadButton.DpadLeft);Assert.AreEqual(0,Focus());
@@ -166,7 +175,7 @@ public class MenuPlay : IsolatedHarborFixture {
             CollectionAssert.AreEqual(new[]{1,1,0},levels);Assert.AreEqual(0,parts.GetValue(book));
             Assert.AreEqual(1,equipped.GetValue(book),"Inspecting/upgrading does not equip another gadget");
         } finally {
-            log.SetValue(game,oldBook);health.SetValue(game,oldHealth);InputSystem.RemoveDevice(pad);
+            language.SetValue(prefs,oldLanguage);log.SetValue(game,oldBook);health.SetValue(game,oldHealth);InputSystem.RemoveDevice(pad);
         }
     }
     [UnityTest] public IEnumerator MovementDoesNotNavigateMenus() {

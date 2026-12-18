@@ -203,8 +203,10 @@ public partial class Drift {
             ui.Label(75,454,1132,48,Gadget(g)+"    /    "+Benefit(g),20,Paper,MiddleLeft);
             ui.Label(75,492,1132,38,L("사용 대기시간   ","Cooldown   ")+GadgetDelay(g).ToString("0.0")+" s"+(cost==0?"":"       →       "+(GadgetDelay(g)-1).ToString("0.0")+" s"),17,Soft,MiddleLeft);
         }
+        int missing=cost-logbook.parts;
         string pay=cost==0?Gadget(g)+"  ·  "+L("최대 레벨","Maximum level"):
-            L("강화  ","Upgrade  ")+Gadget(g)+"  ·  "+L("부품 ","Parts ")+cost+(cost>logbook.parts?L(" 부족"," needed"):"");
+            L("강화  ","Upgrade  ")+Gadget(g)+"  ·  "+L("부품 ","Parts ")+cost+
+            (missing>0?" ("+missing+L("개 부족"," short")+")":"");
         if(Tile(3,68,555,475,61,pay,19,false,cost==0 || cost>logbook.parts)) action=()=>{if(logbook.Upgrade(g)) {StoreJournal();audioBank.Play(Cue.Upgrade);}};
         if(Tile(4,562,555,315,61,L("조작 안내","Field guide"),19)) action=OpenGuide;
         if(Tile(5,896,555,316,61,L("돌아가기","Back"),19)) action=Back;
