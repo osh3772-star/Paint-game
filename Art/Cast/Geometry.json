@@ -1,0 +1,216 @@
+{
+  "locks-gold": {
+    "vertices": 4020,
+    "triangles": 7944,
+    "variants": {
+      "Hat": 7944,
+      "Phones": 7944,
+      "HatPhones": 7944,
+      "Helm": 7944,
+      "HelmPhones": 7944
+    },
+    "joints": 0,
+    "minZ": -0.6238177418708801
+  },
+  "locks-ivory": {
+    "vertices": 3675,
+    "triangles": 7258,
+    "variants": {
+      "Hat": 7258,
+      "Phones": 7258,
+      "HatPhones": 7258,
+      "Helm": 7258,
+      "HelmPhones": 7258
+    },
+    "joints": 0,
+    "minZ": -0.28673794865608215
+  },
+  "locks-violet": {
+    "vertices": 3750,
+    "triangles": 7400,
+    "variants": {
+      "Hat": 7400,
+      "Phones": 7400,
+      "HatPhones": 7400,
+      "Helm": 7400,
+      "HelmPhones": 7400
+    },
+    "joints": 0,
+    "minZ": -0.22218963503837585
+  },
+  "hair-bob": {
+    "vertices": 3741,
+    "triangles": 7410,
+    "variants": {
+      "Hat": 7410,
+      "Phones": 7410,
+      "HatPhones": 7410,
+      "Helm": 7410,
+      "HelmPhones": 7410
+    },
+    "joints": 0,
+    "minZ": -0.29706284403800964
+  },
+  "hair-long": {
+    "vertices": 3605,
+    "triangles": 7122,
+    "variants": {
+      "Hat": 7122,
+      "Phones": 7122,
+      "HatPhones": 7122,
+      "Helm": 7122,
+      "HelmPhones": 7122
+    },
+    "joints": 0,
+    "minZ": -0.46157020330429077
+  },
+  "hair-spiky": {
+    "vertices": 3788,
+    "triangles": 7496,
+    "variants": {
+      "Hat": 7496,
+      "Phones": 7496,
+      "HatPhones": 7496,
+      "Helm": 7496,
+      "HelmPhones": 7496
+    },
+    "joints": 0,
+    "minZ": -0.1599999964237213
+  },
+  "hair-twintail": {
+    "vertices": 3608,
+    "triangles": 7104,
+    "variants": {
+      "Hat": 7104,
+      "Phones": 7104,
+      "HatPhones": 7104,
+      "Helm": 7104,
+      "HelmPhones": 7104
+    },
+    "joints": 0,
+    "minZ": -0.2860957682132721
+  },
+  "cap-snapback": {
+    "vertices": 2136,
+    "triangles": 4280,
+    "variants": {},
+    "joints": 0,
+    "minZ": 0.04841961711645126
+  },
+  "helmet-horn": {
+    "vertices": 2288,
+    "triangles": 4576,
+    "variants": {},
+    "joints": 0,
+    "minZ": -0.02763008326292038
+  },
+  "headphones-pink": {
+    "vertices": 2279,
+    "triangles": 4554,
+    "variants": {
+      "Hat": 4554
+    },
+    "joints": 0,
+    "minZ": -0.13733750581741333
+  },
+  "headphones-dj": {
+    "vertices": 2345,
+    "triangles": 4686,
+    "variants": {
+      "Hat": 4686
+    },
+    "joints": 0,
+    "minZ": -0.1338774710893631
+  },
+  "glasses-round": {
+    "vertices": 1651,
+    "triangles": 2849,
+    "variants": {},
+    "joints": 0,
+    "minZ": -0.08665025234222412
+  },
+  "glasses-star": {
+    "vertices": 1486,
+    "triangles": 2850,
+    "variants": {},
+    "joints": 0,
+    "minZ": -0.10183636844158173
+  },
+  "shirt-coral": {
+    "vertices": 2064,
+    "triangles": 4088,
+    "variants": {},
+    "joints": 22,
+    "minZ": 0.6489999890327454
+  },
+  "shirt-reef": {
+    "vertices": 1924,
+    "triangles": 3812,
+    "variants": {},
+    "joints": 22,
+    "minZ": 0.6370000243186951
+  },
+  "shirt-dune": {
+    "vertices": 1784,
+    "triangles": 3536,
+    "variants": {},
+    "joints": 22,
+    "minZ": 0.6029999852180481
+  },
+  "outfit-hoodie": {
+    "vertices": 2360,
+    "triangles": 4680,
+    "variants": {},
+    "joints": 22,
+    "minZ": 0.6340000033378601
+  },
+  "outfit-jacket": {
+    "vertices": 2064,
+    "triangles": 4096,
+    "variants": {},
+    "joints": 22,
+    "minZ": 0.6240000128746033
+  },
+  "outfit-sailor": {
+    "vertices": 1644,
+    "triangles": 3260,
+    "variants": {},
+    "joints": 22,
+    "minZ": 0.6930000185966492
+  },
+  "outfit-sport": {
+    "vertices": 1644,
+    "triangles": 3260,
+    "variants": {},
+    "joints": 22,
+    "minZ": 0.6690000295639038
+  },
+  "Inkling": {
+    "vertices": 8294,
+    "triangles": 16528,
+    "variants": {},
+    "joints": 22,
+    "minZ": 0.0
+  },
+  "InklingVariant": {
+    "vertices": 8294,
+    "triangles": 16528,
+    "variants": {},
+    "joints": 22,
+    "minZ": 0.0
+  },
+  "Octoling": {
+    "vertices": 8292,
+    "triangles": 16524,
+    "variants": {},
+    "joints": 22,
+    "minZ": 0.0
+  },
+  "Ripple": {
+    "vertices": 848,
+    "triangles": 1644,
+    "variants": {},
+    "joints": 12,
+    "minZ": 0.07020528614521027
+  }
+}

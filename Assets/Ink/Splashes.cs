@@ -73,7 +73,8 @@ public sealed class Splashes {
         if(!p.Alive || p.left) return;
         if(shots[id]!=p.shot) {
             shots[id]=p.shot;
-            var start=p.art is Machine enemy && enemy.muzzle?enemy.muzzle.position:p.Eye+p.Facing*new Vector3(.32f,-.22f,.72f);
+            var start=p.art is Machine enemy && enemy.muzzle?enemy.muzzle.position:
+                p.art is CrewPilot player?player.Muzzle:p.Eye+p.Facing*new Vector3(.32f,-.22f,.72f);
             Vector3 delta=p.tip-start;
             if(delta.sqrMagnitude<1700 && delta.sqrMagnitude>.04f) {
                 float time=Mathf.Clamp(delta.magnitude/55,.065f,.32f);
@@ -87,10 +88,12 @@ public sealed class Splashes {
             Add(p.Pos+Vector3.up*.048f,p.team,.32f,.59f,Vector3.zero,Vector3.zero,true);
             swim[id]=.078f;
         }
-        if(step[id]<0 && p.velocity.sqrMagnitude>2 && (p.grounded || p.form==Form.Climb)) {
+        bool footfall=!p.Diving && p.art is CrewPilot pilot && pilot.Motion.Stepped;
+        bool timed=p.Diving || p.art is not CrewPilot;
+        if(step[id]<0 && (footfall || timed && p.velocity.sqrMagnitude>2) && (p.grounded || p.form==Form.Climb)) {
             float gain=p.Diving?.42f:.29f;
             audio.Play(p.Diving?Cue.Flow:Cue.Step,p.Pos,gain);
-            step[id]=p.Diving?.218f:.31f;
+            step[id]=p.Diving?.218f:footfall?.125f:.31f;
         }
     }
     public void Render(float dt) {

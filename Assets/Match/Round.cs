@@ -40,7 +40,7 @@ public partial class Drift {
             var p=AddPilot(i,s?.team??(1+i%2));
             if(!Online && i>0) {p.kit=lab?i:BotKit(i);p.name=BotName(i);}
             if(s!=null) {p.name=s.name;p.kit=Mathf.Clamp(s.kit,0,cfg.kits.Length-1);}
-            if(i==(link?.local??0)) {me=p;p.name=nick;if(!Online) p.kit=prefs.kit;}
+            if(i==(link?.local??0)) {me=p;p.localView=true;p.name=nick;if(!Online) p.kit=prefs.kit;}
             Respawn(p);
             if(s?.left==true) {p.left=true;p.root.gameObject.SetActive(false);}
         }
@@ -108,7 +108,7 @@ public partial class Drift {
     }
     void TickPilot(Pilot p,Orders o,float dt) {
         Travel(p,o.travel);
-        if(p.flight>0) {Fly(p,dt);return;}
+        if(p.flight>0) {Fly(p,dt);p.Show(dt);return;}
         p.carrying=!AtSea && activeRule==Rule.Courier && p.id==holder;
         var previous=p.form;
         if(!Online || p==me || Bot(p)) p.Move(o,field,cfg,dt);

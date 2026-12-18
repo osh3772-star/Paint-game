@@ -4,9 +4,9 @@ using NUnit.Framework;
 using UnityEngine;
 
 public sealed class CastTests {
-    [TestCase("Inkling",15)]
-    [TestCase("InklingVariant",15)]
-    [TestCase("Octoling",15)]
+    [TestCase("Inkling",22)]
+    [TestCase("InklingVariant",22)]
+    [TestCase("Octoling",22)]
     [TestCase("Smallfry",5)]
     public void ImportedSkeleton(string key,int count) {
         var model=Resources.Load<GameObject>("Cast/"+key);
@@ -19,14 +19,64 @@ public sealed class CastTests {
         Assert.AreEqual(skin.bones.Length,skin.sharedMesh.bindposes.Length);
         var names=model.GetComponentsInChildren<Transform>().Select(b=>b.name).ToArray();
         string[] expected=count==5?new[]{"Body","Fin_L","Fin_R","Tail","Crest"}:
-            new[]{"Root","Chest","Head","ArmR","ForeR","HandR","ArmL","ForeL","HandL","ThighL","ShinL","FootL","ThighR","ShinR","FootR"};
+            new[]{"Root","Hips","Spine","Chest","Neck","Head","CollarR","ArmR","ForeR","HandR","CollarL","ArmL","ForeL","HandL","ThighL","ShinL","FootL","ToeL","ThighR","ShinR","FootR","ToeR"};
         CollectionAssert.IsSubsetOf(expected,names);
+        Assert.AreEqual(count,skin.bones.Length);
+        CollectionAssert.AreEquivalent(expected,skin.bones.Select(b=>b.name));
         var obj=UnityEngine.Object.Instantiate(model);
         try {
             var r=obj.GetComponentInChildren<SkinnedMeshRenderer>();
             Debug.Log("CAST "+key+" bounds="+r.bounds+" bones="+r.bones.Length);
             Assert.That(r.bounds.size.y,Is.InRange(count==5?.36f:1.22f,count==5?.66f:1.92f));
         } finally {UnityEngine.Object.DestroyImmediate(obj);}
+    }
+    [Test] public void EveryWearableCombinationUsesOneCutAndOneSharedSkeleton() {
+        var outfit=Type.GetType("Outfit, Assembly-CSharp",true);
+        var wardrobe=Type.GetType("Wardrobe, Assembly-CSharp",true);
+        var read=outfit.GetMethod("Read");var make=wardrobe.GetMethod("Make");
+        var root=make.ReturnType.GetField("root");
+        var fit=wardrobe.GetMethod("Fit");var hair=wardrobe.GetMethod("Hair");var top=wardrobe.GetMethod("Top");
+        var stage=new GameObject("Wardrobe stage");
+        string[] styles={"hair-bob","hair-long","hair-spiky","hair-twintail"};
+        string[] originals={"locks-gold","locks-ivory","locks-violet"};
+        var tint=new Color32(252,117,62,255);
+        try {
+            // One full period of the look code covers the 3 bodies, 5 hairstyles, 5 tops,
+            // 3 hats, 3 headphones and 3 glasses. The higher bits select weapons and buddy.
+            for(int i=0;i<2025;i++) {
+                object look=read.Invoke(null,new object[]{128+i});
+                var args=new[]{look};
+                string cut=i/3%5==0?originals[i%3]:styles[i/3%5-1];
+                string shape=(i/75%3) switch {1=>"Hat",2=>"Helm",_=>""};
+                if(i/225%3>0)shape+="Phones";
+                if(shape.Length==0)shape="Bare";
+                Assert.AreEqual(cut,hair.Invoke(null,args),i.ToString());
+                Assert.AreEqual(shape,fit.Invoke(null,args),i.ToString());
+                var rig=make.Invoke(null,new object[]{stage.transform,(Color)tint,look});
+                var model=(Transform)root.GetValue(rig);
+                var skins=model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+                Assert.AreEqual(2,skins.Length);
+                Assert.AreSame(skins[0].rootBone,skins[1].rootBone);
+                CollectionAssert.AreEquivalent(skins[0].bones,skins[1].bones);
+                Assert.IsTrue(skins.Any(s=>s.name==(string)top.Invoke(null,args)));
+                var head=skins[0].bones.Single(b=>b.name=="Head").Find("HeadMount");
+                int count=1+(i/75%3==0?0:1)+(i/225%3==0?0:1)+(i/675%3==0?0:1);
+                Assert.AreEqual(count,head.childCount);
+                Assert.AreEqual(count,model.GetComponentsInChildren<MeshFilter>(true).Length);
+                var mesh=head.Find(cut).GetComponent<MeshFilter>().sharedMesh;
+                Assert.AreSame(Resources.Load<GameObject>("Cast/"+cut).transform.Find("Cut_"+shape).GetComponent<MeshFilter>().sharedMesh,mesh);
+                UnityEngine.Object.DestroyImmediate(model.gameObject);
+            }
+        } finally {UnityEngine.Object.DestroyImmediate(stage);}
+    }
+    [Test] public void SwimFormHasItsOwnMantleFinsAndArms() {
+        var model=Resources.Load<GameObject>("Cast/Ripple");
+        var skin=model.GetComponentInChildren<SkinnedMeshRenderer>();
+        Assert.IsNotNull(Resources.Load<Texture2D>("Cast/Ripple"));
+        Assert.AreEqual(1,model.GetComponentsInChildren<Renderer>(true).Length);
+        CollectionAssert.AreEquivalent(new[]{"Root","Mantle","FinR","FinL","Jet0","Tip0","Jet1","Tip1","Jet2","Tip2","Jet3","Tip3"},
+            skin.bones.Select(b=>b.name));
+        Assert.AreEqual(1644,skin.sharedMesh.GetIndexCount(0)/3);
     }
     [Test] public void LoadoutHasNoLegacyPlayer() {
         foreach(string id in new[]{"CHR_Pico_A","CHR_Pico_Flow","CHR_Ripple_A","CHR_Vela_A","CHR_Inkling","CHR_Octoling","CHR_InklingVariant","CHR_Smallfry"})
@@ -41,9 +91,43 @@ public sealed class CastTests {
     [Test] public void BothPistolsUseTheSuppliedTexture() {
         var paint=Type.GetType("CastRig, Assembly-CSharp",true).GetMethod("Paint");
         Assert.IsNotNull(Resources.Load<GameObject>("Cast/second-pistol"));
-        var mat=(Material)paint.Invoke(null,new object[]{"second-pistol",Color.clear,false,0});
+        var mat=(Material)paint.Invoke(null,new object[]{"second-pistol",Color.clear});
         Assert.IsNotNull(mat.mainTexture);
         Assert.AreSame(Resources.Load<Texture2D>("Cast/dual-pistols"),mat.mainTexture);
+    }
+    [Test] public void TonePreservesOlderOutfitsAndSurvivesPreferenceValidation() {
+        var type=Type.GetType("Outfit, Assembly-CSharp",true);
+        var read=type.GetMethod("Read");var cycle=type.GetMethod("Cycle");var code=type.GetProperty("Code");
+        var tone=type.GetField("tone");var sub=type.GetField("sub");
+        var prefs=Type.GetType("Preferences, Assembly-CSharp",true);
+        var field=prefs.GetField("look");var validate=prefs.GetMethod("Validate");
+        const int per=194400;
+        foreach(int n in Enumerable.Range(0,128)) {
+            var preset=read.Invoke(null,new object[]{n});
+            Assert.AreEqual(0,tone.GetValue(preset));
+            Assert.That((int)code.GetValue(preset),Is.InRange(128,128+per-1));
+        }
+        foreach(int original in new[]{128,129,130,3897,32528,194527}) {
+            for(int t=0;t<9;t++) {
+                int expected=original+t*per;
+                var view=read.Invoke(null,new object[]{expected});
+                Assert.AreEqual(t,tone.GetValue(view));
+                Assert.AreEqual((original-128)/32400,sub.GetValue(view));
+                Assert.AreEqual(expected,code.GetValue(view));
+                Assert.AreEqual(original+per*((t+1)%9),cycle.Invoke(view,new object[]{11,1}));
+                Assert.AreEqual(original+per*((t+8)%9),cycle.Invoke(view,new object[]{11,-1}));
+                for(int slot=0;slot<11;slot++) {
+                    var changed=cycle.Invoke(view,new object[]{slot,1});
+                    Assert.AreEqual(t,tone.GetValue(read.Invoke(null,new[]{changed})));
+                }
+                var settings=Activator.CreateInstance(prefs);
+                field.SetValue(settings,expected);
+                var loaded=JsonUtility.FromJson(JsonUtility.ToJson(settings),prefs);
+                validate.Invoke(loaded,null);Assert.AreEqual(expected,field.GetValue(loaded));
+            }
+        }
+        foreach(int invalid in new[]{-1,128+9*per,int.MaxValue})
+            Assert.AreEqual(128,code.GetValue(read.Invoke(null,new object[]{invalid})));
     }
     [Test] public void IndependentSlotsAndPersistence() {
         var type=Type.GetType("Outfit, Assembly-CSharp",true);

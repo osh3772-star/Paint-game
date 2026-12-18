@@ -20,7 +20,7 @@ public class Pilot {
     public Form form;
     public bool Diving=>form==Form.Flow || form==Form.Climb || form==Form.Skim;
     public bool Hidden=>form==Form.Flow && velocity.sqrMagnitude<.5f;
-    public bool grounded;
+    public bool grounded,localView;
     public int ground;
     public int shot,rounds,previousPoints,signal;
     public float meter,charge,signalTime,subtime,flight;
@@ -62,8 +62,10 @@ public class Pilot {
     public void Show(float dt) {
         root.rotation=Facing;
         if(art==null) return;
-        walker.gameObject.SetActive(!Diving);
-        drop.gameObject.SetActive(Diving);
+        bool swim=Diving && flight<=0;
+        bool reveal=swim && (!Hidden || localView);
+        if(walker.gameObject.activeSelf==swim)walker.gameObject.SetActive(!swim);
+        if(drop.gameObject.activeSelf!=reveal)drop.gameObject.SetActive(reveal);
         art.Animate(dt);
     }
     public void Move(Orders input,InkField field,Rules r,float dt) {

@@ -12,6 +12,14 @@ public partial class Drift {
         Go(Page.Main);yield return Shot("home");
         Choose(Page.Style);yield return Shot("style");
         int originalLook=prefs.look;
+        focus=1;
+        var paletteSample=new Outfit(0,1,4,1,0,0,0,0);
+        angle=24;
+        foreach(int shade in new[]{0,1,4,8}) {
+            prefs.look=paletteSample.Cycle(11,shade);
+            yield return Shot("tone"+shade);
+        }
+        prefs.look=originalLook;focus=0;
         Outfit[] looks={
             new(0,0,0,0,0,0,0,0),new(1,0,0,0,0,0,0,0),new(2,0,0,0,0,0,0,0),
             new(0,1,1,0,0,0,0,0),new(2,2,2,0,0,0,0,0),new(0,3,3,0,0,0,0,0),
@@ -38,10 +46,28 @@ public partial class Drift {
         prefs.look=0;prefs.kit=0;Go(Page.Main);Go(Page.Solo);yield return Shot("solo");
         Go(Page.Main);OpenSettings();yield return Shot("settings");
         Go(Page.Main);
-        prefs.look=looks[6].Code;StartPractice();yield return new WaitForSeconds(.55f);yield return Shot("practice");
+        prefs.look=looks[6].Cycle(11,6);StartPractice();yield return new WaitForSeconds(.55f);yield return Shot("practice");
         forced=new Orders{sub=true};yield return Shot("toss");
         forced=new Orders{dive=true};
-        yield return Shot("dive");forced=null;
+        yield return Shot("dive");
+        // Exercise the same paint read and input path as a player. Assert the mesh
+        // that is actually visible, so an empty dive transform cannot regress silently.
+        if(Physics.Raycast(me.Pos+Vector3.up*.27f,Vector3.down,out var ground,.61f,1)) {
+            field.Splat(ground,me.team,5.8f);
+            yield return Shot("ink-still");
+            bool VisibleSquid()=>me.form==Form.Flow && me.drop.gameObject.activeInHierarchy &&
+                !me.walker.gameObject.activeInHierarchy && me.drop.GetComponentInChildren<SkinnedMeshRenderer>()!=null;
+            bool still=VisibleSquid() && me.Hidden;
+            forced=new Orders{dive=true,move=Vector2.up*.48f};
+            yield return Shot("ink-swim");
+            bool swim=VisibleSquid() && !me.Hidden;
+            forced=new Orders();
+            yield return Shot("emerge");
+            bool back=!me.Diving && !me.drop.gameObject.activeInHierarchy && me.walker.gameObject.activeInHierarchy;
+            Debug.Log($"VERIFY swim still={still} moving={swim} emerged={back}");
+            if(!still || !swim || !back) {Application.Quit(7);yield break;}
+        } else {Debug.LogError("Missing ink probe surface");Application.Quit(7);yield break;}
+        forced=null;
         practice=soloTest=false;LocalGame();
         yield return Shot("intro");
         yield return new WaitForSeconds(3.3f);

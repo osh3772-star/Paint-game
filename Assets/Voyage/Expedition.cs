@@ -45,7 +45,7 @@ public partial class Drift {
         ChangeStage(passage);
         page=Page.Play;overlay=Page.None;focus=0;optionsLast=0;
         TidyMarkers(true);
-        me=AddPilot(0,1);me.name=nick;me.kit=prefs.kit;
+        me=AddPilot(0,1);me.localView=true;me.name=nick;me.kit=prefs.kit;
         refuge=passage.home;
         Rescue();
         buddy=new Pilot(0,1,court.root.transform,ColorOf(1),cfg,2,true);

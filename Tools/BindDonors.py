@@ -51,4 +51,5 @@ def build(key):
     ob.data.materials.append(mat)
     Path('Art/Cast').mkdir(exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(Path('Art/Cast',key+'.blend').absolute()),compress=True)
-for key in ['Inkling','InklingVariant','Octoling','Smallfry']:build(key)
+# Human armatures and their wardrobe are built by Refit/build.py.
+build('Smallfry')

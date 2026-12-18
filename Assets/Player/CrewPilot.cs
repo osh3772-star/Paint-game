@@ -1,77 +1,58 @@
 using UnityEngine;
 
-// Supplied full-body scans. Joint deltas are relative to each model's own authored pose.
+// The hand and leg solvers act on a single player rig shared with the equipped garment.
 public sealed class CrewPilot : Performer {
-    readonly Color team;
     readonly CastRig rig;
     readonly FryRig fry;
-    readonly Vector3 bind;
-    readonly Limb[] limbs=new Limb[2];
-    int finish;
+    readonly RippleRig ripple;
+    readonly Arm[] arms=new Arm[2];
+    readonly FieldMotion movement;
+    Transform tool,second;
+    int finish,slot=-1,previousShot;
+    float arrival=1,aim,kick,hit;
+    bool submerged;
+    public bool hideWeapon;
+    bool Alternate=>slot==5?(finish&1)!=0:slot==7&&(finish&2)!=0;
+    public FieldMotion Motion=>movement;
+    sealed class Arm {
+        public readonly FieldMotion.Chain chain;
+        public readonly CastRig.Joint shoulder;
+        public readonly Transform grip;
+        public readonly Vector3 anchor;
+        public readonly float side;
+        public Arm(CastRig rig,string label,float side) {
+            this.side=side;
+            chain=new FieldMotion.Chain(rig,"Arm","Fore","Hand",label);
+            shoulder=rig["Collar"+label];
+            grip=rig["Hand"+label].Mount();
+            // Mount cancels the FBX bone roll. A translation on its parent must
+            // use the same inverse basis as the rotation of the mount.
+            anchor=new Vector3(side*.046f,-.061f,.023f);
+            grip.localPosition=grip.localRotation*anchor;
+        }
+    }
+    public CrewPilot(Pilot player,Color team,int style):base(player) {
+        var look=Outfit.Read(style);
+        finish=look.finish;
+        rig=Wardrobe.Make(p.root,team,look);
+        p.walker=rig.root;
+        ripple=new RippleRig(p,team);
+        if(look.fry!=0) {
+            fry=new FryRig(p.walker);
+            fry.root.localScale=Vector3.one*.689f;
+        }
+        arms[0]=new Arm(rig,"R",1);
+        arms[1]=new Arm(rig,"L",-1);
+        movement=new FieldMotion(p,rig);
+    }
     public void ChangeFinish(int value) {
         if(finish==value)return;
         finish=value;slot=-1;
     }
-    bool alternate=>slot==5?(finish&1)!=0:slot==7&&(finish&2)!=0;
-    public bool hideWeapon;
-    readonly int body;
-    Transform tool,second;
-    int slot=-1,lastShot;
-    float clock,cycle,action,recoil,landing,arrival=1,hit,swivel;
-    bool grounded,dived;
-    class Limb {
-        public CastRig.Joint arm,elbow,thigh,shin,foot;
-        public Transform palm;
+    public override void Spawn() {
+        arrival=aim=kick=hit=0;previousShot=p.shot;
+        movement.Clear();
     }
-    public CrewPilot(Pilot pilot,Color tint,int style):base(pilot) {
-        team=tint;
-        var look=Outfit.Read(style);
-        body=look.body;finish=look.finish;
-        tint.a=.23f;
-        var name=body switch {1=>"InklingVariant",2=>"Octoling",_=>"Inkling"};
-        rig=new CastRig(name,p.root,tint,look.hair!=0 || (body==1 && look.hat!=0),look.clothes);
-        p.walker=rig.root;
-        p.drop=new GameObject("Submerged").transform;
-        p.drop.SetParent(p.root,false);
-        p.drop.gameObject.SetActive(false);
-        var head=rig["Head"].Mount();
-        var chest=rig["Chest"].Mount();
-        if(look.fry==1) {
-            fry=new FryRig(chest);fry.root.localScale=Vector3.one*.7f;
-        }
-        Vector3 center=body switch {1=>new(.012f,-.024f,.024f),2=>new(.01f,.018f,.011f),_=>new(0,.005f,0)};
-        float fit=body==1?.95f:1;
-        void Headwear(string key,Vector3 scale,Vector3 offset,float pitch=0) {
-            CastRig.Part(key,head,center+offset*fit,scale*fit,new Vector3(pitch,0,body==1?14:0));
-        }
-        if(look.hair>0) {
-            var hair=look.hair switch {1=>"hair-bob",2=>"hair-long",3=>"hair-spiky",_=>"hair-twintail"};
-            float width=look.hair==4?1.178f:look.hair==3?1.03f:.981f;
-            Headwear(hair,new(width,1.03f,look.hair==4?1.51f:1.12f),new(0,look.hair==3?.148f:look.hair==2?-.041f:.045f,-.022f));
-        }
-        if(look.hat>0) {
-            float rise=look.hair==3?.162f:look.hair==0?0:.068f;
-            if(look.hat==1) Headwear("cap-snapback",Vector3.one*.93f,new(0,.234f+rise,.096f),-5);
-            else Headwear("helmet-horn",Vector3.one*.958f,new(0,.367f+rise,0));
-        }
-        if(look.phones>0)Headwear(look.phones==1?"headphones-pink":"headphones-dj",
-            new(look.hair==0?.87f:1.01f,.838f,.72f),new(0,.074f,-.006f));
-        if(look.glasses>0)Headwear(look.glasses==1?"glasses-round":"glasses-star",new(.585f,.501f,.566f),
-            new(0,body==2?-.044f:-.025f,body==1?.099f:.058f),-4);
-        if(look.clothes>0) {
-            string garment=look.clothes switch {1=>"outfit-hoodie",2=>"outfit-jacket",3=>"outfit-sailor",_=>"outfit-sport"};
-            CastRig.Part(garment,chest,new(body==1?.046f:0,body==1?-.057f:body==2?-.107f:-.142f,body==1?.135f:body==2?.117f:.136f),
-                new(.706f,body==1?.423f:.503f,.418f),new(0,0,body==1?21:0));
-        }
-        for(int i=0;i<2;i++) {
-            string side=i==0?"R":"L";
-            limbs[i]=new Limb { arm=rig["Arm"+side],elbow=rig["Fore"+side],palm=rig["Hand"+side].Mount(),
-                thigh=rig["Thigh"+side],shin=rig["Shin"+side],foot=rig["Foot"+side]};
-        }
-        bind=Vector3.one;
-        cycle=pilot.id*1.25f;
-    }
-    public override void Spawn() {arrival=0;hit=landing=0;grounded=false;}
     void Equip() {
         slot=p.kit;shell=null;
         if(tool) {tool.gameObject.SetActive(false);Object.Destroy(tool.gameObject);}
@@ -80,88 +61,169 @@ public sealed class CrewPilot : Performer {
             var pivot=new GameObject("Grip").transform;
             pivot.SetParent(hand,false);
             var mesh=CastRig.Load(model,pivot,Color.clear);
-            mesh.localPosition=Grip(slot,alternate);
+            mesh.localPosition=slot switch {
+                1=>new(0,0,.44f),2=>new(0,.084f,.29f),3=>new(0,-.23f,0),
+                4=>new(0,.077f,.165f),5=>Alternate?new(0,-.007f,.36f):new(0,.018f,.005f),
+                6=>new(0,.112f,.19f),7=>Alternate?new(0,-.045f,.42f):new(0,0,.433f),
+                _=>(finish&4)==0?new(0,.052f,.17f):new(0,.078f,.212f)
+            };
+            if(slot==6)mesh.localRotation=Quaternion.Euler(0,180,0);
             pivot.localScale=Vector3.one*(slot switch {0=>.84f,1=>.94f,4=>.79f,7=>.94f,_=>1f});
             return pivot;
         }
-        tool=Mount(limbs[0].palm,Pico.Weapon(slot,finish));
-        if(slot==6) second=Mount(limbs[1].palm,"second-pistol");
+        tool=Mount(arms[0].grip,Pico.Weapon(slot,finish));
+        if(slot==6)second=Mount(arms[1].grip,"second-pistol");
     }
-    static Vector3 Grip(int slot,bool alternate) {
-        return slot switch {
-            1=>new(0,0,.44f),2=>new(0,.084f,.29f),3=>new(0,-.175f,.043f),
-            4=>new(0,.077f,.165f),5=>new(0,.07f,alternate?.36f:.14f),
-            6=>new(0,.083f,.103f),7=>new(0,0,.43f),
-            _=>new(0,.036f,.197f)
-        };
+
+    Vector3 ForeGrip() => slot switch {
+        1=>new(-.023f,.028f,.139f),
+        2=>new(-.027f,.053f,.174f),
+        4=>new(-.048f,.045f,.122f),
+        7=>new(-.019f,.028f,.125f),
+        _=>new(-.037f,.012f,.126f)
+    };
+
+    // Centre of the roller or brush head in grip space, before the equip scale.
+    Vector3 Wheel=>slot==1?new(0,-.035f,.908f):new(0,.034f,.908f);
+    float Radius=>slot==1?.163f:.129f;
+    bool GroundTool=>slot==1 || (slot==7 && !Alternate);
+    float GroundAngle(Vector3 start) {
+        Vector3 c=Wheel*tool.localScale.x;
+        float floor=p.Pos.y;
+        if(p.body.enabled && p.grounded) {
+            var origin=start+p.Facing*new Vector3(0,.22f,.658f);
+            if(Physics.Raycast(origin,Vector3.down,out var hit,1.44f,1,QueryTriggerInteraction.Ignore) && hit.normal.y>.62f)
+                floor=Mathf.Clamp(hit.point.y,p.Pos.y-.15f,p.Pos.y+.31f);
+        }
+        float sine=(start.y-floor-Radius*tool.localScale.x)/c.magnitude;
+        float rolling=Mathf.Rad2Deg*(Mathf.Asin(Mathf.Clamp(sine,-.25f,.993f))+Mathf.Atan2(c.y,c.z));
+        return Mathf.Lerp(rolling,18,movement.Flight);
+    }
+    public Vector3 Muzzle {
+        get {
+            if(!tool)return p.Eye;
+            Vector3 point=slot switch {
+                1=>Wheel,
+                2=>new(0,.212f,.926f),
+                3=>new(0,-.127f,.222f),
+                4=>new(0,-.006f,.604f),
+                5=>new(0,.03f,Alternate?.882f:.163f),
+                6=>new(0,.125f,.455f),
+                7=>Alternate?new(0,.012f,.99f):Wheel,
+                _=>(finish&4)==0?new(0,.117f,.59f):new(0,.164f,.682f)
+            };
+            return (second && (previousShot&1)==0?second:tool).TransformPoint(point);
+        }
+    }
+
+    void PoseHands(float tilt) {
+        float step=movement.Swing,air=movement.Flight;
+        var handRotation=Quaternion.Euler(tilt,0,0);
+        bool twoHanded=!hideWeapon && (slot==0 || slot==2 || slot==4 || GroundTool);
+        bool bow=!hideWeapon && slot==5 && !Alternate;
+        for(int i=0;i<2;i++) {
+            var arm=arms[i];float s=arm.side;
+            bool grip=!hideWeapon && (i==0 || second);
+            bool brace=i==1 && twoHanded;
+            arm.shoulder.Turn(-aim*3,-s*aim*7,s*(celebrate?22:air*7));
+            var wrist=Quaternion.Euler(grip?-35+tilt*.4f:brace?-63:-15,brace?24:0,s*(brace?-19:-33));
+            Vector3 local;
+            if(grip) {
+                float travel=step*(1-aim);
+                var rest=new Vector3(.225f*s,-.218f+.041f*travel,.291f+.039f*travel);
+                var raised=new Vector3(.193f*s,0,.016f)+handRotation*new Vector3(0,-.041f,.376f-kick*.048f);
+                if(twoHanded) {
+                    rest.x=.103f;
+                    raised.x=.083f;
+                    raised.z-=.094f;
+                    rest.z-=.018f;
+                }
+                if(GroundTool) {
+                    rest=new Vector3(.112f,-.194f,.256f);
+                    raised=new Vector3(.082f,-.205f,.272f);
+                }
+                if(slot==0 || slot==4) {
+                    raised.y-=.062f;
+                    raised.z+=.012f;
+                    rest.y-=.018f;
+                }
+                if(slot==3) {
+                    rest+=new Vector3(.096f,.039f,.046f);
+                    raised+=new Vector3(.092f,.043f,.031f);
+                }
+                if(slot==6) {
+                    rest.x=.274f*s;
+                    raised.x=.227f*s;
+                    if(i==(previousShot&1))raised.z+=kick*.051f;
+                }
+                if(bow) {
+                    rest.x=.051f;raised.x=.035f;
+                    rest.z+=.087f;raised.z+=.023f;
+                }
+                var hold=Vector3.Lerp(rest,raised,aim);
+                var chest=rig["Chest"].Point;
+                local=new Vector3(hold.x,chest.y+.064f+hold.y,chest.z+hold.z)-arm.chain.Origin-wrist*arm.anchor;
+            } else {
+                local=new Vector3(.076f*s,-.392f+.082f*Mathf.Abs(step)+.096f*air,.091f-.21f*step*s);
+                if(brace || bow) {
+                    var right=p.walker.InverseTransformPoint(arms[0].grip.position);
+                    var offset=bow?new Vector3(-.046f,.015f,-.107f-kick*.123f):ForeGrip();
+                    local=right+handRotation*offset-arm.chain.Origin-wrist*arm.anchor;
+                }
+            }
+            if(celebrate)local=new Vector3(.286f*s,.303f,.155f);
+            if(defeat)local=new Vector3(.052f*s,-.411f,.07f);
+            var pole=new Vector3(.75f*s,-.98f,-.74f);
+            var frame=Quaternion.Euler(0,-aim*15,0);
+            arm.chain.ReachFor(arm.chain.Origin+local,pole,frame,wrist);
+            if(i==0 && GroundTool && !hideWeapon && !celebrate && !defeat)
+                handRotation=Quaternion.Euler(GroundAngle(arm.grip.position),0,0);
+        }
+        if(celebrate)handRotation=Quaternion.Euler(-56,40,0);
+        tool.rotation=p.Facing*handRotation;
+        if(second)second.rotation=celebrate?p.Facing*Quaternion.Euler(-56,-40,0):tool.rotation;
+    }
+    void Dive(float dt) {
+        if(!submerged) {
+            movement.Clear();
+            aim=kick=hit=0;
+            ripple.Enter();
+            submerged=true;
+        }
+        // Weapon and buddy are children of the disabled walker. The swim rig is independent.
+        ripple.Swim(dt);
     }
     public override void Animate(float dt) {
-        if(slot!=p.kit) Equip();
-        clock+=dt;
-        float blend=1-Mathf.Exp(-17*dt);
-        float motion=Mathf.Clamp01(p.velocity.magnitude/5.5f);
-        if(p.Diving) {
-            p.walker.gameObject.SetActive(!p.Hidden);
-            tool.gameObject.SetActive(false);
-            if(second)second.gameObject.SetActive(false);
-            p.walker.localScale=Vector3.one*(p.form==Form.Flow?.33f:.51f);
-            p.walker.localPosition=new Vector3(0,-.39f,0);
-            dived=true;
-            if(fry!=null) fry.root.gameObject.SetActive(false);
-            return;
+        if(slot!=p.kit)Equip();
+        if(p.Diving && p.flight<=0) {Dive(dt);return;}
+        if(submerged) {
+            submerged=false;previousShot=p.shot;arrival=.61f;
         }
-        if(dived) {tool.gameObject.SetActive(true);if(second)second.gameObject.SetActive(true);landing=.36f;dived=false;if(fry!=null)fry.root.gameObject.SetActive(true);}
-        if(p.grounded && !grounded && p.vertical<0) landing=.23f;
-        grounded=p.grounded;
-        if(p.shot!=lastShot) {lastShot=p.shot;recoil=1;}
-        bool air=(!grounded && (Mathf.Abs(p.vertical)>1 || Mathf.Abs(p.velocity.y)>1.6f)) || p.flight>0;
-        float stride=motion*(air?0:1);
-        cycle+=dt*(6+9*motion);
-        var relative=Quaternion.Inverse(p.Facing)*p.velocity;
-        swivel=Mathf.Lerp(swivel,Mathf.Clamp(relative.x*5,-22,22),blend);
-        float step=Mathf.Sin(cycle)*stride;
-        landing=Mathf.MoveTowards(landing,0,dt*1.66f);
-        arrival=Mathf.Min(1,arrival+dt*4.2f);
-        action=Mathf.Lerp(action,p.firing?1:0,blend);
-        recoil=Mathf.MoveTowards(recoil,0,dt*6.3f);
+        bool visible=!hideWeapon;
+        if(tool.gameObject.activeSelf!=visible)tool.gameObject.SetActive(visible);
+        if(second && second.gameObject.activeSelf!=visible)second.gameObject.SetActive(visible);
+        if(p.shot!=previousShot) {previousShot=p.shot;kick=1;}
+        float blend=1-Mathf.Exp(-16*dt);
+        aim=Mathf.Lerp(aim,p.firing || p.rounds>0 || (kick>.45f && slot==2)?1:0,blend);
+        kick=Mathf.MoveTowards(kick,0,dt*6.3f);
         hit=Mathf.MoveTowards(Mathf.Max(hit,Mathf.Min(1,p.flash*4.9f)),0,dt*5);
-        float squash=landing+(defeat?.045f:0);
-        float appear=arrival*(1+.141f*Mathf.Sin(arrival*Mathf.PI));
-        p.walker.localScale=Vector3.Scale(bind,new Vector3(1+squash*.18f,1-squash,1+squash*.18f))*appear;
-        float hop=celebrate?Mathf.Abs(Mathf.Sin(clock*5.3f))*.245f:0;
-        p.walker.localPosition=Vector3.up*(Mathf.Abs(step)*.052f+hop);
-        rig["Chest"].Turn(motion*7+Mathf.Sin(clock*3)+action*3-hit*10+(defeat?11:0),step*5+action*7,-swivel*.15f);
-        rig["Head"].Turn(defeat?13:p.pitch*.31f-motion*4-recoil*2,-step*4,(defeat?5:1.7f)*Mathf.Sin(clock*2.6f));
+        arrival=Mathf.Min(1,arrival+dt*4.2f);
+        float scale=arrival*(1+.111f*Mathf.Sin(arrival*Mathf.PI));
+        p.walker.localScale=Vector3.one*Mathf.Max(.014f,scale);
+        p.walker.localPosition=Vector3.up*(celebrate?Mathf.Abs(Mathf.Sin(movement.Beat*5.3f))*.18f:0);
+        movement.Advance(dt,aim,kick,hit,celebrate,defeat);
+        float tilt=Mathf.Lerp(9,p.pitch,aim)-kick*5;
+        if(GroundTool)tilt=36;
+        if(slot==2)tilt+=9;
+        if(slot==5 && !Alternate)tilt=Mathf.Clamp(tilt,-31,32);
+        if(slot==7 && Alternate)tilt=-24+aim*34+kick*13;
+        if(slot==3)tilt=3+kick*53;
+        PoseHands(celebrate?-72:defeat?35:tilt);
         if(fry!=null) {
-            fry.root.localPosition=new Vector3(-.602f,.158f+.06f*Mathf.Sin(clock*4),-.16f);
-            fry.root.localRotation=Quaternion.Euler(-7,-12+step*11+Mathf.Sin(clock*2)*16,step*4);
-            fry.Swim(clock,motion);
+            float t=movement.Beat;
+            fry.root.localPosition=new Vector3(-.641f,1.04f+.06f*Mathf.Sin(t*4),-.249f);
+            fry.root.localRotation=Quaternion.Euler(-7,-12+movement.Swing*11+Mathf.Sin(t*2)*16,movement.Swing*4);
+            fry.Swim(t,movement.Effort);
         }
-        bool roller=slot==1 || slot==7;
-        for(int i=0;i<2;i++) {
-            var l=limbs[i];
-            float side=i==0?1:-1;
-            float kick=(relative.z<-.35f?-1:1)*step*side;
-            float swing=air?32*side:Mathf.Max(0,-Mathf.Cos(cycle)*side)*stride*34;
-            float strideScale=body==1?.46f:.84f;
-            l.thigh.Turn((air?-24+side*21:-kick*35-swing*.42f-landing*60)*strideScale,swivel*.32f,side*motion*3);
-            l.shin.Turn((air?36+swing*.6f:swing+landing*112)*strideScale,0,0);
-            l.foot.Turn(air?12:kick*13-swing*.3f-landing*46,side*4,0);
-            bool grip=i==0 || slot==6;
-            float aim=action*(Mathf.Clamp(p.pitch,-40,48)*.65f-16);
-            float arm=grip?-12+aim+kick*7*(1-action)-recoil*9:-4+kick*24-action*37;
-            if(celebrate) arm=grip?-137:16;
-            if(defeat) arm=3;
-            float f=body==0?1:body==1?.18f:.36f;
-            l.arm.Turn(arm*f,grip?0:action*9,side*(celebrate?19:air?14:2)*f);
-            l.elbow.Turn((grip?-19+aim*.22f:air?-18:-4-action*7)*f,grip?-6:action*8,0);
-        }
-        tool.gameObject.SetActive(!hideWeapon);
-        if(second)second.gameObject.SetActive(!hideWeapon);
-        float tilt=roller ? Mathf.Lerp(27,slot==1?34:39,action)-recoil*18 : Mathf.Lerp(9,p.pitch,action)-recoil*5;
-        if(slot==7 && alternate) tilt=-24+action*34+recoil*13;
-        if(slot==3) tilt=6+recoil*48;
-        tool.rotation=p.Facing*Quaternion.Euler(celebrate?-78:defeat?35:tilt,0,0);
-        if(second) second.rotation=tool.rotation;
     }
 }

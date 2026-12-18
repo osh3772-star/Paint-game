@@ -65,8 +65,38 @@ public partial class Drift {
         Go(target);
     }
     bool showWeapon;
+    void SkinChoice(Outfit outfit) {
+        int row=rowIndex;
+        string value=outfit.tone==0?L("기본","Default"):outfit.tone.ToString("00");
+        Choice(L("피부색","Skin tone"),value,d=>prefs.look=outfit.Cycle(11,d));
+        if(rowShown<0)return;
+        const float pitch=22;
+        float first=rowX+127,y=rowShown+(rowStep-6)*.5f;
+        bool onRow=clicked && Mathf.Abs(pointer.y-y)<(rowStep-6)*.5f;
+        void Pick(int tone) {
+            int delta=tone-outfit.tone;
+            action=()=>{prefs.look=outfit.Cycle(11,delta);Step(row,delta<0?-1:1);};
+        }
+        bool original=outfit.tone==0;
+        Color bg=original?Paper:Navy;
+        if(ui.Has("button"))ui.Art("button",first-24,y-11,48,22,bg);
+        else ui.Box(first-24,y-11,48,22,bg);
+        ui.Label(first-24,y-11,48,22,L("기본","Base"),14,original?Navy:Paper);
+        if(onRow && Mathf.Abs(pointer.x-first)<=24)Pick(0);
+        for(int n=1;n<Outfit.ToneCount;n++) {
+            float x=first+37+(n-1)*pitch;
+            bool selected=n==outfit.tone;
+            void Chip(float size,Color tint) {
+                if(ui.Has("swatch"))ui.Art("swatch",x-size*.5f,y-size*.5f,size,size,tint);
+                else ui.Box(x-size*.5f,y-size*.5f,size,size,tint);
+            }
+            if(selected) {Chip(26,Navy);Chip(23,Paper);}
+            Chip(selected?19:17,Complexion.Swatch(outfit.body,n));
+            if(onRow && Mathf.Abs(pointer.x-x)<=pitch*.5f)Pick(n);
+        }
+    }
     void Style() {
-        Panel(L("꾸미기","Style"),66,54,520,42,11);
+        Panel(L("꾸미기","Style"),66,54,520,39,12);
         var outfit=Outfit.Read(prefs.look);
         void Slot(int index,string name,string value) {
             Choice(name,value,d=>prefs.look=outfit.Cycle(index,d));
@@ -74,6 +104,7 @@ public partial class Drift {
         string none=L("없음","None");
         Slot(0,L("캐릭터","Character"),outfit.body switch {
             0=>L("잉클링","Inkling"),1=>L("잉클링 B","Inkling B"),_=>L("옥토링","Octoling")});
+        SkinChoice(outfit);
         Slot(1,L("헤어","Hair"),outfit.hair switch {1=>L("단발","Bob"),2=>L("장발","Long"),3=>L("스파이크","Spikes"),4=>L("트윈테일","Twin tails"),_=>L("기본","Original")});
         Slot(2,L("의상","Outfit"),outfit.clothes switch {1=>L("후드","Hoodie"),2=>L("재킷","Jacket"),3=>L("세일러","Sailor"),4=>L("스포츠","Sport"),_=>L("기본","Original")});
         Slot(3,L("모자","Hat"),outfit.hat switch {1=>L("스냅백","Snapback"),2=>L("뿔 투구","Horn helm"),_=>none});

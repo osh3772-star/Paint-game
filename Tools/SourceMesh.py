@@ -5,10 +5,10 @@ sys.path[:0]=['QA/ArtLib','QA/SurfaceLib']
 from PIL import Image,ImageDraw
 import numpy as np
 from scipy.spatial import cKDTree
-files={'Inkling':'character_inkling_v2','InklingVariant':'inkling-variant','Octoling':'octoling','Smallfry':'smallfry','InkGun':'weapon_inkgun_v4'}
+from Refit.catalog import files, models as fitted
 base=Path('IncomingCrew')
-directory=Path('QA/Original');directory.mkdir(exist_ok=True)
-dest=Path('Assets/Resources/Cast');dest.mkdir(exist_ok=True)
+directory=Path('QA/Original');directory.mkdir(parents=True,exist_ok=True)
+dest=Path('Assets/Resources/Cast');dest.mkdir(parents=True,exist_ok=True)
 def read(p):
     f=p.open('rb')
     magic,version,length,n,_=struct.unpack('<5I',f.read(20))
@@ -63,7 +63,9 @@ def bake(key,v,col,faces):
         y=anchor[sl,1,None]+yy.ravel()
         x=anchor[sl,0,None]+xx.ravel()
         atlas[y,x]=col[idx]
-    Image.fromarray(atlas).save(dest/(key+'.png'),compress_level=1)
+    # A donor study has neither the fitted UVs nor the alpha mask for skin tones.
+    path=directory/(key+'-legacy.png') if key in fitted else dest/(key+'.png')
+    Image.fromarray(atlas).save(path,compress_level=1)
     return uv
 def load(key):
     name=files.get(key,key)+'.glb'

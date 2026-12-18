@@ -1,66 +1,108 @@
-using UnityEngine;
+using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.Rendering;
 using Object=UnityEngine.Object;
 
-// Pose each joint about the model axes, retaining the FBX bone orientation.
+// One neutral armature per player. Tops reference its bones directly, accessories use bind-space sockets.
 public sealed class CastRig {
-    static readonly Dictionary<(string,Color32,bool,int),Material> paint=new();
-    public static Transform Load(string id,Transform parent,Color tint,bool trim=false,int cloth=0) {
-        var root=Object.Instantiate(Resources.Load<GameObject>("Cast/"+id),parent,false).transform;
-        var mat=Paint(id,tint,trim,cloth);
-        foreach(var r in root.GetComponentsInChildren<Renderer>()) {
-            r.sharedMaterial=mat;r.shadowCastingMode=ShadowCastingMode.Off;
-            r.lightProbeUsage=LightProbeUsage.Off;r.reflectionProbeUsage=ReflectionProbeUsage.Off;
-            if(r is SkinnedMeshRenderer skin) {
-                skin.quality=SkinQuality.Bone4;
-                var bounds=skin.localBounds;bounds.Expand(.84f);skin.localBounds=bounds;
-            }
-        }
-        return root;
+    static readonly Dictionary<(string,Color32,int),Material> paint=new();
+    static readonly Dictionary<(string,string),Mesh> fitted=new();
+    readonly Dictionary<string,Joint> bones=new();
+    public readonly Transform root;
+
+    internal static GameObject Asset(string id) {
+        var go=Resources.Load<GameObject>("Cast/"+id);
+        if(!go)throw new InvalidOperationException("Missing cast asset "+id);
+        return go;
     }
-    public static Material Paint(string id,Color tint,bool trim=false,int cloth=0) {
-        var key=(id,(Color32)tint,trim,cloth);
-        if(!paint.TryGetValue(key,out var mat) || !mat) {
-            mat=new Material(Resources.Load<Shader>("CastPaint"));
+    static void Finish(Renderer r,Material mat) {
+        r.sharedMaterial=mat;
+        r.shadowCastingMode=ShadowCastingMode.Off;
+        r.lightProbeUsage=LightProbeUsage.Off;
+        r.reflectionProbeUsage=ReflectionProbeUsage.Off;
+        if(r is SkinnedMeshRenderer skin) {
+            skin.quality=SkinQuality.Bone4;
+            var bounds=skin.localBounds;bounds.Expand(.86f);skin.localBounds=bounds;
+        }
+    }
+    public static Transform Load(string id,Transform parent,Color tint,int tone=0) {
+        var obj=Object.Instantiate(Asset(id),parent,false).transform;
+        var mat=Surface(id,tint,tone);
+        foreach(var r in obj.GetComponentsInChildren<Renderer>()) Finish(r,mat);
+        return obj;
+    }
+    public static Material Paint(string id,Color tint)=>Surface(id,tint,0);
+    static Material Surface(string id,Color tint,int tone) {
+        var key=(id,(Color32)tint,tone);
+        if(!paint.TryGetValue(key,out var mat)||!mat) {
+            mat=new Material(Resources.Load<Shader>("CastPaint")){name=id+" dye"};
             mat.mainTexture=Resources.Load<Texture2D>("Cast/"+(id=="second-pistol"?"dual-pistols":id));
-            mat.SetColor("_Team",tint);mat.SetFloat("_Trim",trim?1:0);
-            Color lining=cloth switch {
-                1=>new Color32(6,99,82,255),2=>new Color32(14,32,82,255),
-                3=>new Color32(236,231,255,255),4=>new Color32(179,43,89,255),
-                _=>Color.clear};
-            mat.SetColor("_Lining",lining);
+            mat.SetColor("_Team",tint);
+            mat.SetVector("_SkinGain",Complexion.Gain(id,tone));
+            var skin=Asset(id).GetComponentInChildren<SkinnedMeshRenderer>();
+            var mesh=skin?skin.sharedMesh:Asset(id).GetComponentInChildren<MeshFilter>().sharedMesh;
+            mat.SetFloat("_Pigment",mesh.HasVertexAttribute(VertexAttribute.Color)?1:0);
             paint[key]=mat;
         }
         return mat;
     }
-    public readonly Transform root;
-    readonly Dictionary<string,Joint> bones=new();
+
     public sealed class Joint {
         public readonly Transform bone;
+        public readonly Vector3 rest;
         readonly Quaternion bind,axis,inverse;
+        readonly Transform model;
         public Joint(Transform t,Transform model) {
-            bone=t;bind=t.localRotation;axis=Quaternion.Inverse(model.rotation)*t.rotation;inverse=Quaternion.Inverse(axis);
+            bone=t;this.model=model;rest=model.InverseTransformPoint(t.position);
+            bind=t.localRotation;axis=Quaternion.Inverse(model.rotation)*t.rotation;inverse=Quaternion.Inverse(axis);
         }
-        public void Turn(float x,float y,float z) {
-            bone.localRotation=bind*inverse*Quaternion.Euler(x,y,z)*axis;
-        }
+        public void Turn(float x,float y,float z)=>bone.localRotation=bind*inverse*Quaternion.Euler(x,y,z)*axis;
+        public void Orient(Quaternion fromRest)=>bone.rotation=model.rotation*fromRest*axis;
+        public Vector3 Point=>model.InverseTransformPoint(bone.position);
+        public void Position(Vector3 point)=>bone.position=model.TransformPoint(point);
         public Transform Mount() {
             var t=new GameObject(bone.name+"Mount").transform;
             t.SetParent(bone,false);t.localRotation=inverse;
-            t.localScale=new Vector3(1/bone.lossyScale.x,1/bone.lossyScale.y,1/bone.lossyScale.z);
+            var size=bone.lossyScale;
+            t.localScale=new Vector3(1/size.x,1/size.y,1/size.z);
             return t;
         }
     }
-    public CastRig(string id,Transform parent,Color tint,bool trim=false,int cloth=0) {
-        root=Load(id,parent,tint,trim,cloth);
+    public CastRig(string id,Transform parent,Color tint,int tone=0) {
+        root=Load(id,parent,tint,tone);
         foreach(var t in root.GetComponentsInChildren<Transform>())bones[t.name]=new Joint(t,root);
     }
     public Joint this[string name]=>bones[name];
-    public static Transform Part(string name,Transform socket,Vector3 pos,Vector3 size,Vector3 rotation=default) {
-        var t=Load(name,socket,Color.clear);
-        t.localPosition=pos;t.localRotation=Quaternion.Euler(rotation);t.localScale=size;
-        return t;
+
+    public void Dress(string id,Color tint) {
+        var template=Asset(id).GetComponentInChildren<SkinnedMeshRenderer>();
+        var cloth=new GameObject(id).AddComponent<SkinnedMeshRenderer>();
+        cloth.transform.SetParent(root,false);
+        cloth.transform.SetLocalPositionAndRotation(template.transform.localPosition,template.transform.localRotation);
+        cloth.transform.localScale=template.transform.localScale;
+        var bind=template.bones;
+        for(int i=0;i<bind.Length;i++)bind[i]=bones[bind[i].name].bone;
+        cloth.sharedMesh=template.sharedMesh;
+        cloth.bones=bind;cloth.rootBone=bones[template.rootBone.name].bone;
+        cloth.localBounds=template.localBounds;
+        Finish(cloth,Paint(id,tint));
+    }
+    public static Mesh Fitted(string id,string cut) {
+        var key=(id,cut);
+        if(!fitted.TryGetValue(key,out var mesh)||!mesh) {
+            var part=Asset(id).transform.Find("Cut_"+cut);
+            if(!part)throw new InvalidOperationException("Missing fit "+id+"/"+cut);
+            fitted[key]=mesh=part.GetComponent<MeshFilter>().sharedMesh;
+        }
+        return mesh;
+    }
+    public static Transform Wear(string id,string cut,Transform socket,Color tint) {
+        var go=new GameObject(id);
+        go.transform.SetParent(socket,false);
+        go.AddComponent<MeshFilter>().sharedMesh=Fitted(id,cut);
+        Finish(go.AddComponent<MeshRenderer>(),Paint(id,tint));
+        return go.transform;
     }
 }
 public sealed class FryRig {
@@ -76,3 +118,4 @@ public sealed class FryRig {
         crest.Turn(flap*12,0,0);
     }
 }
+

@@ -247,8 +247,9 @@ public partial class Drift {
             noticeTime-=dt;
             foreach(var p in crew) {
                 if(!p.Alive || p.left) continue;
-                if(p!=me || Spectating) p.root.position=Vector3.Lerp(p.Pos,p.lastPoint,1-Mathf.Exp(-22*dt));
-                p.Show(dt);
+                if(p!=me || Spectating)p.root.position=Vector3.Lerp(p.Pos,p.lastPoint,1-Mathf.Exp(-22*dt));
+                // The locally controlled player is posed once, after movement below.
+                if(p!=me || Spectating || phase!=Phase.Live || p.flight>0)p.Show(dt);
             }
             if(Spectating && phase==Phase.Live) SwitchView();
             if(phase!=Phase.Live || !me.Alive || Spectating) return;

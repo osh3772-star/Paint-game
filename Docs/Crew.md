@@ -8,9 +8,28 @@ PC의 Characters/originals 5개, Parts 14개, Weapons 15개를 반입했다. 원
 
 장비에서 코랄 팝은 잉크건과 슈터, 팡파레는 활과 우산, 미니 휠은 붓과 검 사이에서 외형을 바꾼다. 피크닉 휠, 프리즘 펜, 버블 포트, 리듬 터빈, 시트러스 팝은 각각 롤러, 차저, 버킷, 개틀링, 쌍권총을 사용한다. 보조 외형은 자동 또는 폭탄, 바운스, 점착, 지뢰, 연막통 중 하나다. 외형을 바꿔도 기존 8개 장비의 성능과 보조 공격 방식은 유지된다. 네트워크 버전은 1012이며 서로 같은 빌드를 사용한다.
 
-## 원본과 작업 경로
+## 피부색과 잠수
 
-- Tools/CastInventory.py로 원본과 IncomingCrew를 대조한다. Tools/SourceMesh.py와 Tools/Simplify.mjs가 원본 정점을 골라 면을 줄이고 색상을 텍스처에 굽는다.
-- Tools/Donors.py가 자세별 관절과 가중치를 계산한다. Blender에서 Tools/BindDonors.py를 실행하면 Art/Cast에 편집용 파일이 생긴다. 플레이어는 뼈 15개, 스몰프라이는 5개다. Tools/DonorWear.py가 장비를 정렬하고 쌍권총을 양손으로 분리한다.
-- Assets/Resources/Cast에 게임용 FBX 35개와 텍스처 34개를 둔다. 양손 권총은 텍스처를 공유한다.
-- QA/WearPlay로 시작하는 자료는 Windows 실행본의 화면이다. 원본에 붙어 있던 옷과 머리카락이 일부 조합에서 보일 수 있다. 마지막 후드와 헤어 보정은 소스에만 적용했다.
+꾸미기 → 피부색에서 색상칩을 클릭하거나 좌우로 01~08을 선택하고 저장한다. 캐릭터를 바꿔도 선택한 번호가 유지된다. 기본을 누르면 현재 캐릭터의 원래 피부색으로 돌아간다. 이전 저장 파일에는 기본색이 적용된다. 멀티플레이에서 같은 색을 보려면 양쪽 모두 피부색을 지원하는 빌드를 사용한다.
+
+아군 잉크 위에서 우클릭이나 Shift를 누르고 있으면 오징어로 잠수한다. 멈춰서 숨으면 자신에게만 일부가 보인다. 키를 놓으면 착용하던 헤어와 장비가 돌아온다.
+
+## 모델과 리깅
+
+- 원본에서 옷과 머리카락에 가려진 부분은 다시 만들었다. 각 몸체는 기본 헤어와 상의를 분리했으며 Wardrobe가 선택한 헤어 하나와 상의 하나를 붙인다. 헤어마다 모자와 헤드폰 조합에 맞춘 여섯 가지 형태가 있다.
+- 몸과 상의는 뼈 22개를 공유한다. 정점당 최대 네 개의 뼈를 사용한다. FieldMotion이 발을 디디는 위치를 계산하고 CrewPilot이 손과 무기를 맞춘다.
+- 피부 영역은 두 번째 UV의 X 음수 값과 텍스처 알파 채널로 표시한다. 눈을 감은 표정에도 피부 마스크를 유지한다. 알파 채널을 투명도로 변환하면 안 된다.
+- 잠수 모델은 Art/Legacy/Withdrawn/CHR_Ripple_A.fbx의 오징어 메시를 가져와 뼈 12개로 리깅했다. 사람 캐릭터와 별개로 몸통, 지느러미, 촉수가 움직인다.
+
+## 다시 제작하기
+
+JellyDrift 폴더에서 Python 3.13과 Blender 5.3을 사용한다. Blender 경로는 BLENDER_EXE 또는 --blender로 지정한다.
+
+~~~powershell
+python -m pip install --target QA/RigLib -r Tools/Refit/requirements.txt
+python Tools/Refit/build.py --preview
+~~~
+
+미리보기는 QA/Rig/Blends와 QA/RigEditor/Assets/Resources/Cast에 저장한다. 실제 반영 시에는 --preview를 빼고 실행한다. Art/Cast의 편집용 Blender 파일과 Geometry.json, Assets/Resources/Cast의 해당 모델과 텍스처를 갱신한다.
+
+기존 Tools/BindDonors.py는 스몰프라이, Tools/DonorWear.py는 무기와 보조 장비에 사용한다. 쌍권총은 양손이 텍스처를 공유한다.
