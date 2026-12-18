@@ -22,7 +22,7 @@ public partial class Drift {
     Vector2 pointer,lastPointer;
     string typed="",editing="",prompt="";
     string targetId;
-    int maxLength;
+    int maxLength,writingFocus;
     char pendingHigh; // Unity delivers text as UTF-16 code units, sometimes across frames.
     Action<string> commit;
     Action action;
@@ -134,7 +134,11 @@ public partial class Drift {
         pendingHigh='\0';
     }
     void Edit(string title,string value,int limit,Action<string> apply) {
-        writingPage=Shown;prompt=title;editing=Preferences.FieldPrefix(value,limit);commit=apply;maxLength=limit;Go(Page.Input);
+        writingPage=Shown;writingFocus=focus;prompt=title;editing=Preferences.FieldPrefix(value,limit);commit=apply;maxLength=limit;Go(Page.Input);
+    }
+    void ReturnFromTextField() {
+        Go(writingPage);
+        focus=writingFocus;
     }
     const string KeyCaps="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-_ ";
     const int KeyColumns=10;
@@ -193,7 +197,7 @@ public partial class Drift {
         }
         if(focus<KeyCaps.Length) keyColumn=focus%KeyColumns; // Includes pointer-selected keys.
         if(Tile(KeyCaps.Length,310,498,660,54,L("완료","Done"),23,false,false,true) || pad?.startButton.wasPressedThisFrame==true || k?.enterKey.wasPressedThisFrame==true)
-            action=()=>{Go(writingPage);commit(editing.Trim());};
+            action=()=>{ReturnFromTextField();commit(editing.Trim());};
         if(!PadHints(442,566,32,17,Soft,new[]{"prompt_x","prompt_l","prompt_plus"},new[]{L("지우기","Delete"),L("대소문자","Case"),L("완료","Done")}))
             if(pad==null && ui.Has("box")) {
                 // Keyboard: the keys that actually work here, on keycaps.
@@ -333,7 +337,7 @@ public partial class Drift {
             case Page.Chart:Go(Page.Hub);focus=1;return;
             case Page.Workshop:case Page.Brief:Go(Page.Chart);return;
             case Page.HowTo:Go(guideBefore);return;
-            case Page.Input:Go(writingPage);return;
+            case Page.Input:ReturnFromTextField();return;
             case Page.Room:Leave();return;
             case Page.Play:if(phase!=Phase.Score) Go(Page.Pause);else Leave();return;
             case Page.Pause:Go(Page.None);return;

@@ -293,6 +293,31 @@ public class MenuPlay {
             Assert.AreEqual("Chart",Where());
         } finally {InputSystem.RemoveDevice(pad);}
     }
+    [UnityTest] public IEnumerator EditingJoinCodeReturnsToItsRow() {
+        yield return SceneManager.LoadSceneAsync("Harbor");yield return null;
+        var game=GameObject.Find("Harbor").GetComponent("Drift");var t=game.GetType();
+        const BindingFlags priv=BindingFlags.NonPublic|BindingFlags.Instance;
+        var go=t.GetMethod("Go",priv);var code=t.GetField("join",priv);var focus=t.GetField("focus",priv);
+        string Where()=>t.GetProperty("Shown",priv).GetValue(game).ToString();
+        pad=InputSystem.AddDevice<Gamepad>();
+        try {
+            // Only use the local form; never select Join room or start a connection.
+            go.Invoke(game,new[]{System.Enum.Parse(go.GetParameters()[0].ParameterType,"Join")});
+            code.SetValue(game,"K");yield return null;yield return null;
+            yield return Tap(GamepadButton.DpadDown);yield return Tap(GamepadButton.South);
+            Assert.AreEqual("Input",Where());
+            yield return Tap(GamepadButton.South); // append A
+            yield return Tap(GamepadButton.Start);
+            Assert.AreEqual("Join",Where());Assert.AreEqual("KA",code.GetValue(game));
+            Assert.AreEqual(1,focus.GetValue(game),"Done must not focus the LAN toggle");
+            yield return Tap(GamepadButton.South);
+            Assert.AreEqual("Input",Where(),"A should reopen the code, not clear it by toggling LAN");
+            yield return Tap(GamepadButton.South);yield return Tap(GamepadButton.East);
+            Assert.AreEqual("Join",Where());Assert.AreEqual(1,focus.GetValue(game));
+            Assert.AreEqual("KA",code.GetValue(game),"Back discards only the unsubmitted edit");
+            Assert.AreEqual(false,t.GetField("localRoom",priv).GetValue(game));
+        } finally {InputSystem.RemoveDevice(pad);}
+    }
     [UnityTest] public IEnumerator GamepadWalkthrough() {
         yield return SceneManager.LoadSceneAsync("Harbor");
         yield return null;
