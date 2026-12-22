@@ -45,7 +45,7 @@ public partial class Drift {
     void Patrol(Watch s,float dt) {
         var p=s.p;
         var k=s.profile;
-        p.hurt-=dt;p.hit-=dt;p.flash-=dt;
+        p.hurt-=dt;p.flash-=dt;
         s.next-=dt;s.mend-=dt;s.stun-=dt;
         var offset=me.Eye-p.Eye;
         var planar=new Vector3(offset.x,0,offset.z);
@@ -155,7 +155,7 @@ public partial class Drift {
             var target=NearestTarget(seaCfg.gadgetRange);
             if(target==null) {Announce(L("사거리 안에 적이 없습니다","No target in range"),1);return;}
             Hurt(target.p,me,75+level*23);
-            Queue(me,target.p.Pos,1.45f,21,.3f,true);
+            Queue(me,target.p.Pos,1.45f,21,.3f,Falling);
         } else if(g==1) {
             me.shield=Mathf.Max(me.shield,3.1f+level*.42f);
             me.hp=Mathf.Min(100,me.hp+41+level*13);

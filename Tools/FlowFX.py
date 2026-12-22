@@ -1,9 +1,9 @@
 import numpy as np,subprocess as sp
 from pathlib import Path
 def read(k):
- return np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i','Builds/FlowFX/'+k+'.wav','-vn','-ac','1','-ar','24000','-f','f32le','-']),'<f4')
+ return np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i','Builds/FlowFX/'+k+'.wav','-vn','-ac','1','-ar','48000','-f','f32le','-']),'<f4')
 import wave, zipfile
-rate=24000
+rate=48000
 root=Path('Builds/FlowFX')
 out=Path('Assets/Resources/FlowFX')
 out.mkdir(exist_ok=True)
@@ -17,7 +17,7 @@ def cue(name,sec,level,*layers):
   u=t-(offset or [0])[0]
   a=banks[bank]
   v=np.interp((start+speed*u)*rate,np.arange(len(a)),a)
-  v=np.diff(v,prepend=v[0])*.45+v*.55
+  v=(v-np.r_[v[0],v[0],v[:-2]])*.45+v*.55
   v*=np.clip(u*700,0,1)*np.exp(-3*np.maximum(u,0)/sec)
   y+=gain*v/max(.001,abs(v).max())
  y-=y.mean()
@@ -50,8 +50,9 @@ cue('Ready',.48,.056,(P,11.16,2.1,1),(D,1.943,1.55,.9,.26))
 cue('Exit',.68,.059,*[(D,1.943,s,1,i*.128) for i,s in enumerate([.85,1.06,1.27,1.7])])
 cue('Vault',.55,.058,(C,.702,.73,1),(D,1.943,.74,.9,.15))
 cue('Upgrade',.6,.056,(P,11.15,1.88,1),(D,1.943,1.33,1,.36))
-save(root/'Preview.wav',np.concatenate(preview))
-with zipfile.ZipFile(root.with_suffix('.zip'),'w') as z:
- for f in [*root.glob('*.wav'),*out.glob('*.wav')]:z.write(f,('Game/' if f.parent==out else 'Source/')+f.name)
-with zipfile.ZipFile(root.with_suffix('.zip')) as z: assert z.testzip() is None
+import sys
+if 'pack' in sys.argv:
+ save(root/'Preview.wav',np.concatenate(preview))
+ with zipfile.ZipFile(root.with_suffix('.zip'),'w') as z:
+  for f in [*root.glob('*.wav'),*out.glob('*.wav')]:z.write(f,('Game/' if f.parent==out else 'Source/')+f.name)
 

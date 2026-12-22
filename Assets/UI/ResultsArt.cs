@@ -1,10 +1,36 @@
 using UnityEngine;
 using static UnityEngine.TextAnchor;
 
-// The match result as one composition: the ribbon as the panel's header, centred on its top edge,
-// a scoreboard that counts up under it, a turf bar that fills with the count, and team-tinted rows.
 // Falls back to the plain Results() when the art is not mapped.
 public partial class Drift {
+    const float CountFrom=.25f,CountEnd=1.1f,VerdictAt=1.15f,RowsAt=1.3f,AwardsAt=1.85f;
+    static readonly Color Gold=new Color32(255,200,40,255);
+    int scoreStep,scoreTick;
+    void ScoreSounds(float age,bool won) {
+        int tick=Mathf.FloorToInt((age-CountFrom)/.075f);
+        if(age>CountFrom && age<CountEnd && tick>scoreTick) {
+            scoreTick=tick;audioBank.Play(Cue.Button,null,.4f,.85f+.65f*Mathf.InverseLerp(CountFrom,CountEnd,age));
+        }
+        if(scoreStep==0 && age>=VerdictAt+.06f) {
+            scoreStep=1;
+            audioBank.Play(Cue.Blast,null,won?.5f:.3f,won?.85f:.6f);audioBank.Play(won?Cue.Vault:Cue.Plop,null,won?.6f:.5f,won?1:.6f);
+        }
+        while(scoreStep>0 && scoreStep<5 && age>=AwardsAt+.13f*(scoreStep-1)) {audioBank.Play(Cue.Pickup,null,.32f,.92f+.09f*scoreStep);scoreStep++;}
+    }
+    void VictoryRain(float age,Color ink) {
+        if(calm || age<VerdictAt) return;
+        float wide=ui.Right-ui.Left,tall=ui.Bottom-ui.Top+120,show=Mathf.Clamp01((age-VerdictAt)/.3f);
+        for(int i=0;i<26;i++) {
+            float seed=i*.618034f%1,near=i*.381966f%1;
+            float column=ui.Left+wide*(i+.5f)/26;
+            if(column>90 && column<305) column+=column<198?-115:115;
+            float x=column+14*Mathf.Sin(age*1.3f+i),y=ui.Top-60+tall*Mathf.Repeat(seed+(age-VerdictAt)*(.2f+.22f*near),1);
+            float h=14+22*near;
+            var c=i%3==0?Gold:i%3==1?ink:Color.Lerp(ink,Color.white,.4f);c.a=show;
+            if(i%4==0) ui.Art("splat_team",x,y,ui.Wide("splat_team",h*1.5f),h*1.5f,c);
+            else ui.Art("mark_drop",x,y,h*1.3f,h*1.3f,c);
+        }
+    }
     bool ResultsArt() {
         if(!ui.Has("ribbon_team") || !ui.Has("ribbon_team_lose") || !ui.Has("box") || !ui.Has("splat_team")) return false;
         int lead=RelativeScore(me.team);
@@ -12,119 +38,140 @@ public partial class Drift {
         int side=Spectating?(RelativeScore(1)>=0?1:2):me.team;
         // A loss is a cool grey ribbon: neutral, still readable against the near-black band, and never a muddy recolour.
         Color mine=ColorOf(side),dull=new Color32(142,144,160,255);
-        string verdict=lead==0?L("무승부","Draw"):Spectating?(RelativeScore(1)>0?"TEAM A":"TEAM B")+L(" 승리"," wins"):lead>0?L("승리!","Victory!"):L("패배","Defeat");
-        float age=PhaseAge,count=OutCubic((age-.35f)/.7f);
+        string verdict=draw?L("무승부","Draw"):Spectating?(RelativeScore(1)>0?"TEAM A":"TEAM B")+L(" 승리"," wins"):won?L("승리!","Victory!"):L("패배","Defeat");
+        float age=PhaseAge,count=Mathf.SmoothStep(0,1,(age-CountFrom)/(CountEnd-CountFrom));
+        ScoreSounds(age,won);
+        bool told=age>=VerdictAt;
+        if(podium?.art!=null) {podium.art.celebrate=told && lead>0;podium.art.defeat=told && lead<0;}
+        StageInk(draw || !told?Soft:won?Color.Lerp(Gold,Color.white,.1f):new Color32(96,104,132,255));
+        if(won) VictoryRain(age,mine);
 
-        Sheet(396,51,832,464,Glass);
+        const float px=396,py=51,pw=832,ph=522;
+        float enter=calm?0:120*(1-OutCubic(age/.24f));
+        Sheet(px+enter,py,pw,ph,Glass);
 
-        // Scoreboard: both teams count up in their colours; the leader wears the crown.
         float pa=SpecialRule?tally[1]:field.Percent(1),pb=SpecialRule?tally[2]:field.Percent(2);
         int leader=RelativeScore(1)>0?1:RelativeScore(1)<0?2:0;
-        string Show(float v)=>SpecialRule?Mathf.RoundToInt(v*count).ToString():(v*count).ToString("0.0")+"%";
-        // Ribbon: the panel's header. It spans the panel with its tails hanging past both sides (the band stretches,
-        // the tails and splats keep their shape), straddles the top edge, and stays fully on screen.
-        // Drawn white and multiplied by the result colour, so its details keep that hue.
-        const float rh=52,rw=690,rx=812-rw/2,ry=40;
-        float drop=age<.1f?900:Drop(age-.1f,90);
-        Color sash=draw?Soft:won?mine:dull;
-        string sashKey=ui.Has("ribbon_white")?"ribbon_white":won || draw?"ribbon_team":"ribbon_team_lose";
-        var sashShade=ui.Art(sashKey,rx+9,ry-drop+11,rw,rh,Shade);
-        var sashArt=sashKey=="ribbon_white"?ui.Art(sashKey,rx,ry-drop,rw,rh,sash):ui.Art(sashKey,rx,ry-drop,rw,rh,null,sash,sash);
-        var sashWord=ui.Title(rx,ry-6-drop,rw,rh+12,verdict,won?54:48,Paper,MiddleCenter,5,RibbonTilt(rh/118f*610,rh),.18f);
-        // It slams in oversized and settles, its own beat before the scores count up.
-        if(age<.6f) {float k=Mathf.LerpUnclamped(1.22f,1,OutBack((age-.1f)/.32f));Scale(new Vector3(k,k,1),sashShade,sashArt,sashWord);}
-        // Two splats burst from the ribbon's tails on a win.
-        if(won) for(int k=0;k<2;k++) {
-            float t=age-.5f-.1f*k;
-            if(t<0) continue;
-            float s=Mathf.LerpUnclamped(0,1,OutBack(t/.28f))*(k==0?46:40);
-            float px=k==0?rx-96:rx+rw+96,py=k==0?ry+rh+4:ry-2;
-            ui.Art("splat_team",px-s/2,py-s/2,ui.Wide("splat_team",s),s,mine);
-        }
-
-        // Under the ribbon, a tug-of-war meter: each team's share grows in from its own end and the counts
-        // sit at the two ends in team colours. The leader's end wears the crown.
+        string Show(int slot,float v)=>SpecialRule?Number(slot,Mathf.RoundToInt(v*count)):Percent(slot,v*count);
         float total=pa+pb,share=total>0?pa/total:.5f;
-        const float bx=566,bw=492,by=150,bh=28;
+        const float bx=572,bw=480,by=140,bh=34;
         ui.Box(bx,by,bw,bh,Slate);
-        float la=bw*share*count,lb=bw*(1-share)*count;
+        // Until the last moment both ends run level, so the count does not give the winner away.
+        float cut=Mathf.Lerp(.5f,share,Mathf.Clamp01((count-.45f)/.55f)),la=bw*cut*count,lb=bw*(1-cut)*count;
         if(la>bh) ui.Box(bx,by,la,bh,field.a);
         if(lb>bh) ui.Box(bx+bw-lb,by,lb,bh,field.b);
-        ui.Rect(bx+la-1.5f,by-6,3,bh+12,count>=1?Paper:new Color(1,1,1,0));
-        ui.Title(408,by-14,150,56,Show(pa),leader==1?36:30,field.a,MiddleRight,3.5f);
-        ui.Title(1066,by-14,150,56,Show(pb),leader==2?36:30,field.b,MiddleLeft,3.5f);
-        if(leader!=0 && age>.9f) {
-            float pop=Mathf.LerpUnclamped(.3f,1,OutBack((age-.9f)/.3f));
-            // Hung on the leader's score, overlapping its corner.
-            float cx=leader==1?bx-148:bx+bw-2,tilt=leader==1?-18:18;
-            // A black cut-out behind the crown gives the glossy sprite the sheets' thick outline.
-            var rim=ui.Art("crown",cx-3,by-31,46,34,Color.black);
-            var crown=ui.Art("crown",cx,by-28,40,28);
-            if(crown) {Scale(new Vector3(pop,pop,1),crown,rim);crown.rectTransform.localRotation=rim.rectTransform.localRotation=Quaternion.Euler(0,0,tilt);}
-        }
+        if(count>=1) ui.Rect(bx+la-2,by-7,4,bh+14,Paper);
+        float hit=told?1+.32f*(1-OutBack((age-VerdictAt)/.34f)):1;
+        var na=ui.Title(406,by-15,156,64,Show(8,pa),told && leader==1?42:33,field.a,MiddleRight,4);
+        var nb=ui.Title(1062,by-15,156,64,Show(9,pb),told && leader==2?42:33,field.b,MiddleLeft,4);
+        if(told && leader!=0) Scale(new Vector3(hit,hit,1),leader==1?na:nb);
 
-        // Table: team-tinted rows, my row ringed in lime, splat badge on the edge, MVP crown.
+        const float rh=58,rw=690,rx=812-rw/2,ry=34;
+        string where=MapName(mapIndex)+"   ·   "+ModeName;
+        float sw=ui.Measure(where,16,true)+68;
+        if(!told) {
+            ui.Title(rx,ry+18,rw,54,L("결과는…","And the winner is…"),30,Paper,MiddleCenter,3.4f);
+        } else {
+            float t=age-VerdictAt,slam=calm?1:Mathf.LerpUnclamped(1.9f,1,OutBack(t/.26f));
+            Color sash=draw?Soft:won?mine:dull;
+            ui.fade=Mathf.Clamp01(t/.07f);
+            if(won && !calm) for(int k=0;k<2;k++) {
+                float s=Mathf.LerpUnclamped(0,1,OutBack((t-.06f)/.24f))*(k==0?150:128),sx=k==0?rx-52:rx+rw+44,sy=k==0?ry+44:ry+18;
+                var splat=ui.Art(BigSplat,sx-ui.Wide(BigSplat,s)/2,sy-s/2,ui.Wide(BigSplat,s),s,k==0?Color.Lerp(mine,Color.white,.35f):Gold);
+                if(splat) splat.rectTransform.localRotation=Quaternion.Euler(0,0,k*130);
+            }
+            string key=ui.Has("ribbon_white")?"ribbon_white":won || draw?"ribbon_team":"ribbon_team_lose";
+            var shade=ui.Art(key,rx+9,ry+11,rw,rh,Shade);
+            var band=key=="ribbon_white"?ui.Art(key,rx,ry,rw,rh,sash):ui.Art(key,rx,ry,rw,rh,null,sash,sash);
+            var word=ui.Title(rx,ry-8,rw,rh+16,verdict,won?62:52,Paper,MiddleCenter,5.5f,RibbonTilt(rh/118f*610,rh),.18f);
+            Scale(new Vector3(slam,slam,1),shade,band,word);
+            ui.fade=1;
+        }
+        float tapeY=ry+rh+4;
+        ui.Art("tape_dark",rx+rw-sw+70+5+enter,tapeY+7,sw,38,Shade);
+        ui.Art("tape_dark",rx+rw-sw+70+enter,tapeY,sw,38);
+        ui.Title(rx+rw-sw+70+enter,tapeY,sw,38,where,16,Lime,MiddleCenter,1.6f,TapeTilt(sw,38));
+
         Pilot best=null;int merit=-1;
-        foreach(var p in crew) {
+        System.Span<int> top=stackalloc int[4],peak=stackalloc int[4];
+        top.Fill(-1);peak.Clear();
+        for(int i=0;i<crew.Count;i++) {
+            var p=crew[i];
+            if(p.left) continue;
             int score=p.points/144+30*p.outs+15*p.assists;
-            if(!p.left && score>merit) {best=p;merit=score;}
+            if(score>merit) {best=p;merit=score;}
+            for(int k=0;k<4;k++) {
+                int v=k==0?p.points:k==1?p.outs:k==2?p.assists:p.uses;
+                if(v>peak[k]) {peak[k]=v;top[k]=i;}
+            }
         }
         for(int i=0;i<2;i++) {
-            float x=416+i*404;
-            TeamTape(x+60,200,i+1,17);
-            ui.Label(x+190,204,66,30,L("칠 ㎡","Area"),13,Soft);
-            ui.Label(x+256,204,44,30,L("처치","KO"),13,Soft);
-            ui.Label(x+300,204,44,30,L("도움","AST"),13,Soft);
-            ui.Label(x+344,204,44,30,L("특수","SP"),13,Soft);
+            float x=416+i*404+enter;
+            TeamTape(x+60,190,i+1,17);
+            ui.Label(x+190,198,66,28,L("칠 ㎡","Area"),15,Soft);
+            ui.Label(x+254,198,48,28,L("처치","KO"),15,Soft);
+            ui.Label(x+298,198,48,28,L("도움","AST"),15,Soft);
+            ui.Label(x+342,198,48,28,L("특수","SP"),15,Soft);
         }
         int rowsA=0,rowsB=0;
-        foreach(var p in crew) {
-            float enter=OutCubic((age-.3f-.06f*(rowsA+rowsB))/.26f);
-            ui.fade=enter;
-            float x=416+(p.team-1)*404+28*(1-enter),y=240+(p.team==1?rowsA++:rowsB++)*66;
-            bool self=p==me && !Spectating;
-            // My rim appears once the row has landed, so a half-faded lime never shows as olive.
-            if(self && enter>=.99f) ui.Box(x-6,y-6,400,70,Lime);
-            // Neutral charcoal rows; the team shows as a stripe down the row's left edge.
-            ui.Box(x,y,388,58,new Color32(36,36,42,255));
-            // The team shows as its squid, overlapping the row's left edge.
-            if(!ui.Art("squid",x+6,y+11,40,37,null,ColorOf(p.team))) ui.Art("splat_team",x+4,y+9,ui.Wide("splat_team",40),40,ColorOf(p.team));
-            bool badge=p==best || p.left;
-            // Bots show their name with a small CPU chip instead of '· CPU' in display type.
+        for(int i=0;i<crew.Count;i++) {
+            var p=crew[i];
+            float land=OutCubic((age-RowsAt-.05f*(rowsA+rowsB))/.24f);
+            float x=416+(p.team-1)*404+(p.team==1?-28:28)*(1-land),y=230+(p.team==1?rowsA++:rowsB++)*54;
+            ui.fade=land;
+            if(land<=0) continue;
+            bool self=p==me && !Spectating,star=p==best;
+            if(land>=.99f && (self || star)) ui.Box(x-5,y-5,398,58,self?Lime:Gold);
+            ui.Box(x,y,388,48,star?new Color32(74,58,16,255):new Color32(36,36,42,255));
+            ui.Art("squid",x+7,y+5,41,38,null,ColorOf(p.team));
             bool bot=p.name.EndsWith(" · CPU");
             string shown=bot?p.name.Substring(0,p.name.Length-6):p.name;
-            var name=ui.Title(x+52,y+(badge?3:9),bot?84:132,40,shown,18,self?Lime:Paper,MiddleLeft,1.6f);
-            Fit(name,12);
+            bool note=star || p.left;
+            var name=ui.Title(x+56,y+(note?-3:3),bot?82:132,40,shown,20,self?Lime:Paper,MiddleLeft,1.8f);
+            Fit(name,13);
             if(bot) {
-                // A small outlined, tilted chip, like a mini tape.
-                float nw=Mathf.Min(84,ui.Measure(shown,18,true)+10),cy=y+(badge?13:19);
-                ui.Rect(x+52+nw-2,cy-2,40,24,Color.black,-4);
-                ui.Rect(x+52+nw,cy,36,20,new Color32(70,70,80,255),-4);
-                ui.Title(x+52+nw,cy-1,36,22,"CPU",11,Paper,MiddleCenter,0,-4);
+                float nw=Mathf.Min(82,ui.Measure(shown,20,true)+10),cy=y+(note?8:14);
+                ui.Rect(x+56+nw-2,cy-2,40,22,Color.black,-4);
+                ui.Rect(x+56+nw,cy,36,18,new Color32(70,70,80,255),-4);
+                ui.Title(x+56+nw,cy-2,36,22,"CPU",12,Paper,MiddleCenter,0,-4);
             }
-            if(badge) {
-                bool crown=!p.left && ui.Art("crown",x+52,y+36,22,15);
-                ui.Title(x+(crown?78:52),y+31,100,24,p.left?L("이탈","LEFT"):"MVP",13,Lime,MiddleLeft,1.6f);
+            if(star) {
+                float pop=OutBack((age-AwardsAt)/.3f),beat=Mathf.Max(0,pop);
+                var rim=ui.Art("crown",x-13,y-17,46,33,Color.black);
+                var crown=ui.Art("crown",x-10,y-14,40,27);
+                Scale(new Vector3(beat,beat,1),crown,rim);
+                if(crown) crown.rectTransform.localRotation=rim.rectTransform.localRotation=Quaternion.Euler(0,0,16);
             }
-            ui.Title(x+186,y,66,58,(p.points/144f).ToString("0.0"),20,Paper,MiddleCenter,2);
+            if(note) ui.Title(x+57,y+25,110,22,p.left?L("이탈","LEFT"):"MVP",14,star?Gold:Soft,MiddleLeft,1.6f);
+            ui.Title(x+188,y,66,48,(p.points/144f).ToString("0.0"),21,Paper,MiddleCenter,2);
             // Zero counts recede so the numbers that happened stand out.
-            void Stat(float sx,int v) {if(v==0) ui.Label(x+sx,y,44,58,"0",18,new Color(1,1,1,.32f));else ui.Title(x+sx,y,44,58,v.ToString(),20,Paper,MiddleCenter,2);}
-            Stat(252,p.outs);Stat(296,p.assists);Stat(340,p.uses);
+            void Stat(float sx,int v) {if(v==0) ui.Label(x+sx,y,48,48,"0",19,new Color(1,1,1,.36f));else ui.Title(x+sx,y,48,48,v.ToString(),21,Paper,MiddleCenter,2);}
+            Stat(254,p.outs);Stat(298,p.assists);Stat(342,p.uses);
         }
         ui.fade=1;
 
-        // Stage and rule on one dark tape hanging off the ribbon's right tail, the way the lineup and voyage do it.
-        string stage=MapName(mapIndex);
-        if(ui.Has("tape_dark")) {
-            string where=stage+"   ·   "+ModeName;
-            float sw=ui.Measure(where,15,true)+64,sx=rx+rw-sw+70,sy=ry+rh+4-drop;
-            ui.Art("tape_dark",sx+5,sy+7,sw,38,Shade);
-            ui.Art("tape_dark",sx,sy,sw,38);
-            ui.Title(sx,sy,sw,38,where,15,Lime,MiddleCenter,1.6f,TapeTilt(sw,38));
-        } else {
-            ui.Box(43,590,309,60,Navy);ui.Label(52,590,291,60,stage,21,Paper);
-            ui.Label(56,566,300,30,ModeName,15,Soft,MiddleLeft);
+        for(int k=0;k<4;k++) {
+            float t=age-AwardsAt-.13f*k,x=416+k*201,y=462;
+            ui.Box(x,y,189,92,new Color32(32,32,37,255));
+            if(top[k]<0 || t<0) continue;
+            var p=crew[top[k]];
+            string art=k==0?"award_paint":k==1?"award_ko":k==2?"award_help":"award_rain";
+            string title=k==0?L("최다 칠","Most paint"):k==1?L("최다 처치","Most splats"):k==2?L("최다 도움","Most assists"):L("최다 스페셜","Most specials");
+            float land=OutBack(t/.3f),drop=calm?1:Mathf.LerpUnclamped(2.2f,1,land);
+            ui.fade=Mathf.Clamp01(t/.08f);
+            ui.Rect(x+8,y+82,173,5,ColorOf(p.team));
+            var medal=ui.Art(art,x+3,y-9,82,96);
+            if(medal) {
+                Scale(new Vector3(drop,drop,1),medal);
+                medal.rectTransform.localRotation=Quaternion.Euler(0,0,calm?0:-24*(1-Mathf.Clamp01(t/.3f))+2.5f*Mathf.Sin(age*2+k));
+            }
+            ui.Label(x+86,y+6,100,22,title,14,Soft,MiddleLeft);
+            var name=ui.Title(x+86,y+25,98,30,Short(p.name),20,p==me && !Spectating?Lime:Paper,MiddleLeft,1.8f);
+            Fit(name,13);
+            string value=k==0?(peak[k]/144f).ToString("0.0")+" ㎡":peak[k]+L("회","");
+            ui.Title(x+86,y+52,98,26,value,17,Gold,MiddleLeft,1.6f);
         }
+        ui.fade=1;
         return true;
     }
 }

@@ -27,6 +27,7 @@ public sealed partial class Court {
             elevated.Add(new Bounds(p,s));
         }
         Physics.SyncTransforms();
+        field.BakeCeiling(root.GetComponentsInChildren<BoxCollider>());
         field.Seal(elevated);
     }
 }
@@ -36,7 +37,7 @@ public partial class Drift {
         if(fitting!=null) fitting.root.gameObject.SetActive(false);
         DropPodium();crew.Clear();me=null;opened=false;destination=0;
         notice=null;noticeTime=0;debugPanel=false;Time.timeScale=1;
-        ArrayClear();dabs.Clear();blooms.Clear();finishing=false;sendIn=0;
+        ArrayClear();dabs.Clear();blooms.Clear();ClearFeats();finishing=false;sendIn=0;
         sources=null;chartRefresh=0;current=-1;skyline=null;
         foreach(var pool in markers) pool.Clear();
         court.root.SetActive(false);

@@ -144,8 +144,8 @@ public partial class Drift {
     // One prompt bar for every screen: an opaque strip under a lime rule, hints from x 100, the version at the right.
     bool PromptBar(string msg,bool version,string side=null) {
         if(!ui.Has("box")) return false;
-        ui.Rect(-20,664,1320,72,new Color32(14,14,18,242));
-        ui.Rect(-20,664,1320,3,Lime);
+        ui.Rect(ui.Left-4,664,ui.Right-ui.Left+8,ui.Bottom-660,new Color32(14,14,18,242));
+        ui.Rect(ui.Left-4,664,ui.Right-ui.Left+8,3,Lime);
         if(msg!=null) ui.Label(100,670,900,46,msg,17,Paper,MiddleLeft);
         else if(!PadHints(100,675,34,17,Paper)) KeyHints(100,673,38,side);
         if(version) ui.Label(860,670,360,46,L("비공식 팬 프로젝트","UNOFFICIAL FAN PROJECT")+"   /   "+Application.version,14,new Color(1,1,1,.5f),MiddleRight);

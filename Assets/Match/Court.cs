@@ -13,6 +13,7 @@ public sealed partial class Court {
         if(layout>0) OtherArena(layout);
         else BaseLayout();
         Physics.SyncTransforms();
+        field.BakeCeiling(root.GetComponentsInChildren<BoxCollider>());
         field.Seal(blocked);
     }
     void BaseLayout() {
@@ -43,10 +44,8 @@ public sealed partial class Court {
         if(field.faces.Count!=0) blocked.Add(new Bounds(new Vector3(x,0,z),new Vector3(w,1,d*Mathf.Cos(angle*Mathf.Deg2Rad))));
         if(paint) field.Add(box,top!=0 && angle==0);
         else {
-            var steel=GameObject.CreatePrimitive(PrimitiveType.Cube);
-            steel.GetComponent<Collider>().enabled=false;
-            steel.transform.SetParent(t,false);steel.transform.localScale=box.size;
-            steel.GetComponent<Renderer>().sharedMaterial=Coat.Get(new Color(.13f,.17f,.23f));
+            if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
+                IslandArt.Freight(t,box.size);
         }
     }
     public void Dispose() {field.Dispose();Object.Destroy(root);}

@@ -540,6 +540,68 @@ def splat_big():
     return Image.fromarray(out)
 
 
+def logo_lockup() -> Image.Image:
+    """The title lockup baked as one picture: SPLATOON in white over a pink offset, 4 + RAIDERS in the sheets' lime
+    with drips, condensed heavy lettering with per-letter tilt and baseline jitter, one merged 12px black outline,
+    a hard black drop shadow, and an overall slant. Baking it gives a true stroke instead of stacked text copies."""
+    from PIL import ImageDraw, ImageFont
+    font_path = "C:/Windows/Fonts/impact.ttf"
+    lime, white, pink, black = (212, 239, 1, 255), (255, 255, 255, 255), (255, 52, 150, 255), (0, 0, 0, 255)
+    canvas = Image.new("RGBA", (1500, 760), (0, 0, 0, 0))
+    lines = [("SPLATOON", 230, white, (40, 40), True), ("4 + RAIDERS", 186, lime, (96, 300), False)]
+    tilts = [-3, 2, -2, 3, -1, 2, -3, 1, 2, -2, 3]
+    lifts = [0, -6, 4, -4, 6, -2, 4, -6, 2, -4, 5]
+    STROKE = 12
+
+    def glyph(ch, font, color, stroke):
+        box = font.getbbox(ch, stroke_width=stroke)
+        img = Image.new("RGBA", (box[2] - box[0] + 60, box[3] - box[1] + 60), (0, 0, 0, 0))
+        ImageDraw.Draw(img).text((30 - box[0], 30 - box[1]), ch, font=font, fill=color,
+                                 stroke_width=stroke, stroke_fill=color)
+        return img
+
+    placed = []  # (char, font, x, y, tilt, fill, pinkback)
+    for text, size, fill, (x0, y0), back in lines:
+        font = ImageFont.truetype(font_path, size)
+        x = x0
+        for i, ch in enumerate(text):
+            if ch == " ":
+                x += font.getlength(" ") * 0.7
+                continue
+            placed.append((ch, font, x, y0 + lifts[i % len(lifts)], tilts[i % len(tilts)], fill, back))
+            x += font.getlength(ch) * 0.96
+
+    def stamp(layer, ch, font, x, y, tilt, color, stroke, dx=0, dy=0):
+        g = glyph(ch, font, color, stroke).rotate(tilt, resample=Image.BICUBIC, expand=True)
+        layer.alpha_composite(g, (int(x + dx), int(y + dy)))
+
+    pinkl = Image.new("RGBA", canvas.size); shadow = Image.new("RGBA", canvas.size)
+    outline = Image.new("RGBA", canvas.size); fills = Image.new("RGBA", canvas.size)
+    for ch, font, x, y, tilt, fill, back in placed:
+        if back:
+            stamp(pinkl, ch, font, x, y, tilt, pink, STROKE, 18, 20)
+        stamp(shadow, ch, font, x, y, tilt, black, STROKE, 10, 12)
+        stamp(outline, ch, font, x, y, tilt, black, STROKE)
+        stamp(fills, ch, font, x, y, tilt, fill, 0)
+    # Drips under RAIDERS: lime runs with the same black outline.
+    d_out, d_fill = ImageDraw.Draw(outline), ImageDraw.Draw(fills)
+    d_sh = ImageDraw.Draw(shadow)
+    for cx, top, length in ((560, 470, 70), (845, 468, 110), (1150, 474, 56)):
+        for d, grow, color, off in ((d_sh, STROKE, black, (10, 12)), (d_out, STROKE, black, (0, 0)), (d_fill, 0, lime, (0, 0))):
+            ox, oy = off
+            d.rounded_rectangle((cx - 13 - grow + ox, top - 10 + oy, cx + 13 + grow + ox, top + length + oy), 13 + grow, fill=color)
+            d.ellipse((cx - 19 - grow + ox, top + length - 20 - grow + oy, cx + 19 + grow + ox, top + length + 18 + grow + oy), fill=color)
+    # A hard white gloss notch on the upper-left of the white line, like the sheets' lettering highlight.
+    out = Image.new("RGBA", canvas.size)
+    for layer in (pinkl, shadow, outline, fills):
+        out.alpha_composite(layer)
+    # Overall slant: tops lean right.
+    k = np.tan(np.radians(8))
+    out = out.transform(out.size, Image.AFFINE, (1, k, -k * out.size[1] * 0.5, 0, 1, 0), resample=Image.BICUBIC)
+    out = out.crop(out.getbbox())
+    return pad4(out)
+
+
 def fade_h():
     """White fading to clear from left to right, for a scrim that separates a menu column from the 3D scene."""
     x = np.linspace(0, 1, 256)
@@ -594,6 +656,7 @@ def build_derived():
         ("fade_h.png", fade_h()),
         ("wave_white.png", wave_white()),
         ("splat_big.png", splat_big()),
+        ("logo_lockup.png", logo_lockup()),
         ("button_focus_hard.png", hard_focus_pill()),
         *((k + ".png", v) for k, v in icon_family().items()),
         *((k + ".png", v) for k, v in icon_more().items()),

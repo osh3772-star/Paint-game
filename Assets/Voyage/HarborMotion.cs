@@ -58,6 +58,21 @@ public sealed class HarborMotion : MonoBehaviour {
     public void Sample(float time) {
         float t=time+offset;
         switch(kind) {
+        case "Drifter":
+            transform.localPosition=origin+rotation*Vector3.forward*(11.8f*Mathf.Sin(.061f*time))
+                +Vector3.up*(.76f*Mathf.Sin(.42f*t));
+            transform.localRotation=rotation*Quaternion.Euler(2.3f*Mathf.Sin(.41f*time),12*Mathf.Sin(.11f*time),3*Mathf.Sin(.32f*t));
+            break;
+        case "Buoy":
+            transform.localPosition=origin+Vector3.up*(.094f*Mathf.Sin(1.84f*t));
+            transform.localRotation=rotation*Quaternion.Euler(4.8f*Mathf.Sin(1.11f*t),0,6.2f*Mathf.Sin(1.88f*t));
+            break;
+        case "Sail":
+            float leg=time*.021f+offset,swing=Mathf.Sin(leg);
+            transform.localPosition=origin+rotation*new Vector3(4*Mathf.Cos(leg),.10f*Mathf.Sin(1.1f*t),34*swing);
+            transform.localRotation=rotation*Quaternion.Euler(0,Mathf.Atan2(-4*Mathf.Sin(leg),34*Mathf.Cos(leg))*Mathf.Rad2Deg,0)
+                *Quaternion.Euler(1.6f*Mathf.Sin(1.1f*t),0,4+2.4f*Mathf.Sin(.73f*t));
+            break;
         case "SEA_Beacon_A":a.localRotation=Quaternion.Euler(0,time*52,0);break;
         case "SEA_Crane_A":a.localRotation=Quaternion.Euler(0,Mathf.Sin(t*.27f)*14,0);break;
         case "SEA_Ferry_A":

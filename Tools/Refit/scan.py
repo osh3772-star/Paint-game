@@ -17,7 +17,7 @@ dest = Path('Assets/Resources/Cast')
 height = dict(zip(players,(1.62,1.60,1.59)))
 def source(k):
     name=files.get(k,k)+'.glb'
-    for folder in ['../Characters/originals','../Parts','../Weapons','IncomingCrew/Original',
+    for folder in ['QA/Tide/VM','QA/Tide/Raw','../Characters/originals','../Parts','../Weapons','IncomingCrew/Original',
                    'IncomingCrew/Parts','IncomingCrew/Parts2','IncomingCrew/Weapons']:
         p=Path(folder,name)
         if p.is_file():return p

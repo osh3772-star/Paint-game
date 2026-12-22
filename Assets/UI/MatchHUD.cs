@@ -16,25 +16,24 @@ public partial class Drift {
             float r=Mathf.SmoothStep(0,1,(1.55f-remaining)*1.35f);
             if(ui.Has("ribbon_win") && ui.Has("box")) {
                 Scrim(.3f);
-                float fall=Drop(PhaseAge);
-                Ribbon(true,400,236-fall,480,70);
-                ui.Stamp(300,214-fall,680,112,"TIME UP!",66,Paper,RibbonTilt(480,70),4.5f);
-                float pa=SpecialRule?tally[1]:field.Percent(1),pb=SpecialRule?tally[2]:field.Percent(2),all=pa+pb,cut=all>0?pa/all:.5f;
-                ui.Box(360,386,560,26,Slate);
-                float la=560*cut*r,lb=560*(1-cut)*r;
-                if(la>26) ui.Box(360,386,la,26,field.a);
-                if(lb>26) ui.Box(360+560-lb,386,lb,26,field.b);
-                string sa=SpecialRule?Mathf.RoundToInt(pa*r).ToString():$"{pa*r:0.0}%",sb=SpecialRule?Mathf.RoundToInt(pb*r).ToString():$"{pb*r:0.0}%";
-                ui.Title(250,374,104,50,sa,26,field.a,TextAnchor.MiddleRight,3);
-                ui.Title(926,374,104,50,sb,26,field.b,TextAnchor.MiddleLeft,3);
-                // The stage name hangs from the bar on a strip of dark tape.
+                float fall=Drop(PhaseAge),land=OutBack(PhaseAge/.3f),slam=calm?1:Mathf.LerpUnclamped(1.5f,1,land);
+                float splash=430*Mathf.LerpUnclamped(.4f,1,land),sw=ui.Wide(BigSplat,splash);
+                ui.Art(BigSplat,640-sw/2,270-splash/2,sw,splash,new Color32(16,16,20,255));
+                ui.Art("ribbon_win",400+9,236+11,480,70,Shade);
+                var band=ui.Art("ribbon_win",400,236,480,70);
+                var over=ui.Title(300,214,680,112,L("경기 종료!","TIME UP!"),64,Paper,TextAnchor.MiddleCenter,5.5f,RibbonTilt(480,70),.18f);
+                Scale(new Vector3(slam,slam,1),band,over);
+                // The count stays hidden: both sides fill alike, and the result screen tells who won.
+                float half=250*r*(calm?1:.94f+.06f*Mathf.Sin(Now*23));
+                ui.Box(360,386,560,30,Slate);
+                if(half>30) {ui.Box(360,386,half,30,field.a);ui.Box(920-half,386,half,30,field.b);}
+                var ask=ui.Title(560,376,160,50,"?",40,Lime,TextAnchor.MiddleCenter,4);
+                float q=calm?1:1+.12f*Mathf.Sin(Now*14);Scale(new Vector3(q,q,1),ask);
                 string stage=MapName(mapIndex);
-                float sw=ui.Measure(stage,17,true)+70;
-                if(ui.Has("tape_dark")) {
-                    ui.Art("tape_dark",640-sw/2+5,418+7,sw,40,Shade);
-                    ui.Art("tape_dark",640-sw/2,418,sw,40);
-                    ui.Title(640-sw/2,418,sw,40,stage,17,Lime,TextAnchor.MiddleCenter,1.6f,TapeTilt(sw,40));
-                } else ui.Title(440,424,400,40,stage,18,Paper,TextAnchor.MiddleCenter,2);
+                float tw=ui.Measure(stage,18,true)+76;
+                ui.Art("tape_dark",640-tw/2+5,428+7-fall*.3f,tw,42,Shade);
+                ui.Art("tape_dark",640-tw/2,428-fall*.3f,tw,42);
+                ui.Title(640-tw/2,428-fall*.3f,tw,42,stage,18,Lime,TextAnchor.MiddleCenter,1.8f,TapeTilt(tw,42));
                 return;
             }
             Sheet(300,221,680,265,Glass,"panel_soft");
@@ -49,43 +48,35 @@ public partial class Drift {
         if(phase==Phase.Countdown && remaining>1.64f) {Lineup();return;}
         if(opened && me.Alive && phase==Phase.Live) {MapPanel();return;}
         TeamOverlay();
+        if(!Spectating) Wounds();
         DrawClock();ObjectiveHUD();
         if(Spectating) {
-            Sheet(422,618,436,58,Glass,"panel_soft");
-            ui.Label(428,618,424,58,L("←   관전 중  /  ","←   Watching  /  ")+me.name+"    →",22,Paper);
+            string watch=L("관전 중    ","Watching    ")+Short(me.name);
+            float w=ui.Measure(watch,21,true)+150;
+            Sheet(640-w/2,622,w,50,Glass,"panel_soft");
+            ui.Title(640-w/2,621,w,50,watch,21,Paper);
+            ui.Title(640-w/2+8,621,40,50,"◀",18,Lime,TextAnchor.MiddleCenter,0);ui.Title(640+w/2-48,621,40,50,"▶",18,Lime,TextAnchor.MiddleCenter,0);
         } else {
             Tanks();
             if(me.Alive) Reticle();
-            if(me.hp<100) {
-                Color c=ColorOf(3-me.team);
-                if(ui.Has("splat_team")) {
-                    // Damage: the enemy's ink creeps in from the corners.
-                    float k=(100-me.hp)/100f,s=220+300*k;c.a=.3f+.45f*k;
-                    float sw=ui.Wide("splat_team",s);
-                    ui.Art("splat_team",-sw*.42f,-s*.4f,sw,s,c);ui.Art("splat_team",1280-sw*.58f,-s*.42f,sw,s,c);
-                    ui.Art("splat_team",-sw*.4f,720-s*.6f,sw,s,c);ui.Art("splat_team",1280-sw*.6f,720-s*.58f,sw,s,c);
-                } else {
-                    c.a=.65f;
-                    float w=(100-me.hp)*.16f+4;
-                    ui.Box(0,0,w,720,c);ui.Box(1280-w,0,w,720,c);ui.Box(0,0,1280,w,c);ui.Box(0,720-w,1280,w,c);
-                }
-            }
         }
-        if(phase==Phase.Countdown) {
-            if(!ui.Art("count_ring",582,108,116,116)) ui.Circle(640,166,55,Navy);
-            var count=ui.Stamp(500,116,280,100,Mathf.CeilToInt(remaining).ToString(),64,Lime,5,4);
-            if(ui.Has("panel")) {float beat=1+.3f*Mathf.Pow(remaining-Mathf.Floor(remaining),8);Scale(new Vector3(beat,beat,1),count);}
-        } else if(!me.Alive && RespawnArt()) {
+        if(phase==Phase.Countdown) BigCount(remaining,250,ColorOf(me.team));
+        else if(!me.Alive && RespawnArt()) {
         } else if(!me.Alive) {
             var last=FindPilot(me.killer);
             Sheet(421,110,438,114,Glass,"panel_soft");
             ui.Label(431,122,418,36,last!=null?L("상대  /  ","Tagged by  /  ")+last.name:L("경기장 이탈","Out of bounds"),18,Soft);
             ui.Label(431,157,418,54,L("복귀까지  ","Respawn in  ")+me.dead.ToString("0.0"),29,Lime);
-        } else if(noticeTime>0) {
-            var plate=Sheet(448,110,384,64,Navy,"panel_soft");
-            var line=ui.Title(448,110,384,64,notice,28,Lime,TextAnchor.MiddleCenter,2.5f);
-            if(plate) PopIn(Now-noticeAt,plate,line);
+        } else if(noticeTime>0) Notices();
+        else if(!practice && phase==Phase.Live && remaining<=9.5f && remaining>0) {
+            float part=1-(remaining-Mathf.Floor(remaining));
+            ui.fade=.9f*(1-.75f*part);
+            var last=ui.Stamp(540,HudTop+100,200,130,digits[Mathf.Clamp(Mathf.CeilToInt(remaining),0,10)],96,remaining<=3?Orchid:Lime,4,5);
+            float s=calm?1:Mathf.LerpUnclamped(1.5f,1,OutBack(part/.24f));Scale(new Vector3(s,s,1),last);
+            ui.fade=1;
         }
+        if(!Spectating) KillTags();
+        Calls();
         if(practice) {
             string lab=L("연습장   /   ESC · START  장비 변경","Practice   /   ESC · START  Switch kit");
             if(ui.Has("tape_dark") && ui.Has("box")) {
@@ -94,7 +85,7 @@ public partial class Drift {
                 string[] words={L("장비 변경","Switch kit")};
                 string tag=L("연습장","PRACTICE");
                 float tw=ui.Measure(tag,15,true)+20,hw=HintsWidth(caps,words,30),lw=tw+hw+40,lx=640-lw/2;
-                ui.Box(lx,666,lw,40,new Color32(16,16,20,220));
+                ui.Box(lx,666,lw,40,new Color32(16,16,20,235));
                 ui.Title(lx+14,666,tw,40,tag,15,Lime,TextAnchor.MiddleLeft,1.6f);
                 Hints(lx+20+tw,671,30,caps,words);
             } else {
@@ -102,18 +93,6 @@ public partial class Drift {
                 ui.Label(434,632,412,48,lab,17,Paper);
             }
         }
-    }
-    void Reticle() {
-        bool hit=me.hit>0;
-        float r=14+(hit?6:0)+me.charge*4;
-        for(int i=0;i<4;i++) {
-            float a=i*Mathf.PI*.5f+(hit?Mathf.PI*.25f:0);
-            float x=640+Mathf.Cos(a)*r,y=360+Mathf.Sin(a)*r;
-            var g=ui.Box(x-6,y-2.6f,12,5.2f,Navy);g.rectTransform.localRotation=Quaternion.Euler(0,0,-a*Mathf.Rad2Deg);
-            var h=ui.Box(x-4.5f,y-1.25f,9,2.5f,hit?Lime:Paper);h.rectTransform.localRotation=g.rectTransform.localRotation;
-        }
-        ui.Circle(640,360,4,Navy);ui.Circle(640,360,2.5f,hit?Lime:Paper);
-        if(me.charge>0) {ui.Box(593,395,94,8,Navy);ui.Box(596,397,88*me.charge,4,Lime);}
     }
     void DrawClock() {
         if(ClockArt()) return;
@@ -140,67 +119,25 @@ public partial class Drift {
     void Tanks() {
         bool low=me.tank<cfg.kits[me.kit].cost;
         bool ready=me.meter>=1;
-        bool tanked=ui.Has("box") && ui.Has("tape_dark") && ui.Has("bar_track");
-        if(ui.Has("box")) ui.Box(50,614,263,82,Shade);
-        ui.Box(42,604,263,82,Charcoal);
-        if(tanked) {
-            // INK on a dark tape tab over the tank's top edge, in my team's colour (pink and pulsing when low).
-            string ink="INK  "+Mathf.FloorToInt(me.tank);
-            float iw=ui.Measure(ink,17,true)+56;
-            Color word=low?Color.Lerp(Orchid,Paper,.5f+.5f*Mathf.Sin(Now*9)):ColorOf(me.team);
-            ui.Art("tape_dark",30+4,586+6,iw,38,Shade);
-            ui.Art("tape_dark",30,586,iw,38);
-            ui.Title(30,586,iw,38,ink,17,word,TextAnchor.MiddleCenter,2,TapeTilt(iw,38));
-            ui.Title(160,604,100,32,$"{me.hp:0}",17,Paper,TextAnchor.MiddleRight,1.8f);
-            ui.Label(263,606,30,30,"HP",13,Soft,TextAnchor.MiddleLeft);
-        } else {
+        if(!TankArt(low)) {
+            ui.Box(42,604,263,82,Charcoal);
             ui.Title(60,606,120,37,"INK  "+Mathf.FloorToInt(me.tank),19,low?Lime:Paper,TextAnchor.MiddleLeft,2);
             ui.Label(166,608,119,37,$"{me.hp:0} HP",18,Soft,TextAnchor.MiddleRight);
-        }
-        bool inkArt=InkArt(low);
-        if(!inkArt) {
             ui.Box(60,647,225,17,Slate);
             ui.Box(60,647,225*Mathf.Clamp01(me.tank/cfg.capacity),17,ColorOf(me.team));
-            float seed=60+225*cfg.seedCost/cfg.capacity;
-            ui.Box(seed,644,3,23,Paper);
-        }
-        if(tanked) {
-            // Health as ten segments under the tank.
-            float hp=Mathf.Clamp01(me.hp/100);
-            for(int i=0;i<10;i++) {
-                float sx=60+i*22.8f,lit=Mathf.Clamp01(hp*10-i);
-                ui.Rect(sx,671,19,8,new Color32(52,52,60,255));
-                if(lit>0) ui.Rect(sx,671,19*lit,8,me.hp<35?Orchid:Lime);
-            }
-        } else ui.Box(60,inkArt?674:672,225*Mathf.Clamp01(me.hp/100),4,Lime);
-        if(low && me.Alive) {
-            string warn=L("잉크 부족   /   아군 색에 잠수","Low ink   /   Dive in your color");
-            if(tanked && ui.Has("tape_pink")) {
-                // A short pink tag pulses under the crosshair; the INK tab on the tank turns pink as well.
-                string tag=L("잠수해서 충전!","Dive to refill!");
-                float ww=ui.Measure(tag,15,true)+60,wob=1+.05f*Mathf.Sin(Now*7);
-                // Shown under the crosshair, where the eye already is.
-                float tx=640-ww/2,ty=414;
-                ui.Art("tape_pink",tx+4,ty+6,ww,38,Shade);
-                var tape=ui.Art("tape_pink",tx,ty,ww,38);
-                var words=ui.Title(tx,ty,ww,38,tag,15,Paper,TextAnchor.MiddleCenter,2,TapeTilt(ww,38));
-                Scale(new Vector3(wob,wob,1),tape,words);
-            } else if(ui.Has("tape_pink")) {
-                float ww=ui.Measure(warn,20,true)+90,wob=1+.04f*Mathf.Sin(Now*7);
-                // The warning rises off the ink tank it is about.
-                ui.Art("tape_pink",38+5,524+7,ww,56,Shade);
-                var tape=ui.Art("tape_pink",38,524,ww,56);
-                var words=ui.Title(38,524,ww,56,warn,20,Paper,TextAnchor.MiddleCenter,2.5f,TapeTilt(ww,56));
-                Scale(new Vector3(wob,wob,1),tape,words);
-            } else {
+            ui.Box(60+225*SubCost/cfg.capacity,644,3,23,Paper);
+            ui.Box(60,672,225*Mathf.Clamp01(me.hp/100),4,Lime);
+            if(low && me.Alive) {
                 Sheet(461,438,358,52,Navy,"panel_soft");
-                ui.Label(461,438,358,52,warn,20,Lime);
+                ui.Label(461,438,358,52,L("잉크 부족   /   아군 색에 잠수","Low ink   /   Dive in your color"),20,Lime);
             }
         }
+        Figures();
+        if(me.Alive) {HitSpark();HitFrom();PerkCue();}
         if(SpecialArt(ready)) return;
         ui.Box(975,604,263,82,ready?Lime:Navy);
         string key=Gamepad.current!=null?"R3":KeyName(prefs.bindings[3]);
-        ui.Label(992,609,229,39,ready?key+L("  소나기 준비","  DOWNPOUR"):$"SP    {me.meter*100:F0}%",20,ready?Navy:Paper);
+        ui.Label(992,609,229,39,ready?key+"  "+L(Ult(me).title,Ult(me).en.ToUpper()):$"SP    {me.meter*100:F0}%",20,ready?Navy:Paper);
         for(int i=0;i<10;i++) {
             float x=993+i*23;
             ui.Box(x,650,19,16,Slate);
@@ -224,8 +161,7 @@ public partial class Drift {
             ui.Label(416,50,448,31,rules,17,Soft);
             ui.Label(416,79,448,42,MapName(mapIndex),26,Paper);
         }
-        if(!ui.Art("count_ring",586,149,108,108)) ui.Circle(640,203,51,Navy);
-        ui.Stamp(518,155,244,94,Mathf.CeilToInt(remaining).ToString(),57,Lime,6,4);
+        BigCount(remaining,236,ColorOf(me.team),.8f);
         if(ui.Has("tape_dark") && ui.Has("box")) {LineupPlates();return;}
         for(int i=0;i<2;i++) {
             float x=i==0?79:650;
@@ -240,11 +176,7 @@ public partial class Drift {
             }
         }
     }
-    static void Fit(UnityEngine.UI.Text text,int min) {
-        text.horizontalOverflow=HorizontalWrapMode.Wrap;text.verticalOverflow=VerticalWrapMode.Truncate;
-        text.resizeTextForBestFit=true;
-        text.resizeTextMinSize=min;text.resizeTextMaxSize=text.fontSize;
-    }
+    void Fit(UnityEngine.UI.Text text,int min)=>ui.Fit(text,min);
     void Results() {
         if(ResultsArt()) return;
         int lead=RelativeScore(me.team);

@@ -6,7 +6,7 @@ using UnityEditor.SceneManagement;
 using Object=UnityEngine.Object;
 
 // Run with -batchmode -executeMethod RigReview.Run -quit. This builds a private test scene only.
-public static class RigReview {
+public static partial class RigReview {
     static Camera cam;
     static RenderTexture rt;
     static Texture2D pixels;
@@ -34,6 +34,7 @@ public static class RigReview {
             f.sharedMesh=new Mesh();r.BakeMesh(f.sharedMesh,true);
             var draw=copy.AddComponent<MeshRenderer>();
             draw.sharedMaterial=r.sharedMaterial;r.enabled=false;
+            var block=new MaterialPropertyBlock();r.GetPropertyBlock(block);draw.SetPropertyBlock(block);
         }
         cam.Render();
         foreach(var r in rigs) {
@@ -45,6 +46,32 @@ public static class RigReview {
         pixels.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0);pixels.Apply();
         RenderTexture.active=prev;
         File.WriteAllBytes(Path.Combine(output,label+".png"),pixels.EncodeToPNG());
+    }
+    static void Expressions() {
+        string[] names={"BlinkL","BlinkR","BrowL","BrowR","Smile","Jaw","Resolve","Worry",
+                        "GripL","GripR","SpreadL","SpreadR","PeaceL","PeaceR"};
+        for(int body=0;body<3;body++) {
+            var p=Make(new Outfit(body,0,0,0,0,0,0,0),0,true);
+            var r=p.root.GetComponentsInChildren<SkinnedMeshRenderer>().First(s=>s.sharedMesh.blendShapeCount>=names.Length);
+            var m=r.sharedMesh;
+            var skinWeights=m.boneWeights;
+            foreach(string side in new[]{"R","L"})
+            foreach(string role in new[]{"Deltoid","Elbow","Twist","Wrist","Knee"}) {
+                var index=Array.FindIndex(r.bones,t=>t.name==role+side);
+                if(index<0 || !skinWeights.Any(w=>w.boneIndex0==index && w.weight0>.35f))
+                    throw new InvalidOperationException($"Missing deform weights {body} {role}{side}");
+            }
+            Debug.Log($"JOINTS avatar={body} deformers=10 weighted=true");
+            int Index(string key)=>Enumerable.Range(0,m.blendShapeCount).First(i=>m.GetBlendShapeName(i).EndsWith(key,StringComparison.Ordinal));
+            foreach(var name in names)Index(name);
+            p.art.celebrate=true;
+            for(int j=0;j<14;j++)p.Show(1/30f);
+            foreach(var key in new[]{"Smile","Jaw","BlinkL","BlinkR"})
+                if(r.GetBlendShapeWeight(Index(key))<65)throw new Exception($"Missing cheer {body} {key}");
+            Shot($"cheer-{body}",new Vector3(0,1.03f,0),180,1,2.18f);
+            Object.DestroyImmediate(p.root.gameObject);
+        }
+        Debug.Log("TIDE facial and hand controls verified");
     }
     static void SkinView() {
         for(int body=0;body<3;body++)for(int tone=0;tone<Outfit.ToneCount;tone++) {
@@ -82,9 +109,9 @@ public static class RigReview {
             Object.DestroyImmediate(p.root.gameObject);
         }
     }
-    static void Walk(int mode,int rate=60,bool shots=true) {
+    static void Walk(int mode,int rate=60,bool shots=true,int body=-1) {
         bool firing=mode==2 || mode==3;
-        var p=Make(new Outfit(mode%3,(mode+2)%5,mode%5,0,0,0,0,0),mode%8,false);
+        var p=Make(new Outfit(body<0?mode%3:body,(mode+2)%5,mode%5,0,0,0,0,0),mode%8,false);
         var motion=((CrewPilot)p.art).Motion;
         p.firing=firing;
         Vector3[] travel={Vector3.forward*1.63f,Vector3.forward*config.walk,Vector3.right*config.strafe,
@@ -92,7 +119,7 @@ public static class RigReview {
         var speed=travel[mode];
         float dt=1f/rate;
         Vector3[] prev=new Vector3[2];bool[] locked=new bool[2];
-        int samples=0,clips=0;
+        int samples=0,clips=0,unsupported=0;
         float slide=0,low=99,high=-99,worstY=0;
         var skins=p.root.GetComponentsInChildren<SkinnedMeshRenderer>();
         var mesh=new Mesh();
@@ -107,6 +134,7 @@ public static class RigReview {
             p.Show(dt);
             if(leap && elapsed>.21f && motion.Flight<.95f)throw new InvalidOperationException($"Lost air pose at {elapsed}");
             if(j<rate*.48f)continue;
+            if(!motion.Planted(0) && !motion.Planted(1))unsupported++;
             for(int side=0;side<2;side++) {
                 Vector3 point=p.walker.TransformPoint(motion.Ankle(side));
                 bool down=motion.Planted(side);
@@ -127,10 +155,12 @@ public static class RigReview {
                 low=Mathf.Min(low,minY);high=Mathf.Max(high,minY);
             }
             if(shots && j>=30 && (j-30)%(mode==0?4:mode==4?4:2)==0 && n<14) {
-                Shot($"step{mode}-{n++:D2}",p.Pos+new Vector3(0,.837f,.117f),mode==2?177:mode==5?185:82,2,2.012f);
+                Shot($"step{(body<0?"":body+"_")}{mode}-{n++:D2}",p.Pos+new Vector3(0,.837f,.117f),mode==2?177:mode==5?185:82,2,2.012f);
             }
         }
-        Debug.Log($"STEP {mode} {rate}hz plant={samples} drift={slide:F5} yError={worstY:F5} bottom={low:F4}/{high:F4} clipped={clips}");
+        if(mode==0 && unsupported!=0 || mode==1 && unsupported==0)
+            throw new InvalidOperationException($"Unexpected airborne samples {unsupported} for gait {mode} at {rate} Hz");
+        Debug.Log($"STEP {mode} free={unsupported} {rate}hz plant={samples} drift={slide:F5} yError={worstY:F5} bottom={low:F4}/{high:F4} clipped={clips}");
         if(mode<4 && (samples<1 || slide>.001f || worstY>.004f || clips!=0))
             throw new InvalidOperationException($"Bad contact for {mode} at {rate}");
         Object.DestroyImmediate(mesh);Object.DestroyImmediate(p.root.gameObject);
@@ -174,7 +204,12 @@ public static class RigReview {
             var headMount=head.Find("HeadMount");
             var idx=Array.IndexOf(skin.bones,head);
             var weighted=skin.sharedMesh.boneWeights;
-            int vertex=Array.FindIndex(weighted,w=>w.boneIndex0==idx && w.weight0>.999f);
+            // Anchor the socket test at the crown. Jaw and cheek vertices also have
+            // full Head weight but move relative to the skull while smiling.
+            var vertices=skin.sharedMesh.vertices;
+            int vertex=Enumerable.Range(0,weighted.Length)
+                .Where(i=>weighted[i].boneIndex0==idx && weighted[i].weight0>.999f)
+                .OrderByDescending(i=>vertices[i].y).First();
             var target=head.TransformPoint(skin.sharedMesh.bindposes[idx].MultiplyPoint3x4(skin.sharedMesh.vertices[vertex]));
             var mesh=new Mesh();
             // Bake in rig space, since the render transform also includes the swim scale.
@@ -207,7 +242,7 @@ public static class RigReview {
         Debug.Log($"VERIFY states=6 pivotSupport={feet} teleport=true");
         Object.DestroyImmediate(p.root.gameObject);
     }
-    static void Slopes() {
+    static void Slopes(int body=0) {
         // Same rise/run as the two central ramps in Court.BaseLayout.
         foreach(int sign in new[]{-1,1}) {
             var r=Quaternion.Euler(-sign*Mathf.Atan(.5f)*Mathf.Rad2Deg,0,0);
@@ -215,7 +250,7 @@ public static class RigReview {
             floor.transform.SetPositionAndRotation(normal*-.5f,r);
             Physics.SyncTransforms();
             foreach(int hz in new[]{30,60,120}) {
-                var p=Make(new Outfit(0,1,4,0,0,0,0,0),0);
+                var p=Make(new Outfit(body,1,4,0,0,0,0,0),0);
                 var motion=((CrewPilot)p.art).Motion;
                 var skin=p.walker.GetComponentsInChildren<SkinnedMeshRenderer>().First(s=>s.name.EndsWith("Skin"));
                 var m=new Mesh();
@@ -274,6 +309,7 @@ public static class RigReview {
         pixels=new Texture2D(520,520,TextureFormat.RGBA32,false);
         try {
             cam.targetTexture=rt;
+            Expressions();
             SkinView();
             Slopes();
             if(RunCheck.Arg("-rigFast")=="1")return;

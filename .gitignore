@@ -19,3 +19,8 @@
 .vscode/
 MemoryCaptures/
 .DS_Store
+
+# Raw deliveries, old art and the built launcher stay on this computer
+/IncomingCrew/Popo/
+/IncomingArt_backup_*/
+/JellyDriftLauncher.exe

@@ -2,8 +2,8 @@
 from surface import *
 from head import skins
 
-pants={'Inkling':'#25223E','InklingVariant':'#254C46','Octoling':'#22213A'}
-trim={'Inkling':'#FE5B2C','InklingVariant':'#FC9741','Octoling':'#FA3E75'}
+pants={'Inkling':'#25223E','InklingVariant':'#29314B','Octoling':'#22213A'}
+trim={'Inkling':'#FE5B2C','InklingVariant':'#46DFCA','Octoling':'#FF975E'}
 def aligned_shoe(k):
     d=raw(k);v=d['v'];x,y,z=v.T
     if k=='Inkling':
@@ -125,14 +125,7 @@ def legs(body,k):
     body.add('Waist',waist,f,pants[k],'Hips')
     shoes(body,k)
 
-def palm():
-    b=raw('Inkling');x,y,z=b['v'].T;r,g,bl=b['c'].astype(float).T
-    good=(x<-.581)&(z>.484)&(z<.697)&(y<.336)&(r>g*1.26)&(r>117)
-    p=b['v'][good]
-    v,f=filled(p,.0041,2,1.06,946)
-    v=(v-[-.697,.219,.682])*[.724,.743,.816]
-    # Free right hand of the supplied inkling, mirrored to replace the fused weapon palm.
-    return v,f
+from grasp import palm
 def arm_line(tag):
     a,b,c=[rest[key+tag] for key in ('Arm','Fore','Hand')]
     return a,b,c
@@ -141,10 +134,19 @@ def arm_at(tag,t):
     t=np.asarray(t)
     return np.where(t[...,None]<1,a+(b-a)*t[...,None],b+(c-b)*(t[...,None]-1))
 def arm_weights(tag,t):
-    collar=ramp(.36,-.04,t);elbow=ramp(.71,1.29,t);hand=ramp(1.79,2.08,t)
-    return {'Collar'+tag:collar,'Arm'+tag:1-collar-elbow,'Fore'+tag:elbow-hand,'Hand'+tag:hand}
+    # Use matching shoulder and elbow envelopes for the body and all sleeves.
+    collar=ramp(.11,-.16,t)
+    arm=ramp(.015,.4,t)
+    elbow=ramp(.72,1.0,t)
+    fore=ramp(1.,1.27,t)
+    roll=ramp(1.22,1.82,t)
+    wrist=ramp(1.75,2.,t)
+    hand=ramp(1.96,2.09,t)
+    return {'Collar'+tag:collar,'Deltoid'+tag:(1-collar)*(1-arm),
+            'Arm'+tag:(1-collar)*arm-elbow,'Elbow'+tag:elbow-fore,
+            'Fore'+tag:fore*(1-roll),'Twist'+tag:fore*roll*(1-wrist),
+            'Wrist'+tag:wrist*(1-hand),'Hand'+tag:wrist*hand}
 def arms(body,k):
-    hand,hf=palm()
     for side,tag in [(-1,'R'),(1,'L')]:
         t=np.array([-.14,0,.15,.28,.4,.65,.81,.91,1.0,1.1,1.19,1.35,1.59,1.78,1.93,2.04,2.105])
         line=arm_at(tag,t)
@@ -152,9 +154,7 @@ def arms(body,k):
         v,f=tube(line,radius,16)
         weights=arm_weights(tag,np.repeat(t,16))
         body.add('Sleeveless'+tag,v,f,skins[k],weights,flags=(-1,.087))
-        wrist=rest['Hand'+tag]
-        p=Rotation.from_euler('y',-side*31,degrees=True).apply(hand*[-side,1,1])
-        body.add('Palm'+tag,p+wrist,hf[:,::-side],skins[k],'Hand'+tag,flags=(-1,.13))
+        palm(body,k,tag)
         # Cloth cuff over the actual wrist seam.
         t=np.array([1.679,1.69,1.73,1.825,1.84,1.853])
         v,f=tube(arm_at(tag,t),[.04,.045,.046,.046,.045,.039],16)
@@ -163,7 +163,9 @@ def arms(body,k):
 
 def torso(body,k):
     v,f=band([(.937,.089,.081,.0),(1.007,.095,.078,.0),(1.042,.08,.069,0),
-            (1.074,.071,.068,0),(1.128,.067,.067,0),(1.187,.079,.07,0)],22)
+            (1.074,.062,.06,0),(1.128,.054,.057,0),(1.187,.072,.068,0)],26,14)
     neck=ramp(.968,1.109,v[:,2])
-    body.add('Neck',v,f,skins[k],{'Chest':1-neck,'Neck':neck},flags=(-1,.18))
+    shade=ramp(1.045,1.133,v[:,2])
+    color=mix(skins[k],rgb(skins[k])*[.79,.57,.61],shade)
+    body.add('Neck',v,f,color,{'Chest':1-neck,'Neck':neck},flags=(-1,.18))
 

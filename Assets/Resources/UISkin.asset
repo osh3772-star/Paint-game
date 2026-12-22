@@ -99,12 +99,12 @@ MonoBehaviour:
     team: 1
     outset: {x: 0, y: 0, z: 0, w: 0}
   - key: squid
-    sprite: {fileID: 21300000, guid: a6ac2a25ea0b980498996b45e3869376, type: 3}
+    sprite: {fileID: 21300000, guid: 4c66295a5b2674141bcfda83ec676405, type: 3}
     scale: 0
     team: 1
     outset: {x: 0, y: 0, z: 0, w: 0}
   - key: squid_out
-    sprite: {fileID: 21300000, guid: bc641d1ee48080f49ab76c80e077848f, type: 3}
+    sprite: {fileID: 21300000, guid: 07d956badf8c3b94e9d90605eaf1e39d, type: 3}
     scale: 0
     team: 1
     outset: {x: 0, y: 0, z: 0, w: 0}
@@ -419,7 +419,7 @@ MonoBehaviour:
     team: 0
     outset: {x: 279, y: 93, z: 271, w: 89}
   - key: icon_squid
-    sprite: {fileID: 21300000, guid: 64c7d8b7d9c02e54ba9bc1497b023d51, type: 3}
+    sprite: {fileID: 21300000, guid: 1e55293a20651d54fb5c0e1f89b259db, type: 3}
     scale: 0
     team: 0
     outset: {x: 0, y: 0, z: 0, w: 0}
@@ -515,6 +515,121 @@ MonoBehaviour:
     outset: {x: 0, y: 0, z: 0, w: 0}
   - key: splat_big
     sprite: {fileID: 21300000, guid: 218b6890d0877ba41b8210c9e0e4f3f4, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: wave_crest
+    sprite: {fileID: 21300000, guid: 0c842ebe9001e374dae9d2ddcfd9b99a, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: award_paint
+    sprite: {fileID: 21300000, guid: deae888dd1a25c044b121817f735e6ef, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: award_ko
+    sprite: {fileID: 21300000, guid: 8057652f2471077488cc8005a1163a8e, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: award_help
+    sprite: {fileID: 21300000, guid: 65f0113bf57ac954496e9bb516ff6e54, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: award_rain
+    sprite: {fileID: 21300000, guid: bb22862d6dac8c84da521a8f44d8ac99, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: mark_heart
+    sprite: {fileID: 21300000, guid: 86200193fa5762f44a48e79aa2e23a6a, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: mark_drop
+    sprite: {fileID: 21300000, guid: 5e00c7d6e0ecda246a86762c3094abf9, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: mark_seed
+    sprite: {fileID: 21300000, guid: 771b98123ccaa7e49b22dd9f40cf7bc0, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: ult_0
+    sprite: {fileID: 21300000, guid: d293dad493fef6649bb02a37c0bba74b, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: ult_1
+    sprite: {fileID: 21300000, guid: e1a83c2ea0036c44d9e262de0c5a80a7, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: ult_2
+    sprite: {fileID: 21300000, guid: 513a2740eec2020479bfbfef804fb068, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: ult_3
+    sprite: {fileID: 21300000, guid: ad230f720a130734c9f8a889bbe96dc3, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: ult_4
+    sprite: {fileID: 21300000, guid: 72934e368f6ee0b4dbf49a3d69b2b249, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: ult_5
+    sprite: {fileID: 21300000, guid: f4eda226ee5e09f4eaecab23e36cc9eb, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: ult_6
+    sprite: {fileID: 21300000, guid: 0750e34000710ef4b9cd935c6f277d03, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: ult_7
+    sprite: {fileID: 21300000, guid: f749759f973c25649bb5e7ecd8fe70d6, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: sub_0
+    sprite: {fileID: 21300000, guid: dc16ca7a865bcd84388ed777891c6e03, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: sub_1
+    sprite: {fileID: 21300000, guid: 628c8131a516a6140ac579292404de7f, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: sub_2
+    sprite: {fileID: 21300000, guid: 683174b44c9146c4b812cc24df0978c4, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: sub_3
+    sprite: {fileID: 21300000, guid: 374bd21986366044689839a0b4cf3deb, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: sub_4
+    sprite: {fileID: 21300000, guid: dfa3251f1fc6c6944a9ff051bc28ddbe, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: mark_rain
+    sprite: {fileID: 21300000, guid: 42505078d432cb24686d9da76cc34563, type: 3}
+    scale: 0
+    team: 0
+    outset: {x: 0, y: 0, z: 0, w: 0}
+  - key: hit_arc
+    sprite: {fileID: 21300000, guid: 23eca87d68464714ca178e79d041c505, type: 3}
     scale: 0
     team: 0
     outset: {x: 0, y: 0, z: 0, w: 0}

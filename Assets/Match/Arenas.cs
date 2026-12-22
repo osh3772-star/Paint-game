@@ -45,6 +45,7 @@ public sealed partial class Court {
 }
 internal static partial class IslandArt {
     public static Transform Arena(int scene,Transform parent,Color first,Color second) {
+        SunMap.Bake(parent);
         var hub=Holder("Arena panorama",parent);
         if(scene<2) Pico.Model(scene==0?"MAP_SunPier_A":"MAP_Atrium_A",hub,Color.white);
         var m=new EnamelMesh();
@@ -63,8 +64,13 @@ internal static partial class IslandArt {
             if(scene==0) Use("ARN_Hangar_A",hub,new(25*side,-.8f,15*side),c,-90*side);
             if(scene<2) continue;
             int tint=side<0?0xff6839:0x4272fd;
-            m.Brick(new(23*side,-1,0),new(7.9f,2.2f,66),steel);
-            m.Brick(new(0,-1,33*side),new(47,2.1f,9),dark);
+            int quay=rail?0x9aa7a8:0x7a6a70,kerb=rail?0xd8d3c0:0xa88f84;
+            m.As(Motif.Quay,()=>{
+                m.Brick(new(23*side,-1,0),new(7.9f,2.2f,66),quay);
+                m.Brick(new(0,-1,33*side),new(47,2.1f,9),quay);
+                m.Brick(new(19.32f*side,.06f,0),new(.62f,.17f,57),kerb);
+                m.Brick(new(0,.02f,28.77f*side),new(38,.12f,.58f),kerb);
+            });
             for(int p=-6;p<=6;p++) {
                 var center=new Vector3(20.4f*side,.1f,4*p);
                 if(!Use("ARN_Baffle_A",hub,center,c,-90*side)) {
@@ -76,14 +82,7 @@ internal static partial class IslandArt {
                 Vector3 p=new(29*side,-1,j*12);
                 float h=5+Mathf.Abs(j*side+1)*2;
                 if(works && Use("ARN_Hangar_A",hub,p,c,-90*side)) continue;
-                m.Brick(p+up*h*.42f,new(8,h,11.54f),wall);
-                for(int k=0;k<3;k++) {
-                    float y=h*.82f-k*1.29f;
-                    m.Brick(p+up*y,new(8.12f,.95f,10.54f),dark);
-                    for(int l=-3;l<=3;l++) m.Brick(p+up*y+forward*l*1.32f,new(8.19f,.72f,1.09f),
-                        (k+l+j)%3!=0?(works?sun:ice):steel);
-                }
-                m.Brick(p+up*h*.94f,new(8.89f,.52f,11.82f),pop);
+                m.Tower(new(p.x,.05f,p.z),8,11.3f,h,0,j%2==0?wall:rail?0x8fb3b8:0x8a5a4e,pop,.07f+.17f*(j+2)+(side<0?.09f:0),1.9f,1.65f);
                 if(works) {
                     m.Barrel(p+up*h,p+up*(h+3.7f),1.79f,1.1f,dark,8);
                     m.Barrel(p+up*(h+3),p+up*(h+3.56f),1.3f,1.18f,red,8);
@@ -113,7 +112,11 @@ internal static partial class IslandArt {
                     m.Brick(wagon+up*2.95f,new(8.4f,.31f,3.23f),pop);
                     m.Brick(wagon+down*.74f,new(8.52f,1.35f,4.7f),steel);
                 }
-                m.Brick(end+up*9,new(52,.6f,8),steel);
+                m.As(Motif.Ribs,()=>m.Brick(end+up*9,new(52,.6f,8),0x4d6f80));
+                for(int r=-1;r<=1;r+=2) {
+                    m.Brick(end+up*8.95f+forward*(r*4.06f),new(52.2f,.78f,.16f),pop);
+                    for(int k=-5;k<=5;k++) m.As(Motif.Lamp,()=>m.Brick(end+up*8.62f+forward*(r*2.1f)+right*k*4.6f,new(2.6f,.10f,.22f),ivory),.3f);
+                }
                 for(int j=-3;j<=3;j++) m.Brick(end+right*j*7+up*4.6f,new(.41f,9.2f,.74f),pop);
             } else {
                 for(int j=-2;j<=2;j++) {
@@ -121,16 +124,14 @@ internal static partial class IslandArt {
                     var a=hang+up*(6+Mathf.Abs(j)*1.5f);
                     m.Barrel(hang,a,.6f,.53f,steel,10);
                     m.Barrel(a,a+up*1.2f,2.7f,2.15f,pop,12);
-                    m.Globe(a+up*2.8f,new(2.23f,2.65f,2.25f),0xffcf63,12);
+                    m.As(Motif.Lamp,()=>m.Globe(a+up*2.8f,new(2.23f,2.65f,2.25f),0xffa843,16),.74f);
                     m.Barrel(a+up*4.82f,a+up*5.52f,1.34f,1.13f,dark,9);
-                    for(int k=-1;k<2;k++) m.Barrel(a+up*(2.8f+k),a+up*(2.92f+k),k==0?2.24f:2.08f,k==0?2.24f:2.08f,red,12);
+                    for(int k=-1;k<2;k++) m.Barrel(a+up*(2.8f+k),a+up*(2.92f+k),k==0?2.31f:2.16f,k==0?2.31f:2.16f,red,16);
                 }
             }
             for(int i=-4;i<=4;i++) {
                 float h=13+7*Mathf.Sin(i*7.4f+side*2);
-                Vector3 pos=new(i*11,h*.5f-1,54*side);
-                m.Brick(pos,new(10,h,11),steel);
-                for(int n=1;n<=3;n++) m.Brick(pos+up*(h*.5f-n*1.6f),new(10.22f,.53f,11.33f),ice);
+                m.Tower(new(i*11,0,58*side),10,9,h-1,0,rail?(i%2==0?0xc9d2cf:0x7f9fa8):(i%2==0?0x6b5a72:0x8a6660),i%3==0?pop:steel,.04f+.1f*(i+4),1.8f,1.7f);
             }
         }
         if(scene>1 || Installed("ARN_Speaker_A")) m.Build(hub,rail?"Tide Line":"Lantern yard");

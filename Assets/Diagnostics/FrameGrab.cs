@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using System.IO;
 
 // Diagnostic-only offscreen view. Include overlay canvases even with a hidden test window.
@@ -16,13 +17,17 @@ public sealed class FrameGrab : MonoBehaviour {
         source=camera;
         output=new RenderTexture(width,height,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB);
         output.name="QA";
+        // A camera takes its sample count from the target, so measure what the player sees.
+        output.antiAliasing=(GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset)?.msaaSampleCount??1;
         source.targetTexture=output;
         source.enabled=false;
         foreach(var c in FindObjectsByType<Canvas>(FindObjectsSortMode.None)) if(c.isRootCanvas) {
             c.renderMode=RenderMode.ScreenSpaceCamera;c.worldCamera=source;c.planeDistance=.16f;
         }
     }
-    public void Grab(string file) {wait=6;path=file;saving=true;}
+    // Written in the same frame, for strips of consecutive frames.
+    public string instant;
+    public void Grab(string file,int frames=6) {wait=frames;path=file;saving=true;}
     void LateUpdate() {
         if(!source) return;
         Canvas.ForceUpdateCanvases();
@@ -37,6 +42,11 @@ public sealed class FrameGrab : MonoBehaviour {
                 if(current!=previous) different++;
                 previous=current;
             }
+        }
+        if(instant!=null) {
+            var now=AsyncGPUReadback.Request(output,0,TextureFormat.RGBA32);now.WaitForCompletion();
+            using var png=ImageConversion.EncodeNativeArrayToPNG(now.GetData<Color32>(),UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_UNorm,(uint)output.width,(uint)output.height);
+            File.WriteAllBytes(instant,png.ToArray());instant=null;
         }
         if(wait<=0 || --wait!=0) return;
         string dest=path;

@@ -212,13 +212,13 @@
   },
   {
    "key": "squid",
-   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_06.png",
+   "file": "Derived/crew.png",
    "note": "경기 상단 플레이어 아이콘, 팀 색으로 바뀜",
    "team": true
   },
   {
    "key": "squid_out",
-   "file": "01_HUD_Battle_Gauges/01_HUD_Battle_Gauges_07.png",
+   "file": "Derived/crew_out.png",
    "note": "경기 상단 쓰러진 플레이어 아이콘, 팀 색으로 바뀜",
    "team": true
   },
@@ -626,7 +626,7 @@
   {
    "key": "splat_team",
    "file": "Derived/splat_white.png",
-   "note": "팀 색 잉크 얼룩 (05_23을 흰색으로, 색을 곱함)"
+   "note": "팀 색 잉크 얼룩, 흰색에 색을 곱함 (Tools/UI/ink.py 생성)"
   },
   {
    "key": "tape_team",
@@ -774,7 +774,7 @@
   },
   {
    "key": "icon_squid",
-   "file": "Derived/icon_squid.png",
+   "file": "Derived/icon_crew.png",
    "note": "허브 장비 탭 아이콘 (시트 아이콘을 흰·회·검 세 톤과 굵은 외곽선으로 통일, UILibrary.py 생성)"
   },
   {
@@ -870,7 +870,122 @@
   {
    "key": "splat_big",
    "file": "Derived/splat_big.png",
-   "note": "큰 얼룩 (타이틀 받침, 배경). splat_white를 4배로 키우고 가장자리를 다시 또렷하게 자름, UILibrary.py 생성"
+   "note": "큰 얼룩, splat_white와 같은 모양 (Tools/UI/ink.py 생성)"
+  },
+  {
+   "key": "wave_crest",
+   "file": "Derived/wave_crest.png",
+   "note": "불러오기 화면과 메뉴 바탕의 잉크 물마루, 좌우로 이어짐 (Tools/UI/ink.py 생성)"
+  },
+  {
+   "key": "award_paint",
+   "file": "Derived/award_paint.png",
+   "note": "결과 화면 상 메달 (Tools/UI/ink.py 생성)"
+  },
+  {
+   "key": "award_ko",
+   "file": "Derived/award_ko.png",
+   "note": "결과 화면 상 메달 (Tools/UI/ink.py 생성)"
+  },
+  {
+   "key": "award_help",
+   "file": "Derived/award_help.png",
+   "note": "결과 화면 상 메달 (Tools/UI/ink.py 생성)"
+  },
+  {
+   "key": "award_rain",
+   "file": "Derived/award_rain.png",
+   "note": "결과 화면 상 메달 (Tools/UI/ink.py 생성)"
+  },
+  {
+   "key": "mark_heart",
+   "file": "Derived/mark_heart.png",
+   "note": "경기 화면 작은 표시 (Tools/UI/ink.py 생성)"
+  },
+  {
+   "key": "mark_drop",
+   "file": "Derived/mark_drop.png",
+   "note": "경기 화면 작은 표시 (Tools/UI/ink.py 생성)"
+  },
+  {
+   "key": "mark_seed",
+   "file": "Derived/mark_seed.png",
+   "note": "경기 화면 작은 표시 (Tools/UI/ink.py 생성)"
+  },
+  {
+   "key": "ult_0",
+   "file": "Derived/ult_0.png",
+   "note": "궁극기 표시 (Tools/UI/icons.py 생성)"
+  },
+  {
+   "key": "ult_1",
+   "file": "Derived/ult_1.png",
+   "note": "궁극기 표시 (Tools/UI/icons.py 생성)"
+  },
+  {
+   "key": "ult_2",
+   "file": "Derived/ult_2.png",
+   "note": "궁극기 표시 (Tools/UI/icons.py 생성)"
+  },
+  {
+   "key": "ult_3",
+   "file": "Derived/ult_3.png",
+   "note": "궁극기 표시 (Tools/UI/icons.py 생성)"
+  },
+  {
+   "key": "ult_4",
+   "file": "Derived/ult_4.png",
+   "note": "궁극기 표시 (Tools/UI/icons.py 생성)"
+  },
+  {
+   "key": "ult_5",
+   "file": "Derived/ult_5.png",
+   "note": "궁극기 표시 (Tools/UI/icons.py 생성)"
+  },
+  {
+   "key": "ult_6",
+   "file": "Derived/ult_6.png",
+   "note": "궁극기 표시 (Tools/UI/icons.py 생성)"
+  },
+  {
+   "key": "ult_7",
+   "file": "Derived/ult_7.png",
+   "note": "궁극기 표시 (Tools/UI/icons.py 생성)"
+  },
+  {
+   "key": "sub_0",
+   "file": "Derived/sub_0.png",
+   "note": "보조 스킬 표시 (Tools/UI/icons.py 생성)"
+  },
+  {
+   "key": "sub_1",
+   "file": "Derived/sub_1.png",
+   "note": "보조 스킬 표시 (Tools/UI/icons.py 생성)"
+  },
+  {
+   "key": "sub_2",
+   "file": "Derived/sub_2.png",
+   "note": "보조 스킬 표시 (Tools/UI/icons.py 생성)"
+  },
+  {
+   "key": "sub_3",
+   "file": "Derived/sub_3.png",
+   "note": "보조 스킬 표시 (Tools/UI/icons.py 생성)"
+  },
+  {
+   "key": "sub_4",
+   "file": "Derived/sub_4.png",
+   "note": "보조 스킬 표시 (Tools/UI/icons.py 생성)"
+  },
+  {
+   "key": "mark_rain",
+   "file": "Derived/mark_rain.png",
+   "note": "경기 화면 작은 표시 (Tools/UI/ink.py 생성)"
+  },
+  {
+   "key": "hit_arc",
+   "file": "Derived/hit_arc.png",
+   "note": "맞은 방향 표시 (Tools/UI/ink.py 생성)"
   }
  ]
 }

@@ -111,10 +111,10 @@ public partial class Drift {
                 if(phase==Phase.Score) {
                     if(Host || !Online) {
                         optionsLast=2;
-                        if(Tile(0,396,591,512,60,Online?L("대기실로","Return to room"):L("다시 플레이","Rematch"),21))
+                        if(Tile(0,396,591,512,60,Online?L("대기실로","Return to room"):L("한 판 더!","Rematch"),23,false,false,true))
                             action=()=>{if(Host) LobbyAgain();else curtain.Go(LocalGame);};
-                        if(Tile(1,924,591,304,60,L("나가기","Leave"),21)) action=()=>Leave();
-                    } else {ui.Box(396,591,832,60,Glass);ui.Label(397,591,830,60,L("방장이 다음 경기를 준비 중입니다.    ESC · B  나가기","Waiting for the host.    ESC · B  Leave"),20,Paper);}
+                        if(Tile(1,924,591,304,60,L("나가기","Leave"),23)) action=()=>Leave();
+                    } else {ui.Box(396,591,832,60,Glass);ui.Label(397,591,830,60,L("방장이 다음 경기를 준비하고 있어요.    ESC · B  나가기","Waiting for the host.    ESC · B  Leave"),20,Paper);}
                 }
                 return;
             case Page.Pause:
@@ -160,7 +160,7 @@ public partial class Drift {
     }
     void ConnectionMeter() {
         int ping=(int)link.Rtt;
-        float top=ClockSkinned?78:24;
+        float top=ClockSkinned?108:24;
         ui.Box(999,top,244,47,Glass);
         for(int i=0;i<4;i++) {
             int h=7+5*i;

@@ -4,7 +4,8 @@ public partial class Drift {
     Texture2D chart;
     int[] sources;
     Color32[] mapPixels,hiPixels;
-    byte[] cls,cls2;
+    byte[] cls,cls2,relief;
+    float[] heights;
     Texture2D chartHi;
     const int W=144,H=216;
     float chartRefresh;
@@ -12,14 +13,39 @@ public partial class Drift {
     bool opened;
     void BuildMap() {
         if(!chart) chart=new Texture2D(W,H,TextureFormat.RGBA32,false);
-        sources=new int[W*H];mapPixels=new Color32[W*H];
+        sources=new int[W*H];mapPixels=new Color32[W*H];heights=new float[W*H];
+        System.Array.Fill(heights,-9);
         foreach(var f in field.faces) {
             if(!f.scores) continue;
             for(int y=1;y<f.h;y+=3) for(int x=1;x<f.w;x+=3) {
                 var v=f.Point(x,y);
                 int u=Mathf.Clamp((int)((v.x+18)*4),0,W-1),w=Mathf.Clamp((int)((v.z+27)*4),0,H-1);
-                sources[u+w*W]=f.x+x+(f.y+y)*InkField.Size;
+                int i=u+w*W;
+                if(v.y<=heights[i]) continue;
+                heights[i]=v.y;sources[i]=f.x+x+(f.y+y)*InkField.Size;
             }
+        }
+        Relief();
+    }
+    // Light from the upper left: raised decks are brighter with a lit rim and a cast shadow, ramps carry a rung per step.
+    void Relief() {
+        const int W2=W*2,H2=H*2;
+        relief=new byte[W2*H2];
+        float Up(int u,int w)=>heights[Mathf.Clamp(u/2,0,W-1)+Mathf.Clamp(w/2,0,H-1)*W];
+        for(int w=0;w<H2;w++) for(int u=0;u<W2;u++) {
+            float h=Up(u,w),s=1;
+            if(h>-5) {
+                s=1+.2f*Mathf.Clamp(h,-1,3);
+                for(int d=1;d<=7;d++) if(Up(u-d,w+d)>h+.3f+.12f*d) {s*=.6f;break;}
+                bool Drop(int x,int y)=>h-Up(x,y)>.3f && Up(x,y)>-5;
+                if(Drop(u-1,w) || Drop(u-2,w) || Drop(u,w+1) || Drop(u,w+2)) s*=1.55f;
+                else if(Drop(u+1,w) || Drop(u+2,w) || Drop(u,w-1) || Drop(u,w-2)) s*=.5f;
+                else {
+                    float dx=Mathf.Abs(Up(u+2,w)-Up(u-2,w)),dz=Mathf.Abs(Up(u,w+2)-Up(u,w-2));
+                    if(Mathf.Max(dx,dz) is >.03f and <.6f && (int)(h/.26f)%2==0) s*=.8f;
+                }
+            }
+            relief[u+w*W2]=(byte)Mathf.Clamp(s*100,0,255);
         }
     }
     void MapPanel() {
@@ -53,7 +79,10 @@ public partial class Drift {
                 for(int w=0;w<H2;w++) for(int u=0;u<W2;u++) {
                     int i=u+w*W2;byte c=cls2[i];
                     bool rim=(u+1<W2 && cls2[i+1]!=c) || (u>0 && cls2[i-1]!=c) || (w+1<H2 && cls2[i+W2]!=c) || (w>0 && cls2[i-W2]!=c);
-                    hiPixels[i]=c==3?(rim?edge:w+3<H2 && cls2[i+3*W2]!=3?lip:block):c==1?(rim?rimA:a):c==2?(rim?rimB:b):(u%24==0 || w%24==0?grid:ground);
+                    if(c==3) {hiPixels[i]=rim?edge:w+3<H2 && cls2[i+3*W2]!=3?lip:block;continue;}
+                    Color32 q=c==1?(rim?rimA:a):c==2?(rim?rimB:b):u%24==0 || w%24==0?grid:ground;
+                    int k=c==0?relief[i]:50+relief[i]/2;
+                    hiPixels[i]=new((byte)Mathf.Min(255,q.r*k/100),(byte)Mathf.Min(255,q.g*k/100),(byte)Mathf.Min(255,q.b*k/100),255);
                 }
                 chartHi.SetPixels32(hiPixels);chartHi.Apply(false,false);
             } else for(int i=0;i<sources.Length;i++) {
@@ -88,6 +117,10 @@ public partial class Drift {
         } else if(activeRule==Rule.Courier) {
             ui.Circle(640+buoy.x*10.33f,354-buoy.z*10.33f,12,Amber);
             for(int side=1;side<=2;side++) ui.Box(616,348-CargoGoal(side).z*10.33f,48,11,ColorOf(side));
+        }
+        if(taped) for(int side=1;side<=2;side++) {
+            float z=354+(side==1?1:-1)*cfg.spawnZ*10.33f;
+            ui.Circle(640,z,17,Color.black);ui.Circle(640,z,14,ColorOf(side));ui.Circle(640,z,8,new Color32(24,24,30,255));
         }
         var point=destination==0?Pad(me):FindPilot(destination-1)?.Pos??Pad(me);
         if(taped) {

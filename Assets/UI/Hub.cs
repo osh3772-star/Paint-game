@@ -16,11 +16,17 @@ public partial class Drift {
         ui.Rect(-2600,-1600,6500,3900,decor?new Color32(24,24,28,255):Ink);
         ui.fade=fade;
         if(decor) {
-            // Charcoal ground, a faint halftone field, and one full-strength splat the title tape is slapped over.
-            ui.Art("halftone",860,-120,560,560,new Color(1,1,1,.07f));
-            ui.Art("halftone",-160,380,420,420,new Color(1,1,1,.04f));
-            // The title tape lands on a fresh splat; a second, Raiders-cyan one peeks from behind the lower right.
-            ui.Art(BigSplat,-96,-104,ui.Wide(BigSplat,210),210,accentColor);
+            float l=ui.Left,r=ui.Right,b=ui.Bottom,drift=calm?0:Now*9%1600;
+            ui.Art("halftone",r-420,ui.Top-120,560,560,new Color(1,1,1,.07f));
+            ui.Art("halftone",l-160,380,420,420,new Color(1,1,1,.04f));
+            if(ui.Has("wave_crest")) {
+                for(float x=l-drift;x<r;x+=1600) ui.Art("wave_crest",x,b-250,1601,200,new Color32(33,33,40,255));
+                ui.Rect(l-4,b-52,r-l+8,60,new Color32(33,33,40,255));
+                for(float x=l-1600+drift*.6f;x<r;x+=1600) ui.Art("wave_crest",x,b-176,1601,150,new Color32(42,42,51,255));
+                ui.Rect(l-4,b-28,r-l+8,40,new Color32(42,42,51,255));
+            }
+            float land=PageAge<.4f?Mathf.LerpUnclamped(.6f,1,OutBack(PageAge/.34f)):1,s=220*land,w=ui.Wide(BigSplat,s);
+            ui.Art(BigSplat,2-w*.5f,4-s*.5f,w,s,accentColor);
 
             return;
         }
@@ -57,7 +63,9 @@ public partial class Drift {
     bool Hover(int id,float x,float y,float w,float h) {
         bool over=pointer.x>=x && pointer.x<x+w && pointer.y>=y && pointer.y<y+h;
         if(over && (clicked || (pointer-lastPointer).sqrMagnitude>1)) focus=id;
-        return over && clicked || focus==id && accept;
+        bool fire=over && clicked || focus==id && accept;
+        if(fire) pressed=over && clicked?pointer:new Vector2(x+w/2,y+h/2);
+        return fire;
     }
     void Hub() {
         optionsLast=8;
@@ -82,17 +90,17 @@ public partial class Drift {
             if(Hover(i,x,144,554,402)) action=()=>Go(expedition?Page.Chart:Page.Main);
             bool hot=focus==i;
             bool art=ui.Has("box");
-            // The focused card wears a thick rim in its mode colour; both cards share one baseline.
-            float y=art?148:hot?134:148;
+            float up=hot?OutBack((Now-focusAt)/.26f):0,y=art?151-7*up:hot?134:148;
             Color pop=expedition?Lagoon:Lime;
-            if(art) ui.Box(x+11,y+13,554,390,Shade);
+            if(art) ui.Box(x+11,y+11+9*up,554,390,Shade);
             else ui.Box(x+3,y+8,554,390,Color.black);
             if(art) ui.Box(x-7,y-7,568,403,hot?pop:Slate);
             else ui.Box(x-4,y-4,562,397,hot?pop:Slate);
             ui.Box(x,y,554,389,Navy);
             var cover=ui.Picture(x+9,y+10,536,237,CardArt(i));
-            cover.uvRect=expedition?new Rect(.122f,.302f,.76f,.638f):new Rect(.02f,.432f,.851f,.565f);
-            if(!hot) cover.color=new Color(.79f,.84f,.9f,ui.fade);
+            float zoom=1-.045f*up,sway=calm?0:.5f*Mathf.Sin(Now*.6f)*up;
+            cover.uvRect=new Rect((1-zoom)*(.5f+sway),(1-zoom)*.5f,zoom,zoom);
+            if(!hot) cover.color=new Color(.7f,.74f,.8f,ui.fade);
             if(art && ui.Has("wave_white")) {
                 // The art's bottom edge breaks into an ink wave: a mode-colour crest, then the card body swallowing it.
                 ui.Art("wave_white",x+9,y+196,536,58,pop);
@@ -112,17 +120,17 @@ public partial class Drift {
             ui.Title(x+26,y+258,463,57,expedition?L("스플래툰 레이더스","Splatoon Raiders"):L("스플래툰 4","Splatoon 4"),34,Paper,MiddleLeft,3);
             ui.Label(x+28,y+312,450,32,expedition?L("탐사편    /    사라진 항로","Expedition    /    The Lost Passage"):L("대전편    /    항구 리그","Battle    /    Harbor League"),19,pop,MiddleLeft);
             string detail=expedition?
-                (logbook.cleared==0?L("피코와 함께 여섯 섬의 신호를 되찾으세요.","Restore signals across six islands with Pico."):
+                (logbook.cleared==0?L("피코와 함께 여섯 섬의 신호를 되찾아요.","Restore signals across six islands with Pico."):
                 L("탐사 완료  ","Islands cleared  ")+logbook.cleared+" / 6     "+L("항로 조각  ","Stars  ")+logbook.Stars+" / 18"):
                 L("온라인 · LAN · 봇 대전 · 연습장","Online · LAN · Bots · Practice");
-            ui.Label(x+28,y+342,460,32,detail,16,Soft,MiddleLeft);
+            ui.Label(x+28,y+342,460,32,detail,17,Soft,MiddleLeft);
             if(art && ui.Has("button_focus")) {
                 // Only the focused card shows its start button.
                 // Both cards keep their start slot; it lights up on the focused one.
                 if(hot) {
                     var go=ui.Art("button_focus",x+392,y+296,140,52);
                     var word=ui.Title(x+392,y+295,140,52,L("시작  ▶","GO  ▶"),18,Ink,MiddleCenter,0);
-                    float k=1+.04f*Wobble(Now-focusAt);Scale(new Vector3(k,k,1),go,word);
+                    float k=1+.1f*Wobble(Now-focusAt)+(calm?0:.018f*Mathf.Sin(Now*5));Scale(new Vector3(k,k,1),go,word);
                 } else {
                     ui.Art("row",x+392,y+296,140,52,new Color32(60,60,68,255));
                     ui.Title(x+392,y+295,140,52,L("시작  ▶","GO  ▶"),18,Soft,MiddleCenter,0);
@@ -172,7 +180,7 @@ public partial class Drift {
         string[] details={
             L("비공식 개인용 팬 프로젝트 · 항구 리그, 사라진 항로","Private fan project · Harbor League and The Lost Passage"),
             "Unity "+Application.unityVersion+"    /    Blender    /    SDL 3"+(ui.Has("icon_squid")?"\n":"    /    ")+"Netcode for GameObjects    /    Google Flow Music",
-            L("모드 선택 그림은 작업 폴더의 Nintendo 참고 자료를 사용했습니다.","Mode art uses Nintendo reference images supplied in the project folder."),
+            L("모드 선택 그림은 이 게임에서 직접 찍은 장면입니다.","Mode art is captured in this game."),
             SystemInfo.graphicsDeviceName+"    /    "+SystemInfo.graphicsDeviceType+"    /    "+Screen.width+" × "+Screen.height};
         for(int i=0;i<4;i++) {
             // Rows sit on faint stripes so label and value read as one line.

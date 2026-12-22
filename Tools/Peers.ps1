@@ -9,12 +9,13 @@ foreach($ext in @('', '.live','.event')) {
     if(Test-Path -LiteralPath $path) {Remove-Item -LiteralPath $path}
 }
 $logs=@()
-$folder=$env:JD_OUT ?? "Builds/Windows"
+$folder=if($env:JD_OUT){$env:JD_OUT}else{"Builds/Windows"}
 for ($i=0;$i -lt $Count;$i++) {
     $log=Join-Path $pwd "QA/$Tag-$i.log"
     $logs+=$log
     $argsList="-batchmode -nographics -logFile `"$log`" -jdPeer $i -jdCount $Count -jdTag $Tag $Options"
     $players+=Start-Process -FilePath "$folder/JellyDrift.exe" -ArgumentList $argsList -WindowStyle Hidden -PassThru
+    [void]$players[-1].Handle
 }
 $end=(Get-Date).AddSeconds($Timeout)
 foreach ($p in $players) {

@@ -1,0 +1,67 @@
+[
+  {
+    "local": "QA/Tide/VM/inkling-orange-body_rigged.fbx",
+    "source": "/mnt/data/splatoon-tpose/rigged/inkling-orange-body_rigged.fbx",
+    "sha256": "148b01f1456c90ba5395159c77645375a4aece20f7bb605e7db24572151bfa5d"
+  },
+  {
+    "local": "QA/Tide/VM/inkling-variant-body_rigged.fbx",
+    "source": "/mnt/data/splatoon-tpose/rigged/inkling-variant-body_rigged.fbx",
+    "sha256": "da2f5c2b3ecba5d90888c77d6c0d382742b6ed5ad9c6fea1aaad4c5bef54fe51"
+  },
+  {
+    "local": "QA/Tide/VM/octoling-body_rigged.fbx",
+    "source": "/mnt/data/splatoon-tpose/rigged/octoling-body_rigged.fbx",
+    "sha256": "f943c712f5486d2ff09d1f6f70a51e69e873ea5db5e43c5f2fb7ad8accd1b589"
+  },
+  {
+    "local": "QA/Tide/VM/inkling-orange-hair.glb",
+    "source": "/mnt/data/splatoon-tpose/models-v2/inkling-orange-hair.glb",
+    "sha256": "f7edbf36a215de601cdfb2e8f152a3b308689f43a891ec973afb3344813b86c6"
+  },
+  {
+    "local": "QA/Tide/VM/inkling-variant-hair.glb",
+    "source": "/mnt/data/splatoon-tpose/models-v2/inkling-variant-hair.glb",
+    "sha256": "dd95f1d58aba4b2610b6a6e602765232dba1f7971fbb676ed590732b23c81265"
+  },
+  {
+    "local": "QA/Tide/VM/octoling-hair.glb",
+    "source": "/mnt/data/splatoon-tpose/models-v2/octoling-hair.glb",
+    "sha256": "ed6021ba99d654ecb0188988c502efc428dba0c1ba037b580c231598304ef30f"
+  },
+  {
+    "local": "QA/Tide/VM/inkling-orange-outfit.glb",
+    "source": "/mnt/data/splatoon-tpose/models-v2/inkling-orange-outfit.glb",
+    "sha256": "5b30da822cf6e55e8191ffdc87d65e43570c5e86a5eb432bd622133d4f382b7b"
+  },
+  {
+    "local": "QA/Tide/VM/inkling-variant-outfit.glb",
+    "source": "/mnt/data/splatoon-tpose/models-v2/inkling-variant-outfit.glb",
+    "sha256": "7c73fdeb3bb84dce5c61b283d959d77578a2ac2c735d3429c2b9f4a006338949"
+  },
+  {
+    "local": "QA/Tide/VM/octoling-outfit.glb",
+    "source": "/mnt/data/splatoon-tpose/models-v2/octoling-outfit.glb",
+    "sha256": "52b208be205990729003ca0557b1f2ff89f67dfc2249c50ea03efae33cd9ff22"
+  },
+  {
+    "local": "QA/Tide/Raw/Buoy.glb",
+    "source": "~/jd-tide20/output/Buoy.glb",
+    "sha256": "c8e9bc2c18dd315c344363f09e403595548122a312bf038c5b95b439bbda063d"
+  },
+  {
+    "local": "QA/Tide/Raw/Cooler.glb",
+    "source": "~/jd-tide20/output/Cooler.glb",
+    "sha256": "88eef8e316ef84c9ab34a0d056881ffbd113988c162c223dc4f871cd1d635751"
+  },
+  {
+    "local": "QA/Tide/Raw/Drifter.glb",
+    "source": "~/jd-tide20/output/Drifter.glb",
+    "sha256": "a43ad702b7354d2f7e7382f8d6725909409fe18f2c0eae47600d416c16e24bf2"
+  },
+  {
+    "local": "QA/Tide/Raw/Sprint.glb",
+    "source": "~/jd-tide20/output/Sprint.glb",
+    "sha256": "420117950f8d857f2f096a88004060389613c56833d9b98a87ff13837dff55e1"
+  }
+]

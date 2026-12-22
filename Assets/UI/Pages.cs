@@ -69,7 +69,7 @@ public partial class Drift {
         else {page=to;overlay=Page.None;}
         focus=0;optionsLast=0;entryFrame=Time.frameCount;
         typed="";action=null;
-        audioBank.Play(Cue.Button);
+        audioBank.Play(Cue.Button,null,.85f,backing?.82f:1.2f);
     }
     public void LocalGame() {page=Page.Play;overlay=Page.None;StartRound();}
     async void OpenRoom(bool host,string id=null) {
@@ -178,7 +178,9 @@ public partial class Drift {
             ui.Label(x+inset,y,w-2*inset,h,text,size,hot?Navy:Paper,left?MiddleLeft:MiddleCenter);
         if(cta && art && !cap) CtaKey(x+w-inset,y,h);
         if(hot && art) {float k=Wobble(Now-focusAt);Scale(new Vector3(1+.045f*k,1-.08f*k,1),pill,caption,glyph);}
-        return over&&clicked || hot && accept;
+        bool fire=over&&clicked || hot && accept;
+        if(fire && !cap && !dim) pressed=over && clicked?pointer:new Vector2(left?x+inset*.5f:x+w/2,y+h/2);
+        return fire;
     }
     // The confirm key drawn inside a CTA's right end: the pad's A button, or an ENTER keycap.
     void CtaKey(float right,float y,float h) {
@@ -210,7 +212,7 @@ public partial class Drift {
         bool art=ui.Has("box");
         if(art) x-=36*(1-OutCubic(PageAge/.24f));
         // A dark fade under the menu column separates it from the bright scene.
-        if(art && x<300) ui.Art("fade_h",-40,-40,x+width+380,800,new Color(0,0,0,.66f));
+        if(art && x<300) ui.Art("fade_h",ui.Left-40,ui.Top-40,x+width+340-ui.Left,ui.Bottom-ui.Top+80,new Color(0,0,0,.66f));
         gapLast=rowGap;rowGap=0;
         float tall=art && fit && optionsLast>0?Mathf.Clamp(96+Mathf.Min(optionsLast,visible)*step+20+gapLast,220,610):610;
         Sheet(x,y,width,tall,Glass);
@@ -277,7 +279,9 @@ public partial class Drift {
         var knob=ui.Art(key,rowX+rowW-w-(rowStep-6)*.3f,rowShown+5,w,h);
         if(flipId==id && Now-flipAt<.3f) {float s=OutBack((Now-flipAt)/.24f);Scale(new Vector3(Mathf.LerpUnclamped(.6f,1,s),Mathf.LerpUnclamped(1.18f,1,s),1),knob);}
     }
-    void Back() {
+    bool backing;
+    void Back() {backing=true;StepBack();backing=false;}
+    void StepBack() {
         switch(Shown) {
             case Page.Title:return;
             case Page.Connect:case Page.Sync:return;
@@ -334,11 +338,17 @@ public partial class Drift {
         if(Shown==Page.Input) optionsLast=41;
         else if(m!=null && optionsLast>1 && Mathf.Abs(m.scroll.ReadValue().y)>.1f)
             focus=Mathf.Clamp(focus-(int)Mathf.Sign(m.scroll.ReadValue().y),0,optionsLast-1);
-        if(change!=0) audioBank.Play(Cue.Button,null,.38f);
-        action=null;
+        if(change!=0) audioBank.Play(Cue.Button,null,.38f,Math.Abs(change)==2?dir>0?1.24f:1.12f:change>0?1:1.06f);
+        action=null;pressed=null;
         ui.fade=ui.Has("panel")?Mathf.Clamp01(PageAge/.16f):1;
         DrawPage();
         ui.fade=1;
-        if(action!=null) {var call=action;action=null;audioBank.Play(Cue.Button,null,.55f);call();}
+        if(action!=null) {
+            var call=action;action=null;
+            if(pressed is {} spot) {Splash(spot.x,spot.y,Lime);audioBank.Play(Cue.Plop,null,.22f,1.5f);}
+            else audioBank.Play(Cue.Button,null,.55f,1.1f);
+            call();
+        }
+        DrawBursts();
     }
 }

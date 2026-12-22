@@ -46,6 +46,7 @@ public partial class Drift {
         FlushPaint();
         link.Write(Op.Resume,w=>{
             WriteWorld(w);w.Write(field.count[1]);w.Write(field.count[2]);w.Write(field.Checksum());
+            w.Write((byte)Math.Min(255,feats.Count));for(int i=0;i<feats.Count && i<255;i++) WriteFeat(w,feats[i]);
         },true,seat.peer);
     }
     void AcceptChunk(BinaryReader r) {
@@ -74,11 +75,13 @@ public partial class Drift {
         if(!needsField || page!=Page.Sync) return;
         if(incoming==null || incoming.position!=incoming.data.Length ||
             !field.Restore(incoming.data,incoming.hash)) {link.Fault("state");return;}
+        ClearFeats();
         foreach(var d in catchup) field.Apply(d,out _);
         catchup.Clear();incoming=null;
         ReadWorld(r);
         int a=r.ReadInt32(),b=r.ReadInt32();uint expected=r.ReadUInt32();
         if(a!=field.count[1] || b!=field.count[2] || field.Checksum()!=expected) {link.Fault("state");return;}
+        for(int n=r.ReadByte();n>0;n--) ReadFeat(r);
         foreach(var p in crew) {
             if(p.left || !p.Alive || p.flight>0) continue;
             Form form=p.form;

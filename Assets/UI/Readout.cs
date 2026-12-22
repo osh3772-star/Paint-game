@@ -46,9 +46,37 @@ public class Readout {
     }
     // Multiplies the alpha of everything drawn while it is below 1, for fades.
     public float fade=1;
-    public void Begin() {used=0;fade=1;}
-    public void End() {words.Finish();shapes.Finish();pictures.Finish();art.Finish();}
+    // Screen edges in layout units: outside 0..1280 on an ultrawide screen, outside 0..720 on 4:3.
+    public float Left {get;private set;}
+    public float Right {get;private set;}=1280;
+    public float Top {get;private set;}
+    public float Bottom {get;private set;}=720;
+    public void Begin() {
+        used=0;fade=1;
+        var size=((RectTransform)root.transform).rect.size;
+        float w=Mathf.Max(1280,size.x)*.5f,h=Mathf.Max(720,size.y)*.5f;
+        Left=640-w;Right=640+w;Top=360-h;Bottom=360+h;
+    }
+    public void End() {
+        if(fitted.Count>0) fitted.RemoveWhere(unfit??=Unfit);
+        fitNow.Clear();
+        words.Finish();shapes.Finish();pictures.Finish();art.Finish();
+    }
     public bool Has(string key)=>skin.ContainsKey(key);
+    public Sprite Face(string key)=>skin.TryGetValue(key,out var e)?e.sprite:null;
+    // Fitting is undone at the end of the frame, not in Label: flipping it twice a frame would rebuild the text every frame.
+    readonly HashSet<Text> fitted=new(),fitNow=new();
+    System.Predicate<Text> unfit;
+    public void Fit(Text t,int min) {
+        t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;
+        t.resizeTextForBestFit=true;t.resizeTextMinSize=min;t.resizeTextMaxSize=t.fontSize;
+        fitted.Add(t);fitNow.Add(t);
+    }
+    bool Unfit(Text t) {
+        if(fitNow.Contains(t)) return false;
+        t.resizeTextForBestFit=false;t.horizontalOverflow=HorizontalWrapMode.Overflow;t.verticalOverflow=VerticalWrapMode.Overflow;
+        return true;
+    }
     readonly TextGenerator measure=new();
     // Width a Label of this size would take, for fitting art around text before the text is drawn.
     public float Measure(string msg,int size,bool title=false) {
@@ -105,7 +133,7 @@ public class Readout {
         swaps[id]=m;
         return m;
     }
-    T Item<T>(Group<T> group,float x,float y,float w,float h,Color c) where T:Graphic {
+    T Item<T>(Group<T> group,float x,float y,float w,float h,Color c,float tilt=0) where T:Graphic {
         if(group.cursor==group.elements.Count) {
             var graphic=new GameObject(typeof(T).Name,typeof(RectTransform),typeof(T)).GetComponent<T>();
             graphic.transform.SetParent(root.transform,false);
@@ -117,20 +145,26 @@ public class Readout {
         used++;
         g.enabled=true;
         var r=g.rectTransform;
-        r.localRotation=Quaternion.identity;
-        r.localScale=Vector3.one;
+        var turn=tilt==0?Quaternion.identity:Quaternion.Euler(0,0,tilt);
+        if(r.localRotation!=turn) r.localRotation=turn;
+        if(r.localScale!=Vector3.one) r.localScale=Vector3.one;
         c.a*=fade;
         r.sizeDelta=new Vector2(Mathf.Max(0,w),h);
         r.anchoredPosition=new Vector2(x+w*.5f-640,360-y-h*.5f);
         g.color=c;
         return g;
     }
-    public Text Label(float x,float y,float w,float h,string msg,int size,Color c,TextAnchor align=TextAnchor.MiddleCenter,bool stamp=false) {
-        var txt=Item(words,x,y,w,h,c);
-        txt.resizeTextForBestFit=false;txt.lineSpacing=1;txt.font=stamp?heavy:font;txt.fontStyle=stamp?FontStyle.Normal:bodyStyle;txt.fontSize=size;
-        if(inks.TryGetValue(txt,out var plain) && plain.enabled) plain.enabled=false;
-        txt.alignment=align;txt.horizontalOverflow=HorizontalWrapMode.Overflow;
-        txt.verticalOverflow=VerticalWrapMode.Overflow;txt.supportRichText=false;
+    public Text Label(float x,float y,float w,float h,string msg,int size,Color c,TextAnchor align=TextAnchor.MiddleCenter,bool stamp=false)=>
+        Write(x,y,w,h,msg,size,c,align,stamp?heavy:font,stamp?FontStyle.Normal:bodyStyle,0,false);
+    Text Write(float x,float y,float w,float h,string msg,int size,Color c,TextAnchor align,Font face,FontStyle style,float tilt,bool inked) {
+        var txt=Item(words,x,y,w,h,c,tilt);
+        txt.font=face;txt.fontStyle=style;txt.fontSize=size;txt.lineSpacing=1;txt.alignment=align;
+        if(!fitted.Contains(txt)) {
+            txt.resizeTextForBestFit=false;
+            txt.horizontalOverflow=HorizontalWrapMode.Overflow;txt.verticalOverflow=VerticalWrapMode.Overflow;
+        }
+        txt.supportRichText=false;
+        if(!inked && inks.TryGetValue(txt,out var plain) && plain.enabled) plain.enabled=false;
         txt.text=msg;
         return txt;
     }
@@ -138,9 +172,8 @@ public class Readout {
         var g=Item(pictures,x,y,w,h,Color.white);g.texture=tex;g.uvRect=new Rect(0,0,1,1);return g;
     }
     public Image Rect(float x,float y,float w,float h,Color c,float tilt=0) {
-        var g=Item(shapes,x,y,w,h,c);
+        var g=Item(shapes,x,y,w,h,c,tilt);
         g.sprite=null;g.type=Image.Type.Simple;
-        if(tilt!=0) g.rectTransform.localRotation=Quaternion.Euler(0,0,tilt);
         return g;
     }
     static Sprite rounded,disc;
@@ -182,23 +215,21 @@ public class Readout {
     }
     public Text Stamp(float x,float y,float w,float h,string msg,int size,Color tint,float tilt=0,float outline=0) {
         if(!heavy) heavy=Font.CreateDynamicFontFromOSFont(new[]{"Impact","Segoe UI Black","Arial Black"},100);
-        var t=Label(x,y,w,h,msg,size,tint,TextAnchor.MiddleCenter,true);
-        t.rectTransform.localRotation=Quaternion.Euler(0,0,tilt);
+        var t=Write(x,y,w,h,msg,size,tint,TextAnchor.MiddleCenter,heavy,FontStyle.Normal,tilt,outline>0);
         if(outline>0) Ink(t,outline,new Vector2(0,-outline*1.4f),.1f);
         return t;
     }
     // Display lettering: Noto Sans KR Black with a black outline, a hard drop shadow and a slant.
     public Text Title(float x,float y,float w,float h,string msg,int size,Color fill,TextAnchor align=TextAnchor.MiddleCenter,float outline=3,float tilt=0,float slant=.14f) {
-        var t=Label(x,y,w,h,msg,size,fill,align);
-        t.font=display;t.fontStyle=FontStyle.Normal;
-        t.rectTransform.localRotation=Quaternion.Euler(0,0,tilt);
+        var t=Write(x,y,w,h,msg,size,fill,align,display,FontStyle.Normal,tilt,outline>0);
         if(outline>0) Ink(t,outline,new Vector2(0,-Mathf.Max(2,outline*1.3f)),slant);
         return t;
     }
     public InkText Ink(Text t,float outline,Vector2 shadow,float slant=.14f,float shade=.22f) {
         if(!inks.TryGetValue(t,out var ink)) {ink=t.gameObject.AddComponent<InkText>();inks[t]=ink;}
-        ink.outline=outline;ink.shadow=shadow;ink.slant=slant;ink.shade=shade;
         if(!ink.enabled) ink.enabled=true;
+        if(ink.outline==outline && ink.shadow==shadow && ink.slant==slant && ink.shade==shade) return ink;
+        ink.outline=outline;ink.shadow=shadow;ink.slant=slant;ink.shade=shade;
         t.SetVerticesDirty();
         return ink;
     }

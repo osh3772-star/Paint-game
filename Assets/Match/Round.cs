@@ -20,7 +20,8 @@ public partial class Drift {
         p.dead=0;p.hp=100;p.tank=cfg.capacity;p.hurt=0;
         p.shield=practice && p!=me?0:cfg.shieldTime;
         p.cooldown=0;p.lockout=0;p.correct=false;p.yaw=p.team==1?0:180;p.pitch=14;
-        p.killer=-1;p.firing=false;
+        p.killer=-1;p.firing=false;p.bloom=p.rest=p.soak=0;p.combo=0;p.charge=0;p.rounds=0;
+        p.castLeft=0;p.beats=0;p.rush=0;p.guard=1;p.mend=p.mire=p.steady=0;p.shove=Vector3.zero;
         System.Array.Clear(p.recent,0,p.recent.Length);
         p.Show(1);p.art?.Spawn();
     }
@@ -32,7 +33,7 @@ public partial class Drift {
         DropPodium();crew.Clear();field.Clear();me=null;finishing=false;dabs.Clear();sendIn=0;
         TidyMarkers(true);
         splashes?.Reset(field.a,field.b);
-        ArrayClear();blooms.Clear();opened=false;
+        ArrayClear();blooms.Clear();ClearFeats();opened=false;
         field.onDab=Host?dabs.Add:null;
         for(int i=0;i<(soloTest?1:8);i++) {
             var s=link?.seats[i];
@@ -95,7 +96,7 @@ public partial class Drift {
                 if(p.dead<=0) Respawn(p);
                 continue;
             }
-            if(practice && p!=me) {p.hurt-=dt;p.hit-=dt;p.flash-=dt;continue;}
+            if(practice && p!=me) {p.hurt-=dt;p.flash-=dt;continue;}
             Orders o=lab?lab.Sample(p):p==me?Local():Online && !Bot(p)?(Time.realtimeSinceStartup-p.lastMove>.4f?default:remote[p.id]):Dummy(p);
             TickPilot(p,o,dt);
             remote[p.id]=new Orders{shoot=o.shoot};
@@ -110,37 +111,41 @@ public partial class Drift {
         Travel(p,o.travel);
         if(p.flight>0) {Fly(p,dt);p.Show(dt);return;}
         p.carrying=!AtSea && activeRule==Rule.Courier && p.id==holder;
-        var previous=p.form;
         if(!Online || p==me || Bot(p)) p.Move(o,field,cfg,dt);
         float side=p.team==1?1:-1;
         if(!AtSea && p.Pos.z*side>cfg.protectedZ) p.body.Move(Vector3.forward*(side*cfg.protectedZ-p.Pos.z));
         if(p.Pos.y<cfg.dropY) {Out(p,null);return;}
-        if(previous!=p.form && p.form==Form.Flow) audioBank.Play(Cue.Dive,p.Pos);
-        p.hurt-=dt;p.shield-=dt;p.hit-=dt;p.flash-=dt;
+        p.hurt-=dt;p.shield-=dt;p.flash-=dt;
         if(p.form==Form.Slowed) Hurt(p,null,dt*cfg.burn);
         else if(p.hurt<0) p.hp=Mathf.Min(100,p.hp+cfg.regeneration*dt);
         if(!p.Alive) return;
         Tools(p,o,dt);
         p.Show(dt);
     }
-    void Hurt(Pilot target,Pilot source,float amount) {
-        if(!target.Alive || target.shield>0 || target==me && invulnerable) return;
+    void Hurt(Pilot target,Pilot source,float amount,Vector3? from=null) {
+        if(!Authority || !target.Alive || target.shield>0 || target==me && invulnerable) return;
         if(AtSea) {
             if(target==me && easy) amount*=.5f;
             if(target!=me && !EnemyVulnerable(target)) return;
         }
         if(!AtSea && activeRule==Rule.Courier && target.id==holder) amount*=cfg.carryDamage;
+        if(source!=null) {
+            var origin=from??source.Eye;
+            if(Sheltered(target,origin,amount) || Parried(target,origin,amount)) return;
+            if(target.kit==1 && target.rush>.5f && Vector3.Dot(target.Facing*Vector3.forward,(origin-target.Eye).normalized)>.5f) amount*=1-cfg.kits[1].perk.limit;
+            if(target.Casting(6)) amount*=cfg.ults[6].edge;
+        }
         target.hp-=amount;target.hurt=cfg.recovery;
         if(source!=null) {
             target.recent[source.id]=remaining;
-            source.hit=.135f;
+            source.hits++;target.wounds++;target.foe=source.id;
             target.flash=.21f;
-            if(source==me || target==me) audioBank.Play(Cue.Hit);
+            if(source==me && (practice || AtSea)) Tally(target,amount);
         }
         if(target.hp<=0) Out(target,source);
     }
     void Out(Pilot p,Pilot source) {
-        p.meter*=.58f;p.charge=0;p.rounds=0;p.held=false;
+        p.meter*=.58f;p.charge=0;p.rounds=0;p.held=false;p.castLeft=0;
         p.dead=cfg.respawn;p.hp=0;p.downs++;p.killer=source?.id??-1;
         audioBank.Play(Cue.Out,p.Pos);
         if(source!=null) {

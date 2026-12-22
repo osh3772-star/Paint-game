@@ -11,9 +11,9 @@ from ripple import swimmer
 folder=Path('QA/Rig')
 from catalog import players,tops,hair,props,models
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
-prefix=Path('QA/RigEditor') if '--preview' in args else Path('.')
+prefix=Path('QA/TideEditor') if '--tide' in args else Path('QA/RigEditor') if '--preview' in args else Path('.')
 dest=(prefix/'Assets/Resources/Cast').absolute()
-art=Path('QA/Rig/Blends' if '--preview' in args else 'Art/Cast').absolute()
+art=(prefix/'Art/Cast' if '--tide' in args else Path('QA/Rig/Blends' if '--preview' in args else 'Art/Cast')).absolute()
 art.mkdir(parents=True,exist_ok=True);dest.mkdir(parents=True,exist_ok=True)
 stats={}
 
@@ -34,6 +34,10 @@ def armature(data):
         elif k=='Mantle':end=p+[0,-.486,.046]
         elif k.startswith('Fin'):end=p+[np.sign(p[0])*.171,-.056,.026]
         elif k.startswith('Tip'):end=p+[p[0]*.104,.197,.049]
+        elif k[:-1] in ('Deltoid','Elbow','Twist','Wrist','Knee'):
+            dest={'Deltoid':'Fore','Elbow':'Hand','Twist':'Hand','Wrist':'Fore','Knee':'Foot'}[k[:-1]]
+            axis=data['j'][names.index(dest+k[-1])]-p
+            end=p+axis*({'Twist':.74,'Wrist':-.35}.get(k[:-1],.32))
         elif k.startswith('Toe'):end=p+[0,-.096,0]
         elif k.startswith('Hand'):end=p+[-.068 if k[-1]=='R' else .068,0,-.087]
         elif len(children):
@@ -78,13 +82,30 @@ def mesh(data,title,verts=None,rig=None):
                 if weight>0:groups[ind].add([i],float(weight),'REPLACE')
         ob.modifiers.new('Pose','ARMATURE').object=rig;ob.parent=rig
     bm=bmesh.new();bm.from_mesh(m)
+    poses=[k for k in ('GripR','GripL','PeaceL','PeaceR','SpreadL','SpreadR','BlinkL','BlinkR','BrowL','BrowR','Smile','Jaw','Resolve','Worry') if k in data]
+    if poses:
+        ids=bm.verts.layers.int.new('BindIndex')
+        for i,p in enumerate(bm.verts):p[ids]=i
     bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.000012)
-    bmesh.ops.dissolve_degenerate(bm,edges=list(bm.edges),dist=.000006)
+    # Dense eyelid and finger loops contain very thin, valid triangles.
+    # A collapse here would move bind vertices away from the curl targets.
+    bmesh.ops.dissolve_degenerate(bm,edges=list(bm.edges),dist=.0000001 if poses else .000006)
     if any(len(q.verts)!=3 for q in bm.faces):
         bmesh.ops.triangulate(bm,faces=list(bm.faces))
     bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
     for face in bm.faces:face.smooth=True
+    if poses:
+        bind_idx=np.array([p[ids] for p in bm.verts])
+        bm.verts.layers.int.remove(ids)
     bm.to_mesh(m);bm.free();m.update()
+    if poses:
+        original=ob.shape_key_add(name='Basis',from_mix=False)
+        base=np.array([p.co for p in original.data])
+        assert np.max(abs(base-v[bind_idx]))<.0001
+        for name in poses:
+            key=ob.shape_key_add(name=name,from_mix=False)
+            key.data.foreach_set('co',np.ascontiguousarray(data[name][bind_idx].ravel(),'f'))
+            key.value=0
     if rig is not None:
         for p in m.vertices:
             assert len(p.groups)<=4 and abs(sum(g.weight for g in p.groups)-1)<.0001,(title,p.index)

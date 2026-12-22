@@ -2,12 +2,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using static UnityEngine.Vector3;
 using static EnamelMesh;
+[assembly:System.Runtime.CompilerServices.InternalsVisibleTo("Assembly-CSharp-Editor")]
 
 internal static partial class IslandArt {
     const int dark=0x192842,steel=0x357784,ivory=0xfff7df,ice=0xb0e4ef,red=0xff463b,
         sun=0xffc445,neon=0xd1ff48,teal=0x36edc9,blue=0x3851ac,black=0x0d1531;
     static readonly Dictionary<string,GameObject> installed=new();
-    public static void Release() {installed.Clear();Dock.Release();}
+    public static void Release() {installed.Clear();Dock.Release();ReleaseHarbor();}
     static GameObject Asset(string id) {
         if(!installed.TryGetValue(id,out var value)) installed.Add(id,value=Resources.Load<GameObject>("Studio/Incoming/"+id));
         return value;

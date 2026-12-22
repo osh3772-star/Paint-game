@@ -4,9 +4,10 @@ using NUnit.Framework;
 using UnityEngine;
 
 public sealed class CastTests {
-    [TestCase("Inkling",22)]
-    [TestCase("InklingVariant",22)]
-    [TestCase("Octoling",22)]
+    [TestCase("Inkling",32)]
+    [TestCase("InklingVariant",32)]
+    [TestCase("Octoling",32)]
+    [TestCase("Popo",32)]
     [TestCase("Smallfry",5)]
     public void ImportedSkeleton(string key,int count) {
         var model=Resources.Load<GameObject>("Cast/"+key);
@@ -19,7 +20,8 @@ public sealed class CastTests {
         Assert.AreEqual(skin.bones.Length,skin.sharedMesh.bindposes.Length);
         var names=model.GetComponentsInChildren<Transform>().Select(b=>b.name).ToArray();
         string[] expected=count==5?new[]{"Body","Fin_L","Fin_R","Tail","Crest"}:
-            new[]{"Root","Hips","Spine","Chest","Neck","Head","CollarR","ArmR","ForeR","HandR","CollarL","ArmL","ForeL","HandL","ThighL","ShinL","FootL","ToeL","ThighR","ShinR","FootR","ToeR"};
+            new[]{"Root","Hips","Spine","Chest","Neck","Head","CollarR","ArmR","ForeR","HandR","CollarL","ArmL","ForeL","HandL","ThighL","ShinL","FootL","ToeL","ThighR","ShinR","FootR","ToeR",
+                "DeltoidR","ElbowR","TwistR","WristR","KneeR","DeltoidL","ElbowL","TwistL","WristL","KneeL"};
         CollectionAssert.IsSubsetOf(expected,names);
         Assert.AreEqual(count,skin.bones.Length);
         CollectionAssert.AreEquivalent(expected,skin.bones.Select(b=>b.name));
@@ -65,6 +67,29 @@ public sealed class CastTests {
                 Assert.AreEqual(count,model.GetComponentsInChildren<MeshFilter>(true).Length);
                 var mesh=head.Find(cut).GetComponent<MeshFilter>().sharedMesh;
                 Assert.AreSame(Resources.Load<GameObject>("Cast/"+cut).transform.Find("Cut_"+shape).GetComponent<MeshFilter>().sharedMesh,mesh);
+                UnityEngine.Object.DestroyImmediate(model.gameObject);
+            }
+        } finally {UnityEngine.Object.DestroyImmediate(stage);}
+    }
+    [Test] public void PopoAlwaysWearsHerOwnCrestAndHoodie() {
+        var outfit=Type.GetType("Outfit, Assembly-CSharp",true);var wardrobe=Type.GetType("Wardrobe, Assembly-CSharp",true);
+        var read=outfit.GetMethod("Read");var make=wardrobe.GetMethod("Make");
+        const int crew=194400*9;
+        var stage=new GameObject("Popo stage");
+        try {
+            for(int i=0;i<2025;i+=3) {
+                object look=read.Invoke(null,new object[]{128+crew+i});var args=new[]{look};
+                Assert.AreEqual(3,outfit.GetField("body").GetValue(look));
+                Assert.AreEqual(128+crew+i,outfit.GetProperty("Code").GetValue(look));
+                Assert.AreEqual("locks-popo",wardrobe.GetMethod("Hair").Invoke(null,args));
+                Assert.AreEqual("outfit-popo",wardrobe.GetMethod("Top").Invoke(null,args));
+                Assert.AreEqual(i/75%3==0?"Bare":"Hat",wardrobe.GetMethod("Fit").Invoke(null,args));
+                var rig=make.Invoke(null,new object[]{stage.transform,Color.red,look});
+                var model=(Transform)make.ReturnType.GetField("root").GetValue(rig);
+                var skins=model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+                Assert.AreEqual(2,skins.Length);
+                CollectionAssert.AreEquivalent(skins[0].bones,skins[1].bones);
+                Assert.AreEqual(1+(i/75%3==0?0:1)+(i/225%3==0?0:1)+(i/675%3==0?0:1),model.GetComponentsInChildren<MeshFilter>(true).Length);
                 UnityEngine.Object.DestroyImmediate(model.gameObject);
             }
         } finally {UnityEngine.Object.DestroyImmediate(stage);}
@@ -126,7 +151,7 @@ public sealed class CastTests {
                 validate.Invoke(loaded,null);Assert.AreEqual(expected,field.GetValue(loaded));
             }
         }
-        foreach(int invalid in new[]{-1,128+9*per,int.MaxValue})
+        foreach(int invalid in new[]{-1,128+18*per,int.MaxValue})
             Assert.AreEqual(128,code.GetValue(read.Invoke(null,new object[]{invalid})));
     }
     [Test] public void IndependentSlotsAndPersistence() {
@@ -138,6 +163,8 @@ public sealed class CastTests {
             if((int)code.GetValue(outfit)!=128+i) Assert.Fail("Round trip "+i);
             for(int s=0;s<11;s++) {
                 int delta=(i/steps[s])%sizes[s]==sizes[s]-1?1-sizes[s]:1;
+                // The fourth character sits in a block of its own after every older look.
+                if(s==0 && i%3==2)delta=194400*9-2;
                 if((int)cycle.Invoke(outfit,new object[]{s,1})!=128+i+steps[s]*delta)Assert.Fail("Slot "+s+" at "+i);
             }
         }

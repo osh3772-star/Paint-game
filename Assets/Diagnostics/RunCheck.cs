@@ -15,11 +15,26 @@ public sealed class RunCheck : MonoBehaviour {
         yield return null;
         var g=FindFirstObjectByType<Drift>();
         var grab=gameObject.AddComponent<FrameGrab>();
+        if(Arg("-jdReview")=="sound") {yield return g.SoundReview();yield break;}
         if(Arg("-jdReview")=="5") {
             grab.Setup(Camera.main,800,800);
             yield return g.DockGallery(grab,Arg("-jdRound"));yield break;
         }
+        if(Arg("-jdReview")=="gait") {
+            grab.Setup(Camera.main,1280,720);
+            yield return g.GaitReview(grab,Arg("-jdRound"));yield break;
+        }
+        if(Arg("-jdReview")=="action") {
+            grab.Setup(Camera.main,1280,720);
+            yield return g.ActionReview(grab,Arg("-jdRound"));yield break;
+        }
+        if(Arg("-jdReview")=="ults") {
+            grab.Setup(Camera.main,1280,720);
+            yield return g.UltReview(grab,Arg("-jdRound"));yield break;
+        }
         grab.Setup(Camera.main,1920,1080);
+        if(Arg("-jdReview")=="look") {yield return g.LookReview(grab,Arg("-jdRound"));yield break;}
+        if(Arg("-jdReview")=="arsenal") {yield return g.ArsenalReview(grab,Arg("-jdRound"));yield break;}
         if(Arg("-jdReview")=="4") {yield return g.LeagueReview(grab,Arg("-jdRound"));yield break;}
         if(Arg("-jdReview")=="6") {yield return g.SkinReview(grab,Arg("-jdRound"));yield break;}
         if(Arg("-jdReview")=="7") {yield return g.SkinQuick(grab,Arg("-jdRound"));yield break;}

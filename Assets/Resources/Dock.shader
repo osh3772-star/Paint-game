@@ -4,11 +4,13 @@ Shader "Drift/Dock" {
     _Surface("Normal XY, metal, roughness",2D)="white"{}
     _Team("Team",Color)=(1,1,1,1)
     _Layout("Panel, padding, interior",Vector)=(1,0,1,0)
+    [HideInInspector] _Cull("Cull",Float)=2
  }
  SubShader {
     Tags {"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "Queue"="Geometry"}
     Pass {
         Name "Harbor enamel"
+        Cull [_Cull]
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
@@ -21,7 +23,7 @@ Shader "Drift/Dock" {
         float4 _Team;
         float4 _Layout;
         CBUFFER_END
-        float _Night;
+        #include "TideLight.hlsl"
         struct Vertex {
             float3 pos:POSITION;
             float3 n:NORMAL;
@@ -49,7 +51,8 @@ Shader "Drift/Dock" {
             o.uv=float4(i.uv,(i.tile-8*o.flags)*_Layout.x+_Layout.y);
             return o;
         }
-        half4 frag(Surface i):SV_Target {
+        half4 frag(Surface i,bool front:SV_IsFrontFace):SV_Target {
+            clip(i.world.y+1.95);
             // Differentiate before repeating so a tiled pipe seam does not select the last mip.
             float2 uv=i.uv.zw+frac(i.uv.xy)*_Layout.z;
             float2 dx=clamp(ddx(i.uv.xy)*_Layout.z,-_Layout.y,_Layout.y);
@@ -60,20 +63,28 @@ Shader "Drift/Dock" {
             half3 bitangent=cross(n,i.t.xyz)*i.t.w;
             half2 bump=(s.xy*2-1)*.55;
             n=normalize(n+i.t.xyz*bump.x+bitangent*bump.y);
+            // A crack in a thin shell shows its inner wall rather than the sky behind it.
+            n=front?n:-n;
+            half open=SunOpen(i.world,i.n);
             half3 view=SafeNormalize(_WorldSpaceCameraPos-i.world);
-            half3 light=normalize(half3(-.56,1,.27));
+            half3 light=SunDir;
             half3 paint=a.rgb*lerp(half3(1,1,1),_Team.rgb,i.flags.x);
             half d=dot(n,light);
             half rim=pow(1-saturate(dot(n,view)),3);
-            half3 shade=lerp(half3(.43,.55,.78),half3(1.12,1.08,1.02),smoothstep(-.24,.29,d));
-            half3 c=paint*(shade+.15*saturate(n.y)+rim*.32);
-            c*=lerp(half3(1,1,1),half3(.77,.84,1.06),_Night);
-            half spec=pow(saturate(dot(n,SafeNormalize(light+view))),lerp(100,12,s.a));
-            c+=spec*lerp(half3(.38,.4,.42),paint*1.24,s.b)*(1-.63*s.a);
-            c+=half3(.44,.75,1)*rim*(.10+.13*s.b);
-            c+=paint*max(a.a,i.flags.y*.47)*(.6+_Night*.65);
-            float fog=smoothstep(25,111,distance(i.world,_WorldSpaceCameraPos));
-            c=lerp(c,lerp(half3(.49,.87,1),half3(.14,.203,.56),_Night),.93*fog);
+            half3 shade=lerp(half3(.36,.503,.691),half3(1.04,1.02,.969),smoothstep(-.3,.52,d)*lerp(.17,1,open));
+            half3 tint=lerp(half3(1,.992,.952),half3(.524,.61,.984),_Night);
+            half3 c=paint*(shade+.092*n.y+rim*.24)*tint;
+            half3 reflected=reflect(-view,n);
+            half metal=saturate(s.b-.07);
+            half spec=pow(saturate(dot(n,SafeNormalize(light+view))),lerp(96,11,s.a));
+            half strip=1-smoothstep(.01,.163,abs(reflected.y-.16+reflected.x*.13));
+            c+=open*spec*lerp(half3(.26,.292,.33),paint*.922,metal)*(1-.72*s.a);
+            c+=half3(.293,.61,.919)*(rim*(.055+.18*metal)+strip*(metal*.15+.042)*(1-s.a));
+            c+=paint*max(a.a,i.flags.y*.47)*(.46+_Night*.86);
+            c*=front?1:.55;
+            half wet=1-smoothstep(-1.86,-.45,i.world.y);
+            c=lerp(c,c*half3(.36,.59,.73)+half3(.008,.042,.061),wet);
+            c=Atmos(c,i.world,.88);
             return half4(c,1);
         }
         ENDHLSL

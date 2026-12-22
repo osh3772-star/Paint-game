@@ -59,10 +59,14 @@ public partial class Drift {
         ui.Label(992,77,231,35,ClockText((int)elapsed),18,Paper,MiddleRight);
         if(guardian!=null && guardian.p.Alive) {
             Sheet(420,29,440,64,Glass,"warning_panel");
-            ui.Label(436,31,407,32,EnemyVulnerable(guardian.p)?guardian.p.name:L("카리용   /   방어막","Carillon   /   Shielded"),17,Paper);
-            if(!Bar(442,62,396,20,guardian.p.hp/guardian.profile.hp,EnemyVulnerable(guardian.p)?field.b:Soft)) {
-                ui.Box(442,67,396,12,Slate);
-                ui.Box(442,67,396*guardian.p.hp/guardian.profile.hp,12,EnemyVulnerable(guardian.p)?field.b:Soft);
+            bool open=EnemyVulnerable(guardian.p),taped=ui.Has("tape_lime");
+            string who=open?guardian.p.name:L("카리용  ·  방어막","Carillon  ·  Shielded");
+            float barY=taped?51:62;
+            if(taped) {float w=ui.Measure(who,17,true)+76;Tape(640-w/2,84,38,who,17,open?Lime:Lagoon,w);}
+            else ui.Label(436,31,407,32,who,17,Paper);
+            if(!Bar(442,barY,396,20,guardian.p.hp/guardian.profile.hp,open?field.b:Lagoon)) {
+                ui.Box(442,barY+5,396,12,Slate);
+                ui.Box(442,barY+5,396*guardian.p.hp/guardian.profile.hp,12,open?field.b:Lagoon);
             }
         }
         if(!me.Alive) {

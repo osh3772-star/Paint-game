@@ -65,6 +65,7 @@ public static class Workshop {
         Debug.Log("DRIFT created "+Trial);
     }
     public static void Icon()=>Badge.Make();
+    public static void Gadgets()=>Badge.Gadgets();
     public static void Models() {
         foreach(var guid in AssetDatabase.FindAssets("t:Model",new[]{"Assets/Resources/Studio"})) {
             var path=AssetDatabase.GUIDToAssetPath(guid);
@@ -82,6 +83,8 @@ public static class Workshop {
         EditorApplication.EnterPlaymode();
     }
     public static void Skin()=>SkinImport.Build();
+    public static void Crew()=>RigReview.Crew();
+    public static void Hold()=>RigReview.Hold();
     [MenuItem("Drift/Build Windows")]
     public static void Build() {
         SkinImport.Build();

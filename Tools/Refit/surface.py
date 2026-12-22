@@ -109,12 +109,19 @@ for tag,side in [('R',-1),('L',1)]:
         ('Shin'+tag,'Thigh'+tag,[side*.104,-.028,.391]),
         ('Foot'+tag,'Shin'+tag,[side*.116,0,.112]),
         ('Toe'+tag,'Foot'+tag,[side*.116,-.126,.05])])
+# These deformers branch off the main chain so they cannot move an IK target.
+for tag in ('R','L'):
+    points={k:np.array(p,float) for k,_,p in bones}
+    for name,parent,origin in [('Deltoid','Collar','Arm'),('Elbow','Arm','Fore'),
+                               ('Twist','Fore','Fore'),('Wrist','Fore','Hand'),('Knee','Thigh','Shin')]:
+        bones.append((name+tag,parent+tag,points[origin+tag].copy()))
 names=[b[0] for b in bones]
 rest={k:np.array(p,dtype=float) for k,_,p in bones}
 class Body:
     def __init__(self,key):
         self.key=key
         self.parts=[]
+        self.grips={}
         self.provenance={}
     def add(self,tag,v,f,color,bone='Head',flags=(0.,.18),uv=None):
         v=np.asarray(v,float);n=len(v);f=np.asarray(f,'i')
@@ -146,6 +153,12 @@ class Body:
         assert np.isfinite(data['color']).all() and np.isfinite(data['uv']).all()
         assert np.max(np.abs(data['weights'].sum(axis=1)-1))<.0001
         parents=np.array([-1 if not parent else names.index(parent) for key,parent,p in bones])
+        for key,targets in self.grips.items():
+            pose=data['v'].copy()
+            for index,coords in targets:
+                lo=starts[index]
+                pose[lo:lo+len(coords)]=coords
+            extra[key]=pose
         np.savez(out/(self.key+'.npz'),**data,**extra,starts=starts,labels=labels,names=names,parents=parents,
                  j=np.array([rest[n] for n in names]))
         if texture is None:texture=Image.new('RGB',(16,16),'white')

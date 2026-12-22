@@ -132,10 +132,11 @@ def prepare(o,slots,paint):
     ids=np.zeros(len(m.polygons),dtype='i')
     m.polygons.foreach_get('material_index',ids)
     lookup=[]
-    grid=math.ceil(math.sqrt(len(slots)))
+    cells=[n for n in slots if not n.startswith('Sheet_')]
+    grid=math.ceil(math.sqrt(len(cells)))
     for s in o.material_slots:
         if s.name not in slots:raise ValueError((o.name,s.name))
-        i=list(slots).index(s.name)
+        i=cells.index('Sheet' if s.name.startswith('Sheet_') else s.name)
         info=slots[s.name]
         lookup.append([i%grid+8*int(info['team']),i//grid+8*int(info['glow'])])
     sizes=np.empty(len(ids),dtype='i')
@@ -478,6 +479,8 @@ def rig(folder,parts,sockets):
 selected={v for v in args[1:] if not v.startswith('--')}
 for folder in sorted(source.iterdir()):
     key=folder.name
+    # Tools/Tide/props.py, harbour.py and mend.py write closed replacements for the torn deliveries.
+    if (root/'IncomingRemade'/key/'export'/(key+'.fbx')).exists():folder=root/'IncomingRemade'/key
     if not re.fullmatch('[A-Z]{3}_[A-Za-z]+_A',key) or (selected and key not in selected):continue
     slots={}
     path=folder/'export'/(key+'.fbx')

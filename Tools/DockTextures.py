@@ -14,11 +14,12 @@ assets=root/'Assets/Resources/Studio/Incoming'
 def pack(meta):
     rec=json.loads(meta.read_text())
     key=rec['id']
-    folder=src/key
+    remade=root/'IncomingRemade'/key
+    folder=remade if remade.exists() else src/key
     assert hashlib.sha256((folder/'export'/(key+'.fbx')).read_bytes()).hexdigest()==rec['sha256']
-    slots=rec['materials']
+    slots={n:m for n,m in rec['materials'].items() if not n.startswith('Sheet_')}
     grid=math.ceil(math.sqrt(len(slots)))
-    res=1024 if key.startswith(('ENM_','BOS_','OBJ_','SEA_Beacon','SEA_Ferry','SEA_Wreck','SEA_Crane','ARN_Tram','ARN_Garden','ARN_Hangar')) else 512
+    res=1024 if remade.exists() or key.startswith(('ENM_','BOS_','OBJ_','SEA_Beacon','SEA_Ferry','SEA_Wreck','SEA_Crane','ARN_Tram','ARN_Garden','ARN_Hangar')) else 512
     tile=res//grid
     margin=max(5,tile//32)
     size=(tile-2*margin,)*2

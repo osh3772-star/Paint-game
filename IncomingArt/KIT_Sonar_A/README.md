@@ -1,22 +1,11 @@
-# KIT_Sonar_A
+# KIT_Sonar_A (TRELLIS remake, 2026-12-20)
 
-- 제작 도구: Blender 4.2.16 LTS (헤드리스, bpy 스크립트 `source/build_KIT_Sonar_A_v2.py`)
-- 소스·이용조건: 외부 에셋·추출 파일 없음. 전부 새로 모델링한 오리지널. 원작/기존 게임 캐릭터·마크·무기·지도 미사용. 구버전 .blend는 `source/KIT_Sonar_A_v1_old.blend`에 백업됨.
-- 지정 치수(W x D x H): 0.62 x 0.40 x 0.54 m
-- 실측 치수(W x D x H): 0.636 x 0.403 x 0.545 m (+2.6% / +0.8% / +0.9%, ±5% 이내)
-- 삼각형 LOD0: 10748 (구예산의 약 10배 수준으로 고퀄 재설계; 상한 폐기 지시에 따름)
-- 메시 수: 28 — Arm(768), Body(560), Dish(2560), DishHub(480), DotL(320), DotR(320), FrontPlate(480), Grip(380), GripEndL(360), GripEndR(360), GripMountL(188), GripMountR(188), GripRib0(320), GripRib1(320), GripRib2(320), GripStripL(188), GripStripR(188), HingeL(188), HingeR(188), Housing(768), HubDot(144), NeckCollar(384), PanelLineBot(12), PanelLineTop(12), Vent0(188), Vent1(188), Vent2(188), Vent3(188)
-- 재질·텍스처 (프로시저럴 PBR 베이크, FBX 내장 + export 폴더 PNG 참조):
-  - Shell: KIT_Sonar_A_Shell_BaseColor.png, KIT_Sonar_A_Shell_Metallic.png, KIT_Sonar_A_Shell_Roughness.png
-  - Rubber: KIT_Sonar_A_Rubber_BaseColor.png, KIT_Sonar_A_Rubber_Metallic.png, KIT_Sonar_A_Rubber_Roughness.png
-  - Signal: KIT_Sonar_A_Signal_BaseColor.png, KIT_Sonar_A_Signal_Metallic.png, KIT_Sonar_A_Signal_Roughness.png
-  - Metal: KIT_Sonar_A_Metal_BaseColor.png, KIT_Sonar_A_Metal_Metallic.png, KIT_Sonar_A_Metal_Roughness.png
-  - Team: KIT_Sonar_A_Team_BaseColor.png, KIT_Sonar_A_Team_Metallic.png, KIT_Sonar_A_Team_Roughness.png
-  - White: KIT_Sonar_A_White_BaseColor.png, KIT_Sonar_A_White_Metallic.png, KIT_Sonar_A_White_Roughness.png
-- 소켓: Signal Unity (0, 0.05, 0.348)
-- Dish 원점: Unity (0, 0.05, 0.27) — 접시 목, 요 회전축 Unity Y
-- 원점: 뒤판 중앙 (Blender Y=0이 뒤판 면, X/Z 중심 0; 정면 -Y로 돌출)
-- 가동 각도/간섭 주의: Dish는 별도 메시로 원점이 목(0,-0.27,0.05), 요 회전축 Blender Z(=Unity Y). Dish 요 ±40°까지 하우징·본체와 간섭 없음(검수에서 AABB + 정점 단위 관통 검사로 확인). ±60°에서는 하우징과 겹치므로 40°를 넘기지 말 것. DishHub(신호색 피드+흰 반사점)는 초점이 아니라 접시 중심(버텍스)에 고정된 피드로, Dish가 돌아도 제자리에 있음. 중립 자세에서는 접시 중심과 일치. DotL/DotR(Team)만 팀색 전환 대상.
-- 미리보기: `preview/KIT_Sonar_A.png` (Eevee, 조명·그림자, 정면·측면·뒤 3/4·96px 축소)
-- 검수: FBX 재임포트 검수(`source/verify_hq.py`) 전 항목 통과 — 실측 치수·루트/중립 자세·삼각형 수·매니폴드/양의 부피·면적 0/중복 면 없음·UV0·PBR 텍스처 참조·음수 배율 없음·Team 범위(주황/파랑 전환)·96px 구분·Dish 요 간섭(40° 통과·60° 겹침, 정점 관통 0개) 확인. 96px distinct 색 30종, 어두운 픽셀 198, 밝은 픽셀 1990.
-- 미검증: Unity 에디터 내 직접 가져오기·실기동 확인은 하지 않음 (Blender 재임포트 + FBX 이진 파싱으로만 검증).
+- Source: TRELLIS.2 image-to-3D GLB (/mnt/data/jellydrift-trellis/models/KIT_Sonar_A.glb), postprocessed in Blender 4.2.16 headless on voice-vm-1.
+- Postprocess: scale to spec dims, origin per spec, decimate collapse, PBR textures extracted (BaseColor/Roughness/Metallic, 1024px), socket empties added, FBX export (axis_forward -Z, axis_up Y, triangles).
+- Measured dims (W x D x H m): 0.624x0.400x0.541
+- Triangles LOD0: 15998
+- Mesh: single Body. Dish fused into Body; origin back-panel center
+- Sockets: Signal (0,-0.348,0.05) Blender
+- Materials: Body (PBR textures in export/textures/).
+- Previous Blender v2 deliverable backed up on PC in JellyDrift/IncomingArt_backup_20261220/KIT_Sonar_A/.
+- Unity import: Tools/Dock.py + Tools/DockTextures.py --install (Dock pipeline). Moving-part animation (Rotor/Lid/Dish/Turn/Radar) not available until parts are separated; sockets preserved.

@@ -40,12 +40,13 @@ public partial class Drift {
             current=mapIndex;
             if(skyline) Destroy(skyline.gameObject);
             skyline=IslandArt.Arena(current,court.root.transform,field.a,field.b);
+            IslandArt.District(skyline,current);
             Shader.SetGlobalFloat("_Night",current switch {1=>1,2=>.18f,3=>.76f,_=>0});
         }
         for(int i=0;i<8;i++) shadows[i]=Vector4.zero;
         foreach(var p in crew) {
             if(!p.Alive || p.left || p.Hidden || p.flight>0) continue;
-            shadows[p.id]=new Vector4(p.Pos.x,p.Pos.y,p.Pos.z,1);
+            shadows[p.id]=new Vector4(p.Pos.x,p.Pos.y,p.Pos.z,p.Diving?.41f:1);
         }
         Shader.SetGlobalVectorArray("_Riders",shadows);
     }

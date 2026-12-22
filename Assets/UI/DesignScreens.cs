@@ -37,22 +37,34 @@ public partial class Drift {
         ui.Title(700,670,516,32,L("비공식 팬 프로젝트","UNOFFICIAL FAN PROJECT")+"   /   "+Application.version,15,Paper,MiddleRight,2);
         return true;
     }
-    // Waiting to respawn: the special ring fills as the timer runs, the seconds in its hub, the tagger on a tape.
     bool RespawnArt() {
         if(!ui.Has("special_base") || !ui.Has("special_fill") || !ui.Has("tape_dark")) return false;
         var last=FindPilot(me.killer);
-        float total=Mathf.Max(.01f,cfg.respawn),left=Mathf.Max(0,me.dead);
-        const float size=150,cx=640,cy=184;
-        ui.Art("special_base",cx-size/2,cy-size/2,size,size);
-        ui.Gauge("special_fill",cx-size/2,cy-size/2,size,size,1-left/total,UnityEngine.UI.Image.FillMethod.Radial360,null,null,ColorOf(me.team),(int)UnityEngine.UI.Image.Origin360.Top);
-        var n=ui.Title(cx-70,cy-44,140,88,Mathf.CeilToInt(left).ToString(),58,Paper,MiddleCenter,4);
-        float beat=1+.25f*Mathf.Pow(left-Mathf.Floor(left),8);Scale(new Vector3(beat,beat,1),n);
-        string who=last!=null?L("당함  ","Splatted by  ")+last.name:L("경기장 이탈","Out of bounds");
-        float tw=ui.Measure(who,18,true)+96;
-        ui.Art("tape_dark",cx-tw/2+5,cy+size/2+8+7,tw,48,Shade);
-        ui.Art("tape_dark",cx-tw/2,cy+size/2+8,tw,48);
-        if(last!=null) ui.Art("squid",cx-tw/2+22,cy+size/2+17,32,30,null,ColorOf(last.team));
-        ui.Title(cx-tw/2+(last!=null?30:0),cy+size/2+8,tw-(last!=null?30:0),48,who,18,Paper,MiddleCenter,2,TapeTilt(tw,48));
+        float total=Mathf.Max(.01f,cfg.respawn),left=Mathf.Max(0,me.dead),age=total-left;
+        string who=last!=null?Short(last.name)+L("에게 당했어요"," splatted you"):L("경기장 밖으로 떨어졌어요","Out of bounds");
+        string how=last!=null?L(cfg.kits[last.kit].title,cfg.kits[last.kit].en):L("가장자리를 조심하세요","Mind the edge");
+        float w=Mathf.Max(ui.Measure(who,25,true),ui.Measure(how,18,true)+30)+200,x=640-w/2,y=118-(calm?0:80*(1-OutBack(age/.3f)));
+        Color foe=last!=null?ColorOf(last.team):Soft;
+        ui.fade=Mathf.Clamp01(age/.12f);
+        ui.Box(x+8,y+10,w,104,Shade);
+        ui.Box(x,y,w,104,Charcoal);
+        ui.Rect(x+128,y+90,w-150,5,foe);
+        float cx=x+62,cy=y+52;
+        ui.Circle(cx,cy,60,Color.black);ui.Circle(cx,cy,55,new Color32(58,58,66,255));
+        var dial=ui.Circle(cx,cy,55,ColorOf(me.team));
+        dial.type=UnityEngine.UI.Image.Type.Filled;dial.fillMethod=UnityEngine.UI.Image.FillMethod.Radial360;
+        dial.fillOrigin=(int)UnityEngine.UI.Image.Origin360.Top;dial.fillClockwise=true;dial.fillAmount=1-left/total;
+        ui.Circle(cx,cy,42,Navy);
+        var n=ui.Title(cx-60,cy-44,120,86,digits[Mathf.Clamp(Mathf.CeilToInt(left),0,10)],52,Paper,MiddleCenter,3.6f);
+        float beat=Beat(left,.25f);Scale(new Vector3(beat,beat,1),n);
+        ui.Title(x+136,y+10,w-150,44,who,25,Paper,MiddleLeft,2.6f);
+        float tx=x+136;
+        if(last!=null) {
+            string glyph="icon_k"+cfg.kits[last.kit].kind;
+            if(ui.Art(glyph,tx,y+54,28,28)) tx+=36;
+        }
+        ui.Title(tx,y+52,w-150,32,how,18,last!=null?Color.Lerp(foe,Color.white,.45f):Soft,MiddleLeft,1.8f);
+        ui.fade=1;
         return true;
     }
     // Arrival on an island: a ribbon in the expedition colour carries the island name, the island number
@@ -101,11 +113,11 @@ public partial class Drift {
             int idx=0,count=0;
             foreach(var p in crew) if(p.team==i+1) count++;
             // The team tape is pinned over the group's first plate.
-            TeamTape(x+86,556,i+1,18);
+            TeamTape(x+86,538,i+1,18);
             float gap=10,w=(534-gap*(Mathf.Max(1,count)-1))/Mathf.Max(1,count);
             foreach(var p in crew) if(p.team==i+1) {
                 // One baseline and one tilt for every plate; they still rise in one after another.
-                float px=x+(w+gap)*idx,rise=Drop(PhaseAge-.08f*idx-.1f*i,-60),py=588+rise;
+                float px=x+(w+gap)*idx,rise=Drop(PhaseAge-.08f*idx-.1f*i,-60),py=590+rise;
                 const float tilt=-2;
                 Color team=ColorOf(i+1);
                 ui.Box(px+5,py+7,w,58,Shade).rectTransform.localRotation=Quaternion.Euler(0,0,tilt);
@@ -115,8 +127,8 @@ public partial class Drift {
                 ui.Box(px,py+50,w,8,team).rectTransform.localRotation=Quaternion.Euler(0,0,tilt);
                 float s=26;
                 ui.Art("splat_team",px+5,py+12,ui.Wide("splat_team",s),s,team);
-                var name=ui.Title(px+30,py+12,w-34,26,p.name,17,p==me?Lime:Paper,MiddleCenter,1.6f,tilt);
-                Fit(name,10);
+                var name=ui.Title(px+32,py+9,w-38,32,Short(p.name),19,p==me?Lime:Paper,MiddleCenter,1.8f,tilt);
+                Fit(name,12);
                 idx++;
             }
         }

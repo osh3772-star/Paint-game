@@ -13,6 +13,7 @@
 | `Assets/Editor/SkinImport.cs` | `Assets/Art/UI`의 PNG를 스프라이트로 가져오고, `UISkin.json`대로 경계를 넣어 `Assets/Resources/UISkin.asset`을 만든다. 빌드에는 매핑된 그림만 들어간다. |
 | `Assets/Resources/UITeamSwap.shader` | 그림의 라임·핑크를 현재 팀 색으로 바꾼다. 음영과 하이라이트는 유지한다. |
 | `Assets/UI/Skinning.cs`, `HudArt.cs` | 그림 그리기 도우미. 테이프 제목, 패드 버튼 안내, 게이지, 팀 바, 스페셜 게이지, 리본, 등급 엠블럼, 구조 링. |
+| `Tools/UI/icons.py` | 달팽이 표시, 궁극기 그림 `ult_0`–`ult_7`, 보조 스킬 그림 `sub_0`–`sub_4`, 스페셜 게이지 배지를 그린다. |
 | `Assets/UI/Motion.cs` | 등장·피드백 연출. |
 | `Assets/UI/InkText.cs` | 글자 외곽선, 단단한 그림자, 기울임, 세로 음영. `Readout.Title`이 쓴다. |
 | `Assets/UI/ResultsArt.cs`, `DesignScreens.cs` | 시트 화풍으로 다시 짠 화면: 결과, 타이틀, 복귀 대기, 섬 소개, 라인업 명판, 기본 조작 표, 설정 도움말. |

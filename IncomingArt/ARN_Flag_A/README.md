@@ -1,21 +1,8 @@
 # ARN_Flag_A
 
-- 제작 도구: Blender 4.2.16 LTS (헤드리스, bpy 스크립트)
-- 소스: 외부 에셋 없음. 전부 새로 모델링한 오리지널. 기존 게임 캐릭터/마크/무기/지도 및 추출 파일 미사용.
-- 생성 스크립트: source/hq4_build.py + source/hq4_lib.py (HQ4 생성기, rigpass 2026-12-17 반영). source/batch3_c.py·hq3_c.py는 구버전 기록용이며 현 .blend를 만들지 않는다.
-- 지정 치수(W x D x H): 1.00 x 0.30 x 2.60 m
-- 실측 치수(W x D x H): 1.010 x 0.304 x 2.710 m (허용 0.95~1.05 / 0.285~0.315 / 2.47~2.73 이내, 상한 여유 W 40mm / D 11mm / H 20mm)
-- 삼각형 LOD0: 4810 (목표 약 4000, 상한 폐기·고퀄 재설계), LOD1: 없음
-- 메시 수: 10 (BaseFoot, FootRing, Pole, CollarLow, CollarMid, CollarBase, PivotBlock, Cap, CapTip, Vane). Ground 평면은 미리보기 전용으로 .blend·FBX에 없음.
-- 컬렉션: Body (BaseFoot, FootRing, Pole, CollarLow, CollarMid, CollarBase, PivotBlock, Cap, CapTip), Moving_Vane (Vane)
-- 재질: PBR 텍스처 (shell, rubber, metal_teal, metal_dark, signal, gold, team_orange, team_blue 중 사용). 스무스 셰이딩 + 서브디비전/베벨.
-- 텍스처: textures/ (gold_basecolor.png, gold_metallic.png, gold_roughness.png, metal_dark_basecolor.png, metal_dark_metallic.png, metal_dark_roughness.png, metal_teal_basecolor.png, metal_teal_metallic.png, metal_teal_roughness.png, rubber_basecolor.png, rubber_metallic.png, rubber_roughness.png, shell_basecolor.png, shell_metallic.png, shell_roughness.png, signal_basecolor.png, signal_metallic.png, signal_roughness.png, team_blue_basecolor.png, team_blue_metallic.png, team_blue_roughness.png, team_orange_basecolor.png, team_orange_metallic.png, team_orange_roughness.png)
-- 소켓 (Unity 기준 위치 x, y, z): 없음
-- 움직이는 부품: Vane — 원점 Blender (0, 0, 2.30) 기둥 축 위, 회전축 Blender Z (= Unity Y). 중립 자세에서 Pole·Cap·PivotBlock과 맞닿아 있으나 세 부품 모두 회전축에 대해 축대칭이라 회전해도 간섭 양상이 변하지 않음 (+45° 미리보기에서 클리핑 없음 확인).
-- 가동 포즈 미리보기: preview/ARN_Flag_A_vane_max.png (Vane +45deg)
-- 가동 각도/간섭 주의: Vane 회전축 Y(Unity)=Z(Blender). 체커 구멍 2개 실제 절단. Vane 원점은 기둥 축. 풍향판은 바람에 휘는 곡면 + 메탈 프레임. 전면 재설계(HQ4).
-- 원점: 접지면 중앙
-- 지면 접촉(Unity 기준): minY 0.000 m — 원점 배치 시 최하단이 지면에 닿음.
-- 정리 내역 (rigpass 2026-12-17): 치수 여유 확보 — BaseFoot 최대 반경 0.155→0.152 (깊이 0.310→0.304), CapTip z 2.71→2.695 (높이 2.725→2.710). 이름·컬렉션 정리 (위 참조). 부유물 없음 — 전 메시가 최소 1개 타 메시와 교차(BVH 실측)하며, 비매니폴드 엣지 0, 0면적 삼각형 0. 소켓·원점 미변경. 수정 전 .blend/.fbx는 source/backup_pre_rigpass/에 보관.
-- 검증 2026-12-17: FBX를 새 빈 씬에 다시 가져와 실측 1.010 x 0.304 x 2.710 m, 삼각형 4810, 비매니폴드 엣지 0, 0면적 삼각형 0, 전 재질 PBR 텍스처 연결. Vane 구멍 2개 레이캐스트 통과 확인(실제 절단), Vane 원점 (0, 0, 2.3) 기둥 축·회전축 Unity Y 유지. FBX 내 메시 10개, 이름 중복 없음.
-- 미리보기: Eevee (조명·그림자), 1200x800 시트 + 정면/측면/뒤 3/4/96px 축소.
+TRELLIS GLB postprocessed 2026-12-20 (Blender 4.2.16 headless, postprocess20.py).
+- dims (W x D x H m): [0.995, 0.269, 2.578] spec (1.0, 0.3, 2.6)
+- tris LOD0 20796 LOD1 None
+- parts: {"Body": {"tris": 3950, "pivot": [0, 0, 0]}, "Vane": {"tris": 16846, "pivot": [0.0, 0.0, 1.0], "empty": false}}
+- sockets (Blender): {}
+- team faces labeled: 186355

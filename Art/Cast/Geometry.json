@@ -1,42 +1,42 @@
 {
   "locks-gold": {
-    "vertices": 4020,
-    "triangles": 7944,
+    "vertices": 33540,
+    "triangles": 66968,
     "variants": {
-      "Hat": 7944,
-      "Phones": 7944,
-      "HatPhones": 7944,
-      "Helm": 7944,
-      "HelmPhones": 7944
+      "Hat": 66966,
+      "Phones": 66968,
+      "HatPhones": 66966,
+      "Helm": 66967,
+      "HelmPhones": 66967
     },
     "joints": 0,
-    "minZ": -0.6238177418708801
+    "minZ": -0.2228652536869049
   },
   "locks-ivory": {
-    "vertices": 3675,
-    "triangles": 7258,
+    "vertices": 37404,
+    "triangles": 74688,
     "variants": {
-      "Hat": 7258,
-      "Phones": 7258,
-      "HatPhones": 7258,
-      "Helm": 7258,
-      "HelmPhones": 7258
+      "Hat": 74686,
+      "Phones": 74688,
+      "HatPhones": 74686,
+      "Helm": 74683,
+      "HelmPhones": 74683
     },
     "joints": 0,
-    "minZ": -0.28673794865608215
+    "minZ": -0.17999999225139618
   },
   "locks-violet": {
-    "vertices": 3750,
-    "triangles": 7400,
+    "vertices": 34468,
+    "triangles": 68824,
     "variants": {
-      "Hat": 7400,
-      "Phones": 7400,
-      "HatPhones": 7400,
-      "Helm": 7400,
-      "HelmPhones": 7400
+      "Hat": 68824,
+      "Phones": 68824,
+      "HatPhones": 68824,
+      "Helm": 68821,
+      "HelmPhones": 68821
     },
     "joints": 0,
-    "minZ": -0.22218963503837585
+    "minZ": -0.38708117604255676
   },
   "hair-bob": {
     "vertices": 3741,
@@ -137,73 +137,73 @@
     "minZ": -0.10183636844158173
   },
   "shirt-coral": {
-    "vertices": 2064,
-    "triangles": 4088,
+    "vertices": 8160,
+    "triangles": 16128,
     "variants": {},
-    "joints": 22,
-    "minZ": 0.6489999890327454
+    "joints": 32,
+    "minZ": 0.6580197215080261
   },
   "shirt-reef": {
-    "vertices": 1924,
-    "triangles": 3812,
+    "vertices": 6228,
+    "triangles": 12272,
     "variants": {},
-    "joints": 22,
-    "minZ": 0.6370000243186951
+    "joints": 32,
+    "minZ": 0.5970196723937988
   },
   "shirt-dune": {
-    "vertices": 1784,
-    "triangles": 3536,
+    "vertices": 6570,
+    "triangles": 12936,
     "variants": {},
-    "joints": 22,
-    "minZ": 0.6029999852180481
+    "joints": 32,
+    "minZ": 0.6380196809768677
   },
   "outfit-hoodie": {
-    "vertices": 2360,
-    "triangles": 4680,
+    "vertices": 5764,
+    "triangles": 11492,
     "variants": {},
-    "joints": 22,
-    "minZ": 0.6340000033378601
+    "joints": 32,
+    "minZ": 0.630032479763031
   },
   "outfit-jacket": {
-    "vertices": 2064,
-    "triangles": 4096,
+    "vertices": 5362,
+    "triangles": 10704,
     "variants": {},
-    "joints": 22,
-    "minZ": 0.6240000128746033
+    "joints": 32,
+    "minZ": 0.6210324764251709
   },
   "outfit-sailor": {
-    "vertices": 1644,
-    "triangles": 3260,
+    "vertices": 3662,
+    "triangles": 7316,
     "variants": {},
-    "joints": 22,
-    "minZ": 0.6930000185966492
+    "joints": 32,
+    "minZ": 0.6640324592590332
   },
   "outfit-sport": {
-    "vertices": 1644,
-    "triangles": 3260,
+    "vertices": 3420,
+    "triangles": 6828,
     "variants": {},
-    "joints": 22,
-    "minZ": 0.6690000295639038
+    "joints": 32,
+    "minZ": 0.6460325121879578
   },
   "Inkling": {
-    "vertices": 8294,
-    "triangles": 16528,
+    "vertices": 34272,
+    "triangles": 67397,
     "variants": {},
-    "joints": 22,
+    "joints": 32,
     "minZ": 0.0
   },
   "InklingVariant": {
-    "vertices": 8294,
-    "triangles": 16528,
+    "vertices": 33477,
+    "triangles": 65921,
     "variants": {},
-    "joints": 22,
+    "joints": 32,
     "minZ": 0.0
   },
   "Octoling": {
-    "vertices": 8292,
-    "triangles": 16524,
+    "vertices": 34275,
+    "triangles": 67398,
     "variants": {},
-    "joints": 22,
+    "joints": 32,
     "minZ": 0.0
   },
   "Ripple": {
@@ -212,5 +212,26 @@
     "variants": {},
     "joints": 12,
     "minZ": 0.07020528614521027
+  },
+  "Cooler": {
+    "vertices": 1647,
+    "triangles": 3517,
+    "variants": {},
+    "joints": 0,
+    "minZ": 0.0
+  },
+  "Drifter": {
+    "vertices": 2385,
+    "triangles": 4800,
+    "variants": {},
+    "joints": 0,
+    "minZ": -0.2767569124698639
+  },
+  "Buoy": {
+    "vertices": 1265,
+    "triangles": 2570,
+    "variants": {},
+    "joints": 0,
+    "minZ": 0.0
   }
 }

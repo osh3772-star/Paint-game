@@ -1,65 +1,11 @@
-# OBJ_Coffer_A — 잠수사 밀폐 보관함 (v2 HQ 리빌드)
+# OBJ_Coffer_A (TRELLIS remake, 2026-12-20)
 
-- **ID:** OBJ_Coffer_A
-- **도구·버전:** Blender 4.2.16 LTS, Blender Python(bpy) 스크립트 생성
-  (`source/make_OBJ_Coffer_A_v2.py` + `source/jd_hq.py` + `source/height2normal.py`)
-- **소스·이용조건:** 전부 신규 제작. 원작/기존 게임에서 추출한 파일 없음.
-- **실측 치수:** 1.196 × 0.857 × 0.922 m (목표 1.16 × 0.82 × 0.90 m, 각 축 ±5% 이내
-  — 너비 +3.1%, 깊이 +4.5%, 높이 +2.4%)
-- **삼각형 수:** 17,490 (Body 11,502 + Lid 5,988; HQ 목표 13,000~26,000 — 구버전 932의 약 19배)
-- **메시 수:** 2 (Body, Lid — 움직이는 Lid는 본체와 분리된 별도 메시) + Empty 1 (Dock)
-- **재질:** Shell / Metal / Rubber / Signal — 4개, 전부 프로시저럴 PBR 베이크
-- **소켓:** Dock — Unity 기준 위치 (0, 0.31, 0), 앞방향 +Z (Unity 기준)
-- **원점:** 접지면 중앙 (z = 0). Lid 경첩 원점 Blender (0, 0.40, 0.90) / Unity (0, 0.90, -0.40),
-  X축 경첩, -105° 열림.
-- **컬렉션:** .blend 안에 `OBJ_Coffer_A` 컬렉션으로 정리됨 (Body / Lid / Dock).
-  메시 데이터블록도 오브젝트와 같은 이름 (Body / Lid — `_eval` 잔재 없음).
-
-## 형태
-베벨(4단) + 서브디비전 2단으로 둥글게 마감한 밀폐함. 본체 쉘(캐비티 불리언으로
-속을 팜 — 바닥 z 0.30, 벽 두께 0.06) + 림 + 고무 실링 링 + 코너 가드 4개 +
-전·후면 걸쇠 2개 + 이음매 띠 + 앞·뒷면 그릴(패널 + 슬랫 7개씩) + 측면 손잡이 2개 +
-배수 플러그 + 림 스터드 8개 + 고무 발 4개. Lid는 신호 띠 링 + 상단 신호 인레이 +
-스트랩 + 리브 2개 + 압력 밸브 + 걸쇠 받이 + 리벳 4개 + 언더사이드 라이너 패널
-(조개색) + 개스킷 링(고무). Lid를 열면 라이너와 캐비티 내부가 보인다.
-
-## 가동부 — Lid
-- 원점 Blender (0, 0.40, 0.90), X축 회전, 닫힘 0° → 열림 -105°.
-- 닫힘 상태: 라이너(0.94×0.60)와 개스킷(외 1.00×0.66)이 실링 링 안쪽 구멍
-  (1.02×0.68) 안에 들어가며, 사방 10mm 여유라 간섭 없음.
-- 스윙 전 구간(0°·-35°·-70°·-105°) BVH 겹침 검사 통과 (겹침 0).
-- 경첩 너클은 본체/ Lid 양쪽에 반씩 묻혀 있어 회전축이 어긋나지 않음.
-
-## 텍스처 (export 폴더, FBX가 전수 참조 — path_mode COPY)
-재질마다 4장씩, 총 16장. BaseColor(sRGB) + Roughness + Metallic + Normal
-(OpenGL 탄젠트, Detail 높이에서 변환). 프로시저럴 노이즈를 Cycles EMIT
-베이크로 구움 (DIFFUSE 베이크는 메탈릭을 반영해 금속 베이스컬러를 어둡게
-굽기 때문에 사용하지 않음 — 실측으로 확인).
-- Shell 1024²: 메탈릭 ~0.05, 러프니스 ~0.50 (조개색 본체·Lid·라이너)
-- Metal 1024²: 메탈릭 ~0.75, 러프니스 ~0.42 (부식 금속 #357784 — 림·가드·걸쇠·그릴 슬랫)
-- Rubber 512²: 메탈릭 0, 러프니스 ~0.85 (고무 #18253B — 실링·개스킷·발·이음매 띠)
-- Signal 512²: 메탈릭 ~0.10, 러프니스 ~0.35, 은은한 자체 발광 0.18
-  (신호 #D1FF48 — Lid 띠·상단 인레이)
-
-## 정리 — 겹친 면·떠 있는 조각 없음
-- 모든 세부 파트는 본체/Lid에 1~5mm 체적으로 묻혀 접합됨 (코플래너 접촉 없음).
-  발 상단은 쉘 바닥에 2mm 묻힘, 림 스터드·그릴 슬랫·걸쇠 핀·손잡이·배수 플러그
-  모두 동일 방식.
-- 분리 파트 접촉 검사: Body 56개 파트, Lid 25개 파트 전부 다른 파트와 접촉.
-- Dock Empty는 .blend에서 회전 0(identity)으로 두었음 — 의도된 설정:
-  이 FBX 익스포트 설정은 재임포트 시 X축 +90°를 더하므로, identity가 재임포트
-  후 정면 Blender -Y = Unity +Z가 된다 (실측 검증 완료, +90°로 두면 정면이
-  아래쪽으로 뒤집힘).
-
-## 검수 (FBX 재임포트, 새 빈 씬 — `source/check.json`)
-- **74 checks, 0 FAIL:** 치수 ±5%, 삼각형 범위, 지면 접촉(최하단 z=0),
-  중복 이름 없음, 중립 자세(회전 0 또는 FBX 축변환 ±90° X), 스케일 1,
-  Lid 피벗 (0, 0.40, 0.90) 확인, 면적 0 삼각형·떠 있는 정점·변질 법선 없음,
-  부호 부피 > 0(뒤집힌 법선 없음), UV0·재질 확인, 텍스처 PNG 16장 전수 FBX
-  참조 확인, Dock 위치·앞방향 확인, Lid 스윙 BVH 겹침 0, 분리 파트 접촉 확인.
-- 미리보기(`preview/OBJ_Coffer_A.png`, 1200×800, Eevee): 정면·측면·뒤 3/4·
-  Lid 105° 열림(높은 앞쪽 각도 — 캐비티와 라이너 보임)·96px 축소 — 육안 확인
-  완료. 96px에서도 함체·그릴·신호 띠 구분됨.
-
-## 미검증 항목
-- 없음. (게임 내 실제 Lid 애니메이션·Dock 사용은 Unity 측 확인 사항)
+- Source: TRELLIS.2 image-to-3D GLB (/mnt/data/jellydrift-trellis/models/OBJ_Coffer_A.glb), postprocessed in Blender 4.2.16 headless on voice-vm-1.
+- Postprocess: scale to spec dims, origin per spec, decimate collapse, PBR textures extracted (BaseColor/Roughness/Metallic, 1024px), socket empties added, FBX export (axis_forward -Z, axis_up Y, triangles).
+- Measured dims (W x D x H m): 1.169x0.821x0.903
+- Triangles LOD0: 26000
+- Mesh: single Body. Lid fused into Body
+- Sockets: Dock (0,0,0.31) Blender
+- Materials: Body (PBR textures in export/textures/).
+- Previous Blender v2 deliverable backed up on PC in JellyDrift/IncomingArt_backup_20261220/OBJ_Coffer_A/.
+- Unity import: Tools/Dock.py + Tools/DockTextures.py --install (Dock pipeline). Moving-part animation (Rotor/Lid/Dish/Turn/Radar) not available until parts are separated; sockets preserved.

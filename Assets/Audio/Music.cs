@@ -42,6 +42,8 @@ public partial class Drift {
             song.loop=next!="Finale";
             if(clip) song.Play();
         }
+        // Plugging in headphones stops every source.
+        if(song.clip && song.loop && !song.isPlaying) song.Play();
         float gain=Mathf.Pow(prefs.music/10f,2)*(overlay==Page.None?.48f:.26f);
         song.volume=Mathf.MoveTowards(song.volume,gain,Time.unscaledDeltaTime*.6f);
         fade.volume=Mathf.MoveTowards(fade.volume,0,Time.unscaledDeltaTime*.71f);

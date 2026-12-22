@@ -7,7 +7,7 @@ public partial class Drift {
     Footpaths walkways;
     static readonly string[] aliases={"Fenn","Lumi","Rook","Koi","Mara","Puck","Tavi","Nori"};
     static string BotName(int i)=>aliases[i]+" · CPU";
-    static int BotLook(int seat)=>new Outfit(seat%3,seat%5,(seat+2)%5,seat==2?1:0,seat==3?1:0,seat==4?2:0,seat==3?1:0,seat%2).Code;
+    static int BotLook(int seat)=>new Outfit(seat%Outfit.Bodies,seat%5,(seat+2)%5,seat==2?1:0,seat==3?1:0,seat==4?2:0,seat==3?1:0,seat%2).Code;
     int BotKit(int i) {
         // Team pairs alternate close-range cover and long-range paint.
         int[] loadouts={6,0,1,7,5,3,2,4};
@@ -105,6 +105,15 @@ public partial class Drift {
         }
         return top;
     }
+    // When a rival spends the gauge: each ultimate has its own right moment.
+    bool Urge(Pilot p,Pilot target,bool aiming,float len)=>cfg.kits[p.kit].ult switch {
+        0=>aiming || Mathf.Abs(p.Pos.z)<13,
+        1 or 2=>aiming && len<22,
+        3=>aiming && len<16,
+        4=>aiming && p.hp<75 || crew.Exists(q=>q!=p && q.team==p.team && q.Alive && q.hp<80 && (q.Pos-p.Pos).sqrMagnitude<9),
+        5=>aiming || Mathf.Abs(p.Pos.z)<6,
+        6=>aiming && len<12,
+        _=>aiming && len<13};
     Orders Dummy(Pilot p) {
         var b=thinkers[p.id];
         if(b==null || walkways==null) return default;
@@ -160,9 +169,10 @@ public partial class Drift {
         if(stats.wind>0 && p.charge>.88f) shoot=false;
         if(stats.kind==1 && aiming && len<3.5f && b.fireFor<=0) {shoot=false;b.fireFor=.47f;}
         bool sub=aiming && len>5 && p.tank>72 && b.seed<=0 && p.cooldown<.16f;
+        if(p.Casting(6)) {walk=Vector3.forward;dive=false;}
         if(sub) b.seed=7.8f+p.id*.32f;
         return new Orders{move=new Vector2(walk.x,walk.z),dive=dive,shoot=shoot,sub=sub,
-            special=p.meter>=1 && (aiming || Mathf.Abs(p.Pos.z)<13),
-            jump=b.reset>.5f && p.grounded || aiming && (elapsed+p.id*.29f)%4.2f<.055f};
+            special=p.meter>=1 && Urge(p,b.target,aiming,len),
+            jumpHeld=true,jump=b.reset>.5f && p.grounded || aiming && (elapsed+p.id*.29f)%4.2f<.055f};
     }
 }

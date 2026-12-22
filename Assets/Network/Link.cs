@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 using System.IO;
 using System.Threading;
 
-public enum Op : byte { Hello, Roster, Ready, Move, World, Start, Loaded, Go, Paint, Finish, Back, Change, Bye, State, Signal, Bloom, Heartbeat, Resume }
+public enum Op : byte { Hello, Roster, Ready, Move, World, Start, Loaded, Go, Paint, Finish, Back, Change, Bye, State, Signal, Bloom, Heartbeat, Resume, Cast, Fade }
 public class Seat {
     public int id,team,kit,look;
     public ulong peer;
@@ -19,7 +19,7 @@ public class Seat {
     public bool ready,loaded,left,bot;
 }
 public sealed class Link {
-    const int Version=1012;
+    const int Version=1015;
     public string reason;
     public bool retryable;
     string invitation,password,roomId,ticket=Guid.NewGuid().ToString("N");
